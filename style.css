@@ -437,3 +437,19 @@ main { padding-top: 0; }
 .subclass-card .plugs.super-row .plug { padding-top: 0; padding-bottom: 0; }
 .subclass-card > .sc-head { position: static; }
 .subclass-card .sc-head .lock { top: 6px; right: 34px; }
+
+/* exotic armor icon beside the build name (replaces the exotic card) */
+.bb-exotic { position: relative; flex: none; width: 68px; height: 68px; padding: 3px; cursor: help;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: linear-gradient(160deg, #fff 0%, var(--el, var(--gold)) 45%, color-mix(in srgb, var(--el, var(--gold)) 40%, #000) 100%); }
+.bb-ex-img { width: 100%; height: 100%; display: block; object-fit: cover;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.bb-exotic::after { content: ''; position: absolute; inset: 3px; pointer-events: none;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: linear-gradient(180deg, transparent 55%, color-mix(in srgb, var(--el, var(--gold)) 45%, transparent)); mix-blend-mode: screen; }
+.bb-main { filter: none; }
+.bb-exotic .lock { position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); z-index: 2; padding: 0 5px; font-size: 11px; line-height: 18px; border-radius: 9px; background: rgba(0,0,0,.75); border: 0; opacity: 0; transition: opacity .15s; }
+.bb-exotic:hover .lock, .bb-exotic .lock.on { opacity: 1; }
+.build-bar .bb-main::before { content: ''; position: absolute; left: 0; top: 50%; width: 68px; height: 68px; transform: translateY(-50%); border-radius: 50%;
+  box-shadow: 0 0 26px 2px color-mix(in srgb, var(--el, var(--gold)) 55%, transparent); pointer-events: none; }
+@media (max-width: 760px) { .bb-main { flex-direction: row; flex-wrap: wrap; } .bb-exotic { width: 54px; height: 54px; } .build-bar .bb-main::before { width: 54px; height: 54px; top: 27px; } .bar-actions { width: 100%; } }
