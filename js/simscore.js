@@ -6,7 +6,7 @@
 //   s.score  -> about -2..+2 (0 = average build for that subclass; +1 = one spread better)
 //   s.parts  -> per-objective scores { dps, adclear, survival }
 //   s.why    -> top reasons (pieces and pairs that helped or hurt the most)
-import { goalProfile } from './goals.js?v=1797202687';
+import { goalProfile } from './goals.js';
 
 const FILES = { Broodweaver: 'broodweaver', Voidwalker: 'voidwalker', Dawnblade: 'dawnblade', Stormcaller: 'stormcaller', Shadebinder: 'shadebinder', 'Prismatic Warlock': 'prismatic-warlock' };
 // Which simulated fight answers which objective
@@ -15,7 +15,7 @@ const TABLES = {};
 
 export async function loadSimTables(base = './data/sim/') {
   await Promise.all(Object.entries(FILES).map(async ([name, file]) => {
-    try { const r = await fetch(`${base}warlock-${file}.json`); if (r.ok) TABLES[name] = await r.json(); } catch (e) { /* table missing: that subclass scores 0 */ }
+    try { const r = await fetch(`${base}warlock-${file}.json?v=1797203631`); if (r.ok) TABLES[name] = await r.json(); } catch (e) { /* table missing: that subclass scores 0 */ }
   }));
   return Object.keys(TABLES);
 }
