@@ -4,15 +4,15 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState,
-} from './bungie.js';
-import { loadManifest } from './manifest.js';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS } from './profile.js';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned } from './roller.js';
-import { applyBuild } from './equip.js';
-import { rollFashion, applyFashion } from './fashion.js';
-import { analyzeVault, pct, dimSearch } from './cleaner.js';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js';
+} from './bungie.js?v=1797129279';
+import { loadManifest } from './manifest.js?v=1797129279';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797129279';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797129279';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797129279';
+import { applyBuild } from './equip.js?v=1797129279';
+import { rollFashion, applyFashion } from './fashion.js?v=1797129279';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797129279';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797129279';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -29,6 +29,7 @@ const state = {
   fashion: getLocal('fashion'),
   fashionLocks: getLocal('fashionLocks', {}),
   fashionOnEquip: getLocal('fashionOnEquip', true),
+  statPriority: getLocal('statPriority', null), // null = let the build decide
   busy: false,
 };
 
@@ -154,11 +155,29 @@ function reroll() {
     state.build = rollBuild({
       inv: state.inv, manifest: state.manifest, charId: state.charId,
       locks: state.locks, previous: state.build, score: state.score, filters: state.filters,
+      statPriority: state.statPriority,
     });
     setLocal('build', state.build);
   } catch (e) {
     console.error(e);
     state.build = null;
+    status(e.message, 'err');
+  }
+  rerollFashion();
+}
+
+// Stat priority changed: keep exotic, subclass, weapons and set split; re-pick the armor copies.
+function rerollArmorOnly() {
+  if (!state.build) return;
+  try {
+    state.build = rollBuild({
+      inv: state.inv, manifest: state.manifest, charId: state.charId,
+      locks: { exotic: true, subclass: true, kinetic: true, energy: true, power: true },
+      previous: state.build, score: state.score, filters: state.filters,
+      statPriority: state.statPriority, keepSets: true,
+    });
+    setLocal('build', state.build);
+  } catch (e) {
     status(e.message, 'err');
   }
   rerollFashion();
@@ -229,22 +248,25 @@ function renderFilters() {
   const f = state.filters;
   const exotics = exoticArmorFor(state.inv, state.charId);
   const types = weaponTypesOwned(state.inv);
+  const exoticWeapons = exoticWeaponsOwned(state.inv, state.charId);
   el.innerHTML = `
     <div class="pad">
       <div class="drawer-head"><b>Filters</b><button class="x" data-close>✕</button></div>
 
-      <label>Exotic armor
-        <select id="f-exotic">
-          <option value="any">Any (random)</option>
-          ${exotics.map((e) => `<option value="${e.hash}" ${String(f.exotic) === String(e.hash) ? 'selected' : ''}>${esc(e.name)} · ${esc(SLOT_NAMES[e.bucket])}</option>`).join('')}
-        </select>
-      </label>
+      <div class="label">Exotic armor <span class="muted small">${f.exotic === 'any' ? 'any' : esc(exotics.find((e) => String(e.hash) === String(f.exotic))?.name || '')}</span></div>
+      <div class="grid">
+        <button class="tile any ${f.exotic === 'any' ? 'on' : ''}" data-exo="any" title="Any">Any</button>
+        ${exotics.map((e) => `<button class="tile ${String(f.exotic) === String(e.hash) ? 'on' : ''}" data-exo="${e.hash}" title="${esc(e.name)}">${icon(e.def.icon, 'tile-img')}</button>`).join('')}
+      </div>
 
       <div class="label">Element</div>
       ${seg('element', [['any', 'Any'], ...ELEMENTS.map((e) => [e, ELEMENT_LABEL[e]])])}
 
-      <div class="label">Exotic weapon</div>
+      <div class="label">Exotic weapon <span class="muted small">${['any', 'none', 'only'].includes(String(f.exoticWeapon)) ? '' : esc(exoticWeapons.find((w) => String(w.hash) === String(f.exoticWeapon))?.name || '')}</span></div>
       ${seg('exoticWeapon', [['any', 'Any'], ['none', 'None'], ['only', 'Must have']])}
+      <div class="grid">
+        ${exoticWeapons.map((w) => `<button class="tile ${String(f.exoticWeapon) === String(w.hash) ? 'on' : ''}" data-exw="${w.hash}" title="${esc(w.name)}">${icon(w.def.icon, 'tile-img')}</button>`).join('')}
+      </div>
 
       <div class="label">Armor</div>
       ${seg('armorMode', [['sets', 'Build on set bonuses'], ['current', 'Keep my armor']])}
@@ -258,7 +280,12 @@ function renderFilters() {
       <button id="f-reset" class="wide">Reset filters</button>
     </div>`;
 
-  $('#f-exotic').onchange = (e) => setFilter('exotic', e.target.value);
+  for (const b of el.querySelectorAll('[data-exo]')) {
+    b.onclick = () => setFilter('exotic', b.dataset.exo === state.filters.exotic ? 'any' : b.dataset.exo);
+  }
+  for (const b of el.querySelectorAll('[data-exw]')) {
+    b.onclick = () => setFilter('exoticWeapon', b.dataset.exw === String(state.filters.exoticWeapon) ? 'any' : b.dataset.exw);
+  }
   for (const b of el.querySelectorAll('[data-f]')) {
     b.onclick = () => {
       let v = b.dataset.v;
@@ -286,7 +313,7 @@ function lockBtn(key, locks = state.locks, attr = 'data-lock') {
 
 function activeFilterCount() {
   const f = state.filters;
-  return Number(f.exotic !== 'any') + Number(f.element !== 'any') + Number(f.exoticWeapon !== 'any') +
+  return Number(String(f.exotic) !== 'any') + Number(f.element !== 'any') + Number(f.exoticWeapon !== 'any') +
     Number(f.armorMode !== 'sets') + Number(Boolean(f.godRollsOnly)) + f.excludeTypes.length;
 }
 
@@ -431,18 +458,39 @@ function renderFashion() {
   const el = $('#fashion');
   const f = state.fashion;
   if (!state.inv || !f) { el.innerHTML = '<div class="pad muted">Roll a build first.</div>'; return; }
+  const b = state.build;
+  const byId = new Map(state.inv.items.map((i) => [i.id, i]));
+  const order = b?.statOrder || ARMOR_STATS;
+  const totals = b?.statTotals || {};
+  const maxTotal = Math.max(200, ...Object.values(totals));
+  const statRows = order.map((st, i) => `
+    <div class="statrow">
+      <span class="rank">${i + 1}</span><span class="sname">${esc(st)}</span>
+      <span class="bar"><i style="width:${Math.round(((totals[st] || 0) / maxTotal) * 100)}%"></i></span>
+      <span class="sval">${totals[st] ?? 0}</span>
+      <button class="mini-btn" data-up="${i}" ${i === 0 ? 'disabled' : ''}>▲</button>
+      <button class="mini-btn" data-down="${i}" ${i === order.length - 1 ? 'disabled' : ''}>▼</button>
+    </div>`).join('');
+  const statLine = (item) => (item?.stats ? order.map((st) => `${st[0]}${st.slice(1, 3).toLowerCase()} ${item.stats[st] ?? 0}`).join(' · ') : '');
   const rows = ARMOR_BUCKETS.map((bk) => {
     const p = f.pieces[bk];
     if (!p) return '';
+    const item = byId.get(p.itemId);
     return `<div class="row">
-      ${icon(p.ornament?.icon)}
-      <div class="grow"><div class="sub">${esc(p.slot)} · ${esc(p.itemName)}</div>
-      <div class="name">${esc(p.ornament?.name || 'No ornaments unlocked')}</div></div>
+      ${icon(p.ornament?.icon || item?.def.icon)}
+      <div class="grow"><div class="name">${esc(p.slot)}: ${esc(p.itemName)}${item?.gearTier ? ` <span class="muted">T${item.gearTier}</span>` : ''}</div>
+      <div class="sub">${esc(statLine(item))}</div>
+      <div class="sub">✦ ${esc(p.ornament?.name || 'No ornaments unlocked')}</div></div>
       ${lockBtn(bk, state.fashionLocks, 'data-flock')}</div>`;
   }).join('');
   el.innerHTML = `
     <div class="pad">
-      <div class="drawer-head"><b>Fashion</b><button class="x" data-close>✕</button></div>
+      <div class="drawer-head"><b>Armor & Fashion</b><button class="x" data-close>✕</button></div>
+      <div class="label">Stat priority <span class="muted small">${b?.statAuto ? '(set by this build)' : '(your order)'}</span></div>
+      ${statRows}
+      ${state.statPriority ? '<button id="st-auto" class="wide small-btn">Let the build decide again</button>' : ''}
+      <p class="muted small">Armor below is your best copy of each set piece for this order. Totals include the exotic.</p>
+      <div class="label">Fashion</div>
       <div class="row">
         ${icon(f.shader?.icon)}
         <div class="grow"><div class="sub">Shader (all armor)</div><div class="name">${esc(f.shader?.name || 'None found')}</div></div>
@@ -464,6 +512,19 @@ function renderFashion() {
       renderFashion();
     };
   }
+  const move = (i, d) => {
+    const o = [...order];
+    [o[i], o[i + d]] = [o[i + d], o[i]];
+    state.statPriority = o;
+    setLocal('statPriority', o);
+    rerollArmorOnly();
+    renderBuild();
+    renderFashion();
+  };
+  for (const btn of el.querySelectorAll('[data-up]')) btn.onclick = () => move(Number(btn.dataset.up), -1);
+  for (const btn of el.querySelectorAll('[data-down]')) btn.onclick = () => move(Number(btn.dataset.down), 1);
+  const auto = $('#st-auto');
+  if (auto) auto.onclick = () => { state.statPriority = null; setLocal('statPriority', null); rerollArmorOnly(); renderBuild(); renderFashion(); };
   $('#fa-roll').onclick = () => { rerollFashion(); renderFashion(); };
   $('#fa-onequip').onchange = (e) => { state.fashionOnEquip = e.target.checked; setLocal('fashionOnEquip', state.fashionOnEquip); };
   $('#fa-apply').onclick = async () => {

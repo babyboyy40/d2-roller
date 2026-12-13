@@ -1,8 +1,8 @@
 // Fashion randomizer: one shader across all armor + a random unlocked
 // ornament per piece. Lock the shader or any piece to keep it on reroll.
 
-import { availablePlugs, ARMOR_BUCKETS, SLOT_NAMES } from './profile.js';
-import { insertPlugFree } from './bungie.js';
+import { availablePlugs, ARMOR_BUCKETS, SLOT_NAMES } from './profile.js?v=1797129279';
+import { insertPlugFree } from './bungie.js?v=1797129279';
 
 function cosmeticSockets(item, manifest) {
   let shader = null;

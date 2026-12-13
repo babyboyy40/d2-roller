@@ -3,7 +3,7 @@
 // the same way DIM does. The client secret is typed into the app's
 // Setup screen and stays on this device only (never in the code).
 
-import { getLocal, setLocal, removeLocal } from './store.js';
+import { getLocal, setLocal, removeLocal } from './store.js?v=1797129279';
 
 const BASE = 'https://www.bungie.net';
 const TOKEN_URL = BASE + '/platform/app/oauth/token/';
@@ -180,7 +180,7 @@ export async function getMembership() {
   return membership;
 }
 
-const PROFILE_COMPONENTS = [100, 102, 200, 201, 205, 300, 305, 309, 310].join(',');
+const PROFILE_COMPONENTS = [100, 102, 200, 201, 205, 300, 304, 305, 309, 310].join(',');
 
 export async function getProfile() {
   const m = await getMembership();

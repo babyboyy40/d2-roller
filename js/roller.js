@@ -11,8 +11,8 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, availablePlugs } from './profile.js';
+import { fullText } from './manifest.js?v=1797129279';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797129279';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -35,7 +35,7 @@ export const ELEMENT_LABEL = { solar: 'Solar', arc: 'Arc', void: 'Void', stasis:
 export const DEFAULT_FILTERS = {
   exotic: 'any',          // 'any' or an exotic armor item hash
   element: 'any',         // 'any' or one of ELEMENTS
-  exoticWeapon: 'any',    // 'any' | 'none' | 'only'
+  exoticWeapon: 'any',    // 'any' | 'none' | 'only' | an exotic weapon item hash
   excludeTypes: [],       // weapon type names, e.g. 'Sword'
   godRollsOnly: false,    // only weapons that are 75%+ of a community god roll
   armorMode: 'sets',      // 'sets' = build around set bonuses, 'current' = keep equipped armor
@@ -162,18 +162,37 @@ export function weaponTypesOwned(inv) {
   return [...new Set(inv.items.filter((i) => i.def.type === 3).map((i) => i.def.typeName).filter(Boolean))].sort();
 }
 
+// Which armor stats this kit cares about, from its keywords.
+const STAT_WORDS = {
+  Grenade: ['grenade'],
+  Melee: ['melee', 'finisher', 'powered melee'],
+  Class: ['class ability', 'rift', 'barricade', 'dodge'],
+  Super: ['super', 'transcendence'],
+  Weapons: ['weapon damage', 'reload', 'heavy ammo', 'special ammo', 'surge', 'precision', 'handling'],
+  Health: ['heal', 'healing', 'damage resistance', 'overshield', 'restoration', 'woven mail', 'frost armor', 'cure'],
+};
+export function autoStatPriority(kitText) {
+  const t = lc(kitText);
+  const score = (stat) => STAT_WORDS[stat].reduce((a, w) => a + (t.split(w).length - 1), 0);
+  return [...ARMOR_STATS].sort((a, b) => score(b) - score(a) || ARMOR_STATS.indexOf(a) - ARMOR_STATS.indexOf(b));
+}
+// Priority order -> weights (1st = 6 ... 6th = 1)
+const weightsFor = (order) => Object.fromEntries(order.map((st, i) => [st, ARMOR_STATS.length - i]));
+const statValue = (item, weights) => ARMOR_STATS.reduce((a, st) => a + (item.stats?.[st] || 0) * (weights[st] || 0), 0);
+
 // Pick armor for the 4 non-exotic slots, built around set bonuses.
-function chooseArmor({ inv, manifest, charId, char, exotic, filters, kitScore }) {
+function chooseArmor({ inv, manifest, charId, char, exotic, filters, kitScore, weights, forcedPlan }) {
   const slots = ARMOR_BUCKETS.filter((b) => b !== exotic.bucket);
   const equipped = (b) => inv.items.find((i) => i.owner === charId && i.equipped && i.bucket === b);
   const pool = inv.items.filter((i) => i.def.type === 2 && !i.exotic && i.classType === char.classType && canUse(i, charId));
-  const best = (list) => [...list].sort((a, b) => (b.gearTier - a.gearTier) || (b.power - a.power))[0];
+  // Best copy for the stat priorities (ties: higher tier, then power)
+  const best = (list) => [...list].sort((a, b) => (statValue(b, weights) - statValue(a, weights)) || (b.gearTier - a.gearTier) || (b.power - a.power))[0];
   const filler = (b) => { const e = equipped(b); return e && !e.exotic ? e : best(pool.filter((i) => i.bucket === b)); };
 
   const fallback = () => {
     const armor = { [exotic.bucket]: exotic };
     for (const b of slots) { const p = filler(b); if (p) armor[b] = p; }
-    return { armor, setInfo: [] };
+    return { armor, setInfo: [], plan: null };
   };
   if (filters.armorMode === 'current') return fallback();
 
@@ -214,7 +233,8 @@ function chooseArmor({ inv, manifest, charId, char, exotic, filters, kitScore })
     }
   }
   if (!plans.length) return fallback();
-  const plan = pickWeighted(plans, (p) => p.value, 6);
+  const forcedOk = forcedPlan && forcedPlan.every((part) => part.slots.every((b) => bySet.get(part.h)?.has(b)));
+  const plan = forcedOk ? { parts: forcedPlan } : pickWeighted(plans, (p) => p.value, 6);
 
   const armor = { [exotic.bucket]: exotic };
   const setInfo = [];
@@ -229,7 +249,7 @@ function chooseArmor({ inv, manifest, charId, char, exotic, filters, kitScore })
     });
   }
   for (const b of slots) if (!armor[b]) { const p = filler(b); if (p) armor[b] = p; }
-  return { armor, setInfo };
+  return { armor, setInfo, plan: plan.parts };
 }
 
 /**
@@ -239,7 +259,7 @@ function chooseArmor({ inv, manifest, charId, char, exotic, filters, kitScore })
  * previous: last build (used for locked slots)
  * score: wishlist scorer   filters: see DEFAULT_FILTERS
  */
-export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, score, filters = DEFAULT_FILTERS }) {
+export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, score, filters = DEFAULT_FILTERS, statPriority = null, keepSets = false }) {
   filters = { ...DEFAULT_FILTERS, ...filters };
   const char = inv.characters.find((c) => c.id === charId);
   if (!char) throw new Error('Character not found');
@@ -334,8 +354,13 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     return s;
   };
 
-  // ---- 5. Armor with set bonuses
-  const { armor, setInfo } = chooseArmor({ inv, manifest, charId, char, exotic, filters, kitScore });
+  // ---- 5. Armor with set bonuses, best copies for the stat priorities
+  const autoOrder = autoStatPriority(kitText);
+  const statOrder = statPriority && statPriority.length === ARMOR_STATS.length ? statPriority : autoOrder;
+  const weights = weightsFor(statOrder);
+  const forcedPlan = keepSets && previous?.charId === charId && previous.exoticId === exotic.id ? previous.setPlan : null;
+  const { armor, setInfo, plan: setPlan } = chooseArmor({ inv, manifest, charId, char, exotic, filters, kitScore, weights, forcedPlan });
+  const statTotals = Object.fromEntries(ARMOR_STATS.map((st) => [st, Object.values(armor).reduce((a, p) => a + (p.stats?.[st] || 0), 0)]));
   const setText = setInfo.flatMap((s) => s.perks.filter((p) => p.active).map((p) => p.name + ' ' + p.desc)).join(' ');
   const fullKitLc = lc(kitText + ' ' + setText);
   const kitNamesType = (typeName) => plural(typeName).some((t) => fullKitLc.includes(' ' + t + ' ') || fullKitLc.includes(' ' + t + ','));
@@ -366,6 +391,17 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     if (keep(key) && previous.weapons?.[key]) {
       const w = byId.get(previous.weapons[key]);
       if (w) { weapons[key] = w; if (w.exotic) exoticWeaponTaken = true; }
+    }
+  }
+  const pickedExotic = !['any', 'none', 'only'].includes(String(filters.exoticWeapon)) ? String(filters.exoticWeapon) : null;
+  if (pickedExotic && !exoticWeaponTaken) {
+    const wantName = manifest.items[pickedExotic]?.name;
+    const choices = inv.items.filter((i) => i.def.type === 3 && i.exotic && canUse(i, charId) &&
+      (String(i.hash) === pickedExotic || i.name === wantName));
+    const w = choices.sort((a, b) => weaponScore(b) - weaponScore(a))[0];
+    if (w) {
+      weapons[slotKeys.find((k) => BUCKETS[k] === w.bucket)] = w;
+      exoticWeaponTaken = true;
     }
   }
   if (filters.exoticWeapon === 'only' && !exoticWeaponTaken) {
@@ -464,7 +500,21 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     weaponReasons: reasons,
     armor: Object.fromEntries(Object.entries(armor).map(([b, a]) => [b, a.id])),
     sets: setInfo,
+    setPlan,
+    statOrder,
+    statAuto: statOrder === autoOrder,
+    statTotals,
     mods,
     links: links.slice(0, 8),
   };
+}
+
+// Exotic weapons you own (one per name), for the Filters picker
+export function exoticWeaponsOwned(inv, charId) {
+  const byName = new Map();
+  for (const w of inv.items) {
+    if (w.def.type !== 3 || !w.exotic || !canUse(w, charId)) continue;
+    if (!byName.has(w.name)) byName.set(w.name, w);
+  }
+  return [...byName.values()].sort((a, b) => a.name.localeCompare(b.name));
 }

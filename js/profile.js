@@ -19,6 +19,9 @@ export const SLOT_NAMES = {
   [BUCKETS.legs]: 'Legs', [BUCKETS.classItem]: 'Class item',
 };
 export const CLASS_NAMES = ['Titan', 'Hunter', 'Warlock'];
+// Armor 3.0 stats
+export const ARMOR_STATS = ['Weapons', 'Health', 'Class', 'Grenade', 'Super', 'Melee'];
+
 export const DAMAGE = { 1: 'kinetic', 2: 'arc', 3: 'solar', 4: 'void', 6: 'stasis', 7: 'strand' };
 
 // Kill tracker objective hashes (from DIM's known-values list)
@@ -33,6 +36,8 @@ export function buildInventory(profile, manifest) {
   const sockets = comps.sockets?.data || {};
   const reusable = comps.reusablePlugs?.data || {};
   const plugObjectives = comps.plugObjectives?.data || {};
+  const itemStats = comps.stats?.data || {};
+  const statNames = manifest.stats || {};
 
   const characters = Object.values(profile.characters?.data || {})
     .sort((a, b) => new Date(b.dateLastPlayed) - new Date(a.dateLastPlayed))
@@ -61,8 +66,18 @@ export function buildInventory(profile, manifest) {
       }
     }
 
+    let stats = null;
+    if (def.type === 2) {
+      stats = {};
+      for (const [h, v] of Object.entries(itemStats[id]?.stats || {})) {
+        const n = statNames[h];
+        if (ARMOR_STATS.includes(n)) stats[n] = v.value || 0;
+      }
+    }
+
     items.push({
       id,
+      stats,
       hash: raw.itemHash,
       def,
       name: def.name,
