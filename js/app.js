@@ -3,16 +3,16 @@
 
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
-  signOut, getProfile, NeedLogin, setLockState,
-} from './bungie.js?v=1797129523';
-import { loadManifest } from './manifest.js?v=1797129523';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797129523';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797129523';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797129523';
-import { applyBuild } from './equip.js?v=1797129523';
-import { rollFashion, applyFashion } from './fashion.js?v=1797129523';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797129523';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797129523';
+  signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
+} from './bungie.js?v=1797129616';
+import { loadManifest } from './manifest.js?v=1797129616';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797129616';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797129616';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797129616';
+import { applyBuild } from './equip.js?v=1797129616';
+import { rollFashion, applyFashion } from './fashion.js?v=1797129616';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797129616';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797129616';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -345,11 +345,18 @@ function renderBuild() {
   };
 
   const sc = b.subclass;
-  const chips = (list) => (list.length ? list.map((x) => `<span class="pill">${esc(x.name)}</span>`).join('') : '<span class="muted small">none found</span>');
+  const plugIcon = (h) => state.manifest.items[h]?.icon;
+  const chips = (list, size = '') => (list.length ? `<div class="plugs ${size}">${list.map((x) => `
+      <div class="plug" title="${esc(x.name)}">${icon(plugIcon(x.hash), 'plug-img')}<span>${esc(x.name)}</span></div>`).join('')}</div>`
+    : '<span class="muted small">none found</span>');
 
+  const modChips = (bk) => (b.armorMods?.[bk] || []).map((m) =>
+    `<span class="modchip ${m.changed ? 'new' : ''}" title="${esc(m.name)}">${icon(m.icon, 'mod-img')}${esc(m.name)}</span>`).join('');
   const armorRows = ARMOR_BUCKETS.map((bk) => {
     const a = byId.get(b.armor[bk]);
-    return a ? `<div class="mini">${esc(SLOT_NAMES[bk])}: ${esc(a.name)}${a.exotic ? ' ★' : ''}${a.gearTier ? ` <span class="muted">T${a.gearTier}</span>` : ''}</div>` : '';
+    return a ? `<div class="armor-row">
+      <div class="row">${icon(a.def.icon)}<div class="grow"><div class="name">${esc(SLOT_NAMES[bk])}: ${esc(a.name)}${a.exotic ? ' ★' : ''}${a.gearTier ? ` <span class="muted">T${a.gearTier}</span>` : ''}</div>
+      <div class="modchips">${modChips(bk) || '<span class="muted small">no mods</span>'}</div></div></div></div>` : '';
   }).join('');
 
   const setsHtml = (b.sets || []).map((s) => `
@@ -382,10 +389,10 @@ function renderBuild() {
     </div>
 
     <div class="card">
-      <div class="row"><div class="grow"><div class="kicker">Subclass</div><div class="title sm">${esc(sc.name)}</div></div>${lockBtn('subclass')}</div>
-      <div class="label">Abilities</div><div>${chips(sc.abilities)}</div>
-      <div class="label">Aspects</div><div>${chips(sc.aspects)}</div>
-      <div class="label">Fragments</div><div>${chips(sc.fragments)}</div>
+      <div class="row">${icon(byId.get(sc.id)?.def.icon)}<div class="grow"><div class="kicker">Subclass</div><div class="title sm">${esc(sc.name)}</div></div>${lockBtn('subclass')}</div>
+      <div class="label">Abilities</div>${chips(sc.abilities, 'sm')}
+      <div class="label">Aspects</div>${chips(sc.aspects, 'lg')}
+      <div class="label">Fragments</div>${chips(sc.fragments, 'sm')}
     </div>
 
     <div class="card">
@@ -399,7 +406,8 @@ function renderBuild() {
       <summary>Armor, set bonuses & mods (${b.mods.length} mod changes)</summary>
       ${armorRows}
       ${setsHtml ? `<div class="label">Set bonuses</div>${setsHtml}` : '<p class="muted small">No set bonuses in this roll.</p>'}
-      ${b.mods.length ? `<div class="label">Mods</div>${b.mods.map((x) => `<div class="mini">${esc(x.piece)}: ${esc(x.name)}</div>`).join('')}` : ''}
+      <p class="muted small">Gold-outlined mods are changes this build makes. The rest are already on the piece.</p>
+      <button class="big wide" id="apply-mods">Apply mods only (${b.mods.length})</button>
     </details>
 
     <div class="actions">
@@ -420,6 +428,35 @@ function renderBuild() {
   }
   $('#reroll').onclick = () => { reroll(); renderBuild(); renderFashion(); };
   $('#equip').onclick = doEquip;
+  $('#apply-mods').onclick = doApplyMods;
+
+  // Subclass / exotic art layered behind the build
+  const tab = $('#tab-build');
+  tab.style.setProperty('--art', b.art ? `url("https://www.bungie.net${b.art}")` : 'none');
+  tab.classList.toggle('has-art', Boolean(b.art));
+}
+
+async function doApplyMods() {
+  if (state.busy || !state.build) return;
+  state.busy = true;
+  $('#equip-log').innerHTML = '';
+  const problems = [];
+  try {
+    const byId = new Map(state.inv.items.map((i) => [i.id, i]));
+    for (const m of state.build.mods) {
+      const item = byId.get(m.itemId);
+      const owner = !item || item.owner === 'vault' ? state.build.charId : item.owner;
+      logLine(`Mod: ${m.name} on ${m.piece}`);
+      try { await insertPlugFree(m.itemId, owner, m.index, m.hash); }
+      catch (e) { problems.push(`Mod ${m.name}: ${e.message}`); }
+    }
+    finishLog(problems, 'Mods applied.');
+  } catch (e) {
+    if (e instanceof NeedLogin) { showSignIn(); return; }
+    logLine('✗ ' + e.message);
+  } finally {
+    state.busy = false;
+  }
 }
 
 async function doEquip() {
@@ -488,7 +525,8 @@ function renderFashion() {
       ${icon(p.ornament?.icon || item?.def.icon)}
       <div class="grow"><div class="name">${esc(p.slot)}: ${esc(p.itemName)}${item?.gearTier ? ` <span class="muted">T${item.gearTier}</span>` : ''}</div>
       <div class="sub">${esc(statLine(item))}</div>
-      <div class="sub">✦ ${esc(p.ornament?.name || 'No ornaments unlocked')}</div></div>
+      <div class="sub">✦ ${esc(p.ornament?.name || 'No ornaments unlocked')}</div>
+      <div class="sub">⚙ ${esc((b?.armorMods?.[bk] || []).map((m) => m.name).join(', ') || 'no mods')}</div></div>
       ${lockBtn(bk, state.fashionLocks, 'data-flock')}</div>`;
   }).join('');
   el.innerHTML = `

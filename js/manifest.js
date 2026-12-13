@@ -2,12 +2,12 @@
 // needs, and caches it on the device. First load is slow (big download),
 // after that it loads from the device until Bungie ships a new version.
 
-import { api } from './bungie.js?v=1797129523';
-import { getBig, setBig } from './store.js?v=1797129523';
+import { api } from './bungie.js?v=1797129616';
+import { getBig, setBig } from './store.js?v=1797129616';
 
 const BASE = 'https://www.bungie.net';
 const KEEP_TYPES = new Set([2, 3, 16, 19]); // armor, weapon, subclass, mod/plug
-const SCHEMA = 3; // bump when the trimmed format changes
+const SCHEMA = 4; // bump when the trimmed format changes
 
 function trimItem(d) {
   const out = {
@@ -26,6 +26,7 @@ function trimItem(d) {
     holo: Boolean(d.isHolofoil),
   };
   if (d.talentGrid?.hudDamageType) out.hud = d.talentGrid.hudDamageType;
+  if (d.screenshot && (d.itemType === 16 || d.inventory?.tierType === 6)) out.shot = d.screenshot;
   if (d.equippingBlock?.ammoType) out.ammo = d.equippingBlock.ammoType;
   if (d.equippingBlock?.equipableItemSetHash) out.set = d.equippingBlock.equipableItemSetHash;
   if (d.plug) {

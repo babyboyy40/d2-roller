@@ -11,8 +11,8 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797129523';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797129523';
+import { fullText } from './manifest.js?v=1797129616';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797129616';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -544,6 +544,19 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
       }
     }
   }
+  // Full mod list per armor piece after changes (for reference / manual fixing)
+  const armorMods = {};
+  for (const piece of Object.values(armor)) {
+    const list = [];
+    for (const slot of armorModSockets(piece, manifest)) {
+      const change = mods.find((m) => m.itemId === piece.id && m.index === slot.index);
+      const hash = change ? change.hash : piece.sockets[slot.index]?.plug;
+      const d = manifest.items[hash];
+      if (!d || !d.name || /^empty/i.test(d.name)) continue;
+      list.push({ hash, name: d.name, icon: d.icon, cost: d.cost || 0, changed: Boolean(change) });
+    }
+    armorMods[piece.bucket] = list;
+  }
 
   // ---- Links: which keyword ties which pieces together
   const linkPieces = [
@@ -576,6 +589,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     exoticId: exotic.id,
     exoticName: exotic.name,
     exoticSlot: SLOT_NAMES[exotic.bucket],
+    art: sub.item.def.shot || exotic.def.shot || '',
     exoticBlurb: exoticPerks(exotic, manifest) || (exoticText.split(/(?<=\.)\s/)[0] || '').slice(0, 220),
     subclass: subclassPlan,
     weapons: Object.fromEntries(Object.entries(weapons).map(([k, w]) => [k, w.id])),
@@ -583,6 +597,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     armor: Object.fromEntries(Object.entries(armor).map(([b, a]) => [b, a.id])),
     sets: setInfo,
     setPlan,
+    armorMods,
     statOrder,
     statAuto: statOrder === autoOrder,
     statTotals,
