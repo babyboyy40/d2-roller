@@ -11,8 +11,8 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797134794';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797134794';
+import { fullText } from './manifest.js?v=1797134962';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797134962';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -176,9 +176,10 @@ const STAT_WORDS = {
   Health: ['heal', 'healing', 'damage resistance', 'overshield', 'restoration', 'woven mail', 'frost armor', 'cure'],
 };
 // PvP nudges Weapons and Health up a little; the kit still decides the top stat.
-export function autoStatPriority(kitText, mode = 'pve') {
+export function autoStatPriority(kitText, mode = 'pve', extra = null) {
   const t = lc(kitText);
-  const bonus = mode === 'pvp' ? { Weapons: 1.5, Health: 1 } : {};
+  const bonus = { ...(mode === 'pvp' ? { Weapons: 1.5, Health: 1 } : {}) };
+  for (const [k, v] of Object.entries(extra || {})) bonus[k] = (bonus[k] || 0) + v;
   const score = (stat) => STAT_WORDS[stat].reduce((a, w) => a + (t.split(w).length - 1), 0) + (bonus[stat] || 0);
   return [...ARMOR_STATS].sort((a, b) => score(b) - score(a) || ARMOR_STATS.indexOf(a) - ARMOR_STATS.indexOf(b));
 }
@@ -344,9 +345,39 @@ function buildSummary({ exotic, element, subclassPlan, links, linkPieces, weapon
  * previous: last build (used for locked slots)
  * score: wishlist scorer   filters: see DEFAULT_FILTERS
  */
-export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, score, filters = DEFAULT_FILTERS, statPriority = null, keepSets = false, statFocus = true }) {
+export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, score, filters = DEFAULT_FILTERS, statPriority = null, keepSets = false, statFocus = true, encounter = null }) {
   filters = { ...DEFAULT_FILTERS, ...filters };
   const mode = filters.mode === 'pvp' ? 'pvp' : 'pve';
+  // Encounter tuning (Activities tab): what the fight needs pulls the whole roll toward it.
+  const enc = mode === 'pve' ? encounter : null;
+  const J = enc?.jobs || { dps: 0, adclear: 0, survival: 0 };
+  const deburr = (t) => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const ENC_WORDS = {
+    survival: ['heal', 'restoration', ' cure', 'overshield', 'woven mail', 'frost armor', 'damage resistance', 'well of radiance', 'ward of dawn', 'barricade', 'rift', 'invisib', 'devour'],
+    adclear: ['volatile', 'jolt', 'chain', 'ignit', 'scorch', 'unravel', 'shatter', 'explo', 'threadling', 'sunspot', 'kills', 'nearby', 'area'],
+    dps: ['weapon damage', 'radiant', 'amplified', 'weaken', 'super damage', 'damage bonus', 'increased damage', 'boss'],
+  };
+  const encScore = (text) => {
+    if (!enc) return 0;
+    const t = lc(text);
+    let v = 0;
+    for (const [job, words] of Object.entries(ENC_WORDS)) v += J[job] * words.filter((w) => t.includes(w)).length;
+    v += (enc.words || []).filter((w) => t.includes(w)).length * 3;
+    return v;
+  };
+  const DPS_TYPES = ['Rocket Launcher', 'Linear Fusion Rifle', 'Sniper Rifle', 'Grenade Launcher', 'Sword', 'Fusion Rifle'];
+  const CLEAR_TYPES = ['Auto Rifle', 'Submachine Gun', 'Machine Gun', 'Trace Rifle', 'Pulse Rifle', 'Grenade Launcher', 'Hand Cannon', 'Sidearm'];
+  const encWeaponScore = (w) => {
+    if (!enc) return 0;
+    const t = w.def.typeName;
+    let v = 0;
+    if (DPS_TYPES.includes(t)) v += 3 * J.dps * (w.bucket === BUCKETS.power ? 1.5 : 1);
+    if (CLEAR_TYPES.includes(t)) v += 2.5 * J.adclear;
+    if (enc.prefer.includes(t)) v += 3;
+    if (enc.avoid.includes(t)) v -= 6;
+    if (w.exotic && enc.exotics.some((n) => deburr(w.name) === deburr(n))) v += 5;
+    return v;
+  };
   const char = inv.characters.find((c) => c.id === charId);
   if (!char) throw new Error('Character not found');
   const byId = new Map(inv.items.map((i) => [i.id, i]));
@@ -361,7 +392,9 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
       list = list.filter((e) => String(e.hash) === String(filters.exotic) || e.name === wantName);
     }
     if (!list.length) throw new Error(filters.exotic !== 'any' ? 'That exotic isn\'t available to this character.' : `No exotic armor found for your ${char.className}.`);
-    exotic = list[Math.floor(Math.random() * list.length)];
+    exotic = enc
+      ? pickWeighted(list, (e) => encScore(itemPerkText(e, manifest)) + (enc.exotics.some((n) => deburr(e.name) === deburr(n)) ? 8 : 0), 6) || list[0]
+      : list[Math.floor(Math.random() * list.length)];
   }
   const exoticText = itemPerkText(exotic, manifest);
   const exoticWords = wordsIn(exoticText, ALL_WORDS);
@@ -400,12 +433,12 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     for (const [kind, g] of Object.entries(groups)) {
       plan.groups[kind] = g.indexes;
       if (kind === 'aspects') {
-        const picks = pickTopDistinct(g.options, (d) => exoticScore(fullText(manifest, d.hash)), g.indexes.length, 5);
+        const picks = pickTopDistinct(g.options, (d) => { const t = fullText(manifest, d.hash); return exoticScore(t) + encScore(t); }, g.indexes.length, 5);
         plan.aspects = picks.map((d) => ({ hash: d.hash, name: d.name, cap: d.cap || 0 }));
       } else if (kind !== 'fragments') {
         const idx = g.indexes[0];
         const current = sub.item.sockets[idx]?.plug;
-        const best = pickWeighted(g.options, (d) => exoticScore(fullText(manifest, d.hash)) + (d.hash === current ? 0.5 : 0), 3);
+        const best = pickWeighted(g.options, (d) => { const t = fullText(manifest, d.hash); return exoticScore(t) + encScore(t) + (d.hash === current ? 0.5 : 0); }, 3);
         if (best) plan.abilities.push({ kind, index: idx, hash: best.hash, name: best.name });
       }
     }
@@ -416,7 +449,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
       const aspectWords = wordsIn(plan.aspects.map((a) => fullText(manifest, a.hash)).join(' '), ALL_WORDS);
       const picks = pickTopDistinct(frag.options, (d) => {
         const t = fullText(manifest, d.hash);
-        return exoticScore(t) + wordsIn(t, aspectWords).length;
+        return exoticScore(t) + wordsIn(t, aspectWords).length + encScore(t);
       }, capacity, 7);
       plan.fragments = picks.map((d) => ({ hash: d.hash, name: d.name }));
       plan.fragmentCapacity = capacity;
@@ -443,7 +476,9 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   };
 
   // ---- 5. Armor with set bonuses, best copies for the stat priorities
-  const autoOrder = autoStatPriority(kitText, mode);
+  const autoOrder = autoStatPriority(kitText, mode, enc ? {
+    Weapons: 2 * J.dps + 0.5 * J.adclear, Super: 1.5 * J.dps, Grenade: 1.5 * J.adclear, Class: J.adclear + 0.5 * J.survival, Health: 2 * J.survival,
+  } : null);
   const statOrder = statPriority && statPriority.length === ARMOR_STATS.length ? statPriority : autoOrder;
   const weights = weightsFor(statOrder, statFocus);
   if (!keep('exotic') || keepSets) {
@@ -470,6 +505,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     if (kitNamesType(w.def.typeName)) s += 4;
     const wl = score ? score(w, mode) : { score: 0 };
     if (mode === 'pvp' && PVP_TYPES.includes(w.def.typeName)) s += 1.5;
+    s += encWeaponScore(w);
     s += wl.score * 2 + w.gearTier * 0.3 + (w.masterwork ? 0.3 : 0) + (w.crafted ? 0.4 : 0);
     return s;
   };
@@ -536,6 +572,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     const elementMatch = (element !== 'prismatic' && n.includes(elementName.toLowerCase())) || n.includes('harmonic');
     if (elementMatch && /siphon|surge/.test(n) && !n.includes('/')) s += 2.5; // Arc Siphon, Harmonic Siphon, Arc Weapon Surge
     s += Math.min(kitScore(fullText(manifest, d.hash)), 4) * 0.5;
+    if (enc?.mods.some((m) => n.includes(m))) s += 3;
     return s;
   };
   // Staples so every socket gets something useful even when nothing ties to the kit.
@@ -629,6 +666,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
 
   return {
     mode,
+    encounter: enc ? enc.label : null,
     charId,
     createdAt: Date.now(),
     summary,

@@ -4,19 +4,20 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797134794';
-import { loadManifest } from './manifest.js?v=1797134794';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797134794';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797134794';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797134794';
-import { applyBuild } from './equip.js?v=1797134794';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797134794';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797134794';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797134794';
-import { fullText } from './manifest.js?v=1797134794';
-import { buildName, buildTagline } from './naming.js?v=1797134794';
-import { makeHighlighter } from './highlight.js?v=1797134794';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797134794';
+} from './bungie.js?v=1797134962';
+import { loadManifest } from './manifest.js?v=1797134962';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797134962';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797134962';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797134962';
+import { applyBuild } from './equip.js?v=1797134962';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797134962';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797134962';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797134962';
+import { fullText } from './manifest.js?v=1797134962';
+import { buildName, buildTagline } from './naming.js?v=1797134962';
+import { makeHighlighter } from './highlight.js?v=1797134962';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797134962';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797134962';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -36,6 +37,7 @@ const state = {
   fashionTheme: getLocal('fashionTheme', null), // null = surprise me
   statPriority: getLocal('statPriority', null), // null = let the build decide
   statFocus: getLocal('statFocus', true),         // true = dump into the top stat
+  encounter: getLocal('encounter', null),         // {act, enc} from the Activities tab, or null
   busy: false,
 };
 
@@ -178,12 +180,17 @@ function rollIfNeeded(isOpen) {
   if (isOpen || !stillValid) reroll();
 }
 
+function currentEncounter() {
+  return state.encounter ? encounterProfile(state.encounter.act, state.encounter.enc) : null;
+}
+
 function reroll() {
   try {
     state.build = rollBuild({
       inv: state.inv, manifest: state.manifest, charId: state.charId,
       locks: state.locks, previous: state.build, score: state.score, filters: state.filters,
       statPriority: state.statPriority, statFocus: state.statFocus,
+      encounter: currentEncounter(),
     });
     setLocal('build', state.build);
   } catch (e) {
@@ -203,6 +210,7 @@ function rerollArmorOnly() {
       locks: { exotic: true, subclass: true, kinetic: true, energy: true, power: true },
       previous: state.build, score: state.score, filters: state.filters,
       statPriority: state.statPriority, statFocus: state.statFocus, keepSets: true,
+      encounter: currentEncounter(),
     });
     setLocal('build', state.build);
   } catch (e) {
@@ -230,6 +238,7 @@ function renderAll() {
   renderBuild();
   renderFashion();
   renderVault();
+  renderActivities();
 }
 
 // ---------- character picker ----------
@@ -472,7 +481,8 @@ function renderBuild() {
           <button class="${state.filters.mode === 'pvp' ? '' : 'on'}" data-mode="pve">PvE</button>
           <button class="${state.filters.mode === 'pvp' ? 'on' : ''}" data-mode="pvp">PvP</button>
         </div>
-        <div class="bb-meta">${esc(state.inv.characters.find((c) => c.id === b.charId)?.className || '')} · ${esc(b.elementLabel)}</div>
+        <div class="bb-meta">${esc(state.inv.characters.find((c) => c.id === b.charId)?.className || '')} · ${esc(b.elementLabel)}
+          ${b.encounter ? `<span class="enc-chip" title="Tuned for this encounter">⚔ ${esc(b.encounter)} <button id="enc-clear" title="Stop tuning for this encounter">✕</button></span>` : ''}</div>
         <div class="bb-tools">
           <label class="sizer" title="Icon size"><span>Icons</span><input type="range" id="tile-scale" min="0.8" max="1.6" step="0.05" value="${tileScale}"></label>
           <button class="ghost" id="reset-layout" title="Put the cards and panels back where they started">Reset layout</button>
@@ -506,6 +516,8 @@ function renderBuild() {
   `;
 
   enableCardDrag(el);
+  const encClear = $('#enc-clear');
+  if (encClear) encClear.onclick = () => { state.encounter = null; setLocal('encounter', null); reroll(); renderBuild(); renderFashion(); renderActivities(); };
   for (const t of el.querySelectorAll('[data-mode]')) {
     t.onclick = () => {
       if ((state.filters.mode || 'pve') === t.dataset.mode) return;
@@ -726,6 +738,56 @@ function renderFashion() {
 }
 
 // ---------- Vault tab ----------
+// ---------- Activities: pick an encounter, get a build tuned for it ----------
+function renderActivities() {
+  const el = $('#activities');
+  if (!el) return;
+  const cur = state.encounter;
+  const pvp = state.filters.mode === 'pvp';
+  el.innerHTML = `
+    <div class="card act-head">
+      <div class="kicker">Raids and dungeons</div>
+      <div class="title sm">Pick an encounter, get a build for its job</div>
+      <p class="muted small">${esc(ROTATION_NOTE)} <a href="${esc(ROTATION_SOURCE)}" target="_blank" rel="noopener">source</a></p>
+      ${pvp ? '<p class="warn small">You are on PvP. Picking an encounter switches you back to PvE.</p>' : ''}
+      ${cur ? `<button id="act-clear" class="ghost">Clear encounter tuning</button>` : ''}
+    </div>
+    <div class="act-grid">
+    ${ACTIVITIES.map((a) => `
+      <div class="card act-card">
+        <div class="act-top"><span class="tag ${a.type === 'Raid' ? 'raid' : 'dungeon'}">${esc(a.type)}</span>${a.featured ? '<span class="tag feat">Featured</span>' : ''}</div>
+        <div class="title sm">${esc(a.name)}</div>
+        <div class="enc-list">
+        ${a.encounters.map((e, i) => {
+          const on = cur && cur.act === a.id && cur.enc === e.id;
+          return `<button class="enc ${on ? 'on' : ''}" data-act="${esc(a.id)}" data-enc="${esc(e.id)}"
+              data-tip-name="${esc(e.name)}" data-tip-kind="${esc(jobLabel(e.jobs))}" data-tip-text="${esc(e.notes + (e.champions ? '\nChampions: ' + e.champions.join(', ') : ''))}">
+            <span class="enc-n">${i + 1}</span>
+            <span class="enc-body"><span class="enc-name">${esc(e.name)}</span><span class="enc-job">${esc(jobLabel(e.jobs))}</span></span>
+            <span class="enc-bars">${['dps', 'adclear', 'survival'].map((k) => `<i class="${k}" style="--v:${e.jobs[k] || 0}"></i>`).join('')}</span>
+          </button>`;
+        }).join('')}
+        </div>
+        <a class="small muted" href="${esc(a.source)}" target="_blank" rel="noopener">Encounter guide</a>
+      </div>`).join('')}
+    </div>
+    <p class="muted small center">Bars: gold = boss DPS, blue = add clear, green = survival. Hover an encounter for the notes.</p>`;
+  for (const btn of el.querySelectorAll('.enc')) {
+    btn.onclick = () => {
+      state.encounter = { act: btn.dataset.act, enc: btn.dataset.enc };
+      setLocal('encounter', state.encounter);
+      if (state.filters.mode === 'pvp') { state.filters.mode = 'pve'; setLocal('filters', state.filters); }
+      if (!state.inv) return;
+      reroll();
+      showTab('build');
+      renderBuild(); renderFashion(); renderActivities();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+  }
+  const clr = $('#act-clear');
+  if (clr) clr.onclick = () => { state.encounter = null; setLocal('encounter', null); if (state.inv) { reroll(); renderBuild(); renderFashion(); } renderActivities(); };
+}
+
 function renderVault() {
   const el = $('#vault');
   if (!state.inv) return;
@@ -857,4 +919,5 @@ $('#refresh-api').onclick = refreshInventory;
 // Keep a CSS variable with the header height so sticky panels line up exactly under it.
 new ResizeObserver(([e]) => document.documentElement.style.setProperty('--header-h', Math.ceil(e.target.getBoundingClientRect().height) + 'px'))
   .observe(document.querySelector('header'));
+renderActivities();
 boot();
