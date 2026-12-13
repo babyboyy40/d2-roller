@@ -4,18 +4,18 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797134349';
-import { loadManifest } from './manifest.js?v=1797134349';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797134349';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797134349';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797134349';
-import { applyBuild } from './equip.js?v=1797134349';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797134349';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797134349';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797134349';
-import { fullText } from './manifest.js?v=1797134349';
-import { buildName, buildTagline } from './naming.js?v=1797134349';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797134349';
+} from './bungie.js?v=1797134416';
+import { loadManifest } from './manifest.js?v=1797134416';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797134416';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797134416';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797134416';
+import { applyBuild } from './equip.js?v=1797134416';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797134416';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797134416';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797134416';
+import { fullText } from './manifest.js?v=1797134416';
+import { buildName, buildTagline } from './naming.js?v=1797134416';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797134416';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
