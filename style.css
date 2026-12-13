@@ -529,3 +529,9 @@ main { padding-top: 0; }
 .lk-table .lk { width: 28px; height: 28px; }
 .lk-cell { gap: 3px; padding: 4px 2px; }
 .lk-word, .lk-cell { padding-top: 4px; padding-bottom: 4px; }
+/* link grid: icons start at the same left edge in every row, fixed slot size */
+.lk-table { grid-auto-rows: minmax(38px, auto); }
+.lk-cell { justify-content: flex-start; align-content: center; padding-left: 8px; gap: 4px; }
+.lk-h { text-align: left; padding-left: 8px; border-left: 1px dashed rgba(42,49,60,.7); align-self: stretch; display: flex; align-items: flex-end; }
+.lk-table .lk:hover { transform: none; }
+.lk-word { padding-left: 0; }
