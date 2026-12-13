@@ -20,7 +20,15 @@ export const VOID_CORE = {
 export const VOID = {
   'Chaos Accelerant': {
     fragments: 2,
-    on: { cast(ctx, { bar }) { if (bar === 'grenade') ctx.buff('overcharging', 1.5); } }, // extra charge banks a throw but doesn't speed up regen: no throughput change modeled
+    on: { cast(ctx, { bar }) {
+      if (bar !== 'grenade') return;
+      ctx.buff('overcharging', 1.5); // extra charge banks a throw but doesn't speed up regen
+      // Overcharged Axion/Scatter/Vortex: more seekers/submunitions/radius, +25% damage (Clarity). Modeled as ~1 extra minor kill and +25% boss damage (GUESS)
+      if (['Axion Bolt', 'Scatter Grenade', 'Vortex Grenade', 'Void Spike', 'Magnetic Grenade'].includes(ctx.build.grenade)) ctx.later(1.5, () => {
+        ctx.killSome(1 * ctx.scen.density, { source: 'grenade', element: 'void' }, (e) => e.rank === 'minor');
+        if (ctx.scen.boss) ctx.bossDamage(0.25 * 2, 'Chaos Accelerant');
+      });
+    } },
     // overcharged grenades: +25% damage / bigger: modeled as +1 enemy caught
     dmg() { return {}; },
   },
