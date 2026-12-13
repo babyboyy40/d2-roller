@@ -570,3 +570,10 @@ main { padding-top: 0; }
 .lk-table .lk.minor { opacity: .32; filter: grayscale(.6); transition: opacity .15s, filter .15s; }
 .lk-table .lk.minor:hover, .lk-r:hover .lk.minor { opacity: .7; filter: none; }
 .lk-table .lk.core { border-color: rgba(255,255,255,.22); }
+/* "Show sources" toggle: light up the pieces that create each effect */
+.lk-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; padding-right: 26px; }
+button.toggle { padding: 4px 10px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+button.toggle.on { color: var(--gold); border-color: var(--gold); background: rgba(232,193,90,.10); }
+.lk-table.show-makers .lk { opacity: .2; filter: grayscale(.8); }
+.lk-table.show-makers .lk.mk { opacity: 1; filter: none; border-color: var(--gold); box-shadow: 0 0 8px -2px var(--gold); }
+.lk-table.show-makers .lk-r:hover .lk:not(.mk) { opacity: .45; }

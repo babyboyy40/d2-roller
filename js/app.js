@@ -4,20 +4,20 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797136290';
-import { loadManifest } from './manifest.js?v=1797136290';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797136290';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797136290';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797136290';
-import { applyBuild } from './equip.js?v=1797136290';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797136290';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797136290';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797136290';
-import { fullText } from './manifest.js?v=1797136290';
-import { buildName, buildTagline } from './naming.js?v=1797136290';
-import { makeHighlighter } from './highlight.js?v=1797136290';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797136290';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797136290';
+} from './bungie.js?v=1797136376';
+import { loadManifest } from './manifest.js?v=1797136376';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797136376';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797136376';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797136376';
+import { applyBuild } from './equip.js?v=1797136376';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797136376';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797136376';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797136376';
+import { fullText } from './manifest.js?v=1797136376';
+import { buildName, buildTagline } from './naming.js?v=1797136376';
+import { makeHighlighter } from './highlight.js?v=1797136376';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797136376';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797136376';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -413,7 +413,7 @@ function renderBuild() {
 
   const capW = (w) => w.replace(/\b\w/g, (c) => c.toUpperCase());
   const linkTile = (it, word) => `
-      <div class="lk ${weightOf(it) >= coreCut ? 'core' : 'minor'}" data-tip-name="${esc(it.name)}" data-tip-kind="${esc(it.kind || '')} · ${it.role === 'makes' ? 'makes' : 'uses'} ${esc(capW(word))}${weightOf(it) >= coreCut ? ' · core' : ''}" data-tip-text="${esc(it.text || '')}" data-tip-el="${esc(b.element)}">
+      <div class="lk ${weightOf(it) >= coreCut ? 'core' : 'minor'} ${it.role === 'makes' ? 'mk' : ''}" data-tip-name="${esc(it.name)}" data-tip-kind="${esc(it.kind || '')} · ${it.role === 'makes' ? 'makes' : 'uses'} ${esc(capW(word))}${weightOf(it) >= coreCut ? ' · core' : ''}" data-tip-text="${esc(it.text || '')}" data-tip-el="${esc(b.element)}">
         ${icon(it.icon, 'lk-img')}
       </div>`;
   const LINK_COLS = [
@@ -440,7 +440,7 @@ function renderBuild() {
     return `<div class="lk-r"><div class="lk-word">${esc(capW(l.word))}</div>${cells}</div>`;
   }).join('');
   const linksHtml = linkRows ? `
-    <div class="lk-table">
+    <div class="lk-table ${getLocal('showMakers', false) ? 'show-makers' : ''}">
       <div class="lk-r lk-head"><div class="lk-h"></div>${LINK_COLS.map(([, label]) => `<div class="lk-h">${esc(label)}</div>`).join('')}</div>
       ${linkRows}
     </div>
@@ -481,7 +481,7 @@ function renderBuild() {
       <div class="kicker">Weapons</div>
       ${weaponRow('kinetic')}${weaponRow('energy')}${weaponRow('power')}
     </div>`,
-    links: `<div class="card"><div class="kicker">How it links</div>${linksHtml || '<p class="muted small">No shared keywords this roll.</p>'}</div>`,
+    links: `<div class="card"><div class="lk-top"><div class="kicker">How it links</div>${b.links?.some((l) => l.items) ? `<button id="lk-makers" class="ghost toggle ${getLocal('showMakers', false) ? 'on' : ''}" title="Highlight the pieces that create each effect">Show sources</button>` : ''}</div>${linksHtml || '<p class="muted small">No shared keywords this roll.</p>'}</div>`,
     armor: `
     <details class="card" ${setsHtml ? 'open' : ''}>
       <summary>Armor, set bonuses & mods (${b.mods.length} mod changes)</summary>
@@ -537,6 +537,13 @@ function renderBuild() {
   `;
 
   enableCardDrag(el);
+  const mkBtn = $('#lk-makers');
+  if (mkBtn) mkBtn.onclick = () => {
+    const on = !getLocal('showMakers', false);
+    setLocal('showMakers', on);
+    mkBtn.classList.toggle('on', on);
+    el.querySelector('.lk-table')?.classList.toggle('show-makers', on);
+  };
   const encClear = $('#enc-clear');
   if (encClear) encClear.onclick = () => { state.encounter = null; setLocal('encounter', null); reroll(); renderBuild(); renderFashion(); renderActivities(); };
   for (const t of el.querySelectorAll('[data-mode]')) {
