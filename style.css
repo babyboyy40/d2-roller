@@ -189,3 +189,7 @@ body { background: transparent; }
 .subclass-card.prismatic { --el: #e58dc8; --el-a: rgba(229,141,200,.5); --el-b: rgba(122,199,245,.35); }
 #tab-build .card.subclass-card { background: #0d1117; backdrop-filter: none; }
 .ok { color: var(--ok); } .theme-name { color: var(--gold); text-transform: none; }
+.topright { display: flex; gap: 6px; align-items: center; }
+.reroll-top { padding: 10px 16px; font-size: 15px; font-weight: 800; border-radius: 10px; box-shadow: 0 0 14px rgba(232,193,90,.35); }
+body:not([data-tab="build"]) .reroll-top { visibility: hidden; }
+@media (max-width: 480px) { .reroll-top { padding: 8px 10px; font-size: 13px; } .brand { font-size: 13px; } }

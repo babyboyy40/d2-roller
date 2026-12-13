@@ -4,15 +4,15 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797130545';
-import { loadManifest } from './manifest.js?v=1797130545';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797130545';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797130545';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797130545';
-import { applyBuild } from './equip.js?v=1797130545';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797130545';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797130545';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797130545';
+} from './bungie.js?v=1797133396';
+import { loadManifest } from './manifest.js?v=1797133396';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797133396';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797133396';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797133396';
+import { applyBuild } from './equip.js?v=1797133396';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797133396';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797133396';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797133396';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -68,6 +68,7 @@ async function boot() {
   $('#open-filters').onclick = () => openDrawer('left');
   $('#open-fashion').onclick = () => openDrawer('right');
   $('#scrim').onclick = closeDrawers;
+  $('#top-reroll').onclick = () => { if (!state.inv) return; closeDrawers(); reroll(); renderBuild(); renderFashion(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   renderSettings();
 
   try {
