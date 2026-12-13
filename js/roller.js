@@ -11,9 +11,9 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797199719';
-import { buildChains, analyzeLoop } from './loop.js?v=1797199719';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797199719';
+import { fullText } from './manifest.js?v=1797199813';
+import { buildChains, analyzeLoop } from './loop.js?v=1797199813';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797199813';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -778,7 +778,7 @@ export function weaponTip(w, manifest) {
     if (!isPerk) continue;
     const seen = new Set();
     const t = fullText(manifest, s.plug).split(/(?<=[.!])\s+/)
-      .filter((x) => { const k = x.trim().toLowerCase(); if (!k || seen.has(k)) return false; seen.add(k); return true; }).join(' ');
+      .filter((x) => { const k = x.trim().toLowerCase(); if (!k || seen.has(k) || /^when upgraded to a masterwork/.test(k)) return false; seen.add(k); return true; }).join(' ');
     if (t && !perks.some((p) => p.name === d.name)) perks.push({ name: d.name, text: t });
   }
   const all = perks.map((p) => p.text).join(' ');
