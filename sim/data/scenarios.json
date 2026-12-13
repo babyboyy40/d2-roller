@@ -1,0 +1,30 @@
+{
+  "_about": "Preset fights. ALL numbers here are GUESSES about how a typical fight plays; they are the knobs to tune after in-game checks. Rates are per second of fighting.",
+  "dense-adds": {
+    "label": "Dense adds (patrol, Onslaught-style waves)",
+    "duration": 600,
+    "weaponKillsPerSec": { "minor": 0.9, "elite": 0.06, "miniboss": 0.0, "boss": 0.0 },
+    "weaponHitsPerSec": 4,
+    "slotShare": { "primary": 0.65, "special": 0.25, "heavy": 0.10 },
+    "threadlingTargets": { "minor": 0.85, "elite": 0.15, "miniboss": 0.0, "boss": 0.0 },
+    "grenadeKills": { "minor": 2.0, "elite": 0.1 }
+  },
+  "mixed-room": {
+    "label": "Mixed room (some adds, more elites)",
+    "duration": 600,
+    "weaponKillsPerSec": { "minor": 0.45, "elite": 0.12, "miniboss": 0.01, "boss": 0.0 },
+    "weaponHitsPerSec": 4,
+    "slotShare": { "primary": 0.5, "special": 0.3, "heavy": 0.2 },
+    "threadlingTargets": { "minor": 0.6, "elite": 0.35, "miniboss": 0.05, "boss": 0.0 },
+    "grenadeKills": { "minor": 1.0, "elite": 0.1 }
+  },
+  "boss-dps": {
+    "label": "Boss DPS (one boss, a few adds)",
+    "duration": 600,
+    "weaponKillsPerSec": { "minor": 0.08, "elite": 0.01, "miniboss": 0.0, "boss": 0.0 },
+    "weaponHitsPerSec": 5,
+    "slotShare": { "primary": 0.8, "special": 0.1, "heavy": 0.1 },
+    "threadlingTargets": { "minor": 0.2, "elite": 0.0, "miniboss": 0.0, "boss": 0.8 },
+    "grenadeKills": { "minor": 0.2, "elite": 0.0 }
+  }
+}

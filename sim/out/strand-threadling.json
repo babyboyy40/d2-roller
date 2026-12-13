@@ -1,0 +1,2049 @@
+{
+ "generated": "2026-12-13T22:16:35.486Z",
+ "build": {
+  "warlock": true,
+  "grenade": "Threadling Grenade",
+  "classAbility": "Healing Rift",
+  "super": "Needlestorm",
+  "melee": "Arcane Needle",
+  "pieces": [
+   "Weaver's Call",
+   "Mindspun Invocation",
+   "Thread of Rebirth",
+   "Thread of Generation",
+   "Thread of Evolution",
+   "Thread of Warding"
+  ],
+  "mods": [
+   "Firepower",
+   "Strand Siphon"
+  ]
+ },
+ "results": [
+  {
+   "scenario": "dense-adds",
+   "loadout": "1 Strand (heavy only)",
+   "stats": {
+    "grenade": 30,
+    "class": 30,
+    "super": 50
+   },
+   "grenadesPerMin": 0.9,
+   "classPerMin": 1.1,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 16.1,
+   "threadlingKillsPerMin": 10.3,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 5.4,
+    "classCast": 3.3,
+    "perched": 5.1,
+    "rebirth": 2.3,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.38,
+   "grenadeFromGeneration": 0.38,
+   "orbsPerMin": 2.03
+  },
+  {
+   "scenario": "dense-adds",
+   "loadout": "1 Strand (heavy only)",
+   "stats": {
+    "grenade": 30,
+    "class": 70,
+    "super": 50
+   },
+   "grenadesPerMin": 0.9,
+   "classPerMin": 2,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 23.3,
+   "threadlingKillsPerMin": 14.8,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 5.4,
+    "classCast": 6,
+    "perched": 9.6,
+    "rebirth": 2.3,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.47,
+   "grenadeFromGeneration": 0.39,
+   "orbsPerMin": 2.04
+  },
+  {
+   "scenario": "dense-adds",
+   "loadout": "1 Strand (heavy only)",
+   "stats": {
+    "grenade": 30,
+    "class": 100,
+    "super": 50
+   },
+   "grenadesPerMin": 0.9,
+   "classPerMin": 2.43,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 26.7,
+   "threadlingKillsPerMin": 17,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 5.4,
+    "classCast": 7.3,
+    "perched": 11.7,
+    "rebirth": 2.3,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.5,
+   "grenadeFromGeneration": 0.39,
+   "orbsPerMin": 2.03
+  },
+  {
+   "scenario": "dense-adds",
+   "loadout": "1 Strand (heavy only)",
+   "stats": {
+    "grenade": 70,
+    "class": 30,
+    "super": 50
+   },
+   "grenadesPerMin": 1.5,
+   "classPerMin": 1.2,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 20.5,
+   "threadlingKillsPerMin": 13,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 9,
+    "classCast": 3.6,
+    "perched": 5.6,
+    "rebirth": 2.3,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.44,
+   "grenadeFromGeneration": 0.35,
+   "orbsPerMin": 2.64
+  },
+  {
+   "scenario": "dense-adds",
+   "loadout": "1 Strand (heavy only)",
+   "stats": {
+    "grenade": 70,
+    "class": 70,
+    "super": 50
+   },
+   "grenadesPerMin": 1.5,
+   "classPerMin": 2.2,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 28.5,
+   "threadlingKillsPerMin": 18.2,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 9,
+    "classCast": 6.6,
+    "perched": 10.6,
+    "rebirth": 2.3,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.52,
+   "grenadeFromGeneration": 0.36,
+   "orbsPerMin": 2.61
+  },
+  {
+   "scenario": "dense-adds",
+   "loadout": "1 Strand (heavy only)",
+   "stats": {
+    "grenade": 70,
+    "class": 100,
+    "super": 50
+   },
+   "grenadesPerMin": 1.6,
+   "classPerMin": 2.69,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 32.7,
+   "threadlingKillsPerMin": 20.8,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 9.3,
+    "classCast": 8.1,
+    "perched": 13,
+    "rebirth": 2.3,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.55,
+   "grenadeFromGeneration": 0.36,
+   "orbsPerMin": 2.73
+  },
+  {
+   "scenario": "dense-adds",
+   "loadout": "1 Strand (heavy only)",
+   "stats": {
+    "grenade": 100,
+    "class": 30,
+    "super": 50
+   },
+   "grenadesPerMin": 1.7,
+   "classPerMin": 1.24,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 21.9,
+   "threadlingKillsPerMin": 13.8,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10,
+    "classCast": 3.7,
+    "perched": 5.8,
+    "rebirth": 2.3,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.45,
+   "grenadeFromGeneration": 0.36,
+   "orbsPerMin": 2.83
+  },
+  {
+   "scenario": "dense-adds",
+   "loadout": "1 Strand (heavy only)",
+   "stats": {
+    "grenade": 100,
+    "class": 70,
+    "super": 50
+   },
+   "grenadesPerMin": 1.7,
+   "classPerMin": 2.27,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 30.1,
+   "threadlingKillsPerMin": 19.2,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10.1,
+    "classCast": 6.8,
+    "perched": 10.9,
+    "rebirth": 2.3,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.53,
+   "grenadeFromGeneration": 0.37,
+   "orbsPerMin": 2.82
+  },
+  {
+   "scenario": "dense-adds",
+   "loadout": "1 Strand (heavy only)",
+   "stats": {
+    "grenade": 100,
+    "class": 100,
+    "super": 50
+   },
+   "grenadesPerMin": 1.7,
+   "classPerMin": 2.76,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 34.2,
+   "threadlingKillsPerMin": 21.6,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10.2,
+    "classCast": 8.3,
+    "perched": 13.4,
+    "rebirth": 2.3,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.56,
+   "grenadeFromGeneration": 0.37,
+   "orbsPerMin": 2.83
+  },
+  {
+   "scenario": "dense-adds",
+   "loadout": "3 Strand, no Hatchling",
+   "stats": {
+    "grenade": 30,
+    "class": 30,
+    "super": 50
+   },
+   "grenadesPerMin": 0.9,
+   "classPerMin": 1.74,
+   "supersPer10Min": 4,
+   "threadlingsPerMin": 42.1,
+   "threadlingKillsPerMin": 26.8,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 5.4,
+    "classCast": 5.2,
+    "perched": 8.3,
+    "rebirth": 23.1,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.61,
+   "grenadeFromGeneration": 0.41,
+   "orbsPerMin": 20.34
+  },
+  {
+   "scenario": "dense-adds",
+   "loadout": "3 Strand, no Hatchling",
+   "stats": {
+    "grenade": 30,
+    "class": 70,
+    "super": 50
+   },
+   "grenadesPerMin": 0.9,
+   "classPerMin": 3.17,
+   "supersPer10Min": 4,
+   "threadlingsPerMin": 53.5,
+   "threadlingKillsPerMin": 34,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 5.4,
+    "classCast": 9.5,
+    "perched": 15.5,
+    "rebirth": 23.1,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.67,
+   "grenadeFromGeneration": 0.42,
+   "orbsPerMin": 20.36
+  },
+  {
+   "scenario": "dense-adds",
+   "loadout": "3 Strand, no Hatchling",
+   "stats": {
+    "grenade": 30,
+    "class": 100,
+    "super": 50
+   },
+   "grenadesPerMin": 0.9,
+   "classPerMin": 3.84,
+   "supersPer10Min": 4,
+   "threadlingsPerMin": 58.8,
+   "threadlingKillsPerMin": 37.4,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 5.4,
+    "classCast": 11.5,
+    "perched": 18.8,
+    "rebirth": 23.1,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.69,
+   "grenadeFromGeneration": 0.42,
+   "orbsPerMin": 20.33
+  },
+  {
+   "scenario": "dense-adds",
+   "loadout": "3 Strand, no Hatchling",
+   "stats": {
+    "grenade": 70,
+    "class": 30,
+    "super": 50
+   },
+   "grenadesPerMin": 1.6,
+   "classPerMin": 1.88,
+   "supersPer10Min": 4,
+   "threadlingsPerMin": 47.4,
+   "threadlingKillsPerMin": 30.1,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 9.5,
+    "classCast": 5.7,
+    "perched": 9,
+    "rebirth": 23.2,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.64,
+   "grenadeFromGeneration": 0.37,
+   "orbsPerMin": 21.06
+  },
+  {
+   "scenario": "dense-adds",
+   "loadout": "3 Strand, no Hatchling",
+   "stats": {
+    "grenade": 70,
+    "class": 70,
+    "super": 50
+   },
+   "grenadesPerMin": 1.6,
+   "classPerMin": 3.41,
+   "supersPer10Min": 4,
+   "threadlingsPerMin": 59.7,
+   "threadlingKillsPerMin": 38,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 9.6,
+    "classCast": 10.2,
+    "perched": 16.7,
+    "rebirth": 23.2,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.69,
+   "grenadeFromGeneration": 0.38,
+   "orbsPerMin": 21.15
+  },
+  {
+   "scenario": "dense-adds",
+   "loadout": "3 Strand, no Hatchling",
+   "stats": {
+    "grenade": 70,
+    "class": 100,
+    "super": 50
+   },
+   "grenadesPerMin": 1.6,
+   "classPerMin": 4.12,
+   "supersPer10Min": 4,
+   "threadlingsPerMin": 65.2,
+   "threadlingKillsPerMin": 41.5,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 9.6,
+    "classCast": 12.4,
+    "perched": 20.2,
+    "rebirth": 23.1,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.71,
+   "grenadeFromGeneration": 0.39,
+   "orbsPerMin": 21.07
+  },
+  {
+   "scenario": "dense-adds",
+   "loadout": "3 Strand, no Hatchling",
+   "stats": {
+    "grenade": 100,
+    "class": 30,
+    "super": 50
+   },
+   "grenadesPerMin": 1.7,
+   "classPerMin": 1.9,
+   "supersPer10Min": 4,
+   "threadlingsPerMin": 48.1,
+   "threadlingKillsPerMin": 30.6,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10.2,
+    "classCast": 5.7,
+    "perched": 9.1,
+    "rebirth": 23.1,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.64,
+   "grenadeFromGeneration": 0.39,
+   "orbsPerMin": 21.21
+  },
+  {
+   "scenario": "dense-adds",
+   "loadout": "3 Strand, no Hatchling",
+   "stats": {
+    "grenade": 100,
+    "class": 70,
+    "super": 50
+   },
+   "grenadesPerMin": 1.79,
+   "classPerMin": 3.44,
+   "supersPer10Min": 4,
+   "threadlingsPerMin": 60.7,
+   "threadlingKillsPerMin": 38.5,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10.5,
+    "classCast": 10.3,
+    "perched": 16.8,
+    "rebirth": 23,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.7,
+   "grenadeFromGeneration": 0.4,
+   "orbsPerMin": 21.28
+  },
+  {
+   "scenario": "dense-adds",
+   "loadout": "3 Strand, no Hatchling",
+   "stats": {
+    "grenade": 100,
+    "class": 100,
+    "super": 50
+   },
+   "grenadesPerMin": 1.8,
+   "classPerMin": 4.19,
+   "supersPer10Min": 4,
+   "threadlingsPerMin": 66.9,
+   "threadlingKillsPerMin": 42.5,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10.6,
+    "classCast": 12.6,
+    "perched": 20.5,
+    "rebirth": 23.2,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.71,
+   "grenadeFromGeneration": 0.4,
+   "orbsPerMin": 21.28
+  },
+  {
+   "scenario": "dense-adds",
+   "loadout": "3 Strand + Hatchling primary",
+   "stats": {
+    "grenade": 30,
+    "class": 30,
+    "super": 50
+   },
+   "grenadesPerMin": 0.92,
+   "classPerMin": 2.29,
+   "supersPer10Min": 4,
+   "threadlingsPerMin": 64.3,
+   "threadlingKillsPerMin": 40.9,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 5.5,
+    "classCast": 6.9,
+    "perched": 11.1,
+    "rebirth": 23.1,
+    "hatchling": 17.8
+   },
+   "classFromThreadlings": 0.71,
+   "grenadeFromGeneration": 0.43,
+   "orbsPerMin": 20.38
+  },
+  {
+   "scenario": "dense-adds",
+   "loadout": "3 Strand + Hatchling primary",
+   "stats": {
+    "grenade": 30,
+    "class": 70,
+    "super": 50
+   },
+   "grenadesPerMin": 1,
+   "classPerMin": 4.19,
+   "supersPer10Min": 4,
+   "threadlingsPerMin": 79.9,
+   "threadlingKillsPerMin": 50.8,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 5.8,
+    "classCast": 12.6,
+    "perched": 20.6,
+    "rebirth": 23.2,
+    "hatchling": 17.7
+   },
+   "classFromThreadlings": 0.75,
+   "grenadeFromGeneration": 0.44,
+   "orbsPerMin": 20.45
+  },
+  {
+   "scenario": "dense-adds",
+   "loadout": "3 Strand + Hatchling primary",
+   "stats": {
+    "grenade": 30,
+    "class": 100,
+    "super": 50
+   },
+   "grenadesPerMin": 1,
+   "classPerMin": 5.07,
+   "supersPer10Min": 4,
+   "threadlingsPerMin": 87.2,
+   "threadlingKillsPerMin": 55.4,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 6,
+    "classCast": 15.2,
+    "perched": 25,
+    "rebirth": 23.2,
+    "hatchling": 17.8
+   },
+   "classFromThreadlings": 0.76,
+   "grenadeFromGeneration": 0.44,
+   "orbsPerMin": 20.44
+  },
+  {
+   "scenario": "dense-adds",
+   "loadout": "3 Strand + Hatchling primary",
+   "stats": {
+    "grenade": 70,
+    "class": 30,
+    "super": 50
+   },
+   "grenadesPerMin": 1.6,
+   "classPerMin": 2.42,
+   "supersPer10Min": 4,
+   "threadlingsPerMin": 69.5,
+   "threadlingKillsPerMin": 44.2,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 9.6,
+    "classCast": 7.3,
+    "perched": 11.7,
+    "rebirth": 23.2,
+    "hatchling": 17.8
+   },
+   "classFromThreadlings": 0.72,
+   "grenadeFromGeneration": 0.39,
+   "orbsPerMin": 21.05
+  },
+  {
+   "scenario": "dense-adds",
+   "loadout": "3 Strand + Hatchling primary",
+   "stats": {
+    "grenade": 70,
+    "class": 70,
+    "super": 50
+   },
+   "grenadesPerMin": 1.69,
+   "classPerMin": 4.42,
+   "supersPer10Min": 4,
+   "threadlingsPerMin": 85.8,
+   "threadlingKillsPerMin": 54.5,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 9.9,
+    "classCast": 13.3,
+    "perched": 21.7,
+    "rebirth": 23.2,
+    "hatchling": 17.7
+   },
+   "classFromThreadlings": 0.76,
+   "grenadeFromGeneration": 0.4,
+   "orbsPerMin": 21.14
+  },
+  {
+   "scenario": "dense-adds",
+   "loadout": "3 Strand + Hatchling primary",
+   "stats": {
+    "grenade": 70,
+    "class": 100,
+    "super": 50
+   },
+   "grenadesPerMin": 1.7,
+   "classPerMin": 5.33,
+   "supersPer10Min": 4,
+   "threadlingsPerMin": 93.1,
+   "threadlingKillsPerMin": 59.1,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10,
+    "classCast": 16,
+    "perched": 26.3,
+    "rebirth": 23.1,
+    "hatchling": 17.7
+   },
+   "classFromThreadlings": 0.78,
+   "grenadeFromGeneration": 0.41,
+   "orbsPerMin": 21.23
+  },
+  {
+   "scenario": "dense-adds",
+   "loadout": "3 Strand + Hatchling primary",
+   "stats": {
+    "grenade": 100,
+    "class": 30,
+    "super": 50
+   },
+   "grenadesPerMin": 1.8,
+   "classPerMin": 2.46,
+   "supersPer10Min": 4,
+   "threadlingsPerMin": 71,
+   "threadlingKillsPerMin": 44.9,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10.7,
+    "classCast": 7.4,
+    "perched": 11.9,
+    "rebirth": 23.2,
+    "hatchling": 17.9
+   },
+   "classFromThreadlings": 0.73,
+   "grenadeFromGeneration": 0.4,
+   "orbsPerMin": 21.33
+  },
+  {
+   "scenario": "dense-adds",
+   "loadout": "3 Strand + Hatchling primary",
+   "stats": {
+    "grenade": 100,
+    "class": 70,
+    "super": 50
+   },
+   "grenadesPerMin": 1.8,
+   "classPerMin": 4.49,
+   "supersPer10Min": 4,
+   "threadlingsPerMin": 87.4,
+   "threadlingKillsPerMin": 55.4,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10.8,
+    "classCast": 13.5,
+    "perched": 22,
+    "rebirth": 23.3,
+    "hatchling": 17.8
+   },
+   "classFromThreadlings": 0.77,
+   "grenadeFromGeneration": 0.42,
+   "orbsPerMin": 21.29
+  },
+  {
+   "scenario": "dense-adds",
+   "loadout": "3 Strand + Hatchling primary",
+   "stats": {
+    "grenade": 100,
+    "class": 100,
+    "super": 50
+   },
+   "grenadesPerMin": 1.8,
+   "classPerMin": 5.39,
+   "supersPer10Min": 4,
+   "threadlingsPerMin": 94.5,
+   "threadlingKillsPerMin": 60.2,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10.8,
+    "classCast": 16.2,
+    "perched": 26.6,
+    "rebirth": 23.1,
+    "hatchling": 17.8
+   },
+   "classFromThreadlings": 0.78,
+   "grenadeFromGeneration": 0.42,
+   "orbsPerMin": 21.31
+  },
+  {
+   "scenario": "mixed-room",
+   "loadout": "1 Strand (heavy only)",
+   "stats": {
+    "grenade": 30,
+    "class": 30,
+    "super": 50
+   },
+   "grenadesPerMin": 0.9,
+   "classPerMin": 1.17,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 18.5,
+   "threadlingKillsPerMin": 8.8,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 5.4,
+    "classCast": 3.5,
+    "perched": 5.5,
+    "rebirth": 4.1,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.41,
+   "grenadeFromGeneration": 0.39,
+   "orbsPerMin": 2.44
+  },
+  {
+   "scenario": "mixed-room",
+   "loadout": "1 Strand (heavy only)",
+   "stats": {
+    "grenade": 30,
+    "class": 70,
+    "super": 50
+   },
+   "grenadesPerMin": 0.9,
+   "classPerMin": 2.1,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 25.9,
+   "threadlingKillsPerMin": 12.2,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 5.4,
+    "classCast": 6.3,
+    "perched": 10.1,
+    "rebirth": 4.1,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.5,
+   "grenadeFromGeneration": 0.39,
+   "orbsPerMin": 2.46
+  },
+  {
+   "scenario": "mixed-room",
+   "loadout": "1 Strand (heavy only)",
+   "stats": {
+    "grenade": 30,
+    "class": 100,
+    "super": 50
+   },
+   "grenadesPerMin": 0.9,
+   "classPerMin": 2.56,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 29.6,
+   "threadlingKillsPerMin": 14.1,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 5.4,
+    "classCast": 7.7,
+    "perched": 12.4,
+    "rebirth": 4.1,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.52,
+   "grenadeFromGeneration": 0.4,
+   "orbsPerMin": 2.41
+  },
+  {
+   "scenario": "mixed-room",
+   "loadout": "1 Strand (heavy only)",
+   "stats": {
+    "grenade": 70,
+    "class": 30,
+    "super": 50
+   },
+   "grenadesPerMin": 1.5,
+   "classPerMin": 1.29,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 23,
+   "threadlingKillsPerMin": 11,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 9,
+    "classCast": 3.9,
+    "perched": 6,
+    "rebirth": 4.1,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.46,
+   "grenadeFromGeneration": 0.35,
+   "orbsPerMin": 3.05
+  },
+  {
+   "scenario": "mixed-room",
+   "loadout": "1 Strand (heavy only)",
+   "stats": {
+    "grenade": 70,
+    "class": 70,
+    "super": 50
+   },
+   "grenadesPerMin": 1.59,
+   "classPerMin": 2.31,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 31.5,
+   "threadlingKillsPerMin": 14.9,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 9.3,
+    "classCast": 6.9,
+    "perched": 11.1,
+    "rebirth": 4.2,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.54,
+   "grenadeFromGeneration": 0.36,
+   "orbsPerMin": 3.16
+  },
+  {
+   "scenario": "mixed-room",
+   "loadout": "1 Strand (heavy only)",
+   "stats": {
+    "grenade": 70,
+    "class": 100,
+    "super": 50
+   },
+   "grenadesPerMin": 1.6,
+   "classPerMin": 2.82,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 35.6,
+   "threadlingKillsPerMin": 16.8,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 9.3,
+    "classCast": 8.5,
+    "perched": 13.7,
+    "rebirth": 4.1,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.57,
+   "grenadeFromGeneration": 0.36,
+   "orbsPerMin": 3.15
+  },
+  {
+   "scenario": "mixed-room",
+   "loadout": "1 Strand (heavy only)",
+   "stats": {
+    "grenade": 100,
+    "class": 30,
+    "super": 50
+   },
+   "grenadesPerMin": 1.7,
+   "classPerMin": 1.3,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 24.2,
+   "threadlingKillsPerMin": 11.4,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10,
+    "classCast": 3.9,
+    "perched": 6.1,
+    "rebirth": 4.1,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.48,
+   "grenadeFromGeneration": 0.37,
+   "orbsPerMin": 3.24
+  },
+  {
+   "scenario": "mixed-room",
+   "loadout": "1 Strand (heavy only)",
+   "stats": {
+    "grenade": 100,
+    "class": 70,
+    "super": 50
+   },
+   "grenadesPerMin": 1.7,
+   "classPerMin": 2.37,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 32.9,
+   "threadlingKillsPerMin": 15.6,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10.2,
+    "classCast": 7.1,
+    "perched": 11.5,
+    "rebirth": 4.1,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.55,
+   "grenadeFromGeneration": 0.37,
+   "orbsPerMin": 3.26
+  },
+  {
+   "scenario": "mixed-room",
+   "loadout": "1 Strand (heavy only)",
+   "stats": {
+    "grenade": 100,
+    "class": 100,
+    "super": 50
+   },
+   "grenadesPerMin": 1.7,
+   "classPerMin": 2.89,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 37.1,
+   "threadlingKillsPerMin": 17.6,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10.2,
+    "classCast": 8.7,
+    "perched": 14,
+    "rebirth": 4.2,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.58,
+   "grenadeFromGeneration": 0.38,
+   "orbsPerMin": 3.28
+  },
+  {
+   "scenario": "mixed-room",
+   "loadout": "3 Strand, no Hatchling",
+   "stats": {
+    "grenade": 30,
+    "class": 30,
+    "super": 50
+   },
+   "grenadesPerMin": 0.9,
+   "classPerMin": 1.67,
+   "supersPer10Min": 2.99,
+   "threadlingsPerMin": 39,
+   "threadlingKillsPerMin": 18.5,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 5.4,
+    "classCast": 5,
+    "perched": 7.9,
+    "rebirth": 20.6,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.59,
+   "grenadeFromGeneration": 0.4,
+   "orbsPerMin": 13.41
+  },
+  {
+   "scenario": "mixed-room",
+   "loadout": "3 Strand, no Hatchling",
+   "stats": {
+    "grenade": 30,
+    "class": 70,
+    "super": 50
+   },
+   "grenadesPerMin": 0.9,
+   "classPerMin": 3.03,
+   "supersPer10Min": 2.98,
+   "threadlingsPerMin": 49.8,
+   "threadlingKillsPerMin": 23.5,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 5.4,
+    "classCast": 9.1,
+    "perched": 14.7,
+    "rebirth": 20.6,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.65,
+   "grenadeFromGeneration": 0.41,
+   "orbsPerMin": 13.49
+  },
+  {
+   "scenario": "mixed-room",
+   "loadout": "3 Strand, no Hatchling",
+   "stats": {
+    "grenade": 30,
+    "class": 100,
+    "super": 50
+   },
+   "grenadesPerMin": 0.9,
+   "classPerMin": 3.65,
+   "supersPer10Min": 2.99,
+   "threadlingsPerMin": 54.7,
+   "threadlingKillsPerMin": 26.1,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 5.4,
+    "classCast": 11,
+    "perched": 17.9,
+    "rebirth": 20.5,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.67,
+   "grenadeFromGeneration": 0.42,
+   "orbsPerMin": 13.41
+  },
+  {
+   "scenario": "mixed-room",
+   "loadout": "3 Strand, no Hatchling",
+   "stats": {
+    "grenade": 70,
+    "class": 30,
+    "super": 50
+   },
+   "grenadesPerMin": 1.6,
+   "classPerMin": 1.79,
+   "supersPer10Min": 3,
+   "threadlingsPerMin": 44.1,
+   "threadlingKillsPerMin": 20.9,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 9.5,
+    "classCast": 5.4,
+    "perched": 8.6,
+    "rebirth": 20.7,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.62,
+   "grenadeFromGeneration": 0.37,
+   "orbsPerMin": 14.16
+  },
+  {
+   "scenario": "mixed-room",
+   "loadout": "3 Strand, no Hatchling",
+   "stats": {
+    "grenade": 70,
+    "class": 70,
+    "super": 50
+   },
+   "grenadesPerMin": 1.6,
+   "classPerMin": 3.27,
+   "supersPer10Min": 2.99,
+   "threadlingsPerMin": 56.1,
+   "threadlingKillsPerMin": 26.6,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 9.6,
+    "classCast": 9.8,
+    "perched": 15.9,
+    "rebirth": 20.8,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.68,
+   "grenadeFromGeneration": 0.38,
+   "orbsPerMin": 14.12
+  },
+  {
+   "scenario": "mixed-room",
+   "loadout": "3 Strand, no Hatchling",
+   "stats": {
+    "grenade": 70,
+    "class": 100,
+    "super": 50
+   },
+   "grenadesPerMin": 1.6,
+   "classPerMin": 3.96,
+   "supersPer10Min": 2.99,
+   "threadlingsPerMin": 61.6,
+   "threadlingKillsPerMin": 29.3,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 9.6,
+    "classCast": 11.9,
+    "perched": 19.4,
+    "rebirth": 20.8,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.7,
+   "grenadeFromGeneration": 0.38,
+   "orbsPerMin": 14.2
+  },
+  {
+   "scenario": "mixed-room",
+   "loadout": "3 Strand, no Hatchling",
+   "stats": {
+    "grenade": 100,
+    "class": 30,
+    "super": 50
+   },
+   "grenadesPerMin": 1.7,
+   "classPerMin": 1.82,
+   "supersPer10Min": 3,
+   "threadlingsPerMin": 45,
+   "threadlingKillsPerMin": 21.5,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10.2,
+    "classCast": 5.5,
+    "perched": 8.7,
+    "rebirth": 20.6,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.63,
+   "grenadeFromGeneration": 0.38,
+   "orbsPerMin": 14.22
+  },
+  {
+   "scenario": "mixed-room",
+   "loadout": "3 Strand, no Hatchling",
+   "stats": {
+    "grenade": 100,
+    "class": 70,
+    "super": 50
+   },
+   "grenadesPerMin": 1.73,
+   "classPerMin": 3.3,
+   "supersPer10Min": 3,
+   "threadlingsPerMin": 56.9,
+   "threadlingKillsPerMin": 27,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10.3,
+    "classCast": 9.9,
+    "perched": 16.1,
+    "rebirth": 20.7,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.68,
+   "grenadeFromGeneration": 0.39,
+   "orbsPerMin": 14.34
+  },
+  {
+   "scenario": "mixed-room",
+   "loadout": "3 Strand, no Hatchling",
+   "stats": {
+    "grenade": 100,
+    "class": 100,
+    "super": 50
+   },
+   "grenadesPerMin": 1.8,
+   "classPerMin": 4.01,
+   "supersPer10Min": 2.99,
+   "threadlingsPerMin": 62.9,
+   "threadlingKillsPerMin": 29.8,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10.5,
+    "classCast": 12,
+    "perched": 19.7,
+    "rebirth": 20.6,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.7,
+   "grenadeFromGeneration": 0.4,
+   "orbsPerMin": 14.44
+  },
+  {
+   "scenario": "mixed-room",
+   "loadout": "3 Strand + Hatchling primary",
+   "stats": {
+    "grenade": 30,
+    "class": 30,
+    "super": 50
+   },
+   "grenadesPerMin": 0.9,
+   "classPerMin": 1.9,
+   "supersPer10Min": 2.98,
+   "threadlingsPerMin": 48.5,
+   "threadlingKillsPerMin": 23,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 5.4,
+    "classCast": 5.7,
+    "perched": 9.1,
+    "rebirth": 20.7,
+    "hatchling": 7.6
+   },
+   "classFromThreadlings": 0.65,
+   "grenadeFromGeneration": 0.41,
+   "orbsPerMin": 13.44
+  },
+  {
+   "scenario": "mixed-room",
+   "loadout": "3 Strand + Hatchling primary",
+   "stats": {
+    "grenade": 30,
+    "class": 70,
+    "super": 50
+   },
+   "grenadesPerMin": 0.9,
+   "classPerMin": 3.45,
+   "supersPer10Min": 2.97,
+   "threadlingsPerMin": 60.7,
+   "threadlingKillsPerMin": 29,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 5.4,
+    "classCast": 10.3,
+    "perched": 16.8,
+    "rebirth": 20.6,
+    "hatchling": 7.5
+   },
+   "classFromThreadlings": 0.7,
+   "grenadeFromGeneration": 0.42,
+   "orbsPerMin": 13.42
+  },
+  {
+   "scenario": "mixed-room",
+   "loadout": "3 Strand + Hatchling primary",
+   "stats": {
+    "grenade": 30,
+    "class": 100,
+    "super": 50
+   },
+   "grenadesPerMin": 0.94,
+   "classPerMin": 4.18,
+   "supersPer10Min": 2.99,
+   "threadlingsPerMin": 66.8,
+   "threadlingKillsPerMin": 31.6,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 5.5,
+    "classCast": 12.5,
+    "perched": 20.5,
+    "rebirth": 20.6,
+    "hatchling": 7.6
+   },
+   "classFromThreadlings": 0.71,
+   "grenadeFromGeneration": 0.43,
+   "orbsPerMin": 13.53
+  },
+  {
+   "scenario": "mixed-room",
+   "loadout": "3 Strand + Hatchling primary",
+   "stats": {
+    "grenade": 70,
+    "class": 30,
+    "super": 50
+   },
+   "grenadesPerMin": 1.6,
+   "classPerMin": 2.03,
+   "supersPer10Min": 2.99,
+   "threadlingsPerMin": 53.7,
+   "threadlingKillsPerMin": 25.4,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 9.6,
+    "classCast": 6.1,
+    "perched": 9.8,
+    "rebirth": 20.7,
+    "hatchling": 7.5
+   },
+   "classFromThreadlings": 0.67,
+   "grenadeFromGeneration": 0.38,
+   "orbsPerMin": 14.21
+  },
+  {
+   "scenario": "mixed-room",
+   "loadout": "3 Strand + Hatchling primary",
+   "stats": {
+    "grenade": 70,
+    "class": 70,
+    "super": 50
+   },
+   "grenadesPerMin": 1.6,
+   "classPerMin": 3.7,
+   "supersPer10Min": 2.99,
+   "threadlingsPerMin": 67.1,
+   "threadlingKillsPerMin": 31.8,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 9.6,
+    "classCast": 11.1,
+    "perched": 18.1,
+    "rebirth": 20.7,
+    "hatchling": 7.6
+   },
+   "classFromThreadlings": 0.72,
+   "grenadeFromGeneration": 0.39,
+   "orbsPerMin": 14.22
+  },
+  {
+   "scenario": "mixed-room",
+   "loadout": "3 Strand + Hatchling primary",
+   "stats": {
+    "grenade": 70,
+    "class": 100,
+    "super": 50
+   },
+   "grenadesPerMin": 1.6,
+   "classPerMin": 4.47,
+   "supersPer10Min": 3,
+   "threadlingsPerMin": 73.2,
+   "threadlingKillsPerMin": 35,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 9.6,
+    "classCast": 13.4,
+    "perched": 21.9,
+    "rebirth": 20.7,
+    "hatchling": 7.6
+   },
+   "classFromThreadlings": 0.73,
+   "grenadeFromGeneration": 0.39,
+   "orbsPerMin": 14.21
+  },
+  {
+   "scenario": "mixed-room",
+   "loadout": "3 Strand + Hatchling primary",
+   "stats": {
+    "grenade": 100,
+    "class": 30,
+    "super": 50
+   },
+   "grenadesPerMin": 1.71,
+   "classPerMin": 2.04,
+   "supersPer10Min": 2.99,
+   "threadlingsPerMin": 54.2,
+   "threadlingKillsPerMin": 25.8,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10.2,
+    "classCast": 6.1,
+    "perched": 9.8,
+    "rebirth": 20.5,
+    "hatchling": 7.5
+   },
+   "classFromThreadlings": 0.67,
+   "grenadeFromGeneration": 0.39,
+   "orbsPerMin": 14.25
+  },
+  {
+   "scenario": "mixed-room",
+   "loadout": "3 Strand + Hatchling primary",
+   "stats": {
+    "grenade": 100,
+    "class": 70,
+    "super": 50
+   },
+   "grenadesPerMin": 1.8,
+   "classPerMin": 3.74,
+   "supersPer10Min": 2.99,
+   "threadlingsPerMin": 68.2,
+   "threadlingKillsPerMin": 32.7,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10.6,
+    "classCast": 11.2,
+    "perched": 18.3,
+    "rebirth": 20.6,
+    "hatchling": 7.5
+   },
+   "classFromThreadlings": 0.72,
+   "grenadeFromGeneration": 0.4,
+   "orbsPerMin": 14.39
+  },
+  {
+   "scenario": "mixed-room",
+   "loadout": "3 Strand + Hatchling primary",
+   "stats": {
+    "grenade": 100,
+    "class": 100,
+    "super": 50
+   },
+   "grenadesPerMin": 1.8,
+   "classPerMin": 4.54,
+   "supersPer10Min": 3,
+   "threadlingsPerMin": 75,
+   "threadlingKillsPerMin": 35.4,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10.7,
+    "classCast": 13.6,
+    "perched": 22.3,
+    "rebirth": 20.8,
+    "hatchling": 7.6
+   },
+   "classFromThreadlings": 0.74,
+   "grenadeFromGeneration": 0.41,
+   "orbsPerMin": 14.48
+  },
+  {
+   "scenario": "boss-dps",
+   "loadout": "1 Strand (heavy only)",
+   "stats": {
+    "grenade": 30,
+    "class": 30,
+    "super": 50
+   },
+   "grenadesPerMin": 1,
+   "classPerMin": 1.08,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 14.1,
+   "threadlingKillsPerMin": 2,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 5.7,
+    "classCast": 3.2,
+    "perched": 5,
+    "rebirth": 0.2,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.34,
+   "grenadeFromGeneration": 0.43,
+   "orbsPerMin": 0.22
+  },
+  {
+   "scenario": "boss-dps",
+   "loadout": "1 Strand (heavy only)",
+   "stats": {
+    "grenade": 30,
+    "class": 70,
+    "super": 50
+   },
+   "grenadesPerMin": 1,
+   "classPerMin": 1.9,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 20.9,
+   "threadlingKillsPerMin": 3,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 5.9,
+    "classCast": 5.7,
+    "perched": 9.1,
+    "rebirth": 0.2,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.44,
+   "grenadeFromGeneration": 0.44,
+   "orbsPerMin": 0.19
+  },
+  {
+   "scenario": "boss-dps",
+   "loadout": "1 Strand (heavy only)",
+   "stats": {
+    "grenade": 30,
+    "class": 100,
+    "super": 50
+   },
+   "grenadesPerMin": 1,
+   "classPerMin": 2.3,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 24.1,
+   "threadlingKillsPerMin": 3.6,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 5.9,
+    "classCast": 6.9,
+    "perched": 11.1,
+    "rebirth": 0.2,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.47,
+   "grenadeFromGeneration": 0.44,
+   "orbsPerMin": 0.2
+  },
+  {
+   "scenario": "boss-dps",
+   "loadout": "1 Strand (heavy only)",
+   "stats": {
+    "grenade": 70,
+    "class": 30,
+    "super": 50
+   },
+   "grenadesPerMin": 1.6,
+   "classPerMin": 1.2,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 19,
+   "threadlingKillsPerMin": 2.8,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 9.6,
+    "classCast": 3.6,
+    "perched": 5.6,
+    "rebirth": 0.2,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.42,
+   "grenadeFromGeneration": 0.4,
+   "orbsPerMin": 0.31
+  },
+  {
+   "scenario": "boss-dps",
+   "loadout": "1 Strand (heavy only)",
+   "stats": {
+    "grenade": 70,
+    "class": 70,
+    "super": 50
+   },
+   "grenadesPerMin": 1.7,
+   "classPerMin": 2.11,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 26.6,
+   "threadlingKillsPerMin": 3.9,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 9.9,
+    "classCast": 6.3,
+    "perched": 10.1,
+    "rebirth": 0.2,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.5,
+   "grenadeFromGeneration": 0.4,
+   "orbsPerMin": 0.35
+  },
+  {
+   "scenario": "boss-dps",
+   "loadout": "1 Strand (heavy only)",
+   "stats": {
+    "grenade": 70,
+    "class": 100,
+    "super": 50
+   },
+   "grenadesPerMin": 1.7,
+   "classPerMin": 2.6,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 30.6,
+   "threadlingKillsPerMin": 4.4,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10,
+    "classCast": 7.8,
+    "perched": 12.6,
+    "rebirth": 0.2,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.53,
+   "grenadeFromGeneration": 0.41,
+   "orbsPerMin": 0.35
+  },
+  {
+   "scenario": "boss-dps",
+   "loadout": "1 Strand (heavy only)",
+   "stats": {
+    "grenade": 100,
+    "class": 30,
+    "super": 50
+   },
+   "grenadesPerMin": 1.8,
+   "classPerMin": 1.2,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 20.2,
+   "threadlingKillsPerMin": 3,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10.8,
+    "classCast": 3.6,
+    "perched": 5.6,
+    "rebirth": 0.2,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.43,
+   "grenadeFromGeneration": 0.41,
+   "orbsPerMin": 0.36
+  },
+  {
+   "scenario": "boss-dps",
+   "loadout": "1 Strand (heavy only)",
+   "stats": {
+    "grenade": 100,
+    "class": 70,
+    "super": 50
+   },
+   "grenadesPerMin": 1.8,
+   "classPerMin": 2.2,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 28.2,
+   "threadlingKillsPerMin": 4.1,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10.8,
+    "classCast": 6.6,
+    "perched": 10.6,
+    "rebirth": 0.2,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.52,
+   "grenadeFromGeneration": 0.42,
+   "orbsPerMin": 0.37
+  },
+  {
+   "scenario": "boss-dps",
+   "loadout": "1 Strand (heavy only)",
+   "stats": {
+    "grenade": 100,
+    "class": 100,
+    "super": 50
+   },
+   "grenadesPerMin": 1.8,
+   "classPerMin": 2.69,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 32.2,
+   "threadlingKillsPerMin": 4.6,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10.8,
+    "classCast": 8.1,
+    "perched": 13.1,
+    "rebirth": 0.2,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.54,
+   "grenadeFromGeneration": 0.42,
+   "orbsPerMin": 0.36
+  },
+  {
+   "scenario": "boss-dps",
+   "loadout": "3 Strand, no Hatchling",
+   "stats": {
+    "grenade": 30,
+    "class": 30,
+    "super": 50
+   },
+   "grenadesPerMin": 1,
+   "classPerMin": 1.1,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 16.6,
+   "threadlingKillsPerMin": 2.4,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 5.8,
+    "classCast": 3.3,
+    "perched": 5.1,
+    "rebirth": 2.4,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.39,
+   "grenadeFromGeneration": 0.44,
+   "orbsPerMin": 1.2
+  },
+  {
+   "scenario": "boss-dps",
+   "loadout": "3 Strand, no Hatchling",
+   "stats": {
+    "grenade": 30,
+    "class": 70,
+    "super": 50
+   },
+   "grenadesPerMin": 1,
+   "classPerMin": 2.02,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 24.1,
+   "threadlingKillsPerMin": 3.5,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 5.9,
+    "classCast": 6.1,
+    "perched": 9.7,
+    "rebirth": 2.4,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.48,
+   "grenadeFromGeneration": 0.44,
+   "orbsPerMin": 1.21
+  },
+  {
+   "scenario": "boss-dps",
+   "loadout": "3 Strand, no Hatchling",
+   "stats": {
+    "grenade": 30,
+    "class": 100,
+    "super": 50
+   },
+   "grenadesPerMin": 1,
+   "classPerMin": 2.49,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 27.9,
+   "threadlingKillsPerMin": 4,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 6,
+    "classCast": 7.5,
+    "perched": 12,
+    "rebirth": 2.4,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.51,
+   "grenadeFromGeneration": 0.44,
+   "orbsPerMin": 1.28
+  },
+  {
+   "scenario": "boss-dps",
+   "loadout": "3 Strand, no Hatchling",
+   "stats": {
+    "grenade": 70,
+    "class": 30,
+    "super": 50
+   },
+   "grenadesPerMin": 1.7,
+   "classPerMin": 1.23,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 21.7,
+   "threadlingKillsPerMin": 3.1,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 9.9,
+    "classCast": 3.7,
+    "perched": 5.7,
+    "rebirth": 2.4,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.45,
+   "grenadeFromGeneration": 0.4,
+   "orbsPerMin": 1.34
+  },
+  {
+   "scenario": "boss-dps",
+   "loadout": "3 Strand, no Hatchling",
+   "stats": {
+    "grenade": 70,
+    "class": 70,
+    "super": 50
+   },
+   "grenadesPerMin": 1.7,
+   "classPerMin": 2.26,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 30.1,
+   "threadlingKillsPerMin": 4.4,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10,
+    "classCast": 6.8,
+    "perched": 10.9,
+    "rebirth": 2.4,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.53,
+   "grenadeFromGeneration": 0.41,
+   "orbsPerMin": 1.3
+  },
+  {
+   "scenario": "boss-dps",
+   "loadout": "3 Strand, no Hatchling",
+   "stats": {
+    "grenade": 70,
+    "class": 100,
+    "super": 50
+   },
+   "grenadesPerMin": 1.7,
+   "classPerMin": 2.75,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 34.1,
+   "threadlingKillsPerMin": 4.9,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10,
+    "classCast": 8.3,
+    "perched": 13.4,
+    "rebirth": 2.4,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.56,
+   "grenadeFromGeneration": 0.41,
+   "orbsPerMin": 1.36
+  },
+  {
+   "scenario": "boss-dps",
+   "loadout": "3 Strand, no Hatchling",
+   "stats": {
+    "grenade": 100,
+    "class": 30,
+    "super": 50
+   },
+   "grenadesPerMin": 1.8,
+   "classPerMin": 1.3,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 23.2,
+   "threadlingKillsPerMin": 3.3,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10.8,
+    "classCast": 3.9,
+    "perched": 6.1,
+    "rebirth": 2.4,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.47,
+   "grenadeFromGeneration": 0.41,
+   "orbsPerMin": 1.35
+  },
+  {
+   "scenario": "boss-dps",
+   "loadout": "3 Strand, no Hatchling",
+   "stats": {
+    "grenade": 100,
+    "class": 70,
+    "super": 50
+   },
+   "grenadesPerMin": 1.8,
+   "classPerMin": 2.3,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 31.2,
+   "threadlingKillsPerMin": 4.6,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10.8,
+    "classCast": 6.9,
+    "perched": 11.1,
+    "rebirth": 2.4,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.54,
+   "grenadeFromGeneration": 0.42,
+   "orbsPerMin": 1.39
+  },
+  {
+   "scenario": "boss-dps",
+   "loadout": "3 Strand, no Hatchling",
+   "stats": {
+    "grenade": 100,
+    "class": 100,
+    "super": 50
+   },
+   "grenadesPerMin": 1.8,
+   "classPerMin": 2.81,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 35.3,
+   "threadlingKillsPerMin": 5.2,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10.8,
+    "classCast": 8.4,
+    "perched": 13.6,
+    "rebirth": 2.4,
+    "hatchling": 0
+   },
+   "classFromThreadlings": 0.57,
+   "grenadeFromGeneration": 0.42,
+   "orbsPerMin": 1.34
+  },
+  {
+   "scenario": "boss-dps",
+   "loadout": "3 Strand + Hatchling primary",
+   "stats": {
+    "grenade": 30,
+    "class": 30,
+    "super": 50
+   },
+   "grenadesPerMin": 1,
+   "classPerMin": 1.19,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 19.2,
+   "threadlingKillsPerMin": 2.7,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 5.8,
+    "classCast": 3.6,
+    "perched": 5.6,
+    "rebirth": 2.4,
+    "hatchling": 1.8
+   },
+   "classFromThreadlings": 0.42,
+   "grenadeFromGeneration": 0.44,
+   "orbsPerMin": 1.23
+  },
+  {
+   "scenario": "boss-dps",
+   "loadout": "3 Strand + Hatchling primary",
+   "stats": {
+    "grenade": 30,
+    "class": 70,
+    "super": 50
+   },
+   "grenadesPerMin": 1,
+   "classPerMin": 2.13,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 26.8,
+   "threadlingKillsPerMin": 3.9,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 6,
+    "classCast": 6.4,
+    "perched": 10.3,
+    "rebirth": 2.4,
+    "hatchling": 1.8
+   },
+   "classFromThreadlings": 0.5,
+   "grenadeFromGeneration": 0.44,
+   "orbsPerMin": 1.21
+  },
+  {
+   "scenario": "boss-dps",
+   "loadout": "3 Strand + Hatchling primary",
+   "stats": {
+    "grenade": 30,
+    "class": 100,
+    "super": 50
+   },
+   "grenadesPerMin": 1,
+   "classPerMin": 2.6,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 30.7,
+   "threadlingKillsPerMin": 4.5,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 6,
+    "classCast": 7.8,
+    "perched": 12.6,
+    "rebirth": 2.4,
+    "hatchling": 1.8
+   },
+   "classFromThreadlings": 0.53,
+   "grenadeFromGeneration": 0.45,
+   "orbsPerMin": 1.21
+  },
+  {
+   "scenario": "boss-dps",
+   "loadout": "3 Strand + Hatchling primary",
+   "stats": {
+    "grenade": 70,
+    "class": 30,
+    "super": 50
+   },
+   "grenadesPerMin": 1.7,
+   "classPerMin": 1.3,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 24.1,
+   "threadlingKillsPerMin": 3.4,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 9.9,
+    "classCast": 3.9,
+    "perched": 6.1,
+    "rebirth": 2.4,
+    "hatchling": 1.8
+   },
+   "classFromThreadlings": 0.48,
+   "grenadeFromGeneration": 0.4,
+   "orbsPerMin": 1.37
+  },
+  {
+   "scenario": "boss-dps",
+   "loadout": "3 Strand + Hatchling primary",
+   "stats": {
+    "grenade": 70,
+    "class": 70,
+    "super": 50
+   },
+   "grenadesPerMin": 1.7,
+   "classPerMin": 2.36,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 32.7,
+   "threadlingKillsPerMin": 4.8,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10,
+    "classCast": 7.1,
+    "perched": 11.4,
+    "rebirth": 2.4,
+    "hatchling": 1.8
+   },
+   "classFromThreadlings": 0.55,
+   "grenadeFromGeneration": 0.41,
+   "orbsPerMin": 1.34
+  },
+  {
+   "scenario": "boss-dps",
+   "loadout": "3 Strand + Hatchling primary",
+   "stats": {
+    "grenade": 70,
+    "class": 100,
+    "super": 50
+   },
+   "grenadesPerMin": 1.7,
+   "classPerMin": 2.88,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 36.9,
+   "threadlingKillsPerMin": 5.4,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10.1,
+    "classCast": 8.6,
+    "perched": 14,
+    "rebirth": 2.4,
+    "hatchling": 1.8
+   },
+   "classFromThreadlings": 0.58,
+   "grenadeFromGeneration": 0.41,
+   "orbsPerMin": 1.33
+  },
+  {
+   "scenario": "boss-dps",
+   "loadout": "3 Strand + Hatchling primary",
+   "stats": {
+    "grenade": 100,
+    "class": 30,
+    "super": 50
+   },
+   "grenadesPerMin": 1.8,
+   "classPerMin": 1.32,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 25.1,
+   "threadlingKillsPerMin": 3.7,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10.8,
+    "classCast": 3.9,
+    "perched": 6.2,
+    "rebirth": 2.4,
+    "hatchling": 1.7
+   },
+   "classFromThreadlings": 0.49,
+   "grenadeFromGeneration": 0.41,
+   "orbsPerMin": 1.37
+  },
+  {
+   "scenario": "boss-dps",
+   "loadout": "3 Strand + Hatchling primary",
+   "stats": {
+    "grenade": 100,
+    "class": 70,
+    "super": 50
+   },
+   "grenadesPerMin": 1.8,
+   "classPerMin": 2.41,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 33.9,
+   "threadlingKillsPerMin": 4.9,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10.8,
+    "classCast": 7.2,
+    "perched": 11.7,
+    "rebirth": 2.4,
+    "hatchling": 1.8
+   },
+   "classFromThreadlings": 0.56,
+   "grenadeFromGeneration": 0.42,
+   "orbsPerMin": 1.36
+  },
+  {
+   "scenario": "boss-dps",
+   "loadout": "3 Strand + Hatchling primary",
+   "stats": {
+    "grenade": 100,
+    "class": 100,
+    "super": 50
+   },
+   "grenadesPerMin": 1.8,
+   "classPerMin": 2.92,
+   "supersPer10Min": 1,
+   "threadlingsPerMin": 38,
+   "threadlingKillsPerMin": 5.5,
+   "threadlingSources": {
+    "grenade": 0,
+    "nest": 10.8,
+    "classCast": 8.8,
+    "perched": 14.2,
+    "rebirth": 2.4,
+    "hatchling": 1.8
+   },
+   "classFromThreadlings": 0.58,
+   "grenadeFromGeneration": 0.42,
+   "orbsPerMin": 1.34
+  }
+ ]
+}
