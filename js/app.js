@@ -4,20 +4,20 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797135571';
-import { loadManifest } from './manifest.js?v=1797135571';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797135571';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797135571';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797135571';
-import { applyBuild } from './equip.js?v=1797135571';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797135571';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797135571';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797135571';
-import { fullText } from './manifest.js?v=1797135571';
-import { buildName, buildTagline } from './naming.js?v=1797135571';
-import { makeHighlighter } from './highlight.js?v=1797135571';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797135571';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797135571';
+} from './bungie.js?v=1797135659';
+import { loadManifest } from './manifest.js?v=1797135659';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797135659';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797135659';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797135659';
+import { applyBuild } from './equip.js?v=1797135659';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797135659';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797135659';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797135659';
+import { fullText } from './manifest.js?v=1797135659';
+import { buildName, buildTagline } from './naming.js?v=1797135659';
+import { makeHighlighter } from './highlight.js?v=1797135659';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797135659';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797135659';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -414,14 +414,14 @@ function renderBuild() {
   const capW = (w) => w.replace(/\b\w/g, (c) => c.toUpperCase());
   const linkTile = (it, word) => `
       <div class="lk ${it.role}" data-tip-name="${esc(it.name)}" data-tip-kind="${it.role === 'makes' ? 'Makes' : 'Uses'} ${esc(capW(word))} · ${esc(it.kind || '')}" data-tip-text="${esc(it.text || '')}" data-tip-el="${esc(b.element)}">
-        ${icon(it.icon, 'lk-img')}${it.weaponIcon && it.weaponIcon !== it.icon ? icon(it.weaponIcon, 'lk-sub') : ''}
+        ${icon(it.icon, 'lk-img')}
       </div>`;
   const LINK_COLS = [
     ['exotic', 'Exotic'],
-    ['kit', 'Aspects & abilities'],
+    ['kit', 'Subclass'],
     ['frag', 'Fragments'],
     ['weap', 'Weapons'],
-    ['mods', 'Mods & sets'],
+    ['mods', 'Mods / sets'],
   ];
   const colOf = (kind = '') => (kind === 'Exotic armor' ? 'exotic' : kind === 'Fragment' ? 'frag'
     : kind.startsWith('Weapon') ? 'weap' : (kind === 'Armor mod' || kind === 'Set bonus') ? 'mods' : 'kit');
@@ -430,11 +430,11 @@ function renderBuild() {
       const its = l.items.filter((x) => colOf(x.kind) === key).sort((a, c) => (a.role === 'makes' ? 0 : 1) - (c.role === 'makes' ? 0 : 1));
       return `<div class="lk-cell">${its.map((x) => linkTile(x, l.word)).join('')}</div>`;
     }).join('');
-    return `<div class="lk-word"><span class="pill kw">${esc(l.word)}</span></div>${cells}`;
+    return `<div class="lk-r"><div class="lk-word">${esc(capW(l.word))}</div>${cells}</div>`;
   }).join('');
   const linksHtml = linkRows ? `
     <div class="lk-table">
-      <div></div>${LINK_COLS.map(([, label]) => `<div class="lk-h">${esc(label)}</div>`).join('')}
+      <div class="lk-r lk-head"><div class="lk-h"></div>${LINK_COLS.map(([, label]) => `<div class="lk-h">${esc(label)}</div>`).join('')}</div>
       ${linkRows}
     </div>
     <p class="muted small lk-legend"><span class="lk-key makes"></span> makes it <span class="lk-key"></span> uses it</p>`

@@ -541,3 +541,20 @@ main { padding-top: 0; }
 .lk-table .lk { width: 26px; height: 26px; }
 .lk-h { padding: 0 4px 6px 6px; font-size: 9.5px; line-height: 1.15; }
 .lk-table .lk-sub { right: -3px; bottom: -3px; }
+
+/* ---- How it links v4: clean table ---- */
+.lk-table { display: flex; flex-direction: column; gap: 0; }
+.lk-r { display: grid; grid-template-columns: 96px 40px repeat(4, minmax(0, 1fr)); align-items: center; min-height: 40px; border-radius: 6px; }
+.lk-r:not(.lk-head):nth-child(even) { background: rgba(255,255,255,.025); }
+.lk-r:not(.lk-head):hover { background: rgba(255,255,255,.05); }
+.lk-head { min-height: 0; border-bottom: 1px solid var(--line); margin-bottom: 2px; border-radius: 0; }
+.lk-table .lk-h { border: 0; padding: 0 6px 6px; font-size: 10px; line-height: 1; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; align-self: end; display: block; }
+.lk-word { padding: 0 8px; border: 0; font-size: 12px; font-weight: 700; letter-spacing: .5px; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.lk-table .lk-cell { border: 0; display: grid; grid-template-columns: repeat(auto-fill, 26px); grid-auto-rows: 26px; gap: 4px; padding: 7px 6px; align-content: center; justify-content: start; }
+.lk-table .lk { width: 26px; height: 26px; border: 1px solid rgba(255,255,255,.08); border-radius: 5px; box-shadow: none; }
+.lk-table .lk.makes { border-color: rgba(255,255,255,.08); box-shadow: none; }
+.lk-table .lk.makes::after { content: ''; position: absolute; top: -3px; right: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 2px #0d1117; }
+.lk-table .lk:hover { border-color: var(--gold); }
+.lk-key { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--muted); background: transparent; box-shadow: none; }
+.lk-key.makes { border: 0; background: var(--gold); box-shadow: none; }
+@media (max-width: 600px) { .lk-r { grid-template-columns: 70px 34px repeat(4, minmax(0, 1fr)); } .lk-table .lk-h { font-size: 8.5px; letter-spacing: 0; } }
