@@ -1,0 +1,107 @@
+// Turns Bungie's raw profile response into a simple list of items.
+
+export const BUCKETS = {
+  kinetic: 1498876634,
+  energy: 2465295065,
+  power: 953998645,
+  helmet: 3448274439,
+  arms: 3551918588,
+  chest: 14239492,
+  legs: 20886954,
+  classItem: 1585787867,
+  subclass: 3284755031,
+};
+export const WEAPON_BUCKETS = [BUCKETS.kinetic, BUCKETS.energy, BUCKETS.power];
+export const ARMOR_BUCKETS = [BUCKETS.helmet, BUCKETS.arms, BUCKETS.chest, BUCKETS.legs, BUCKETS.classItem];
+export const SLOT_NAMES = {
+  [BUCKETS.kinetic]: 'Kinetic', [BUCKETS.energy]: 'Energy', [BUCKETS.power]: 'Power',
+  [BUCKETS.helmet]: 'Helmet', [BUCKETS.arms]: 'Arms', [BUCKETS.chest]: 'Chest',
+  [BUCKETS.legs]: 'Legs', [BUCKETS.classItem]: 'Class item',
+};
+export const CLASS_NAMES = ['Titan', 'Hunter', 'Warlock'];
+export const DAMAGE = { 1: 'kinetic', 2: 'arc', 3: 'solar', 4: 'void', 6: 'stasis', 7: 'strand' };
+
+// Kill tracker objective hashes (from DIM's known-values list)
+const KILL_TRACKER_OBJECTIVES = new Set([
+  1501870536, 2439952408, 74070459, 890482414, 90275515, 2579044636,
+  73837075, 345540971, 3387796140, 2109364169,
+]);
+
+export function buildInventory(profile, manifest) {
+  const comps = profile.itemComponents || {};
+  const instances = comps.instances?.data || {};
+  const sockets = comps.sockets?.data || {};
+  const reusable = comps.reusablePlugs?.data || {};
+  const plugObjectives = comps.plugObjectives?.data || {};
+
+  const characters = Object.values(profile.characters?.data || {})
+    .sort((a, b) => new Date(b.dateLastPlayed) - new Date(a.dateLastPlayed))
+    .map((c) => ({
+      id: c.characterId,
+      classType: c.classType,
+      className: CLASS_NAMES[c.classType] || 'Guardian',
+      light: c.light,
+      emblem: c.emblemBackgroundPath,
+    }));
+
+  const items = [];
+  const add = (raw, owner, equipped) => {
+    if (!raw.itemInstanceId) return;
+    const def = manifest.items[raw.itemHash];
+    if (!def || ![2, 3, 16].includes(def.type)) return;
+    const id = raw.itemInstanceId;
+    const inst = instances[id] || {};
+    const state = raw.state || 0;
+
+    let kills = 0;
+    const objs = plugObjectives[id]?.objectivesPerPlug || {};
+    for (const list of Object.values(objs)) {
+      for (const o of list) {
+        if (KILL_TRACKER_OBJECTIVES.has(o.objectiveHash)) kills = Math.max(kills, o.progress || 0);
+      }
+    }
+
+    items.push({
+      id,
+      hash: raw.itemHash,
+      def,
+      name: def.name,
+      bucket: def.bucket,
+      owner,                // 'vault' or a characterId
+      equipped,
+      exotic: def.tier === 6,
+      classType: def.classType,
+      damage: inst.damageType || def.dmg || 0,
+      power: inst.primaryStat?.value || 0,
+      gearTier: inst.gearTier || 0,
+      energy: inst.energy || null,
+      locked: Boolean(state & 1),
+      masterwork: Boolean(state & 4),
+      crafted: Boolean(state & 8),   // crafted and enhanced weapons share this flag
+      adept: def.adept,
+      holo: def.holo,
+      kills,
+      sockets: (sockets[id]?.sockets || []).map((s) => ({ plug: s.plugHash || 0, enabled: s.isEnabled })),
+      reusable: reusable[id]?.plugs || {},  // socketIndex -> [{plugItemHash, canInsert, enabled}]
+    });
+  };
+
+  for (const raw of profile.profileInventory?.data?.items || []) add(raw, 'vault', false);
+  for (const [cid, inv] of Object.entries(profile.characterInventories?.data || {})) {
+    for (const raw of inv.items) add(raw, cid, false);
+  }
+  for (const [cid, inv] of Object.entries(profile.characterEquipment?.data || {})) {
+    for (const raw of inv.items) add(raw, cid, true);
+  }
+
+  return { characters, items };
+}
+
+// All perk/plug names an item has or can switch to. Used for wishlist matching
+// and synergy text.
+export function plugHashesOf(item) {
+  const set = new Set();
+  for (const s of item.sockets) if (s.plug) set.add(s.plug);
+  for (const list of Object.values(item.reusable)) for (const p of list) set.add(p.plugItemHash);
+  return set;
+}
