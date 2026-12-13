@@ -19,7 +19,7 @@ export const EXOTIC_ELEMENTS = {
 };
 
 export const EXOTICS = {
-  "Claws of Ahamkara": { on: { cast(ctx, { bar }) { if (bar === 'melee' && ctx.ready('claws2', 0.1) && !ctx.counters.clawsSpare) { ctx.counters.clawsSpare = 1; ctx.bar.melee = 0.5; } }, tick(ctx) { if (ctx.bar.melee >= 1) ctx.counters.clawsSpare = 0; } } }, // 2nd charge approximated as half refill
+  "Claws of Ahamkara": {}, // extra melee charge banks a cast; no regen change (Heavy Handed copy not modeled)
   'Rain of Fire': { on: { kill(ctx, ev) { if (ev.source === 'weapon' && ev.weapon?.type === 'fusion') ctx.buff('radiant', 7.5); } } },
   'Boots of the Assembler': { dmg(ctx) { return ctx.active('empoweringRift') ? { emp: 0.35 } : {}; } },
   'Starfire Protocol': {
@@ -67,7 +67,13 @@ export const EXOTICS = {
     regen(ctx) { const n = ctx.enemies.length * ctx.scen.density * 0.4; /* GUESS: 40% of the pool is within 15m */ if (n >= 3 && !ctx.scen.boss) ctx.regenBonus.class += n >= 6 ? 15 : n >= 5 ? 10.85 : n >= 4 ? 6.66 : 2.5; }, // enemies within 15m approximated by density
     on: { cast(ctx, { bar }) { if (bar === 'class') for (let k = 1; k <= 11; k += 5) ctx.later(k, () => { const hit = ctx.targets(Math.round(3 * ctx.scen.density)); for (const e of hit) if (ctx.chance({ minor: 0.4, elite: 0.05 }[e.rank] ?? 0)) ctx.kill(e, { source: 'class', element: 'arc' }); }); } },
   },
-  'Contraverse Hold': { survive(ctx) { return ctx.has('Chaos Accelerant') && ctx.active('overcharging') ? 0.2 : 0; }, on: { damage(ctx, ev) { if (ev.source === 'grenade' && ctx.has('Chaos Accelerant')) { ctx.buff('contraverse', 1.75); } } }, regen(ctx) { if (ctx.active('contraverse')) ctx.regenBonus.grenade += { 'Axion Bolt': 50, 'Scatter Grenade': 37, 'Vortex Grenade': 34 }[ctx.build.grenade] || 0; } },
+  'Contraverse Hold': {
+    // Clarity: overcharged hits give a burst of extra grenade regen for 1.75s, 4s cooldown (reset on grenade use).
+    // We apply it once per throw, and treat "base regen" as the stat-0 rate (GUESS: the stat scalar does not multiply it).
+    survive(ctx) { return ctx.has('Chaos Accelerant') && ctx.active('overcharging') ? 0.2 : 0; },
+    on: { damage(ctx, ev) { if (ev.source === 'grenade' && !ev.hellion && !ev.arcSoul && !ev.turret && ctx.has('Chaos Accelerant') && ctx.ready('contraverse', 4)) ctx.buff('contraverse', 1.75); } },
+    regen(ctx) { if (ctx.active('contraverse')) { const pct = { 'Axion Bolt': 50, 'Scatter Grenade': 37, 'Vortex Grenade': 34 }[ctx.build.grenade] || 0; ctx.energy('grenade', (pct * ctx.dt) / ctx.ab.grenade.cd, 'Contraverse Hold', { raw: true }); } },
+  },
   Eunoia: { on: { damage(ctx, ev) { if (ev.hellion) ctx.applyArea(1, 'scorch', 4, 20); } } },
   'Phoenix Protocol': { on: { kill(ctx, ev) { if (ctx.active('well') && ctx.bar.super < 0.5) ctx.energy('super', Math.max(0.04, 0.10 - 0.015 * ctx.count('phoenixKills')), 'Phoenix Protocol', { raw: true }); } } },
   'Chromatic Fire': { on: { kill(ctx, ev) { if (ev.source === 'weapon' && ev.slot === 'primary' && ev.weapon?.element === 'kinetic') { const el = superEl(ctx); const deb = { arc: ['jolt', 4], solar: ['scorch', 4, 40], void: ['volatile', 6], stasis: ['slow', 4, 40], strand: ['unravel', 6] }[el]; if (deb) ctx.applyArea(2, ...deb); } } } },

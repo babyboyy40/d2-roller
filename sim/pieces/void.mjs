@@ -20,7 +20,7 @@ export const VOID_CORE = {
 export const VOID = {
   'Chaos Accelerant': {
     fragments: 2,
-    on: { cast(ctx, { bar }) { if (bar === 'grenade') { ctx.buff('overcharging', 1); if (!ctx.counters.caSpare) { ctx.counters.caSpare = 1; ctx.bar.grenade = 0.5; } } }, tick(ctx) { if (ctx.bar.grenade >= 1) ctx.counters.caSpare = 0; } }, // extra charge ~ half refill
+    on: { cast(ctx, { bar }) { if (bar === 'grenade') ctx.buff('overcharging', 1.5); } }, // extra charge banks a throw but doesn't speed up regen: no throughput change modeled
     // overcharged grenades: +25% damage / bigger: modeled as +1 enemy caught
     dmg() { return {}; },
   },

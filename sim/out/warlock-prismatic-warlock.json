@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T22:56:36.580Z",
+ "generated": "2026-12-13T23:07:31.131Z",
  "subclass": "Prismatic Warlock",
  "builds": 4000,
  "runsPerBuild": 3,
@@ -12,22 +12,22 @@
     "main": {
      "Bleak Watcher": -0.014,
      "Feed the Void": -0.006,
-     "Facet of Defiance": 0,
+     "Facet of Defiance": -0.001,
      "Facet of Protection": -0.006,
-     "Facet of Generosity": -0.002,
+     "Facet of Generosity": -0.001,
      "Facet of Awakening": -0.002,
      "Osmiomancy Gloves": 0.003,
      "grenade:Storm Grenade": -0.003,
-     "melee:Pocket Singularity": -0.006,
+     "melee:Pocket Singularity": -0.005,
      "class:Phoenix Dive": -0.063,
-     "super:Needlestorm": -0.007,
+     "super:Needlestorm": -0.006,
      "matchingWeapons:1": -0.002,
      "Hellion": -0.011,
      "Lightning Surge": -0.016,
      "Facet of Sacrifice": 0,
-     "Facet of Dawn": 0.033,
+     "Facet of Dawn": 0.032,
      "Facet of Grace": 0,
-     "Claws of Ahamkara": 0,
+     "Claws of Ahamkara": -0.006,
      "grenade:Coldsnap Grenade": 0.001,
      "melee:Incinerator Snap": 0.001,
      "class:Healing Rift": -0.06,
@@ -41,10 +41,10 @@
      "matchingWeapons:3": 0.007,
      "Facet of Blessing": -0.003,
      "Facet of Ruin": 0,
-     "Facet of Solitude": -0.003,
+     "Facet of Solitude": -0.002,
      "Astrocyte Verse": -0.009,
-     "grenade:Vortex Grenade": 0.006,
-     "melee:Arcane Needle": 0.001,
+     "grenade:Vortex Grenade": 0.007,
+     "melee:Arcane Needle": 0.002,
      "matchingWeapons:0": -0.009,
      "Facet of Devotion": -0.006,
      "Facet of Dominance": 0.004,
@@ -57,11 +57,11 @@
      "grenade:Threadling Grenade": 0,
      "super:Winter's Wrath": -0.006,
      "Facet of Hope": 0,
-     "Eye of Another World": -0.003,
+     "Eye of Another World": -0.002,
      "grenade:Healing Grenade": -0.004,
-     "Sanguine Alchemy": 0.033,
+     "Sanguine Alchemy": 0.034,
      "Facet of Balance": 0.004,
-     "The Stag": 0.001,
+     "The Stag": 0.002,
      "Facet of Justice": -0.003,
      "Facet of Purpose": -0.002,
      "Facet of Courage": -0.007,
@@ -71,11 +71,11 @@
      "Apotheosis Veil": -0.008,
      "Stormdancer's Brace": -0.014,
      "Karnstein Armlets": -0.003,
-     "Boots of the Assembler": 0.038,
+     "Boots of the Assembler": 0.039,
      "Vesper of Radius": 0.024,
-     "melee:Chain Lightning": 0.004,
-     "Verity's Brow": -0.004,
-     "Crown of Tempests": -0.005,
+     "melee:Chain Lightning": 0.003,
+     "Verity's Brow": -0.003,
+     "Crown of Tempests": -0.006,
      "Felwinter's Helm": -0.004,
      "Deimosuffusion": -0.006,
      "Getaway Artist": 0.001,
@@ -107,209 +107,208 @@
     }
    },
    "adclear": {
-    "mean": 80.811,
-    "sd": 16.25,
+    "mean": 80.43,
+    "sd": 15.281,
     "main": {
-     "Bleak Watcher": -10.083,
-     "Feed the Void": -0.494,
-     "Facet of Defiance": 0.114,
-     "Facet of Protection": -0.775,
-     "Facet of Generosity": -0.538,
-     "Facet of Awakening": 2.558,
-     "Osmiomancy Gloves": -0.719,
-     "grenade:Storm Grenade": 9.341,
-     "melee:Pocket Singularity": -1.339,
-     "class:Phoenix Dive": -2.375,
-     "super:Needlestorm": -2.29,
-     "matchingWeapons:1": -2.926,
-     "Hellion": -3.278,
-     "Lightning Surge": -6.14,
-     "Facet of Sacrifice": -0.449,
-     "Facet of Dawn": 0.297,
-     "Facet of Grace": -1.006,
-     "Claws of Ahamkara": 0.895,
-     "grenade:Coldsnap Grenade": 0.969,
-     "melee:Incinerator Snap": -1.207,
-     "class:Healing Rift": -4.631,
-     "super:Song of Flame": 0.878,
-     "matchingWeapons:2": 2.249,
-     "Facet of Honor": -0.673,
-     "Rime-coat Raiment": -3.715,
-     "melee:Penumbral Blast": -2.49,
-     "class:Empowering Rift": 6.858,
-     "super:Nova Bomb: Cataclysm": -0.683,
-     "matchingWeapons:3": 4.152,
-     "Facet of Blessing": -0.783,
-     "Facet of Ruin": 0.06,
-     "Facet of Solitude": -0.795,
-     "Astrocyte Verse": -4.368,
-     "grenade:Vortex Grenade": 0.528,
-     "melee:Arcane Needle": 3.772,
-     "matchingWeapons:0": -5.664,
-     "Facet of Devotion": -1.445,
-     "Facet of Dominance": 0.815,
-     "Secant Filaments": 0.611,
-     "super:Stormtrance": -0.331,
-     "Weaver's Call": 19.885,
-     "Facet of Bravery": 3.397,
-     "Facet of Command": -0.842,
-     "Nezarec's Sin": 3.999,
-     "grenade:Threadling Grenade": -3.475,
-     "super:Winter's Wrath": 2.395,
-     "Facet of Hope": 0.176,
-     "Eye of Another World": -1.652,
-     "grenade:Healing Grenade": -7.224,
-     "Sanguine Alchemy": -3.068,
-     "Facet of Balance": 2.524,
-     "The Stag": -2.738,
-     "Facet of Justice": -1.207,
-     "Facet of Purpose": -0.501,
-     "Facet of Courage": -0.492,
-     "Facet of Mending": -0.309,
-     "Skull of Dire Ahamkara": 2.116,
-     "Mantle of Battle Harmony": 8.351,
-     "Apotheosis Veil": -0.856,
-     "Stormdancer's Brace": -3.528,
-     "Karnstein Armlets": -2.484,
-     "Boots of the Assembler": -1.364,
-     "Vesper of Radius": 23.928,
-     "melee:Chain Lightning": 1.111,
-     "Verity's Brow": -3.363,
-     "Crown of Tempests": 4.47,
-     "Felwinter's Helm": -5.318,
-     "Deimosuffusion": -1.669,
-     "Getaway Artist": -1.601,
-     "Promethium Spur": -4.164,
-     "Swarmers": 19.92,
-     "Winter's Guile": -3.42,
-     "Starfire Protocol": -1.885,
-     "Rain of Fire": -2.275,
-     "Chromatic Fire": -1.071,
-     "Mataiodoxía": -1.963,
-     "Eunoia": 0.457,
-     "Ballidorse Wrathweavers": -3.083,
-     "Speaker's Sight": -2.518
+     "Bleak Watcher": -9.736,
+     "Feed the Void": -0.948,
+     "Facet of Defiance": -0.118,
+     "Facet of Protection": -0.772,
+     "Facet of Generosity": -0.434,
+     "Facet of Awakening": 2.578,
+     "Osmiomancy Gloves": -0.371,
+     "grenade:Storm Grenade": 8.469,
+     "melee:Pocket Singularity": -1.178,
+     "class:Phoenix Dive": -2.219,
+     "super:Needlestorm": -2.279,
+     "matchingWeapons:1": -3.151,
+     "Hellion": -2.996,
+     "Lightning Surge": -5.924,
+     "Facet of Sacrifice": -0.627,
+     "Facet of Dawn": 0.463,
+     "Facet of Grace": -1.113,
+     "Claws of Ahamkara": -2.855,
+     "grenade:Coldsnap Grenade": 1.122,
+     "melee:Incinerator Snap": -0.823,
+     "class:Healing Rift": -4.352,
+     "super:Song of Flame": 0.532,
+     "matchingWeapons:2": 2.187,
+     "Facet of Honor": -0.424,
+     "Rime-coat Raiment": -4.063,
+     "melee:Penumbral Blast": -2.458,
+     "class:Empowering Rift": 6.432,
+     "super:Nova Bomb: Cataclysm": -0.414,
+     "matchingWeapons:3": 4.382,
+     "Facet of Blessing": -0.679,
+     "Facet of Ruin": 0.126,
+     "Facet of Solitude": -0.745,
+     "Astrocyte Verse": -3.19,
+     "grenade:Vortex Grenade": 0.653,
+     "melee:Arcane Needle": 3.446,
+     "matchingWeapons:0": -5.247,
+     "Facet of Devotion": -1.348,
+     "Facet of Dominance": 0.55,
+     "Secant Filaments": 0.953,
+     "super:Stormtrance": -0.197,
+     "Weaver's Call": 19.494,
+     "Facet of Bravery": 3.597,
+     "Facet of Command": -0.84,
+     "Nezarec's Sin": 4.353,
+     "grenade:Threadling Grenade": -3.113,
+     "super:Winter's Wrath": 2.303,
+     "Facet of Hope": 0.15,
+     "Eye of Another World": -1.384,
+     "grenade:Healing Grenade": -7.021,
+     "Sanguine Alchemy": -2.735,
+     "Facet of Balance": 2.302,
+     "The Stag": -2.378,
+     "Facet of Justice": -1.034,
+     "Facet of Purpose": -0.582,
+     "Facet of Courage": -0.86,
+     "Facet of Mending": -0.052,
+     "Skull of Dire Ahamkara": 2.795,
+     "Mantle of Battle Harmony": 7.435,
+     "Apotheosis Veil": -0.373,
+     "Stormdancer's Brace": -3.205,
+     "Karnstein Armlets": -2.298,
+     "Boots of the Assembler": -1.215,
+     "Vesper of Radius": 22.522,
+     "melee:Chain Lightning": 0.886,
+     "Verity's Brow": -2.604,
+     "Crown of Tempests": 3.981,
+     "Felwinter's Helm": -4.836,
+     "Deimosuffusion": -1.425,
+     "Getaway Artist": -1.53,
+     "Promethium Spur": -4.093,
+     "Swarmers": 17.939,
+     "Winter's Guile": -3.394,
+     "Starfire Protocol": -1.31,
+     "Rain of Fire": -1.824,
+     "Chromatic Fire": -0.988,
+     "Mataiodoxía": -1.689,
+     "Eunoia": 0.5,
+     "Ballidorse Wrathweavers": -2.874,
+     "Speaker's Sight": -2.488
     },
     "pairs": {
-     "Bleak Watcher + grenade:Storm Grenade": -8.684,
-     "Bleak Watcher + grenade:Coldsnap Grenade": 7.29,
-     "Bleak Watcher + Weaver's Call": -4.755,
-     "Bleak Watcher + Swarmers": -11.811,
-     "Feed the Void + grenade:Storm Grenade": 14.468,
-     "Feed the Void + grenade:Healing Grenade": -8.41,
-     "Facet of Generosity + Swarmers": -15.558,
-     "grenade:Storm Grenade + Hellion": -6.74,
-     "grenade:Storm Grenade + Weaver's Call": 6.218,
-     "grenade:Storm Grenade + Crown of Tempests": 34.9,
-     "grenade:Storm Grenade + Swarmers": 24.663,
-     "Hellion + grenade:Healing Grenade": 5.642,
-     "Lightning Surge + Swarmers": -16.136,
-     "grenade:Coldsnap Grenade + Swarmers": -21.63,
-     "class:Healing Rift + Weaver's Call": -4.727,
-     "class:Empowering Rift + Weaver's Call": 7.181,
-     "Facet of Blessing + Swarmers": 17.919,
-     "melee:Arcane Needle + Weaver's Call": 6.913,
-     "Weaver's Call + Swarmers": 42.846
+     "Bleak Watcher + grenade:Storm Grenade": -7.232,
+     "Bleak Watcher + grenade:Coldsnap Grenade": 6.726,
+     "Feed the Void + grenade:Storm Grenade": 12.459,
+     "Feed the Void + grenade:Healing Grenade": -7.853,
+     "Feed the Void + Skull of Dire Ahamkara": 11.778,
+     "grenade:Storm Grenade + Hellion": -5.381,
+     "grenade:Storm Grenade + Crown of Tempests": 29.112,
+     "grenade:Storm Grenade + Swarmers": 18.278,
+     "Hellion + Weaver's Call": 4.422,
+     "Hellion + grenade:Healing Grenade": 5.419,
+     "Lightning Surge + Swarmers": -13.751,
+     "grenade:Coldsnap Grenade + Swarmers": -18.452,
+     "class:Empowering Rift + Weaver's Call": 6.168,
+     "super:Nova Bomb: Cataclysm + Nezarec's Sin": 15.22,
+     "Facet of Blessing + Swarmers": 16.149,
+     "melee:Arcane Needle + Weaver's Call": 6.036,
+     "Weaver's Call + Swarmers": 38.01,
+     "grenade:Threadling Grenade + Swarmers": 14.313
     }
    },
    "survival": {
-    "mean": 24.025,
-    "sd": 14.015,
+    "mean": 23.946,
+    "sd": 14.003,
     "main": {
-     "Bleak Watcher": -7.85,
-     "Feed the Void": 18.627,
-     "Facet of Defiance": -2.194,
-     "Facet of Protection": 11.27,
-     "Facet of Generosity": -1.471,
-     "Facet of Awakening": -1.187,
-     "Osmiomancy Gloves": 0.762,
-     "grenade:Storm Grenade": -2.273,
-     "melee:Pocket Singularity": -0.302,
-     "class:Phoenix Dive": -3.584,
-     "super:Needlestorm": 1.482,
-     "matchingWeapons:1": -1.585,
-     "Hellion": -7.998,
-     "Lightning Surge": -0.811,
-     "Facet of Sacrifice": -1.365,
-     "Facet of Dawn": -0.589,
-     "Facet of Grace": -1.114,
-     "Claws of Ahamkara": 0.797,
-     "grenade:Coldsnap Grenade": 1.835,
-     "melee:Incinerator Snap": 1.087,
-     "class:Healing Rift": 2.461,
-     "super:Song of Flame": 0.38,
-     "matchingWeapons:2": 1.188,
-     "Facet of Honor": -3.063,
-     "Rime-coat Raiment": -1.888,
-     "melee:Penumbral Blast": -0.86,
-     "class:Empowering Rift": 1.14,
-     "super:Nova Bomb: Cataclysm": -1.604,
-     "matchingWeapons:3": 1.789,
-     "Facet of Blessing": 0.087,
-     "Facet of Ruin": -1.339,
-     "Facet of Solitude": -1.939,
-     "Astrocyte Verse": -1.758,
-     "grenade:Vortex Grenade": -3.13,
-     "melee:Arcane Needle": -0.301,
-     "matchingWeapons:0": -2.174,
-     "Facet of Devotion": -0.944,
-     "Facet of Dominance": -0.77,
-     "Secant Filaments": 0.71,
-     "super:Stormtrance": -0.418,
-     "Weaver's Call": -1.82,
-     "Facet of Bravery": -0.813,
-     "Facet of Command": -1.535,
-     "Nezarec's Sin": 2.099,
-     "grenade:Threadling Grenade": -4.198,
-     "super:Winter's Wrath": 0.221,
-     "Facet of Hope": -0.94,
-     "Eye of Another World": 0.842,
-     "grenade:Healing Grenade": 7.933,
-     "Sanguine Alchemy": -0.939,
-     "Facet of Balance": 0.316,
-     "The Stag": 4.92,
-     "Facet of Justice": -1.564,
-     "Facet of Purpose": 12.132,
-     "Facet of Courage": -1.06,
-     "Facet of Mending": -1.504,
-     "Skull of Dire Ahamkara": -0.466,
-     "Mantle of Battle Harmony": -1.131,
-     "Apotheosis Veil": -0.795,
-     "Stormdancer's Brace": -1.312,
-     "Karnstein Armlets": 2.507,
-     "Boots of the Assembler": -1.348,
-     "Vesper of Radius": 6.339,
-     "melee:Chain Lightning": 0.42,
-     "Verity's Brow": -1.286,
-     "Crown of Tempests": 2.857,
-     "Felwinter's Helm": -0.93,
-     "Deimosuffusion": -0.847,
-     "Getaway Artist": -0.539,
-     "Promethium Spur": 0.505,
-     "Swarmers": 0.352,
-     "Winter's Guile": -2.383,
-     "Starfire Protocol": -1.427,
-     "Rain of Fire": -0.006,
-     "Chromatic Fire": 0.735,
-     "Mataiodoxía": -0.488,
-     "Eunoia": 1.561,
-     "Ballidorse Wrathweavers": -1.46,
-     "Speaker's Sight": -1.238
+     "Bleak Watcher": -7.791,
+     "Feed the Void": 18.608,
+     "Facet of Defiance": -2.264,
+     "Facet of Protection": 11.265,
+     "Facet of Generosity": -1.462,
+     "Facet of Awakening": -1.197,
+     "Osmiomancy Gloves": 0.804,
+     "grenade:Storm Grenade": -2.379,
+     "melee:Pocket Singularity": -0.325,
+     "class:Phoenix Dive": -3.571,
+     "super:Needlestorm": 1.456,
+     "matchingWeapons:1": -1.59,
+     "Hellion": -7.968,
+     "Lightning Surge": -0.888,
+     "Facet of Sacrifice": -1.397,
+     "Facet of Dawn": -0.6,
+     "Facet of Grace": -1.104,
+     "Claws of Ahamkara": -1.179,
+     "grenade:Coldsnap Grenade": 1.807,
+     "melee:Incinerator Snap": 1.168,
+     "class:Healing Rift": 2.474,
+     "super:Song of Flame": 0.312,
+     "matchingWeapons:2": 1.156,
+     "Facet of Honor": -3.036,
+     "Rime-coat Raiment": -1.895,
+     "melee:Penumbral Blast": -0.878,
+     "class:Empowering Rift": 1.116,
+     "super:Nova Bomb: Cataclysm": -1.586,
+     "matchingWeapons:3": 1.82,
+     "Facet of Blessing": 0.111,
+     "Facet of Ruin": -1.31,
+     "Facet of Solitude": -1.914,
+     "Astrocyte Verse": -1.68,
+     "grenade:Vortex Grenade": -3.121,
+     "melee:Arcane Needle": -0.335,
+     "matchingWeapons:0": -2.12,
+     "Facet of Devotion": -0.927,
+     "Facet of Dominance": -0.754,
+     "Secant Filaments": 0.79,
+     "super:Stormtrance": -0.338,
+     "Weaver's Call": -1.813,
+     "Facet of Bravery": -0.772,
+     "Facet of Command": -1.503,
+     "Nezarec's Sin": 2.167,
+     "grenade:Threadling Grenade": -4.131,
+     "super:Winter's Wrath": 0.215,
+     "Facet of Hope": -0.959,
+     "Eye of Another World": 0.91,
+     "grenade:Healing Grenade": 7.99,
+     "Sanguine Alchemy": -0.892,
+     "Facet of Balance": 0.263,
+     "The Stag": 5.007,
+     "Facet of Justice": -1.553,
+     "Facet of Purpose": 12.09,
+     "Facet of Courage": -1.073,
+     "Facet of Mending": -1.487,
+     "Skull of Dire Ahamkara": -0.394,
+     "Mantle of Battle Harmony": -1.162,
+     "Apotheosis Veil": -0.697,
+     "Stormdancer's Brace": -1.238,
+     "Karnstein Armlets": 2.611,
+     "Boots of the Assembler": -1.248,
+     "Vesper of Radius": 6.412,
+     "melee:Chain Lightning": 0.419,
+     "Verity's Brow": -1.236,
+     "Crown of Tempests": 3.022,
+     "Felwinter's Helm": -0.819,
+     "Deimosuffusion": -0.706,
+     "Getaway Artist": -0.451,
+     "Promethium Spur": 0.547,
+     "Swarmers": 0.273,
+     "Winter's Guile": -2.359,
+     "Starfire Protocol": -1.355,
+     "Rain of Fire": 0.058,
+     "Chromatic Fire": 0.74,
+     "Mataiodoxía": -0.406,
+     "Eunoia": 1.578,
+     "Ballidorse Wrathweavers": -1.399,
+     "Speaker's Sight": -1.223
     },
     "pairs": {
-     "Bleak Watcher + grenade:Coldsnap Grenade": 7.372,
-     "Bleak Watcher + grenade:Healing Grenade": -5.842,
-     "Feed the Void + grenade:Threadling Grenade": -4.876,
-     "Feed the Void + grenade:Healing Grenade": 12.593,
-     "class:Phoenix Dive + Weaver's Call": -4.523,
-     "super:Needlestorm + Facet of Purpose": 16.287,
-     "matchingWeapons:1 + Facet of Purpose": -5.021,
-     "Lightning Surge + class:Healing Rift": -4.034,
-     "Lightning Surge + class:Empowering Rift": 4.162,
-     "class:Healing Rift + Weaver's Call": 5.382,
-     "matchingWeapons:3 + Facet of Purpose": 8.84,
-     "matchingWeapons:0 + Facet of Purpose": -13.545,
-     "super:Stormtrance + Facet of Purpose": -15.432
+     "Bleak Watcher + grenade:Coldsnap Grenade": 7.365,
+     "Bleak Watcher + grenade:Healing Grenade": -5.857,
+     "Feed the Void + grenade:Threadling Grenade": -4.899,
+     "Feed the Void + grenade:Healing Grenade": 12.648,
+     "class:Phoenix Dive + Weaver's Call": -4.485,
+     "super:Needlestorm + Facet of Purpose": 16.376,
+     "matchingWeapons:1 + Facet of Purpose": -5.088,
+     "Lightning Surge + class:Healing Rift": -4.037,
+     "Lightning Surge + class:Empowering Rift": 4.137,
+     "class:Healing Rift + Weaver's Call": 5.418,
+     "matchingWeapons:3 + Facet of Purpose": 9.004,
+     "matchingWeapons:0 + Facet of Purpose": -13.539,
+     "super:Stormtrance + Facet of Purpose": -15.506
     }
    }
   },
@@ -328,14 +327,14 @@
      "grenade:Storm Grenade": -0.004,
      "melee:Pocket Singularity": -0.006,
      "class:Phoenix Dive": -0.067,
-     "super:Needlestorm": -0.005,
+     "super:Needlestorm": -0.004,
      "matchingWeapons:1": -0.001,
      "Hellion": -0.011,
      "Lightning Surge": -0.016,
      "Facet of Sacrifice": -0.001,
-     "Facet of Dawn": 0.03,
+     "Facet of Dawn": 0.029,
      "Facet of Grace": 0.001,
-     "Claws of Ahamkara": 0,
+     "Claws of Ahamkara": -0.005,
      "grenade:Coldsnap Grenade": 0.002,
      "melee:Incinerator Snap": 0.001,
      "class:Healing Rift": -0.064,
@@ -352,7 +351,7 @@
      "Facet of Solitude": -0.002,
      "Astrocyte Verse": -0.007,
      "grenade:Vortex Grenade": 0.006,
-     "melee:Arcane Needle": 0,
+     "melee:Arcane Needle": 0.001,
      "matchingWeapons:0": -0.007,
      "Facet of Devotion": -0.005,
      "Facet of Dominance": 0.003,
@@ -361,13 +360,13 @@
      "Weaver's Call": 0.047,
      "Facet of Bravery": -0.005,
      "Facet of Command": -0.002,
-     "Nezarec's Sin": 0.002,
-     "grenade:Threadling Grenade": -0.001,
+     "Nezarec's Sin": 0.003,
+     "grenade:Threadling Grenade": 0,
      "super:Winter's Wrath": -0.004,
-     "Facet of Hope": 0,
+     "Facet of Hope": 0.001,
      "Eye of Another World": 0,
      "grenade:Healing Grenade": -0.003,
-     "Sanguine Alchemy": 0.037,
+     "Sanguine Alchemy": 0.038,
      "Facet of Balance": 0.003,
      "The Stag": 0.004,
      "Facet of Justice": -0.004,
@@ -383,11 +382,11 @@
      "Vesper of Radius": -0.007,
      "melee:Chain Lightning": 0.004,
      "Verity's Brow": -0.001,
-     "Crown of Tempests": -0.008,
+     "Crown of Tempests": -0.007,
      "Felwinter's Helm": -0.006,
      "Deimosuffusion": -0.004,
      "Getaway Artist": 0.003,
-     "Promethium Spur": -0.004,
+     "Promethium Spur": -0.003,
      "Swarmers": -0.008,
      "Winter's Guile": -0.004,
      "Starfire Protocol": 0.003,
@@ -402,224 +401,225 @@
      "Bleak Watcher + class:Empowering Rift": -0.035,
      "class:Phoenix Dive + Weaver's Call": -0.065,
      "class:Phoenix Dive + Boots of the Assembler": -0.068,
-     "Hellion + class:Empowering Rift": -0.035,
+     "Hellion + class:Empowering Rift": -0.034,
      "Lightning Surge + class:Empowering Rift": -0.035,
      "class:Healing Rift + Weaver's Call": -0.07,
      "class:Healing Rift + Boots of the Assembler": -0.065,
      "class:Empowering Rift + Weaver's Call": 0.129,
      "class:Empowering Rift + Sanguine Alchemy": 0.069,
-     "class:Empowering Rift + Boots of the Assembler": 0.116,
+     "class:Empowering Rift + Boots of the Assembler": 0.117,
      "Weaver's Call + Sanguine Alchemy": 0.069,
      "Weaver's Call + Boots of the Assembler": 0.071
     }
    },
    "adclear": {
-    "mean": 42.943,
-    "sd": 5.248,
+    "mean": 42.913,
+    "sd": 5.251,
     "main": {
-     "Bleak Watcher": -3.413,
-     "Feed the Void": -1.509,
-     "Facet of Defiance": 0.011,
-     "Facet of Protection": -0.187,
-     "Facet of Generosity": -0.056,
-     "Facet of Awakening": 0.391,
-     "Osmiomancy Gloves": 0.213,
-     "grenade:Storm Grenade": 1.886,
-     "melee:Pocket Singularity": -0.361,
-     "class:Phoenix Dive": -0.971,
-     "super:Needlestorm": -0.291,
-     "matchingWeapons:1": -0.689,
-     "Hellion": -2.078,
-     "Lightning Surge": -1.912,
-     "Facet of Sacrifice": 0.147,
-     "Facet of Dawn": 0.013,
-     "Facet of Grace": -0.144,
-     "Claws of Ahamkara": 0.187,
-     "grenade:Coldsnap Grenade": 0.398,
-     "melee:Incinerator Snap": 0.226,
-     "class:Healing Rift": -1.372,
-     "super:Song of Flame": 0.434,
-     "matchingWeapons:2": 0.472,
-     "Facet of Honor": 0.007,
-     "Rime-coat Raiment": -0.876,
-     "melee:Penumbral Blast": -0.504,
-     "class:Empowering Rift": 2.295,
-     "super:Nova Bomb: Cataclysm": -0.08,
-     "matchingWeapons:3": 0.847,
-     "Facet of Blessing": -0.173,
-     "Facet of Ruin": 0.161,
-     "Facet of Solitude": -0.138,
-     "Astrocyte Verse": -1.027,
-     "grenade:Vortex Grenade": -0.112,
-     "melee:Arcane Needle": -0.298,
-     "matchingWeapons:0": -0.936,
-     "Facet of Devotion": -0.442,
-     "Facet of Dominance": 0.36,
-     "Secant Filaments": 0.687,
-     "super:Stormtrance": 0.022,
-     "Weaver's Call": 8.852,
-     "Facet of Bravery": 0.062,
-     "Facet of Command": -0.13,
-     "Nezarec's Sin": 1.033,
-     "grenade:Threadling Grenade": -0.233,
-     "super:Winter's Wrath": -0.055,
-     "Facet of Hope": 0.107,
-     "Eye of Another World": -0.192,
-     "grenade:Healing Grenade": -1.938,
-     "Sanguine Alchemy": -0.512,
-     "Facet of Balance": 0.495,
-     "The Stag": -0.52,
-     "Facet of Justice": -0.016,
-     "Facet of Purpose": -0.275,
-     "Facet of Courage": -0.231,
-     "Facet of Mending": 0.064,
-     "Skull of Dire Ahamkara": 0.718,
-     "Mantle of Battle Harmony": 1.734,
-     "Apotheosis Veil": 0.178,
-     "Stormdancer's Brace": -0.705,
-     "Karnstein Armlets": -0.585,
-     "Boots of the Assembler": 0.565,
-     "Vesper of Radius": 1.126,
-     "melee:Chain Lightning": 0.934,
-     "Verity's Brow": -0.4,
-     "Crown of Tempests": 0.317,
-     "Felwinter's Helm": -1.109,
-     "Deimosuffusion": -0.073,
-     "Getaway Artist": 0.679,
-     "Promethium Spur": -0.821,
-     "Swarmers": 0.91,
-     "Winter's Guile": -0.553,
-     "Starfire Protocol": 0.01,
-     "Rain of Fire": 0.277,
-     "Chromatic Fire": -0.056,
-     "Mataiodoxía": -0.001,
-     "Eunoia": 0.834,
-     "Ballidorse Wrathweavers": -0.994,
-     "Speaker's Sight": -0.736
+     "Bleak Watcher": -3.426,
+     "Feed the Void": -1.506,
+     "Facet of Defiance": -0.003,
+     "Facet of Protection": -0.168,
+     "Facet of Generosity": -0.052,
+     "Facet of Awakening": 0.452,
+     "Osmiomancy Gloves": 0.171,
+     "grenade:Storm Grenade": 1.858,
+     "melee:Pocket Singularity": -0.326,
+     "class:Phoenix Dive": -0.894,
+     "super:Needlestorm": -0.281,
+     "matchingWeapons:1": -0.724,
+     "Hellion": -2.033,
+     "Lightning Surge": -1.956,
+     "Facet of Sacrifice": 0.131,
+     "Facet of Dawn": 0.048,
+     "Facet of Grace": -0.091,
+     "Claws of Ahamkara": -0.672,
+     "grenade:Coldsnap Grenade": 0.447,
+     "melee:Incinerator Snap": 0.176,
+     "class:Healing Rift": -1.377,
+     "super:Song of Flame": 0.457,
+     "matchingWeapons:2": 0.465,
+     "Facet of Honor": 0.029,
+     "Rime-coat Raiment": -0.98,
+     "melee:Penumbral Blast": -0.474,
+     "class:Empowering Rift": 2.224,
+     "super:Nova Bomb: Cataclysm": -0.105,
+     "matchingWeapons:3": 0.859,
+     "Facet of Blessing": -0.117,
+     "Facet of Ruin": 0.16,
+     "Facet of Solitude": -0.226,
+     "Astrocyte Verse": -0.904,
+     "grenade:Vortex Grenade": -0.111,
+     "melee:Arcane Needle": -0.313,
+     "matchingWeapons:0": -0.836,
+     "Facet of Devotion": -0.366,
+     "Facet of Dominance": 0.394,
+     "Secant Filaments": 0.563,
+     "super:Stormtrance": -0.022,
+     "Weaver's Call": 8.863,
+     "Facet of Bravery": 0.042,
+     "Facet of Command": -0.127,
+     "Nezarec's Sin": 1.142,
+     "grenade:Threadling Grenade": -0.29,
+     "super:Winter's Wrath": -0.018,
+     "Facet of Hope": 0.019,
+     "Eye of Another World": -0.07,
+     "grenade:Healing Grenade": -1.902,
+     "Sanguine Alchemy": -0.469,
+     "Facet of Balance": 0.379,
+     "The Stag": -0.416,
+     "Facet of Justice": -0.067,
+     "Facet of Purpose": -0.268,
+     "Facet of Courage": -0.198,
+     "Facet of Mending": 0.053,
+     "Skull of Dire Ahamkara": 0.874,
+     "Mantle of Battle Harmony": 1.83,
+     "Apotheosis Veil": 0.377,
+     "Stormdancer's Brace": -0.576,
+     "Karnstein Armlets": -0.524,
+     "Boots of the Assembler": 0.503,
+     "Vesper of Radius": 1.014,
+     "melee:Chain Lightning": 0.931,
+     "Verity's Brow": -0.344,
+     "Crown of Tempests": 0.162,
+     "Felwinter's Helm": -1.033,
+     "Deimosuffusion": -0.038,
+     "Getaway Artist": 0.727,
+     "Promethium Spur": -0.774,
+     "Swarmers": 0.861,
+     "Winter's Guile": -0.552,
+     "Starfire Protocol": -0.105,
+     "Rain of Fire": 0.329,
+     "Chromatic Fire": -0.129,
+     "Mataiodoxía": 0.04,
+     "Eunoia": 0.912,
+     "Ballidorse Wrathweavers": -0.847,
+     "Speaker's Sight": -0.664
     },
     "pairs": {
-     "Bleak Watcher + grenade:Coldsnap Grenade": 2.426,
-     "Feed the Void + grenade:Storm Grenade": 2.981,
-     "class:Empowering Rift + Weaver's Call": 1.913
+     "Bleak Watcher + grenade:Coldsnap Grenade": 2.46,
+     "Feed the Void + grenade:Storm Grenade": 2.934,
+     "Hellion + Eunoia": 4.471,
+     "class:Empowering Rift + Weaver's Call": 1.872
     }
    },
    "survival": {
-    "mean": 17.342,
-    "sd": 11.359,
+    "mean": 17.297,
+    "sd": 11.356,
     "main": {
-     "Bleak Watcher": -7.232,
-     "Feed the Void": 16.465,
-     "Facet of Defiance": -1.272,
-     "Facet of Protection": -0.309,
-     "Facet of Generosity": -0.68,
-     "Facet of Awakening": -0.557,
-     "Osmiomancy Gloves": 0.283,
-     "grenade:Storm Grenade": -1.911,
-     "melee:Pocket Singularity": -0.384,
-     "class:Phoenix Dive": -4.124,
-     "super:Needlestorm": 1.499,
-     "matchingWeapons:1": -1.493,
-     "Hellion": -7.139,
-     "Lightning Surge": 0.757,
-     "Facet of Sacrifice": -0.538,
-     "Facet of Dawn": -0.001,
-     "Facet of Grace": -0.55,
-     "Claws of Ahamkara": 1.145,
-     "grenade:Coldsnap Grenade": 1.347,
-     "melee:Incinerator Snap": 1.281,
+     "Bleak Watcher": -7.182,
+     "Feed the Void": 16.514,
+     "Facet of Defiance": -1.319,
+     "Facet of Protection": -0.312,
+     "Facet of Generosity": -0.659,
+     "Facet of Awakening": -0.566,
+     "Osmiomancy Gloves": 0.392,
+     "grenade:Storm Grenade": -1.928,
+     "melee:Pocket Singularity": -0.401,
+     "class:Phoenix Dive": -4.1,
+     "super:Needlestorm": 1.466,
+     "matchingWeapons:1": -1.505,
+     "Hellion": -7.118,
+     "Lightning Surge": 0.623,
+     "Facet of Sacrifice": -0.57,
+     "Facet of Dawn": 0.035,
+     "Facet of Grace": -0.545,
+     "Claws of Ahamkara": -0.618,
+     "grenade:Coldsnap Grenade": 1.372,
+     "melee:Incinerator Snap": 1.315,
      "class:Healing Rift": 2.526,
-     "super:Song of Flame": -0.172,
-     "matchingWeapons:2": 0.758,
-     "Facet of Honor": -1.866,
-     "Rime-coat Raiment": -1.796,
-     "melee:Penumbral Blast": -0.975,
-     "class:Empowering Rift": 1.611,
-     "super:Nova Bomb: Cataclysm": -0.79,
-     "matchingWeapons:3": 1.863,
-     "Facet of Blessing": 0.513,
-     "Facet of Ruin": -0.663,
-     "Facet of Solitude": -1.214,
-     "Astrocyte Verse": -1.837,
-     "grenade:Vortex Grenade": -2.07,
-     "melee:Arcane Needle": -0.521,
-     "matchingWeapons:0": -1.29,
-     "Facet of Devotion": -0.039,
-     "Facet of Dominance": -0.184,
-     "Secant Filaments": 0.262,
-     "super:Stormtrance": -0.731,
-     "Weaver's Call": -2.708,
-     "Facet of Bravery": -0.175,
-     "Facet of Command": -0.434,
-     "Nezarec's Sin": 2.748,
-     "grenade:Threadling Grenade": -3.779,
-     "super:Winter's Wrath": 0.194,
-     "Facet of Hope": -0.122,
-     "Eye of Another World": 2.138,
-     "grenade:Healing Grenade": 6.566,
-     "Sanguine Alchemy": -1.156,
-     "Facet of Balance": 0.369,
-     "The Stag": 5.967,
-     "Facet of Justice": -0.652,
-     "Facet of Purpose": 9.193,
-     "Facet of Courage": -0.118,
-     "Facet of Mending": -0.513,
-     "Skull of Dire Ahamkara": -0.273,
-     "Mantle of Battle Harmony": -0.729,
-     "Apotheosis Veil": -1.168,
-     "Stormdancer's Brace": -1.173,
-     "Karnstein Armlets": 1.646,
-     "Boots of the Assembler": -0.884,
-     "Vesper of Radius": -0.376,
-     "melee:Chain Lightning": 0.652,
-     "Verity's Brow": 0.025,
-     "Crown of Tempests": 1.651,
-     "Felwinter's Helm": -0.71,
-     "Deimosuffusion": -0.25,
-     "Getaway Artist": -0.22,
-     "Promethium Spur": 0.781,
-     "Swarmers": -0.748,
-     "Winter's Guile": -1.697,
-     "Starfire Protocol": -1.245,
-     "Rain of Fire": 0.749,
-     "Chromatic Fire": -0.789,
-     "Mataiodoxía": -0.449,
-     "Eunoia": 1.659,
-     "Ballidorse Wrathweavers": -0.217,
-     "Speaker's Sight": -0.9
+     "super:Song of Flame": -0.169,
+     "matchingWeapons:2": 0.736,
+     "Facet of Honor": -1.876,
+     "Rime-coat Raiment": -1.767,
+     "melee:Penumbral Blast": -0.964,
+     "class:Empowering Rift": 1.587,
+     "super:Nova Bomb: Cataclysm": -0.78,
+     "matchingWeapons:3": 1.874,
+     "Facet of Blessing": 0.523,
+     "Facet of Ruin": -0.637,
+     "Facet of Solitude": -1.204,
+     "Astrocyte Verse": -1.697,
+     "grenade:Vortex Grenade": -2.136,
+     "melee:Arcane Needle": -0.556,
+     "matchingWeapons:0": -1.209,
+     "Facet of Devotion": -0.021,
+     "Facet of Dominance": -0.168,
+     "Secant Filaments": 0.286,
+     "super:Stormtrance": -0.729,
+     "Weaver's Call": -2.693,
+     "Facet of Bravery": -0.179,
+     "Facet of Command": -0.438,
+     "Nezarec's Sin": 2.81,
+     "grenade:Threadling Grenade": -3.74,
+     "super:Winter's Wrath": 0.211,
+     "Facet of Hope": -0.148,
+     "Eye of Another World": 2.237,
+     "grenade:Healing Grenade": 6.582,
+     "Sanguine Alchemy": -1.035,
+     "Facet of Balance": 0.327,
+     "The Stag": 6.047,
+     "Facet of Justice": -0.671,
+     "Facet of Purpose": 9.198,
+     "Facet of Courage": -0.076,
+     "Facet of Mending": -0.509,
+     "Skull of Dire Ahamkara": -0.193,
+     "Mantle of Battle Harmony": -0.673,
+     "Apotheosis Veil": -1.088,
+     "Stormdancer's Brace": -1.128,
+     "Karnstein Armlets": 1.718,
+     "Boots of the Assembler": -0.839,
+     "Vesper of Radius": -0.333,
+     "melee:Chain Lightning": 0.661,
+     "Verity's Brow": 0.04,
+     "Crown of Tempests": 1.642,
+     "Felwinter's Helm": -0.617,
+     "Deimosuffusion": -0.192,
+     "Getaway Artist": -0.154,
+     "Promethium Spur": 0.852,
+     "Swarmers": -0.727,
+     "Winter's Guile": -1.646,
+     "Starfire Protocol": -1.292,
+     "Rain of Fire": 0.819,
+     "Chromatic Fire": -0.758,
+     "Mataiodoxía": -0.41,
+     "Eunoia": 1.712,
+     "Ballidorse Wrathweavers": -0.141,
+     "Speaker's Sight": -0.942
     },
     "pairs": {
-     "Bleak Watcher + grenade:Coldsnap Grenade": 5.957,
-     "Bleak Watcher + grenade:Healing Grenade": -3.882,
-     "Feed the Void + grenade:Threadling Grenade": -4.294,
-     "Feed the Void + grenade:Healing Grenade": 6.615,
-     "class:Phoenix Dive + Weaver's Call": -4.433,
-     "class:Phoenix Dive + The Stag": -10.091,
-     "super:Needlestorm + Facet of Purpose": 12.108,
-     "matchingWeapons:1 + Facet of Purpose": -5.801,
-     "Lightning Surge + class:Healing Rift": -3.947,
-     "Lightning Surge + class:Empowering Rift": 4.141,
-     "class:Healing Rift + Weaver's Call": 5.116,
-     "class:Empowering Rift + grenade:Healing Grenade": 4.552,
-     "class:Empowering Rift + The Stag": 12.285,
-     "matchingWeapons:3 + Facet of Purpose": 9.029,
-     "matchingWeapons:0 + Facet of Purpose": -9.261,
-     "super:Stormtrance + Facet of Purpose": -11.095
+     "Bleak Watcher + grenade:Coldsnap Grenade": 5.94,
+     "Bleak Watcher + grenade:Healing Grenade": -3.778,
+     "Feed the Void + grenade:Threadling Grenade": -4.368,
+     "Feed the Void + grenade:Healing Grenade": 6.595,
+     "class:Phoenix Dive + Weaver's Call": -4.415,
+     "class:Phoenix Dive + The Stag": -10.182,
+     "super:Needlestorm + Facet of Purpose": 12.106,
+     "matchingWeapons:1 + Facet of Purpose": -5.786,
+     "Lightning Surge + class:Healing Rift": -3.918,
+     "Lightning Surge + class:Empowering Rift": 4.086,
+     "class:Healing Rift + Weaver's Call": 5.117,
+     "class:Empowering Rift + grenade:Healing Grenade": 4.512,
+     "class:Empowering Rift + The Stag": 12.349,
+     "matchingWeapons:3 + Facet of Purpose": 9.016,
+     "matchingWeapons:0 + Facet of Purpose": -9.415,
+     "super:Stormtrance + Facet of Purpose": -11.151
     }
    }
   },
   "boss-dps": {
    "dps": {
-    "mean": 1.371,
+    "mean": 1.37,
     "sd": 0.146,
     "main": {
-     "Bleak Watcher": -0.059,
-     "Feed the Void": -0.025,
-     "Facet of Defiance": 0.005,
-     "Facet of Protection": -0.007,
+     "Bleak Watcher": -0.058,
+     "Feed the Void": -0.024,
+     "Facet of Defiance": 0.004,
+     "Facet of Protection": -0.008,
      "Facet of Generosity": -0.006,
      "Facet of Awakening": 0.004,
-     "Osmiomancy Gloves": 0.016,
-     "grenade:Storm Grenade": 0.046,
+     "Osmiomancy Gloves": 0.017,
+     "grenade:Storm Grenade": 0.045,
      "melee:Pocket Singularity": -0.01,
      "class:Phoenix Dive": -0.116,
      "super:Needlestorm": 0.038,
@@ -629,264 +629,265 @@
      "Facet of Sacrifice": -0.002,
      "Facet of Dawn": 0.032,
      "Facet of Grace": 0.007,
-     "Claws of Ahamkara": 0.014,
+     "Claws of Ahamkara": -0.016,
      "grenade:Coldsnap Grenade": -0.017,
      "melee:Incinerator Snap": 0.005,
-     "class:Healing Rift": -0.123,
+     "class:Healing Rift": -0.122,
      "super:Song of Flame": 0.036,
      "matchingWeapons:2": -0.003,
      "Facet of Honor": 0.009,
-     "Rime-coat Raiment": -0.005,
+     "Rime-coat Raiment": -0.004,
      "melee:Penumbral Blast": 0.001,
-     "class:Empowering Rift": 0.234,
+     "class:Empowering Rift": 0.233,
      "super:Nova Bomb: Cataclysm": 0.112,
-     "matchingWeapons:3": 0.008,
+     "matchingWeapons:3": 0.009,
      "Facet of Blessing": -0.004,
      "Facet of Ruin": 0,
-     "Facet of Solitude": -0.003,
-     "Astrocyte Verse": -0.021,
-     "grenade:Vortex Grenade": 0.061,
+     "Facet of Solitude": -0.002,
+     "Astrocyte Verse": -0.02,
+     "grenade:Vortex Grenade": 0.06,
      "melee:Arcane Needle": -0.003,
-     "matchingWeapons:0": -0.014,
-     "Facet of Devotion": -0.009,
+     "matchingWeapons:0": -0.013,
+     "Facet of Devotion": -0.008,
      "Facet of Dominance": 0.008,
-     "Secant Filaments": 0.019,
-     "super:Stormtrance": -0.049,
+     "Secant Filaments": 0.02,
+     "super:Stormtrance": -0.048,
      "Weaver's Call": 0.057,
-     "Facet of Bravery": -0.008,
+     "Facet of Bravery": -0.007,
      "Facet of Command": -0.005,
-     "Nezarec's Sin": 0.011,
+     "Nezarec's Sin": 0.012,
      "grenade:Threadling Grenade": -0.027,
      "super:Winter's Wrath": -0.135,
      "Facet of Hope": 0.002,
-     "Eye of Another World": 0.025,
+     "Eye of Another World": 0.026,
      "grenade:Healing Grenade": -0.061,
-     "Sanguine Alchemy": 0.049,
+     "Sanguine Alchemy": 0.05,
      "Facet of Balance": 0,
-     "The Stag": 0.002,
-     "Facet of Justice": -0.01,
-     "Facet of Purpose": -0.005,
+     "The Stag": 0.003,
+     "Facet of Justice": -0.009,
+     "Facet of Purpose": -0.006,
      "Facet of Courage": -0.008,
-     "Facet of Mending": 0,
-     "Skull of Dire Ahamkara": -0.027,
-     "Mantle of Battle Harmony": 0.001,
-     "Apotheosis Veil": 0.026,
-     "Stormdancer's Brace": -0.018,
-     "Karnstein Armlets": -0.001,
-     "Boots of the Assembler": 0.043,
-     "Vesper of Radius": -0.007,
+     "Facet of Mending": 0.001,
+     "Skull of Dire Ahamkara": -0.026,
+     "Mantle of Battle Harmony": 0.002,
+     "Apotheosis Veil": 0.023,
+     "Stormdancer's Brace": -0.017,
+     "Karnstein Armlets": 0,
+     "Boots of the Assembler": 0.044,
+     "Vesper of Radius": -0.006,
      "melee:Chain Lightning": 0.007,
-     "Verity's Brow": 0.014,
-     "Crown of Tempests": -0.012,
-     "Felwinter's Helm": 0.022,
-     "Deimosuffusion": -0.007,
-     "Getaway Artist": 0.011,
-     "Promethium Spur": -0.017,
-     "Swarmers": -0.005,
-     "Winter's Guile": -0.012,
-     "Starfire Protocol": 0,
-     "Rain of Fire": -0.003,
-     "Chromatic Fire": -0.018,
-     "Mataiodoxía": -0.028,
-     "Eunoia": -0.013,
-     "Ballidorse Wrathweavers": -0.023,
-     "Speaker's Sight": 0.011
+     "Verity's Brow": 0.015,
+     "Crown of Tempests": -0.011,
+     "Felwinter's Helm": 0.023,
+     "Deimosuffusion": -0.006,
+     "Getaway Artist": 0.012,
+     "Promethium Spur": -0.016,
+     "Swarmers": -0.004,
+     "Winter's Guile": -0.011,
+     "Starfire Protocol": 0.001,
+     "Rain of Fire": -0.002,
+     "Chromatic Fire": -0.016,
+     "Mataiodoxía": -0.027,
+     "Eunoia": -0.012,
+     "Ballidorse Wrathweavers": -0.022,
+     "Speaker's Sight": 0.012
     },
     "pairs": {
      "Bleak Watcher + class:Empowering Rift": -0.042,
      "class:Phoenix Dive + Weaver's Call": -0.051,
      "class:Healing Rift + Weaver's Call": -0.052,
      "class:Empowering Rift + grenade:Vortex Grenade": 0.054,
-     "class:Empowering Rift + Weaver's Call": 0.097
+     "class:Empowering Rift + Weaver's Call": 0.096,
+     "class:Empowering Rift + Boots of the Assembler": 0.111
     }
    },
    "adclear": {
-    "mean": 17.7,
-    "sd": 8.375,
+    "mean": 17.692,
+    "sd": 8.38,
     "main": {
-     "Bleak Watcher": -5.847,
-     "Feed the Void": -4.599,
-     "Facet of Defiance": 0.139,
-     "Facet of Protection": -0.154,
-     "Facet of Generosity": -0.096,
-     "Facet of Awakening": 0.233,
-     "Osmiomancy Gloves": 0.198,
-     "grenade:Storm Grenade": 0.309,
-     "melee:Pocket Singularity": -0.389,
-     "class:Phoenix Dive": -1.032,
-     "super:Needlestorm": -0.013,
-     "matchingWeapons:1": -0.066,
-     "Hellion": 0.038,
-     "Lightning Surge": -4.557,
-     "Facet of Sacrifice": 0.192,
-     "Facet of Dawn": 0.193,
-     "Facet of Grace": -0.102,
-     "Claws of Ahamkara": -0.199,
-     "grenade:Coldsnap Grenade": -0.493,
-     "melee:Incinerator Snap": 0.379,
-     "class:Healing Rift": -2.026,
+     "Bleak Watcher": -5.858,
+     "Feed the Void": -4.581,
+     "Facet of Defiance": 0.119,
+     "Facet of Protection": -0.186,
+     "Facet of Generosity": -0.067,
+     "Facet of Awakening": 0.244,
+     "Osmiomancy Gloves": 0.191,
+     "grenade:Storm Grenade": 0.303,
+     "melee:Pocket Singularity": -0.416,
+     "class:Phoenix Dive": -0.999,
+     "super:Needlestorm": 0.043,
+     "matchingWeapons:1": -0.077,
+     "Hellion": 0.044,
+     "Lightning Surge": -4.583,
+     "Facet of Sacrifice": 0.23,
+     "Facet of Dawn": 0.152,
+     "Facet of Grace": -0.109,
+     "Claws of Ahamkara": -0.804,
+     "grenade:Coldsnap Grenade": -0.465,
+     "melee:Incinerator Snap": 0.398,
+     "class:Healing Rift": -2.048,
      "super:Song of Flame": 3.3,
-     "matchingWeapons:2": -0.077,
-     "Facet of Honor": 0.274,
-     "Rime-coat Raiment": -0.527,
-     "melee:Penumbral Blast": -0.375,
-     "class:Empowering Rift": 2.994,
-     "super:Nova Bomb: Cataclysm": -1.352,
-     "matchingWeapons:3": 0.577,
-     "Facet of Blessing": -0.196,
-     "Facet of Ruin": 0.299,
-     "Facet of Solitude": 0.179,
-     "Astrocyte Verse": -0.942,
-     "grenade:Vortex Grenade": -0.418,
-     "melee:Arcane Needle": -0.352,
-     "matchingWeapons:0": -0.594,
-     "Facet of Devotion": -0.512,
-     "Facet of Dominance": 0.1,
-     "Secant Filaments": 0.816,
-     "super:Stormtrance": -0.76,
-     "Weaver's Call": 14.852,
-     "Facet of Bravery": -0.37,
-     "Facet of Command": -0.263,
-     "Nezarec's Sin": 0.316,
-     "grenade:Threadling Grenade": 1.738,
-     "super:Winter's Wrath": -0.916,
-     "Facet of Hope": 0.62,
-     "Eye of Another World": -0.54,
-     "grenade:Healing Grenade": -1.187,
-     "Sanguine Alchemy": -0.89,
-     "Facet of Balance": 0.715,
-     "The Stag": -0.345,
-     "Facet of Justice": -0.013,
-     "Facet of Purpose": -0.529,
-     "Facet of Courage": -0.666,
-     "Facet of Mending": 0.005,
-     "Skull of Dire Ahamkara": -0.672,
-     "Mantle of Battle Harmony": 0.19,
-     "Apotheosis Veil": 1.495,
-     "Stormdancer's Brace": -0.389,
-     "Karnstein Armlets": -0.865,
-     "Boots of the Assembler": 1.551,
-     "Vesper of Radius": 0.806,
-     "melee:Chain Lightning": 0.747,
-     "Verity's Brow": -0.471,
-     "Crown of Tempests": 0.029,
-     "Felwinter's Helm": -1.194,
-     "Deimosuffusion": 0.076,
-     "Getaway Artist": 0.839,
-     "Promethium Spur": -1.446,
-     "Swarmers": 0.64,
-     "Winter's Guile": 0.077,
-     "Starfire Protocol": 0.154,
-     "Rain of Fire": -0.058,
-     "Chromatic Fire": 0.198,
-     "Mataiodoxía": 0.007,
-     "Eunoia": 2.995,
-     "Ballidorse Wrathweavers": -0.707,
-     "Speaker's Sight": -0.704
+     "matchingWeapons:2": -0.052,
+     "Facet of Honor": 0.285,
+     "Rime-coat Raiment": -0.506,
+     "melee:Penumbral Blast": -0.347,
+     "class:Empowering Rift": 2.982,
+     "super:Nova Bomb: Cataclysm": -1.33,
+     "matchingWeapons:3": 0.57,
+     "Facet of Blessing": -0.173,
+     "Facet of Ruin": 0.29,
+     "Facet of Solitude": 0.218,
+     "Astrocyte Verse": -0.974,
+     "grenade:Vortex Grenade": -0.431,
+     "melee:Arcane Needle": -0.382,
+     "matchingWeapons:0": -0.624,
+     "Facet of Devotion": -0.518,
+     "Facet of Dominance": 0.13,
+     "Secant Filaments": 0.877,
+     "super:Stormtrance": -0.727,
+     "Weaver's Call": 14.865,
+     "Facet of Bravery": -0.395,
+     "Facet of Command": -0.221,
+     "Nezarec's Sin": 0.305,
+     "grenade:Threadling Grenade": 1.718,
+     "super:Winter's Wrath": -1.024,
+     "Facet of Hope": 0.577,
+     "Eye of Another World": -0.513,
+     "grenade:Healing Grenade": -1.177,
+     "Sanguine Alchemy": -0.856,
+     "Facet of Balance": 0.732,
+     "The Stag": -0.281,
+     "Facet of Justice": -0.002,
+     "Facet of Purpose": -0.567,
+     "Facet of Courage": -0.635,
+     "Facet of Mending": -0.061,
+     "Skull of Dire Ahamkara": -0.673,
+     "Mantle of Battle Harmony": 0.213,
+     "Apotheosis Veil": 1.658,
+     "Stormdancer's Brace": -0.379,
+     "Karnstein Armlets": -0.873,
+     "Boots of the Assembler": 1.557,
+     "Vesper of Radius": 0.75,
+     "melee:Chain Lightning": 0.759,
+     "Verity's Brow": -0.4,
+     "Crown of Tempests": 0.063,
+     "Felwinter's Helm": -1.184,
+     "Deimosuffusion": 0.07,
+     "Getaway Artist": 0.89,
+     "Promethium Spur": -1.43,
+     "Swarmers": 0.638,
+     "Winter's Guile": 0.125,
+     "Starfire Protocol": 0.188,
+     "Rain of Fire": -0.039,
+     "Chromatic Fire": 0.178,
+     "Mataiodoxía": 0.015,
+     "Eunoia": 2.97,
+     "Ballidorse Wrathweavers": -0.693,
+     "Speaker's Sight": -0.688
     },
     "pairs": {
-     "Hellion + Eunoia": 10.188,
-     "super:Song of Flame + matchingWeapons:3": 3.78
+     "Hellion + Eunoia": 10.134,
+     "super:Song of Flame + matchingWeapons:3": 3.765
     }
    },
    "survival": {
-    "mean": 15.208,
-    "sd": 9.51,
+    "mean": 15.151,
+    "sd": 9.491,
     "main": {
-     "Bleak Watcher": -7.413,
-     "Feed the Void": 14.361,
-     "Facet of Defiance": -0.676,
-     "Facet of Protection": -0.073,
-     "Facet of Generosity": -0.133,
-     "Facet of Awakening": -0.575,
-     "Osmiomancy Gloves": 0.164,
-     "grenade:Storm Grenade": -2.165,
-     "melee:Pocket Singularity": -0.256,
-     "class:Phoenix Dive": -5.743,
-     "super:Needlestorm": -0.956,
-     "matchingWeapons:1": -0.35,
-     "Hellion": -5.885,
-     "Lightning Surge": 0.401,
-     "Facet of Sacrifice": -0.185,
-     "Facet of Dawn": 0.379,
-     "Facet of Grace": -0.352,
-     "Claws of Ahamkara": 1.342,
-     "grenade:Coldsnap Grenade": 1.299,
-     "melee:Incinerator Snap": 0.553,
-     "class:Healing Rift": 3.747,
-     "super:Song of Flame": 3.534,
-     "matchingWeapons:2": 0.057,
-     "Facet of Honor": -1.117,
-     "Rime-coat Raiment": -1.435,
-     "melee:Penumbral Blast": 0.043,
-     "class:Empowering Rift": 2.02,
-     "super:Nova Bomb: Cataclysm": -1.732,
-     "matchingWeapons:3": 0.253,
-     "Facet of Blessing": 1.064,
-     "Facet of Ruin": -0.132,
-     "Facet of Solitude": -0.725,
-     "Astrocyte Verse": -1.186,
-     "grenade:Vortex Grenade": -2.25,
-     "melee:Arcane Needle": -0.551,
-     "matchingWeapons:0": 0.377,
-     "Facet of Devotion": 0.171,
-     "Facet of Dominance": 0.374,
-     "Secant Filaments": 0.882,
-     "super:Stormtrance": -0.041,
-     "Weaver's Call": -1.34,
-     "Facet of Bravery": 0.273,
-     "Facet of Command": 0.032,
-     "Nezarec's Sin": 1.042,
-     "grenade:Threadling Grenade": -2.109,
-     "super:Winter's Wrath": -0.527,
-     "Facet of Hope": 0.558,
-     "Eye of Another World": 1.889,
-     "grenade:Healing Grenade": 5.302,
-     "Sanguine Alchemy": -0.507,
-     "Facet of Balance": 0.125,
-     "The Stag": 7.464,
-     "Facet of Justice": -0.267,
-     "Facet of Purpose": 1.33,
-     "Facet of Courage": 0,
-     "Facet of Mending": -0.071,
-     "Skull of Dire Ahamkara": -0.782,
-     "Mantle of Battle Harmony": -1.623,
-     "Apotheosis Veil": -0.715,
-     "Stormdancer's Brace": -1.557,
-     "Karnstein Armlets": 1.758,
-     "Boots of the Assembler": -1.766,
-     "Vesper of Radius": -0.147,
-     "melee:Chain Lightning": 0.246,
-     "Verity's Brow": 0.05,
-     "Crown of Tempests": 1.876,
-     "Felwinter's Helm": -1.384,
-     "Deimosuffusion": -0.938,
-     "Getaway Artist": -0.156,
-     "Promethium Spur": -0.018,
-     "Swarmers": -1.689,
-     "Winter's Guile": -1.569,
-     "Starfire Protocol": -0.546,
-     "Rain of Fire": 0.76,
-     "Chromatic Fire": -0.39,
-     "Mataiodoxía": -1.697,
-     "Eunoia": 1.616,
-     "Ballidorse Wrathweavers": 0.437,
-     "Speaker's Sight": 0.1
+     "Bleak Watcher": -7.391,
+     "Feed the Void": 14.379,
+     "Facet of Defiance": -0.702,
+     "Facet of Protection": -0.082,
+     "Facet of Generosity": -0.094,
+     "Facet of Awakening": -0.558,
+     "Osmiomancy Gloves": 0.222,
+     "grenade:Storm Grenade": -2.178,
+     "melee:Pocket Singularity": -0.29,
+     "class:Phoenix Dive": -5.734,
+     "super:Needlestorm": -0.992,
+     "matchingWeapons:1": -0.376,
+     "Hellion": -5.847,
+     "Lightning Surge": 0.281,
+     "Facet of Sacrifice": -0.18,
+     "Facet of Dawn": 0.391,
+     "Facet of Grace": -0.375,
+     "Claws of Ahamkara": -0.738,
+     "grenade:Coldsnap Grenade": 1.3,
+     "melee:Incinerator Snap": 0.608,
+     "class:Healing Rift": 3.767,
+     "super:Song of Flame": 3.528,
+     "matchingWeapons:2": 0.063,
+     "Facet of Honor": -1.11,
+     "Rime-coat Raiment": -1.376,
+     "melee:Penumbral Blast": 0.064,
+     "class:Empowering Rift": 1.991,
+     "super:Nova Bomb: Cataclysm": -1.745,
+     "matchingWeapons:3": 0.271,
+     "Facet of Blessing": 1.072,
+     "Facet of Ruin": -0.107,
+     "Facet of Solitude": -0.703,
+     "Astrocyte Verse": -1.136,
+     "grenade:Vortex Grenade": -2.284,
+     "melee:Arcane Needle": -0.588,
+     "matchingWeapons:0": 0.4,
+     "Facet of Devotion": 0.181,
+     "Facet of Dominance": 0.397,
+     "Secant Filaments": 0.943,
+     "super:Stormtrance": 0.011,
+     "Weaver's Call": -1.299,
+     "Facet of Bravery": 0.26,
+     "Facet of Command": 0.041,
+     "Nezarec's Sin": 1.094,
+     "grenade:Threadling Grenade": -2.052,
+     "super:Winter's Wrath": -0.523,
+     "Facet of Hope": 0.536,
+     "Eye of Another World": 1.957,
+     "grenade:Healing Grenade": 5.29,
+     "Sanguine Alchemy": -0.445,
+     "Facet of Balance": 0.084,
+     "The Stag": 7.534,
+     "Facet of Justice": -0.249,
+     "Facet of Purpose": 1.289,
+     "Facet of Courage": -0.011,
+     "Facet of Mending": -0.082,
+     "Skull of Dire Ahamkara": -0.721,
+     "Mantle of Battle Harmony": -1.565,
+     "Apotheosis Veil": -0.448,
+     "Stormdancer's Brace": -1.498,
+     "Karnstein Armlets": 1.81,
+     "Boots of the Assembler": -1.701,
+     "Vesper of Radius": -0.089,
+     "melee:Chain Lightning": 0.245,
+     "Verity's Brow": 0.116,
+     "Crown of Tempests": 1.942,
+     "Felwinter's Helm": -1.326,
+     "Deimosuffusion": -0.879,
+     "Getaway Artist": -0.089,
+     "Promethium Spur": 0.032,
+     "Swarmers": -1.634,
+     "Winter's Guile": -1.496,
+     "Starfire Protocol": -0.482,
+     "Rain of Fire": 0.833,
+     "Chromatic Fire": -0.34,
+     "Mataiodoxía": -1.638,
+     "Eunoia": 1.665,
+     "Ballidorse Wrathweavers": 0.499,
+     "Speaker's Sight": 0.16
     },
     "pairs": {
-     "Bleak Watcher + Feed the Void": -3.503,
-     "Bleak Watcher + Lightning Surge": 3.537,
-     "Bleak Watcher + grenade:Coldsnap Grenade": 4.487,
-     "Feed the Void + Weaver's Call": 3.511,
-     "class:Phoenix Dive + Weaver's Call": -3.053,
-     "class:Phoenix Dive + The Stag": -11.342,
-     "Lightning Surge + class:Healing Rift": -4.886,
-     "Lightning Surge + class:Empowering Rift": 6.565,
-     "class:Healing Rift + Weaver's Call": 6.863,
-     "class:Healing Rift + grenade:Healing Grenade": -3.866,
-     "class:Empowering Rift + Weaver's Call": -4.003,
-     "class:Empowering Rift + grenade:Healing Grenade": 5.652,
-     "class:Empowering Rift + The Stag": 14.773
+     "Bleak Watcher + Feed the Void": -3.508,
+     "Bleak Watcher + Lightning Surge": 3.526,
+     "Bleak Watcher + grenade:Coldsnap Grenade": 4.463,
+     "Feed the Void + Weaver's Call": 3.524,
+     "class:Phoenix Dive + Weaver's Call": -2.969,
+     "class:Phoenix Dive + The Stag": -11.356,
+     "Lightning Surge + class:Healing Rift": -4.863,
+     "Lightning Surge + class:Empowering Rift": 6.477,
+     "class:Healing Rift + Weaver's Call": 6.827,
+     "class:Healing Rift + grenade:Healing Grenade": -3.89,
+     "class:Empowering Rift + Weaver's Call": -4.05,
+     "class:Empowering Rift + grenade:Healing Grenade": 5.614,
+     "class:Empowering Rift + The Stag": 14.821
     }
    }
   }
@@ -895,7 +896,7 @@
   "dense-adds": {
    "dps": [
     {
-     "score": 1.381,
+     "score": 1.378,
      "build": {
       "grenade": "Vortex Grenade",
       "melee": "Incinerator Snap",
@@ -1025,31 +1026,31 @@
     {
      "score": 1.346,
      "build": {
-      "grenade": "Coldsnap Grenade",
-      "melee": "Chain Lightning",
+      "grenade": "Vortex Grenade",
+      "melee": "Arcane Needle",
       "class": "Empowering Rift",
-      "super": "Winter's Wrath",
+      "super": "Stormtrance",
       "aspects": [
-       "Feed the Void",
+       "Lightning Surge",
        "Weaver's Call"
       ],
       "fragments": [
-       "Facet of Balance",
-       "Facet of Hope",
-       "Facet of Ruin",
-       "Facet of Command"
+       "Facet of Mending",
+       "Facet of Generosity",
+       "Facet of Grace",
+       "Facet of Hope"
       ],
       "exotic": "Boots of the Assembler",
       "weapons": {
        "primary": {
-        "element": "stasis"
+        "element": "arc"
        },
        "special": {
-        "element": "stasis",
+        "element": "arc",
         "type": "other"
        },
        "heavy": {
-        "element": "stasis"
+        "element": "arc"
        }
       }
      }
@@ -1057,103 +1058,7 @@
    ],
    "adclear": [
     {
-     "score": 239.667,
-     "build": {
-      "grenade": "Storm Grenade",
-      "melee": "Arcane Needle",
-      "class": "Empowering Rift",
-      "super": "Nova Bomb: Cataclysm",
-      "aspects": [
-       "Feed the Void",
-       "Weaver's Call"
-      ],
-      "fragments": [
-       "Facet of Grace",
-       "Facet of Bravery",
-       "Facet of Courage",
-       "Facet of Mending"
-      ],
-      "exotic": "Vesper of Radius",
-      "weapons": {
-       "primary": {
-        "element": "void"
-       },
-       "special": {
-        "element": "arc",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "strand"
-       }
-      }
-     }
-    },
-    {
-     "score": 220.467,
-     "build": {
-      "grenade": "Storm Grenade",
-      "melee": "Arcane Needle",
-      "class": "Empowering Rift",
-      "super": "Song of Flame",
-      "aspects": [
-       "Weaver's Call",
-       "Feed the Void"
-      ],
-      "fragments": [
-       "Facet of Bravery",
-       "Facet of Defiance",
-       "Facet of Ruin",
-       "Facet of Purpose"
-      ],
-      "exotic": "Crown of Tempests",
-      "weapons": {
-       "primary": {
-        "element": "solar"
-       },
-       "special": {
-        "element": "strand",
-        "type": "fusion"
-       },
-       "heavy": {
-        "element": "strand"
-       }
-      }
-     }
-    },
-    {
-     "score": 218.867,
-     "build": {
-      "grenade": "Storm Grenade",
-      "melee": "Chain Lightning",
-      "class": "Phoenix Dive",
-      "super": "Song of Flame",
-      "aspects": [
-       "Weaver's Call",
-       "Feed the Void"
-      ],
-      "fragments": [
-       "Facet of Dawn",
-       "Facet of Dominance",
-       "Facet of Hope",
-       "Facet of Blessing"
-      ],
-      "exotic": "Swarmers",
-      "weapons": {
-       "primary": {
-        "element": "solar"
-       },
-       "special": {
-        "element": "arc",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "solar"
-       }
-      }
-     }
-    },
-    {
-     "score": 217.667,
+     "score": 176.4,
      "build": {
       "grenade": "Storm Grenade",
       "melee": "Arcane Needle",
@@ -1185,21 +1090,117 @@
      }
     },
     {
-     "score": 213.133,
+     "score": 171.267,
      "build": {
       "grenade": "Storm Grenade",
-      "melee": "Arcane Needle",
-      "class": "Empowering Rift",
-      "super": "Stormtrance",
+      "melee": "Chain Lightning",
+      "class": "Phoenix Dive",
+      "super": "Song of Flame",
       "aspects": [
        "Weaver's Call",
        "Feed the Void"
       ],
       "fragments": [
-       "Facet of Command",
+       "Facet of Dawn",
        "Facet of Dominance",
+       "Facet of Hope",
+       "Facet of Blessing"
+      ],
+      "exotic": "Swarmers",
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "arc",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    },
+    {
+     "score": 164.4,
+     "build": {
+      "grenade": "Storm Grenade",
+      "melee": "Incinerator Snap",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Cataclysm",
+      "aspects": [
+       "Hellion",
+       "Weaver's Call"
+      ],
+      "fragments": [
+       "Facet of Dawn",
+       "Facet of Generosity",
+       "Facet of Balance",
+       "Facet of Sacrifice"
+      ],
+      "exotic": "Swarmers",
+      "weapons": {
+       "primary": {
+        "element": "kinetic"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 162.067,
+     "build": {
+      "grenade": "Vortex Grenade",
+      "melee": "Arcane Needle",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Cataclysm",
+      "aspects": [
+       "Weaver's Call",
+       "Feed the Void"
+      ],
+      "fragments": [
+       "Facet of Defiance",
+       "Facet of Dominance",
+       "Facet of Awakening",
+       "Facet of Bravery"
+      ],
+      "exotic": "Nezarec's Sin",
+      "weapons": {
+       "primary": {
+        "element": "void"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 161.2,
+     "build": {
+      "grenade": "Storm Grenade",
+      "melee": "Arcane Needle",
+      "class": "Phoenix Dive",
+      "super": "Stormtrance",
+      "aspects": [
+       "Hellion",
+       "Weaver's Call"
+      ],
+      "fragments": [
        "Facet of Grace",
-       "Facet of Devotion"
+       "Facet of Awakening",
+       "Facet of Protection",
+       "Facet of Dominance"
       ],
       "exotic": "Swarmers",
       "weapons": {
@@ -1211,7 +1212,7 @@
         "type": "other"
        },
        "heavy": {
-        "element": "arc"
+        "element": "strand"
        }
       }
      }
@@ -1219,39 +1220,7 @@
    ],
    "survival": [
     {
-     "score": 83.367,
-     "build": {
-      "grenade": "Healing Grenade",
-      "melee": "Arcane Needle",
-      "class": "Empowering Rift",
-      "super": "Needlestorm",
-      "aspects": [
-       "Feed the Void",
-       "Hellion"
-      ],
-      "fragments": [
-       "Facet of Solitude",
-       "Facet of Courage",
-       "Facet of Dominance",
-       "Facet of Purpose"
-      ],
-      "exotic": "Mantle of Battle Harmony",
-      "weapons": {
-       "primary": {
-        "element": "strand"
-       },
-       "special": {
-        "element": "strand",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "strand"
-       }
-      }
-     }
-    },
-    {
-     "score": 82.567,
+     "score": 82.767,
      "build": {
       "grenade": "Healing Grenade",
       "melee": "Pocket Singularity",
@@ -1283,7 +1252,39 @@
      }
     },
     {
-     "score": 81.233,
+     "score": 81.867,
+     "build": {
+      "grenade": "Healing Grenade",
+      "melee": "Arcane Needle",
+      "class": "Empowering Rift",
+      "super": "Needlestorm",
+      "aspects": [
+       "Feed the Void",
+       "Hellion"
+      ],
+      "fragments": [
+       "Facet of Solitude",
+       "Facet of Courage",
+       "Facet of Dominance",
+       "Facet of Purpose"
+      ],
+      "exotic": "Mantle of Battle Harmony",
+      "weapons": {
+       "primary": {
+        "element": "strand"
+       },
+       "special": {
+        "element": "strand",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "strand"
+       }
+      }
+     }
+    },
+    {
+     "score": 81.733,
      "build": {
       "grenade": "Healing Grenade",
       "melee": "Incinerator Snap",
@@ -1315,39 +1316,7 @@
      }
     },
     {
-     "score": 80.967,
-     "build": {
-      "grenade": "Healing Grenade",
-      "melee": "Incinerator Snap",
-      "class": "Empowering Rift",
-      "super": "Needlestorm",
-      "aspects": [
-       "Bleak Watcher",
-       "Feed the Void"
-      ],
-      "fragments": [
-       "Facet of Purpose",
-       "Facet of Protection",
-       "Facet of Courage",
-       "Facet of Ruin"
-      ],
-      "exotic": "Astrocyte Verse",
-      "weapons": {
-       "primary": {
-        "element": "strand"
-       },
-       "special": {
-        "element": "strand",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "strand"
-       }
-      }
-     }
-    },
-    {
-     "score": 79.967,
+     "score": 81.267,
      "build": {
       "grenade": "Healing Grenade",
       "melee": "Arcane Needle",
@@ -1377,13 +1346,45 @@
        }
       }
      }
+    },
+    {
+     "score": 80.5,
+     "build": {
+      "grenade": "Healing Grenade",
+      "melee": "Incinerator Snap",
+      "class": "Empowering Rift",
+      "super": "Needlestorm",
+      "aspects": [
+       "Bleak Watcher",
+       "Feed the Void"
+      ],
+      "fragments": [
+       "Facet of Purpose",
+       "Facet of Protection",
+       "Facet of Courage",
+       "Facet of Ruin"
+      ],
+      "exotic": "Astrocyte Verse",
+      "weapons": {
+       "primary": {
+        "element": "strand"
+       },
+       "special": {
+        "element": "strand",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "strand"
+       }
+      }
+     }
     }
    ]
   },
   "mixed-room": {
    "dps": [
     {
-     "score": 1.376,
+     "score": 1.377,
      "build": {
       "grenade": "Vortex Grenade",
       "melee": "Incinerator Snap",
@@ -1410,6 +1411,38 @@
        },
        "heavy": {
         "element": "strand"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.349,
+     "build": {
+      "grenade": "Threadling Grenade",
+      "melee": "Chain Lightning",
+      "class": "Empowering Rift",
+      "super": "Winter's Wrath",
+      "aspects": [
+       "Weaver's Call",
+       "Bleak Watcher"
+      ],
+      "fragments": [
+       "Facet of Generosity",
+       "Facet of Grace",
+       "Facet of Mending",
+       "Facet of Awakening"
+      ],
+      "exotic": "Boots of the Assembler",
+      "weapons": {
+       "primary": {
+        "element": "void"
+       },
+       "special": {
+        "element": "arc",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "void"
        }
       }
      }
@@ -1509,43 +1542,11 @@
        }
       }
      }
-    },
-    {
-     "score": 1.349,
-     "build": {
-      "grenade": "Threadling Grenade",
-      "melee": "Chain Lightning",
-      "class": "Empowering Rift",
-      "super": "Stormtrance",
-      "aspects": [
-       "Weaver's Call",
-       "Hellion"
-      ],
-      "fragments": [
-       "Facet of Balance",
-       "Facet of Hope",
-       "Facet of Courage",
-       "Facet of Dawn"
-      ],
-      "exotic": "Boots of the Assembler",
-      "weapons": {
-       "primary": {
-        "element": "solar"
-       },
-       "special": {
-        "element": "void",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "arc"
-       }
-      }
-     }
     }
    ],
    "adclear": [
     {
-     "score": 66.4,
+     "score": 65.933,
      "build": {
       "grenade": "Vortex Grenade",
       "melee": "Incinerator Snap",
@@ -1577,126 +1578,126 @@
      }
     },
     {
-     "score": 61.533,
+     "score": 63.133,
      "build": {
       "grenade": "Storm Grenade",
-      "melee": "Arcane Needle",
+      "melee": "Penumbral Blast",
       "class": "Empowering Rift",
-      "super": "Nova Bomb: Cataclysm",
+      "super": "Stormtrance",
       "aspects": [
-       "Feed the Void",
-       "Weaver's Call"
+       "Weaver's Call",
+       "Feed the Void"
       ],
       "fragments": [
-       "Facet of Grace",
+       "Facet of Defiance",
        "Facet of Bravery",
-       "Facet of Courage",
-       "Facet of Mending"
+       "Facet of Protection",
+       "Facet of Devotion"
       ],
-      "exotic": "Vesper of Radius",
+      "exotic": null,
       "weapons": {
        "primary": {
-        "element": "void"
+        "element": "arc"
        },
        "special": {
         "element": "arc",
         "type": "other"
        },
        "heavy": {
-        "element": "strand"
+        "element": "void"
        }
       }
      }
     },
     {
-     "score": 61.2,
+     "score": 61.867,
      "build": {
-      "grenade": "Storm Grenade",
+      "grenade": "Vortex Grenade",
       "melee": "Arcane Needle",
       "class": "Empowering Rift",
-      "super": "Song of Flame",
+      "super": "Nova Bomb: Cataclysm",
       "aspects": [
        "Weaver's Call",
        "Feed the Void"
       ],
       "fragments": [
-       "Facet of Bravery",
        "Facet of Defiance",
-       "Facet of Ruin",
-       "Facet of Purpose"
+       "Facet of Dominance",
+       "Facet of Awakening",
+       "Facet of Bravery"
       ],
-      "exotic": "Crown of Tempests",
+      "exotic": "Nezarec's Sin",
       "weapons": {
        "primary": {
-        "element": "solar"
+        "element": "void"
        },
        "special": {
-        "element": "strand",
-        "type": "fusion"
-       },
-       "heavy": {
-        "element": "strand"
-       }
-      }
-     }
-    },
-    {
-     "score": 60.733,
-     "build": {
-      "grenade": "Storm Grenade",
-      "melee": "Arcane Needle",
-      "class": "Empowering Rift",
-      "super": "Song of Flame",
-      "aspects": [
-       "Weaver's Call",
-       "Feed the Void"
-      ],
-      "fragments": [
-       "Facet of Solitude",
-       "Facet of Courage",
-       "Facet of Generosity",
-       "Facet of Purpose"
-      ],
-      "exotic": "Crown of Tempests",
-      "weapons": {
-       "primary": {
-        "element": "arc"
-       },
-       "special": {
-        "element": "stasis",
+        "element": "void",
         "type": "other"
        },
        "heavy": {
-        "element": "solar"
+        "element": "void"
        }
       }
      }
     },
     {
-     "score": 60.6,
+     "score": 61.6,
      "build": {
       "grenade": "Storm Grenade",
-      "melee": "Pocket Singularity",
-      "class": "Healing Rift",
-      "super": "Winter's Wrath",
+      "melee": "Chain Lightning",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Cataclysm",
       "aspects": [
        "Weaver's Call",
        "Feed the Void"
       ],
       "fragments": [
-       "Facet of Balance",
+       "Facet of Dominance",
+       "Facet of Dawn",
+       "Facet of Solitude",
+       "Facet of Mending"
+      ],
+      "exotic": "Getaway Artist",
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 61.4,
+     "build": {
+      "grenade": "Storm Grenade",
+      "melee": "Chain Lightning",
+      "class": "Empowering Rift",
+      "super": "Stormtrance",
+      "aspects": [
+       "Feed the Void",
+       "Weaver's Call"
+      ],
+      "fragments": [
+       "Facet of Courage",
+       "Facet of Sacrifice",
        "Facet of Grace",
-       "Facet of Defiance",
        "Facet of Command"
       ],
-      "exotic": "Swarmers",
+      "exotic": "Skull of Dire Ahamkara",
       "weapons": {
        "primary": {
         "element": "arc"
        },
        "special": {
-        "element": "stasis",
-        "type": "fusion"
+        "element": "arc",
+        "type": "other"
        },
        "heavy": {
         "element": "stasis"
@@ -1707,7 +1708,7 @@
    ],
    "survival": [
     {
-     "score": 70.633,
+     "score": 69.2,
      "build": {
       "grenade": "Healing Grenade",
       "melee": "Arcane Needle",
@@ -1771,7 +1772,7 @@
      }
     },
     {
-     "score": 62.467,
+     "score": 62.233,
      "build": {
       "grenade": "Coldsnap Grenade",
       "melee": "Incinerator Snap",
@@ -1803,7 +1804,7 @@
      }
     },
     {
-     "score": 60.2,
+     "score": 61.367,
      "build": {
       "grenade": "Healing Grenade",
       "melee": "Pocket Singularity",
@@ -1835,23 +1836,23 @@
      }
     },
     {
-     "score": 59.633,
+     "score": 58.567,
      "build": {
-      "grenade": "Storm Grenade",
-      "melee": "Penumbral Blast",
-      "class": "Healing Rift",
+      "grenade": "Coldsnap Grenade",
+      "melee": "Chain Lightning",
+      "class": "Phoenix Dive",
       "super": "Needlestorm",
       "aspects": [
-       "Lightning Surge",
+       "Bleak Watcher",
        "Feed the Void"
       ],
       "fragments": [
-       "Facet of Purpose",
        "Facet of Sacrifice",
-       "Facet of Hope",
-       "Facet of Devotion"
+       "Facet of Honor",
+       "Facet of Purpose",
+       "Facet of Generosity"
       ],
-      "exotic": null,
+      "exotic": "Deimosuffusion",
       "weapons": {
        "primary": {
         "element": "strand"
@@ -1903,7 +1904,7 @@
      }
     },
     {
-     "score": 1.916,
+     "score": 1.915,
      "build": {
       "grenade": "Vortex Grenade",
       "melee": "Penumbral Blast",
@@ -1967,38 +1968,6 @@
      }
     },
     {
-     "score": 1.894,
-     "build": {
-      "grenade": "Vortex Grenade",
-      "melee": "Incinerator Snap",
-      "class": "Empowering Rift",
-      "super": "Needlestorm",
-      "aspects": [
-       "Lightning Surge",
-       "Weaver's Call"
-      ],
-      "fragments": [
-       "Facet of Protection",
-       "Facet of Dominance",
-       "Facet of Dawn",
-       "Facet of Balance"
-      ],
-      "exotic": "Claws of Ahamkara",
-      "weapons": {
-       "primary": {
-        "element": "strand"
-       },
-       "special": {
-        "element": "stasis",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "strand"
-       }
-      }
-     }
-    },
-    {
      "score": 1.889,
      "build": {
       "grenade": "Vortex Grenade",
@@ -2022,6 +1991,38 @@
        },
        "special": {
         "element": "arc",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.882,
+     "build": {
+      "grenade": "Vortex Grenade",
+      "melee": "Arcane Needle",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Cataclysm",
+      "aspects": [
+       "Weaver's Call",
+       "Feed the Void"
+      ],
+      "fragments": [
+       "Facet of Defiance",
+       "Facet of Dominance",
+       "Facet of Awakening",
+       "Facet of Bravery"
+      ],
+      "exotic": "Nezarec's Sin",
+      "weapons": {
+       "primary": {
+        "element": "void"
+       },
+       "special": {
+        "element": "void",
         "type": "other"
        },
        "heavy": {
@@ -2129,38 +2130,6 @@
      }
     },
     {
-     "score": 44.663,
-     "build": {
-      "grenade": "Coldsnap Grenade",
-      "melee": "Penumbral Blast",
-      "class": "Empowering Rift",
-      "super": "Song of Flame",
-      "aspects": [
-       "Weaver's Call",
-       "Hellion"
-      ],
-      "fragments": [
-       "Facet of Grace",
-       "Facet of Honor",
-       "Facet of Blessing",
-       "Facet of Sacrifice"
-      ],
-      "exotic": "Boots of the Assembler",
-      "weapons": {
-       "primary": {
-        "element": "kinetic"
-       },
-       "special": {
-        "element": "solar",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "solar"
-       }
-      }
-     }
-    },
-    {
      "score": 44.22,
      "build": {
       "grenade": "Storm Grenade",
@@ -2191,11 +2160,43 @@
        }
       }
      }
+    },
+    {
+     "score": 44,
+     "build": {
+      "grenade": "Storm Grenade",
+      "melee": "Penumbral Blast",
+      "class": "Healing Rift",
+      "super": "Song of Flame",
+      "aspects": [
+       "Hellion",
+       "Weaver's Call"
+      ],
+      "fragments": [
+       "Facet of Ruin",
+       "Facet of Purpose",
+       "Facet of Devotion",
+       "Facet of Hope"
+      ],
+      "exotic": "Eunoia",
+      "weapons": {
+       "primary": {
+        "element": "arc"
+       },
+       "special": {
+        "element": "solar",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "strand"
+       }
+      }
+     }
     }
    ],
    "survival": [
     {
-     "score": 55.067,
+     "score": 56.1,
      "build": {
       "grenade": "Healing Grenade",
       "melee": "Chain Lightning",

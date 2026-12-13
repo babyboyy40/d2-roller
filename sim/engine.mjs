@@ -142,7 +142,8 @@ export function makeFight(build, scenKey, seed, PIECES) {
     }
     ctx.emit('tick', {});
     // casting policy: use abilities when full (pieces may block with ctx.counters[`hold.<bar>`])
-    for (const b of ['grenade', 'melee', 'class', 'super']) if (ctx.bar[b] >= 1 && !(ctx.counters[`hold.${b}`] > t)) ctx.cast(b);
+    // Humans can't chain-cast instantly: at least 4s between grenades or melees, 2s for class (GUESS)
+    for (const b of ['grenade', 'melee', 'class', 'super']) if (ctx.bar[b] >= 1 && !(ctx.counters[`hold.${b}`] > t) && ctx.ready(`gap.${b}`, { grenade: 4, melee: 4, class: 2, super: 0 }[b])) ctx.cast(b);
     // damage and survival this tick
     let emp = 0, deb = 0, surge = 0, keep = 1;
     for (const p of pieces) {
