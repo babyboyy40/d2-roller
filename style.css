@@ -565,3 +565,8 @@ main { padding-top: 0; }
 @container (max-width: 1px) {}
 .build-name { white-space: normal; overflow: visible; text-overflow: clip; font-size: clamp(20px, 1.9vw, 34px); }
 .build-tag { white-space: normal; }
+/* importance instead of makes/uses markers */
+.lk-table .lk.makes::after { display: none; }
+.lk-table .lk.minor { opacity: .32; filter: grayscale(.6); transition: opacity .15s, filter .15s; }
+.lk-table .lk.minor:hover, .lk-r:hover .lk.minor { opacity: .7; filter: none; }
+.lk-table .lk.core { border-color: rgba(255,255,255,.22); }

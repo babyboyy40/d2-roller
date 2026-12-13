@@ -4,20 +4,20 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797135819';
-import { loadManifest } from './manifest.js?v=1797135819';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797135819';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797135819';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797135819';
-import { applyBuild } from './equip.js?v=1797135819';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797135819';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797135819';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797135819';
-import { fullText } from './manifest.js?v=1797135819';
-import { buildName, buildTagline } from './naming.js?v=1797135819';
-import { makeHighlighter } from './highlight.js?v=1797135819';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797135819';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797135819';
+} from './bungie.js?v=1797136290';
+import { loadManifest } from './manifest.js?v=1797136290';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797136290';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797136290';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797136290';
+import { applyBuild } from './equip.js?v=1797136290';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797136290';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797136290';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797136290';
+import { fullText } from './manifest.js?v=1797136290';
+import { buildName, buildTagline } from './naming.js?v=1797136290';
+import { makeHighlighter } from './highlight.js?v=1797136290';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797136290';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797136290';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -413,7 +413,7 @@ function renderBuild() {
 
   const capW = (w) => w.replace(/\b\w/g, (c) => c.toUpperCase());
   const linkTile = (it, word) => `
-      <div class="lk ${it.role}" data-tip-name="${esc(it.name)}" data-tip-kind="${it.role === 'makes' ? 'Makes' : 'Uses'} ${esc(capW(word))} · ${esc(it.kind || '')}" data-tip-text="${esc(it.text || '')}" data-tip-el="${esc(b.element)}">
+      <div class="lk ${weightOf(it) >= coreCut ? 'core' : 'minor'}" data-tip-name="${esc(it.name)}" data-tip-kind="${esc(it.kind || '')} · ${it.role === 'makes' ? 'makes' : 'uses'} ${esc(capW(word))}${weightOf(it) >= coreCut ? ' · core' : ''}" data-tip-text="${esc(it.text || '')}" data-tip-el="${esc(b.element)}">
         ${icon(it.icon, 'lk-img')}
       </div>`;
   const LINK_COLS = [
@@ -425,6 +425,13 @@ function renderBuild() {
   ];
   const colOf = (kind = '') => (kind === 'Exotic armor' ? 'exotic' : kind === 'Fragment' ? 'frag'
     : kind.startsWith('Weapon') ? 'weap' : (kind === 'Armor mod' || kind === 'Set bonus') ? 'mods' : 'kit');
+  // Importance: pieces that show up across many keywords (plus the exotic and aspects) are the core.
+  const linkCount = new Map();
+  for (const l of b.links || []) for (const x of l.items || []) linkCount.set(x.name, (linkCount.get(x.name) || 0) + 1 + (x.role === 'makes' ? 0.5 : 0));
+  const weightOf = (x) => (linkCount.get(x.name) || 0) + (x.kind === 'Exotic armor' ? 3 : x.kind === 'Aspect' ? 1.5 : 0);
+  const weights = [...new Set((b.links || []).flatMap((l) => (l.items || []).map((x) => x.name)))]
+    .map((n) => weightOf((b.links || []).flatMap((l) => l.items || []).find((x) => x.name === n))).sort((a, c) => c - a);
+  const coreCut = weights.length ? weights[Math.max(0, Math.ceil(weights.length * 0.35) - 1)] : 0;
   const linkRows = (b.links || []).filter((l) => l.items).map((l) => {
     const cells = LINK_COLS.map(([key]) => {
       const its = l.items.filter((x) => colOf(x.kind) === key).sort((a, c) => (a.role === 'makes' ? 0 : 1) - (c.role === 'makes' ? 0 : 1));
@@ -437,7 +444,7 @@ function renderBuild() {
       <div class="lk-r lk-head"><div class="lk-h"></div>${LINK_COLS.map(([, label]) => `<div class="lk-h">${esc(label)}</div>`).join('')}</div>
       ${linkRows}
     </div>
-    <p class="muted small lk-legend"><span class="lk-key makes"></span> makes it <span class="lk-key"></span> uses it</p>`
+    <p class="muted small lk-legend">Bright = core to the build. Faded = extra synergy.</p>`
     : (b.links || []).map((l) => `<div class="link"><span class="pill kw">${esc(l.word)}</span> ${l.pieces.map(esc).join(' · ')}</div>`).join('');
 
   const hlItems = [
