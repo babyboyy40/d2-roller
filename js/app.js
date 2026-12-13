@@ -4,15 +4,15 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797129763';
-import { loadManifest } from './manifest.js?v=1797129763';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797129763';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797129763';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797129763';
-import { applyBuild } from './equip.js?v=1797129763';
-import { rollFashion, applyFashion } from './fashion.js?v=1797129763';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797129763';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797129763';
+} from './bungie.js?v=1797130446';
+import { loadManifest } from './manifest.js?v=1797130446';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797130446';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797130446';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797130446';
+import { applyBuild } from './equip.js?v=1797130446';
+import { rollFashion, applyFashion } from './fashion.js?v=1797130446';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797130446';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797130446';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -30,6 +30,7 @@ const state = {
   fashionLocks: getLocal('fashionLocks', {}),
   fashionOnEquip: getLocal('fashionOnEquip', true),
   statPriority: getLocal('statPriority', null), // null = let the build decide
+  statFocus: getLocal('statFocus', true),         // true = dump into the top stat
   busy: false,
 };
 
@@ -155,7 +156,7 @@ function reroll() {
     state.build = rollBuild({
       inv: state.inv, manifest: state.manifest, charId: state.charId,
       locks: state.locks, previous: state.build, score: state.score, filters: state.filters,
-      statPriority: state.statPriority,
+      statPriority: state.statPriority, statFocus: state.statFocus,
     });
     setLocal('build', state.build);
   } catch (e) {
@@ -174,7 +175,7 @@ function rerollArmorOnly() {
       inv: state.inv, manifest: state.manifest, charId: state.charId,
       locks: { exotic: true, subclass: true, kinetic: true, energy: true, power: true },
       previous: state.build, score: state.score, filters: state.filters,
-      statPriority: state.statPriority, keepSets: true,
+      statPriority: state.statPriority, statFocus: state.statFocus, keepSets: true,
     });
     setLocal('build', state.build);
   } catch (e) {
@@ -350,13 +351,16 @@ function renderBuild() {
       <div class="plug" title="${esc(x.name)}">${icon(plugIcon(x.hash), 'plug-img')}<span>${esc(x.name)}</span></div>`).join('')}</div>`
     : '<span class="muted small">none found</span>');
 
-  const modChips = (bk) => (b.armorMods?.[bk] || []).map((m) =>
-    `<span class="modchip ${m.changed ? 'new' : ''}" title="${esc(m.name)}">${icon(m.icon, 'mod-img')}${esc(m.name)}</span>`).join('');
+  const modChips = (bk) => (b.armorMods?.[bk] || []).map((m) => `
+    <div class="modtile ${m.changed ? 'new' : ''}" title="${esc(m.name)}">
+      <div class="mt-icon">${icon(m.icon, 'mt-img')}${m.cost ? `<b class="cost">${m.cost}</b>` : ''}</div>
+      <div class="mt-name">${esc(m.name)}</div>
+    </div>`).join('');
   const armorRows = ARMOR_BUCKETS.map((bk) => {
     const a = byId.get(b.armor[bk]);
     return a ? `<div class="armor-row">
       <div class="row">${icon(a.def.icon)}<div class="grow"><div class="name">${esc(SLOT_NAMES[bk])}: ${esc(a.name)}${a.exotic ? ' ★' : ''}${a.gearTier ? ` <span class="muted">T${a.gearTier}</span>` : ''}</div>
-      <div class="modchips">${modChips(bk) || '<span class="muted small">no mods</span>'}</div></div></div></div>` : '';
+      </div></div><div class="modtiles">${modChips(bk) || '<span class="muted small">no mods</span>'}</div></div>` : '';
   }).join('');
 
   const setsHtml = (b.sets || []).map((s) => `
@@ -388,7 +392,7 @@ function renderBuild() {
       <p class="blurb">${esc(b.exoticBlurb)}</p>
     </div>
 
-    <div class="card">
+    <div class="card subclass-card ${esc(sc.element || b.element)}" style="${b.art ? `--sc-art:url('https://www.bungie.net${esc(b.art)}')` : ''}">
       <div class="row">${icon(byId.get(sc.id)?.def.icon)}<div class="grow"><div class="kicker">Subclass</div><div class="title sm">${esc(sc.name)}</div></div>${lockBtn('subclass')}</div>
       <div class="label">Abilities</div>${chips(sc.abilities, 'sm')}
       <div class="label">Aspects</div>${chips(sc.aspects, 'lg')}
@@ -526,13 +530,17 @@ function renderFashion() {
       <div class="grow"><div class="name">${esc(p.slot)}: ${esc(p.itemName)}${item?.gearTier ? ` <span class="muted">T${item.gearTier}</span>` : ''}</div>
       <div class="sub">${esc(statLine(item))}</div>
       <div class="sub">✦ ${esc(p.ornament?.name || 'No ornaments unlocked')}</div>
-      <div class="sub">⚙ ${esc((b?.armorMods?.[bk] || []).map((m) => m.name).join(', ') || 'no mods')}</div></div>
+      <div class="modicons">${(b?.armorMods?.[bk] || []).map((m) => `<span class="mi ${m.changed ? 'new' : ''}" title="${esc(m.name)}">${icon(m.icon, 'mi-img')}</span>`).join('')}</div></div>
       ${lockBtn(bk, state.fashionLocks, 'data-flock')}</div>`;
   }).join('');
   el.innerHTML = `
     <div class="pad">
       <div class="drawer-head"><b>Armor & Fashion</b><button class="x" data-close>✕</button></div>
       <div class="label">Stat priority <span class="muted small">${b?.statAuto ? '(set by this build)' : '(your order)'}</span></div>
+      <div class="seg" style="margin-bottom:6px">
+        <button class="${state.statFocus ? 'on' : ''}" data-focus="1">Focus #1 stat</button>
+        <button class="${state.statFocus ? '' : 'on'}" data-focus="0">Balanced</button>
+      </div>
       ${statRows}
       ${state.statPriority ? '<button id="st-auto" class="wide small-btn">Let the build decide again</button>' : ''}
       <p class="muted small">Armor below is your best copy of each set piece for this order. Totals include the exotic.</p>
@@ -567,6 +575,13 @@ function renderFashion() {
     renderBuild();
     renderFashion();
   };
+  for (const btn of el.querySelectorAll('[data-focus]')) {
+    btn.onclick = () => {
+      state.statFocus = btn.dataset.focus === '1';
+      setLocal('statFocus', state.statFocus);
+      rerollArmorOnly(); renderBuild(); renderFashion();
+    };
+  }
   for (const btn of el.querySelectorAll('[data-up]')) btn.onclick = () => move(Number(btn.dataset.up), -1);
   for (const btn of el.querySelectorAll('[data-down]')) btn.onclick = () => move(Number(btn.dataset.down), 1);
   const auto = $('#st-auto');

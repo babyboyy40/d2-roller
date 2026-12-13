@@ -158,3 +158,33 @@ select { display: block; width: 100%; margin-top: 4px; padding: 10px; font: inhe
 #tab-build.has-art::before { content: ''; position: fixed; inset: 0; z-index: -1; background: var(--art) center / cover no-repeat; opacity: .16; filter: saturate(1.2); pointer-events: none; }
 #tab-build .card { background: rgba(22,27,34,.9); backdrop-filter: blur(4px); }
 body { background: transparent; }
+
+/* ---- Round 5: mod tiles, focus toggle, themed subclass card ---- */
+.armor-row { padding-bottom: 8px; border-top: 1px solid var(--line); }
+.armor-row .row { border-top: 0; padding-bottom: 4px; }
+.modtiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; padding-left: 54px; }
+.modtile { text-align: center; }
+.mt-icon { position: relative; width: 48px; height: 48px; margin: 0 auto; border: 2px solid var(--line); border-radius: 6px; overflow: hidden; background: #0b0f14; }
+.modtile.new .mt-icon { border-color: var(--gold); box-shadow: 0 0 8px rgba(232,193,90,.45); }
+.mt-img { width: 100%; height: 100%; display: block; }
+.cost { position: absolute; top: 0; right: 0; background: rgba(0,0,0,.75); color: #fff; font-size: 10px; padding: 0 4px; border-bottom-left-radius: 4px; }
+.mt-name { font-size: 10.5px; line-height: 1.2; margin-top: 3px; color: #c9d1d9; }
+.modtile.new .mt-name { color: var(--gold); }
+.modicons { display: flex; gap: 3px; margin-top: 4px; flex-wrap: wrap; }
+.mi { width: 26px; height: 26px; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.mi.new { border-color: var(--gold); }
+.mi-img { width: 100%; height: 100%; display: block; }
+
+.subclass-card { position: relative; overflow: hidden; border: 1px solid var(--el, var(--gold)); box-shadow: 0 0 24px -6px var(--el, var(--gold)), inset 0 0 40px -10px var(--el, var(--gold)); }
+.subclass-card::before { content: ''; position: absolute; inset: 0; background: var(--sc-art, none) center / cover no-repeat; opacity: .35; z-index: 0; }
+.subclass-card::after { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(135deg, var(--el-a, transparent) 0%, rgba(13,17,23,.55) 55%, var(--el-b, transparent) 100%); }
+.subclass-card > * { position: relative; z-index: 1; }
+.subclass-card .title { text-shadow: 0 0 12px var(--el); }
+.subclass-card .plug { background: rgba(13,17,23,.72); border-color: color-mix(in srgb, var(--el) 45%, transparent); }
+.subclass-card.solar { --el: #f2721b; --el-a: rgba(242,114,27,.55); --el-b: rgba(255,200,60,.35); }
+.subclass-card.arc { --el: #7ac7f5; --el-a: rgba(122,199,245,.5); --el-b: rgba(160,120,255,.3); }
+.subclass-card.void { --el: #b184c5; --el-a: rgba(177,132,197,.55); --el-b: rgba(90,40,140,.45); }
+.subclass-card.stasis { --el: #4d88ff; --el-a: rgba(77,136,255,.5); --el-b: rgba(150,220,255,.3); }
+.subclass-card.strand { --el: #35e366; --el-a: rgba(53,227,102,.45); --el-b: rgba(20,120,60,.45); }
+.subclass-card.prismatic { --el: #e58dc8; --el-a: rgba(229,141,200,.5); --el-b: rgba(122,199,245,.35); }
+#tab-build .card.subclass-card { background: #0d1117; backdrop-filter: none; }

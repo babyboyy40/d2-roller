@@ -11,8 +11,8 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797129763';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797129763';
+import { fullText } from './manifest.js?v=1797130446';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797130446';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -176,8 +176,9 @@ export function autoStatPriority(kitText) {
   const score = (stat) => STAT_WORDS[stat].reduce((a, w) => a + (t.split(w).length - 1), 0);
   return [...ARMOR_STATS].sort((a, b) => score(b) - score(a) || ARMOR_STATS.indexOf(a) - ARMOR_STATS.indexOf(b));
 }
-// Priority order -> weights (1st = 6 ... 6th = 1)
-const weightsFor = (order) => Object.fromEntries(order.map((st, i) => [st, ARMOR_STATS.length - i]));
+// Priority order -> weights. Balanced: 6,5,4,3,2,1. Focus: dump into the top stat.
+const FOCUS_WEIGHTS = [12, 2, 1.5, 1, 0.5, 0.25];
+const weightsFor = (order, focus) => Object.fromEntries(order.map((st, i) => [st, focus ? FOCUS_WEIGHTS[i] : ARMOR_STATS.length - i]));
 const statValue = (item, weights) => ARMOR_STATS.reduce((a, st) => a + (item.stats?.[st] || 0) * (weights[st] || 0), 0);
 
 // Pick armor for the 4 non-exotic slots, built around set bonuses.
@@ -336,7 +337,7 @@ function buildSummary({ exotic, element, subclassPlan, links, linkPieces, weapon
  * previous: last build (used for locked slots)
  * score: wishlist scorer   filters: see DEFAULT_FILTERS
  */
-export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, score, filters = DEFAULT_FILTERS, statPriority = null, keepSets = false }) {
+export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, score, filters = DEFAULT_FILTERS, statPriority = null, keepSets = false, statFocus = true }) {
   filters = { ...DEFAULT_FILTERS, ...filters };
   const char = inv.characters.find((c) => c.id === charId);
   if (!char) throw new Error('Character not found');
@@ -434,7 +435,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   // ---- 5. Armor with set bonuses, best copies for the stat priorities
   const autoOrder = autoStatPriority(kitText);
   const statOrder = statPriority && statPriority.length === ARMOR_STATS.length ? statPriority : autoOrder;
-  const weights = weightsFor(statOrder);
+  const weights = weightsFor(statOrder, statFocus);
   if (!keep('exotic') || keepSets) {
     const copies = inv.items.filter((i) => i.name === exotic.name && i.def.type === 2 && canUse(i, charId));
     exotic = copies.sort((a, b) => statValue(b, weights) - statValue(a, weights))[0] || exotic;
@@ -602,6 +603,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     armorMods,
     statOrder,
     statAuto: statOrder === autoOrder,
+    statFocus,
     statTotals,
     mods,
     links: links.slice(0, 8),

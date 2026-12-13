@@ -1,8 +1,8 @@
 // Fashion randomizer: one shader across all armor + a random unlocked
 // ornament per piece. Lock the shader or any piece to keep it on reroll.
 
-import { availablePlugs, ARMOR_BUCKETS, SLOT_NAMES } from './profile.js?v=1797129763';
-import { insertPlugFree } from './bungie.js?v=1797129763';
+import { availablePlugs, ARMOR_BUCKETS, SLOT_NAMES } from './profile.js?v=1797130446';
+import { insertPlugFree } from './bungie.js?v=1797130446';
 
 function cosmeticSockets(item, manifest) {
   let shader = null;
@@ -20,8 +20,10 @@ function cosmeticSockets(item, manifest) {
 function options(item, idx, inv, charId, manifest) {
   if (idx === null) return [];
   const plugSet = item.def.sockets[idx].plugSet;
-  const list = availablePlugs(inv, charId, plugSet) || [];
-  return list.map((h) => manifest.items[h]).filter((d) => d && d.name);
+  const fromSet = availablePlugs(inv, charId, plugSet) || [];
+  // Exotic ornaments are listed on the item itself, not in the shared plug set
+  const fromItem = (item.reusable?.[idx] || []).filter((p) => p.canInsert !== false).map((p) => p.plugItemHash);
+  return [...new Set([...fromSet, ...fromItem])].map((h) => manifest.items[h]).filter((d) => d && d.name);
 }
 
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
