@@ -4,18 +4,18 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797134180';
-import { loadManifest } from './manifest.js?v=1797134180';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797134180';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797134180';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797134180';
-import { applyBuild } from './equip.js?v=1797134180';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797134180';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797134180';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797134180';
-import { fullText } from './manifest.js?v=1797134180';
-import { buildName, buildTagline } from './naming.js?v=1797134180';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797134180';
+} from './bungie.js?v=1797134349';
+import { loadManifest } from './manifest.js?v=1797134349';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797134349';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797134349';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797134349';
+import { applyBuild } from './equip.js?v=1797134349';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797134349';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797134349';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797134349';
+import { fullText } from './manifest.js?v=1797134349';
+import { buildName, buildTagline } from './naming.js?v=1797134349';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797134349';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -429,7 +429,7 @@ function renderBuild() {
     </div>`,
     subclass: `
     <div class="card subclass-card ${esc(scEl)}" style="${b.art ? `--sc-art:url('https://www.bungie.net${esc(b.art)}')` : ''}">
-      <div class="row">${icon(byId.get(sc.id)?.def.icon)}<div class="grow"><div class="kicker">Subclass</div><div class="title sm">${esc(sc.name)}</div></div>${lockBtn('subclass')}</div>
+      <div class="sc-head"><span class="kicker">Subclass</span> <span class="title sm">${esc(sc.name)}</span>${lockBtn('subclass')}</div>
       ${supers.length ? `<div class="label">Super</div>${chips(supers, 'super-row')}` : ''}
       <div class="label">Abilities</div>${chips(others, 'sm')}
       <div class="label">Aspects</div>${chips(sc.aspects, 'lg', 'Aspect')}

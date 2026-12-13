@@ -427,3 +427,11 @@ main { padding-top: 0; }
 .subclass-card { isolation: isolate; }
 .subclass-card::before, .subclass-card::after { z-index: -1; }
 .subclass-card > * { z-index: auto; }
+
+/* subclass tile: no class icon, everything pulled up tight to the top rim */
+.subclass-card { padding-top: 8px; padding-bottom: 10px; }
+.subclass-card .sc-head { display: flex; align-items: baseline; gap: 8px; padding-right: 64px; min-height: 0; }
+.subclass-card .sc-head .lock { position: absolute; top: 4px; right: 30px; padding: 4px 8px; }
+.subclass-card .label { margin: 6px 0 3px; }
+.subclass-card .sc-head + .label { margin-top: 4px; }
+.subclass-card .plugs.super-row .plug { padding-top: 0; padding-bottom: 0; }
