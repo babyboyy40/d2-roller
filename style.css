@@ -627,3 +627,12 @@ button.toggle.on { color: var(--gold); border-color: var(--gold); background: rg
 .act::after { content: ''; position: absolute; left: 18%; right: 18%; bottom: 0; height: 2px; border-radius: 2px; background: var(--el, var(--gold)); opacity: .7; transition: left .2s, right .2s, opacity .2s; }
 .act-equip::after { background: var(--gold); }
 .act:hover::after { left: 0; right: 0; opacity: 1; }
+
+/* Super: bigger, crisp, its own double-wide tile at the start of Abilities */
+.subclass-card .plugs.sc-grid .plug.super { grid-column: span 2; height: calc(52px * var(--ts, 1)); font-size: 14px; font-weight: 800; letter-spacing: .5px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--el) 30%, transparent), rgba(13,17,23,.4)) !important; border: 1px solid color-mix(in srgb, var(--el) 80%, transparent) !important; }
+.subclass-card .plugs.sc-grid .plug.super .plug-img { width: calc(48px * var(--ts, 1)); height: calc(48px * var(--ts, 1)); mix-blend-mode: normal; filter: drop-shadow(0 0 6px var(--el)) saturate(1.2);
+  -webkit-mask-image: radial-gradient(circle, #000 60%, transparent 71%); mask-image: radial-gradient(circle, #000 60%, transparent 71%); background: transparent; }
+
+/* exotic render in the build bar: zoomed out so the whole piece shows */
+.build-bar.has-shot::after { background-size: contain; background-position: center; opacity: .55; }
