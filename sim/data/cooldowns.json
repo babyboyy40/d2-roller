@@ -1,0 +1,318 @@
+{
+ "_src": "Clarity Character-Stats v2 sources/stats (unreleased WIP). cd = base cooldown seconds at stat 0 (Warlock grenade x0.909 already applied); chunk = ChunkEnergyScalar. Keys ending \" - Prismatic\" are the Prismatic versions.",
+ "_default": {
+  "grenade": {
+   "cd": 160,
+   "chunk": 0.6
+  },
+  "melee": {
+   "cd": 110,
+   "chunk": 0.8
+  },
+  "class": {
+   "cd": 118.8,
+   "chunk": 0.5
+  },
+  "super": {
+   "cd": 500
+  }
+ },
+ "Arcbolt Grenade": {
+  "cd": 137.7,
+  "chunk": 0.75
+ },
+ "Arcbolt Grenade - Prismatic": {
+  "cd": 137.7,
+  "chunk": 0.75
+ },
+ "Axion Bolt": {
+  "cd": 199.6,
+  "chunk": 0.5
+ },
+ "Coldsnap Grenade": {
+  "cd": 159.7,
+  "chunk": 0.625
+ },
+ "Coldsnap Grenade - Prismatic": {
+  "cd": 159.7,
+  "chunk": 0.625
+ },
+ "Duskfield Grenade": {
+  "cd": 119.8,
+  "chunk": 0.875
+ },
+ "Duskfield Grenade - Prismatic": {
+  "cd": 119.8,
+  "chunk": 0.875
+ },
+ "Firebolt Grenade": {
+  "cd": 83.8,
+  "chunk": 1
+ },
+ "Flashbang Grenade": {
+  "cd": 119.8,
+  "chunk": 0.875
+ },
+ "Flux Grenade": {
+  "cd": 95.8,
+  "chunk": 0.875
+ },
+ "Fusion Grenade": {
+  "cd": 95.8,
+  "chunk": 1
+ },
+ "Glacier Grenade": {
+  "cd": 159.7,
+  "chunk": 0.625
+ },
+ "Glacier Grenade - Prismatic": {
+  "cd": 159.7,
+  "chunk": 0.625
+ },
+ "Grapple": {
+  "cd": 107.8,
+  "chunk": 0.875
+ },
+ "Grapple - Prismatic": {
+  "cd": 107.8,
+  "chunk": 0.875
+ },
+ "Healing Grenade": {
+  "cd": 119.8,
+  "chunk": 0.875
+ },
+ "Healing Grenade - Prismatic": {
+  "cd": 119.8,
+  "chunk": 0.875
+ },
+ "Incendiary Grenade": {
+  "cd": 137.7,
+  "chunk": 0.75
+ },
+ "Lightning Grenade": {
+  "cd": 199.6,
+  "chunk": 0.5
+ },
+ "Magnetic Grenade": {
+  "cd": 137.7,
+  "chunk": 0.75
+ },
+ "Magnetic Grenade - Prismatic": {
+  "cd": 137.7,
+  "chunk": 0.75
+ },
+ "Pulse Grenade": {
+  "cd": 159.7,
+  "chunk": 0.625
+ },
+ "Pulse Grenade - Prismatic": {
+  "cd": 159.7,
+  "chunk": 0.625
+ },
+ "Scatter Grenade": {
+  "cd": 137.7,
+  "chunk": 0.75
+ },
+ "Shackle Grenade": {
+  "cd": 199.6,
+  "chunk": 0.5
+ },
+ "Shackle Grenade - Prismatic": {
+  "cd": 199.6,
+  "chunk": 0.5
+ },
+ "Shatter Grenade": {
+  "cd": 95.8,
+  "chunk": 0.875
+ },
+ "Skip Grenade": {
+  "cd": 137.7,
+  "chunk": 0.75
+ },
+ "Slicewire Grenade": {
+  "cd": 199.6,
+  "chunk": 0.5
+ },
+ "Solar Grenade": {
+  "cd": 199.6,
+  "chunk": 0.5
+ },
+ "Storm Grenade": {
+  "cd": 159.7,
+  "chunk": 0.625
+ },
+ "Storm Grenade - Prismatic": {
+  "cd": 159.7,
+  "chunk": 0.625
+ },
+ "Suppressor Grenade": {
+  "cd": 159.7,
+  "chunk": 0.625
+ },
+ "Suppressor Grenade - Prismatic": {
+  "cd": 159.7,
+  "chunk": 0.625
+ },
+ "Swarm Grenade": {
+  "cd": 137.7,
+  "chunk": 0.75
+ },
+ "Swarm Grenade - Prismatic": {
+  "cd": 137.7,
+  "chunk": 0.75
+ },
+ "Thermite Grenade": {
+  "cd": 159.7,
+  "chunk": 0.625
+ },
+ "Thermite Grenade - Prismatic": {
+  "cd": 159.7,
+  "chunk": 0.625
+ },
+ "Threadling Grenade": {
+  "cd": 159.7,
+  "chunk": 0.625
+ },
+ "Threadling Grenade - Prismatic": {
+  "cd": 159.7,
+  "chunk": 0.625
+ },
+ "Tripmine Grenade": {
+  "cd": 159.7,
+  "chunk": 0.625
+ },
+ "Void Spike": {
+  "cd": 159.7,
+  "chunk": 0.625
+ },
+ "Void Wall": {
+  "cd": 159.7,
+  "chunk": 0.625
+ },
+ "Vortex Grenade": {
+  "cd": 199.6,
+  "chunk": 0.5
+ },
+ "Vortex Grenade - Prismatic": {
+  "cd": 199.6,
+  "chunk": 0.5
+ },
+ "Arcane Needle": {
+  "cd": 125.9,
+  "chunk": 0.8
+ },
+ "Arcane Needle - Prismatic": {
+  "cd": 179.9,
+  "chunk": 0.8,
+  "note": "Prismatic 0.7x regen penalty"
+ },
+ "Ball Lightning": {
+  "cd": 164.6,
+  "chunk": 0.7
+ },
+ "Celestial Fire": {
+  "cd": 162.6,
+  "chunk": 0.7
+ },
+ "Chain Lightning": {
+  "cd": 131.7,
+  "chunk": 0.9
+ },
+ "Chain Lightning - Prismatic": {
+  "cd": 131.7,
+  "chunk": 0.9
+ },
+ "Incinerator Snap": {
+  "cd": 119.8,
+  "chunk": 0.9
+ },
+ "Incinerator Snap - Prismatic": {
+  "cd": 119.8,
+  "chunk": 0.9
+ },
+ "Penumbral Blast": {
+  "cd": 146.3,
+  "chunk": 0.8
+ },
+ "Penumbral Blast - Prismatic": {
+  "cd": 146.3,
+  "chunk": 0.8
+ },
+ "Pocket Singularity": {
+  "cd": 131.7,
+  "chunk": 0.9
+ },
+ "Pocket Singularity - Prismatic": {
+  "cd": 131.7,
+  "chunk": 0.9
+ },
+ "Empowering Rift": {
+  "cd": 118.8,
+  "chunk": 0.5
+ },
+ "Empowering Rift - Prismatic": {
+  "cd": 118.8,
+  "chunk": 0.5
+ },
+ "Healing Rift": {
+  "cd": 118.8,
+  "chunk": 0.5
+ },
+ "Healing Rift - Prismatic": {
+  "cd": 118.8,
+  "chunk": 0.5
+ },
+ "Phoenix Dive": {
+  "cd": 79.6,
+  "chunk": 0.8
+ },
+ "Phoenix Dive - Prismatic": {
+  "cd": 79.6,
+  "chunk": 0.8
+ },
+ "Chaos Reach": {
+  "cd": 455
+ },
+ "Daybreak": {
+  "cd": 556
+ },
+ "Needlestorm": {
+  "cd": 500
+ },
+ "Needlestorm - Prismatic": {
+  "cd": 500
+ },
+ "Nova Bomb: Cataclysm": {
+  "cd": 500
+ },
+ "Nova Bomb: Cataclysm - Prismatic": {
+  "cd": 500
+ },
+ "Nova Bomb: Vortex": {
+  "cd": 500
+ },
+ "Nova Warp": {
+  "cd": 556
+ },
+ "Song of Flame": {
+  "cd": 556
+ },
+ "Song of Flame - Prismatic": {
+  "cd": 556
+ },
+ "Stormtrance": {
+  "cd": 556
+ },
+ "Stormtrance - Prismatic": {
+  "cd": 556
+ },
+ "Well of Radiance": {
+  "cd": 455
+ },
+ "Winter's Wrath": {
+  "cd": 556
+ },
+ "Winter's Wrath - Prismatic": {
+  "cd": 556
+ }
+}

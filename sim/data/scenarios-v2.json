@@ -1,0 +1,80 @@
+{
+ "_about": "Preset fights for the rules engine. ALL numbers are GUESSES to tune after in-game checks. density scales how many enemies an AoE ability catches (1 = dense).",
+ "dense-adds": {
+  "label": "Dense adds",
+  "duration": 300,
+  "poolSize": 12,
+  "density": 1.0,
+  "boss": false,
+  "pool": {
+   "minor": 0.85,
+   "elite": 0.14,
+   "miniboss": 0.01
+  },
+  "weaponKillsPerSec": {
+   "minor": 0.9,
+   "elite": 0.06,
+   "miniboss": 0.003
+  },
+  "weaponHitsPerSec": 4,
+  "precisionShare": 0.4,
+  "orbPickup": 0.85,
+  "slotShare": {
+   "primary": 0.65,
+   "special": 0.25,
+   "heavy": 0.1
+  },
+  "riftStand": 0.6
+ },
+ "mixed-room": {
+  "label": "Mixed room",
+  "duration": 300,
+  "poolSize": 7,
+  "density": 0.55,
+  "boss": false,
+  "pool": {
+   "minor": 0.6,
+   "elite": 0.35,
+   "miniboss": 0.05
+  },
+  "weaponKillsPerSec": {
+   "minor": 0.45,
+   "elite": 0.12,
+   "miniboss": 0.01
+  },
+  "weaponHitsPerSec": 4,
+  "precisionShare": 0.4,
+  "orbPickup": 0.8,
+  "slotShare": {
+   "primary": 0.5,
+   "special": 0.3,
+   "heavy": 0.2
+  },
+  "riftStand": 0.7
+ },
+ "boss-dps": {
+  "label": "Boss DPS phase (90s, start with Super ready)",
+  "duration": 90,
+  "poolSize": 4,
+  "density": 0.2,
+  "boss": true,
+  "pool": {
+   "minor": 0.9,
+   "elite": 0.1
+  },
+  "weaponKillsPerSec": {
+   "minor": 0.08,
+   "elite": 0.01
+  },
+  "weaponHitsPerSec": 5,
+  "precisionShare": 0.5,
+  "orbPickup": 0.7,
+  "slotShare": {
+   "primary": 0.3,
+   "special": 0.2,
+   "heavy": 0.5
+  },
+  "riftStand": 0.9,
+  "startSuper": 1
+ }
+}
