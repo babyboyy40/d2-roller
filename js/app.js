@@ -4,20 +4,20 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797139612';
-import { loadManifest } from './manifest.js?v=1797139612';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797139612';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797139612';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797139612';
-import { applyBuild } from './equip.js?v=1797139612';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797139612';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797139612';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797139612';
-import { fullText } from './manifest.js?v=1797139612';
-import { buildName, buildTagline } from './naming.js?v=1797139612';
-import { makeHighlighter } from './highlight.js?v=1797139612';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797139612';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797139612';
+} from './bungie.js?v=1797139705';
+import { loadManifest } from './manifest.js?v=1797139705';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797139705';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797139705';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797139705';
+import { applyBuild } from './equip.js?v=1797139705';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797139705';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797139705';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797139705';
+import { fullText } from './manifest.js?v=1797139705';
+import { buildName, buildTagline } from './naming.js?v=1797139705';
+import { makeHighlighter } from './highlight.js?v=1797139705';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797139705';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797139705';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -393,14 +393,18 @@ function renderBuild() {
     // suggestion among mods you own that fit this socket
     const setHash = modIdx >= 0 ? w.def.sockets?.[modIdx]?.plugSet : null;
     const owned = setHash ? (availablePlugs(state.inv, b.charId, setHash) || state.manifest.plugSets[setHash] || []) : [];
-    const opts = owned.map((h) => M[h]).filter((d) => d && d.name && !/^empty/i.test(d.name) && (w.def.adept || !/^adept/i.test(d.name)));
+    const usable = (list) => list.map((h) => M[h]).filter((d) => d && d.name && !/^empty/i.test(d.name) && (w.def.adept || !/^adept/i.test(d.name)));
+    let opts = usable(owned);
+    if (!opts.length && setHash) opts = usable(state.manifest.plugSets[setHash] || []); // Bungie doesn't list owned weapon mods; use the socket's full list
     const t = w.def.typeName || '';
     const heavy = w.bucket === BUCKETS.power;
     const special = /Sniper|Shotgun|Fusion|Glaive|Grenade Launcher|Trace/.test(t) && !heavy;
     let prefs;
-    if (heavy || encJob === 'dps') prefs = ['boss spec', 'major spec', 'adept big', 'backup mag', 'targeting'];
-    else if (special) prefs = ['backup mag', 'adept mag', 'quick access', 'major spec', 'minor spec', 'targeting'];
-    else prefs = ['minor spec', 'counterbalance', 'targeting', 'freehand', 'backup mag', 'icarus', 'radar'];
+    const pvp = state.filters.mode === 'pvp';
+    if (pvp && !heavy) prefs = ['anti-flinch', 'ballistics', 'targeting', 'counterbalance', 'quick access'];
+    else if (heavy || (encJob === 'dps' && special)) prefs = ['backup mag', 'adept mag', 'abundant ammo', 'enhanced reload', 'synergy'];
+    else if (special) prefs = ['backup mag', 'adept mag', 'abundant ammo', 'quick access', 'enhanced reload'];
+    else prefs = ['synergy', 'ballistics', 'counterbalance', 'targeting', 'enhanced range'];
     let pick = null;
     for (const p of prefs) { pick = opts.find((d) => d.name.toLowerCase().includes(p)); if (pick) break; }
     const suggest = pick && (!curName || curName.hash !== pick.hash) && (!curName || !prefs.slice(0, 2).some((p) => curName.name.toLowerCase().includes(p))) ? pick : null;
