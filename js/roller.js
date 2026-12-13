@@ -11,9 +11,9 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797171725';
-import { buildChains, analyzeLoop } from './loop.js?v=1797171725';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797171725';
+import { fullText } from './manifest.js?v=1797171915';
+import { buildChains, analyzeLoop } from './loop.js?v=1797171915';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797171915';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -399,6 +399,17 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   }
   const exoticText = itemPerkText(exotic, manifest);
   const exoticWords = wordsIn(exoticText, ALL_WORDS);
+  // Exotics that name a specific ability (Sanguine Alchemy -> Rift) must get it.
+  const exoticCore = (fullText(manifest, exotic.hash) + ' ' + exoticPerks(exotic, manifest)).toLowerCase();
+  const namedOptions = (kind, options) => {
+    const hit = (needle) => needle && new RegExp(`\\b${needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}s?\\b`, 'i').test(exoticCore);
+    return options.filter((d) => {
+      const n = (d.name || '').toLowerCase();
+      if (hit(n)) return true;
+      if (kind === 'class_abilities') { const last = n.split(/\s+/).pop(); return ['rift', 'barricade', 'dodge'].includes(last) && hit(last); }
+      return false;
+    });
+  };
 
   // ---- 2. Subclass
   let subclasses = inv.items.filter((i) => i.def.type === 16 && i.owner === charId)
@@ -409,7 +420,13 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     const scoreEl = (el) => el === 'prismatic'
       ? wordsIn(exoticText, PRISMATIC_WORDS).length * 3 + 0.6
       : wordsIn(exoticText, ELEMENT_WORDS[el]).length * 2;
-    sub = pickWeighted(subclasses, (s) => scoreEl(s.element), 2);
+    const namesAbility = (s) => {
+      try {
+        return Object.entries(subclassSockets(s.item, manifest, inv, charId))
+          .some(([k, g]) => k !== 'fragments' && namedOptions(k, g.options).length);
+      } catch { return false; }
+    };
+    sub = pickWeighted(subclasses, (s) => scoreEl(s.element) + (namesAbility(s) ? 6 : 0), 2);
     if (!sub) throw new Error(filters.element !== 'any' ? `No ${ELEMENT_LABEL[filters.element]} subclass on this character.` : 'No subclasses found on this character.');
   }
   const element = sub.element;
@@ -433,13 +450,14 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     const plan = { id: sub.item.id, name: sub.item.name, element, abilities: [], aspects: [], fragments: [], groups: {} };
     for (const [kind, g] of Object.entries(groups)) {
       plan.groups[kind] = g.indexes;
+      const named = kind === 'fragments' ? [] : namedOptions(kind, g.options);
       if (kind === 'aspects') {
-        const picks = pickTopDistinct(g.options, (d) => { const t = fullText(manifest, d.hash); return exoticScore(t) + encScore(t); }, g.indexes.length, 5);
+        const picks = pickTopDistinct(g.options, (d) => { const t = fullText(manifest, d.hash); return exoticScore(t) + encScore(t) + (named.includes(d) ? 50 : 0); }, g.indexes.length, 5);
         plan.aspects = picks.map((d) => ({ hash: d.hash, name: d.name, cap: d.cap || 0 }));
       } else if (kind !== 'fragments') {
         const idx = g.indexes[0];
         const current = sub.item.sockets[idx]?.plug;
-        const best = pickWeighted(g.options, (d) => { const t = fullText(manifest, d.hash); return exoticScore(t) + encScore(t) + (d.hash === current ? 0.5 : 0); }, 3);
+        const best = pickWeighted(named.length ? named : g.options, (d) => { const t = fullText(manifest, d.hash); return exoticScore(t) + encScore(t) + (d.hash === current ? 0.5 : 0); }, 3);
         if (best) plan.abilities.push({ kind, index: idx, hash: best.hash, name: best.name });
       }
     }
