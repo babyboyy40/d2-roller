@@ -4,15 +4,15 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797130446';
-import { loadManifest } from './manifest.js?v=1797130446';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797130446';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797130446';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797130446';
-import { applyBuild } from './equip.js?v=1797130446';
-import { rollFashion, applyFashion } from './fashion.js?v=1797130446';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797130446';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797130446';
+} from './bungie.js?v=1797130545';
+import { loadManifest } from './manifest.js?v=1797130545';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797130545';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797130545';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797130545';
+import { applyBuild } from './equip.js?v=1797130545';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797130545';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797130545';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797130545';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -29,6 +29,7 @@ const state = {
   fashion: getLocal('fashion'),
   fashionLocks: getLocal('fashionLocks', {}),
   fashionOnEquip: getLocal('fashionOnEquip', true),
+  fashionTheme: getLocal('fashionTheme', null), // null = surprise me
   statPriority: getLocal('statPriority', null), // null = let the build decide
   statFocus: getLocal('statFocus', true),         // true = dump into the top stat
   busy: false,
@@ -188,7 +189,7 @@ function rerollFashion() {
   try {
     state.fashion = rollFashion({
       inv: state.inv, manifest: state.manifest, build: state.build,
-      locks: state.fashionLocks, previous: state.fashion,
+      locks: state.fashionLocks, previous: state.fashion, themeName: state.fashionTheme,
     });
     setLocal('fashion', state.fashion);
   } catch (e) {
@@ -529,7 +530,7 @@ function renderFashion() {
       ${icon(p.ornament?.icon || item?.def.icon)}
       <div class="grow"><div class="name">${esc(p.slot)}: ${esc(p.itemName)}${item?.gearTier ? ` <span class="muted">T${item.gearTier}</span>` : ''}</div>
       <div class="sub">${esc(statLine(item))}</div>
-      <div class="sub">✦ ${esc(p.ornament?.name || 'No ornaments unlocked')}</div>
+      <div class="sub">✦ ${esc(p.ornament?.name || 'No ornaments unlocked')}${p.ornament?.themed ? ' <span class="ok">✓</span>' : ''}</div>
       <div class="modicons">${(b?.armorMods?.[bk] || []).map((m) => `<span class="mi ${m.changed ? 'new' : ''}" title="${esc(m.name)}">${icon(m.icon, 'mi-img')}</span>`).join('')}</div></div>
       ${lockBtn(bk, state.fashionLocks, 'data-flock')}</div>`;
   }).join('');
@@ -544,7 +545,12 @@ function renderFashion() {
       ${statRows}
       ${state.statPriority ? '<button id="st-auto" class="wide small-btn">Let the build decide again</button>' : ''}
       <p class="muted small">Armor below is your best copy of each set piece for this order. Totals include the exotic.</p>
-      <div class="label">Fashion</div>
+      <div class="label">Fashion theme: <b class="theme-name">${esc(f.theme || 'Random')}</b></div>
+      <select id="fa-theme">
+        <option value="">Surprise me (new theme each roll)</option>
+        ${THEMES.map((t) => `<option value="${esc(t.name)}" ${state.fashionTheme === t.name ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}
+      </select>
+      <p class="muted small">Ornaments are mixed across sets (max 2 from one family) but pulled toward the theme. ✓ = fits the theme.</p>
       <div class="row">
         ${icon(f.shader?.icon)}
         <div class="grow"><div class="sub">Shader (all armor)</div><div class="name">${esc(f.shader?.name || 'None found')}</div></div>
@@ -587,6 +593,11 @@ function renderFashion() {
   const auto = $('#st-auto');
   if (auto) auto.onclick = () => { state.statPriority = null; setLocal('statPriority', null); rerollArmorOnly(); renderBuild(); renderFashion(); };
   $('#fa-roll').onclick = () => { rerollFashion(); renderFashion(); };
+  $('#fa-theme').onchange = (e) => {
+    state.fashionTheme = e.target.value || null;
+    setLocal('fashionTheme', state.fashionTheme);
+    rerollFashion(); renderFashion();
+  };
   $('#fa-onequip').onchange = (e) => { state.fashionOnEquip = e.target.checked; setLocal('fashionOnEquip', state.fashionOnEquip); };
   $('#fa-apply').onclick = async () => {
     if (state.busy) return;

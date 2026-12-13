@@ -188,3 +188,4 @@ body { background: transparent; }
 .subclass-card.strand { --el: #35e366; --el-a: rgba(53,227,102,.45); --el-b: rgba(20,120,60,.45); }
 .subclass-card.prismatic { --el: #e58dc8; --el-a: rgba(229,141,200,.5); --el-b: rgba(122,199,245,.35); }
 #tab-build .card.subclass-card { background: #0d1117; backdrop-filter: none; }
+.ok { color: var(--ok); } .theme-name { color: var(--gold); text-transform: none; }
