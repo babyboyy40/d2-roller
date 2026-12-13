@@ -4,21 +4,21 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797141600';
-import { loadManifest } from './manifest.js?v=1797141600';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797141600';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797141600';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797141600';
-import { applyBuild } from './equip.js?v=1797141600';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797141600';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797141600';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797141600';
-import { fullText } from './manifest.js?v=1797141600';
-import { buildName, buildTagline } from './naming.js?v=1797141600';
-import { makeHighlighter } from './highlight.js?v=1797141600';
-import { nodeLabel } from './loop.js?v=1797141600';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797141600';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797141600';
+} from './bungie.js?v=1797141676';
+import { loadManifest } from './manifest.js?v=1797141676';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797141676';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797141676';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797141676';
+import { applyBuild } from './equip.js?v=1797141676';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797141676';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797141676';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797141676';
+import { fullText } from './manifest.js?v=1797141676';
+import { buildName, buildTagline } from './naming.js?v=1797141676';
+import { makeHighlighter } from './highlight.js?v=1797141676';
+import { nodeLabel } from './loop.js?v=1797141676';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797141676';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797141676';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -542,8 +542,9 @@ function renderBuild() {
     subclass: `
     <div class="card subclass-card ${esc(scEl)}" style="${b.art ? `--sc-art:url('https://www.bungie.net${esc(b.art)}')` : ''}">
       <div class="sc-head"><span class="kicker">Subclass</span> <span class="title sm">${esc(sc.name)}</span>${lockBtn('subclass')}</div>
+      ${supers.length ? `<div class="sc-super">${chips(supers, 'sc-grid', '')}</div>` : ''}
       <div class="label">Aspects</div>${chips(sc.aspects, 'lg sc-grid', 'Aspect')}
-      <div class="label">Abilities</div>${chips([...supers, ...others], 'sc-grid', '')}
+      <div class="label">Abilities</div>${chips(others, 'sc-grid', '')}
       <div class="label">Fragments</div>${chips(sc.fragments, 'sc-grid', 'Fragment')}
     </div>`,
     weapons: `

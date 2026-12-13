@@ -660,3 +660,4 @@ button.toggle.on { color: var(--gold); border-color: var(--gold); background: rg
 .c-node.n-slow, .c-node.n-freeze, .c-node.n-shatter, .c-node.n-crystal, .c-node.n-shard, .c-node.n-frostArmor { color: var(--stasis); border-color: color-mix(in srgb, var(--stasis) 50%, transparent); }
 .c-node.n-sever, .c-node.n-suspend, .c-node.n-unravel, .c-node.n-threadling, .c-node.n-tangle, .c-node.n-woven { color: var(--strand); border-color: color-mix(in srgb, var(--strand) 50%, transparent); }
 .c-node.n-transcend { color: var(--prismatic); border-color: color-mix(in srgb, var(--prismatic) 50%, transparent); }
+.subclass-card .sc-super { margin-top: 6px; }
