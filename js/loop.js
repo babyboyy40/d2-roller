@@ -1,0 +1,204 @@
+// Cause-and-effect play loop.
+// Reads the real description text of every piece in the build, splits each sentence into
+// "trigger -> effect" (e.g. "Grenade final blows create Ionic Traces"), then chains them:
+// Throw grenade -> Ionic Trace -> melee energy -> Melee -> Jolt -> ...
+// Every step keeps the sentence it came from, so the app can show the proof on hover.
+
+// Node vocabulary. Order matters: energy/resource terms are matched first and cut out of
+// the text so "grenade energy" doesn't also count as "grenade".
+const NODES = [
+  ['superEn', 'Super energy', /super energy/],
+  ['grenadeEn', 'Grenade energy', /grenade (?:ability )?energy/],
+  ['meleeEn', 'Melee energy', /melee (?:ability )?energy/],
+  ['classEn', 'Class ability energy', /class ability energy/],
+  ['abilityEn', 'Ability energy', /ability energy|abilities? (?:recharge|regenerat)/],
+  ['heavy', 'Heavy ammo', /heavy ammo/],
+  ['orb', 'Orb of Power', /orbs? of (?:power|light)/],
+  ['armorCharge', 'Armor Charge', /armor charge/],
+  ['restoration', 'Restoration', /restoration/],
+  ['cure', 'Cure', /\bcure[ds]?\b/],
+  ['heal', 'Healing', /\bheal(?:s|ing|ed)?\b|health/],
+  ['overshield', 'Overshield', /overshield/],
+  ['woven', 'Woven Mail', /woven mail/],
+  ['frostArmor', 'Frost Armor', /frost armor/],
+  ['scorch', 'Scorch', /scorch/],
+  ['ignition', 'Ignition', /ignit/],
+  ['radiant', 'Radiant', /radiant/],
+  ['sunspot', 'Sunspot', /sunspot/],
+  ['firesprite', 'Firesprite', /firesprite/],
+  ['jolt', 'Jolt', /jolt/],
+  ['blind', 'Blind', /blind/],
+  ['amplified', 'Amplified', /amplified/],
+  ['ionic', 'Ionic Trace', /ionic trace/],
+  ['bolt', 'Bolt Charge', /bolt charge/],
+  ['volatile', 'Volatile', /volatile/],
+  ['weaken', 'Weaken', /weaken/],
+  ['suppress', 'Suppress', /suppress/],
+  ['devour', 'Devour', /devour/],
+  ['invis', 'Invisibility', /invisib/],
+  ['breach', 'Void Breach', /void breach/],
+  ['slow', 'Slow', /\bslow(?:s|ed)?\b/],
+  ['freeze', 'Freeze', /freez|frozen/],
+  ['shatter', 'Shatter', /shatter/],
+  ['crystal', 'Stasis Crystal', /stasis crystal|crystals?\b/],
+  ['shard', 'Stasis Shard', /stasis shard/],
+  ['sever', 'Sever', /sever/],
+  ['suspend', 'Suspend', /suspend/],
+  ['unravel', 'Unravel', /unravel/],
+  ['threadling', 'Threadling', /threadling/],
+  ['tangle', 'Tangle', /tangle/],
+  ['transcend', 'Transcendence', /transcend/],
+  ['grenade', 'Grenade', /\bgrenades?\b/],
+  ['melee', 'Melee', /\bmelee\b|finisher/],
+  ['classAb', 'Class ability', /class abilit(?:y|ies)|\brift\b|barricade|\bdodge\b/],
+  ['super', 'Super', /\bsuper\b/],
+  ['weapon', 'Weapon kills', /weapon (?:final blows?|kills?|damage)|precision (?:final blows?|hits?|kills?)/],
+];
+const LABEL = Object.fromEntries(NODES.map(([id, label]) => [id, label]));
+
+// What each starting action is, in plain words, and which energy refills it.
+export const STARTS = {
+  grenade: { verb: 'Throw your grenade', refill: ['grenadeEn', 'abilityEn'] },
+  melee: { verb: 'Hit your melee', refill: ['meleeEn', 'abilityEn'] },
+  classAb: { verb: 'Use your class ability', refill: ['classEn', 'abilityEn'] },
+  weapon: { verb: 'Get weapon kills', refill: [] },
+  super: { verb: 'Cast your Super', refill: ['superEn'] },
+};
+const KIND_START = { Grenade: 'grenade', Melee: 'melee', 'Class ability': 'classAb', Super: 'super' };
+
+const SPLIT = /\b(creates?|grants?|gives?|applies|apply|causes?|becomes?|become|spawns?|releases?|emits?|leaves?|returns?|regain|regains|recharges?|refunds?|restores?|makes?|inflicts?|triggers?|fires?|unleash(?:es)?|generates?|reduces?|increases?|extends?|refreshes?)\b/;
+
+function nodesIn(text) {
+  let t = ` ${text.toLowerCase()} `;
+  const found = [];
+  for (const [id, , re] of NODES) {
+    const g = new RegExp(re.source, 'g');
+    if (g.test(t)) {
+      found.push(id);
+      t = t.replace(new RegExp(re.source, 'g'), ' ');
+    }
+  }
+  return found;
+}
+
+// Same as nodesIn but in the order they appear in the sentence.
+function nodesOrdered(text) {
+  const t = ` ${text.toLowerCase()} `;
+  const hits = [];
+  let masked = t;
+  for (const [id, , re] of NODES) {
+    const g = new RegExp(re.source, 'g');
+    let m;
+    let first = -1;
+    while ((m = g.exec(masked))) { if (first === -1) first = m.index; }
+    if (first !== -1) {
+      hits.push([first, id]);
+      masked = masked.replace(new RegExp(re.source, 'g'), (x) => ' '.repeat(x.length));
+    }
+  }
+  return hits.sort((a, b) => a[0] - b[0]).map((h) => h[1]);
+}
+
+function sentencesOf(text) {
+  return String(text || '').replace(/\s+/g, ' ').split(/(?<=[.!?])\s+(?=[A-Z[])/).map((s) => s.trim()).filter((s) => s.length > 8);
+}
+
+// pieces: [{name, kind, icon, text}]
+export function buildEdges(pieces) {
+  const edges = [];
+  const seen = new Set();
+  const add = (from, to, p, sentence) => {
+    if (from === to) return;
+    const k = `${from}>${to}>${p.name}`;
+    if (seen.has(k)) return;
+    seen.add(k);
+    edges.push({ from, to, piece: p.name, kind: p.kind, icon: p.icon, sentence });
+  };
+  for (const p of pieces) {
+    const own = KIND_START[p.kind];
+    for (const sen of sentencesOf(p.text)) {
+      const lower = sen.toLowerCase();
+      const m = lower.match(SPLIT);
+      let trig = [];
+      let eff = [];
+      if (m) {
+        trig = nodesIn(lower.slice(0, m.index));
+        eff = nodesIn(lower.slice(m.index));
+      } else if (/^(while|when|after|on|defeating|final blows)/.test(lower) && lower.indexOf(',') > 0) {
+        const comma = lower.indexOf(',');
+        trig = nodesIn(lower.slice(0, comma)); eff = nodesIn(lower.slice(comma));
+      } else if (/\b(activate|use|cast|throw|hit|while|when|after|defeat\w*)\b/.test(lower)) {
+        // "Activate your charged melee ... strikes that jolt targets": first thing named is the trigger
+        const ord = nodesOrdered(lower);
+        if (ord.length >= 2) { trig = [ord[0]]; eff = ord.slice(1); }
+      }
+      // An ability's own description: using it is the trigger, everything it names is an effect.
+      if (own && !trig.length) { trig = [own]; if (!eff.length) eff = nodesIn(lower).filter((x) => x !== own); }
+      // Weapon perks: weapon kills are the trigger.
+      if (!trig.length && /^Weapon perk/.test(p.kind || '')) trig = ['weapon'];
+      for (const a of trig) for (const b of eff) add(a, b, p, sen);
+    }
+  }
+  return edges;
+}
+
+// Walk outward from each action, keep the best chains.
+export function buildChains(pieces, { maxDepth = 5 } = {}) {
+  const edges = buildEdges(pieces);
+  // Energy refills its ability: that's how one action leads into the next.
+  const REFILL = { grenadeEn: 'grenade', meleeEn: 'melee', classEn: 'classAb', superEn: 'super' };
+  for (const [en, act] of Object.entries(REFILL)) {
+    if (edges.some((e) => e.to === en)) edges.push({ from: en, to: act, piece: '', kind: 'refill', icon: '', sentence: '' });
+  }
+  const out = new Map();
+  for (const e of edges) { if (!out.has(e.from)) out.set(e.from, []); out.get(e.from).push(e); }
+  const chains = [];
+  for (const [start, info] of Object.entries(STARTS)) {
+    const best = [];
+    const walk = (node, path, visited) => {
+      const next = (out.get(node) || []).filter((e) => !visited.has(e.to));
+      const loops = path.length && info.refill.includes(path[path.length - 1].to);
+      if (path.length && (loops || !next.length || path.length >= maxDepth)) {
+        const pieceCount = new Set(path.map((s) => s.piece).filter(Boolean)).size;
+        best.push({ start, steps: path, loops, score: pieceCount * 2 + path.length + (loops ? 4 : 0) });
+        if (loops || path.length >= maxDepth) return;
+      }
+      for (const e of next.slice(0, 6)) {
+        visited.add(e.to);
+        walk(e.to, [...path, e], visited);
+        visited.delete(e.to);
+      }
+    };
+    walk(start, [], new Set([start]));
+    best.sort((a, b) => b.score - a.score);
+    // Chains that walk the same nodes are one chain with several pieces per step.
+    const bySig = new Map();
+    for (const c of best) {
+      if (c.steps.length < 2 && !c.loops) continue;
+      const sig = c.steps.map((x) => x.to).join('>');
+      if (!bySig.has(sig)) {
+        bySig.set(sig, { ...c, steps: c.steps.map((x) => ({ from: x.from, to: x.to, via: [] })) });
+      }
+      const m = bySig.get(sig);
+      c.steps.forEach((x, i) => {
+        if (x.piece && !m.steps[i].via.some((v) => v.piece === x.piece)) m.steps[i].via.push({ piece: x.piece, kind: x.kind, icon: x.icon, sentence: x.sentence });
+      });
+      m.score = Math.max(m.score, c.score);
+    }
+    const merged = [...bySig.values()].map((c) => ({ ...c, score: c.score + c.steps.reduce((a, x) => a + Math.max(0, x.via.length - 1), 0) }))
+      .sort((a, b) => b.score - a.score);
+    // keep up to 2 per start, and skip one that is just a prefix of a kept one
+    const kept = [];
+    for (const c of merged) {
+      const sig = c.steps.map((x) => x.to).join('>');
+      if (kept.some((k) => k.steps.map((x) => x.to).join('>').startsWith(sig))) continue;
+      kept.push(c);
+      if (kept.length >= 2) break;
+    }
+    chains.push(...kept);
+  }
+  chains.sort((a, b) => b.score - a.score);
+  return chains.slice(0, 6).map((c) => ({ ...c, verb: STARTS[c.start].verb, label: LABEL[c.start] }));
+}
+
+export const nodeLabel = (id) => LABEL[id] || id;

@@ -4,20 +4,21 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797141077';
-import { loadManifest } from './manifest.js?v=1797141077';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797141077';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797141077';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797141077';
-import { applyBuild } from './equip.js?v=1797141077';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797141077';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797141077';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797141077';
-import { fullText } from './manifest.js?v=1797141077';
-import { buildName, buildTagline } from './naming.js?v=1797141077';
-import { makeHighlighter } from './highlight.js?v=1797141077';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797141077';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797141077';
+} from './bungie.js?v=1797141375';
+import { loadManifest } from './manifest.js?v=1797141375';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797141375';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797141375';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797141375';
+import { applyBuild } from './equip.js?v=1797141375';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797141375';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797141375';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797141375';
+import { fullText } from './manifest.js?v=1797141375';
+import { buildName, buildTagline } from './naming.js?v=1797141375';
+import { makeHighlighter } from './highlight.js?v=1797141375';
+import { nodeLabel } from './loop.js?v=1797141375';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797141375';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797141375';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -503,11 +504,35 @@ function renderBuild() {
     ...(b.sets || []).map((st) => ({ name: st.name, kind: 'Armor set', text: st.perks.map((x) => `${x.count}pc ${x.name}: ${x.desc}`).join('\n') })),
   ];
   const hl = makeHighlighter(hlItems, b.element);
+  // Cause and effect chains: what each action sets off, step by step.
+  const START_LABEL = { grenade: 'Grenade', melee: 'Melee', classAb: 'Class ability', weapon: 'Weapon kills', super: 'Super' };
+  const chainHtml = (c) => {
+    const steps = c.steps.map((st) => {
+      const via = st.via.map((v) => `<span class="cv" data-tip-name="${esc(v.piece)}" data-tip-kind="${esc(v.kind || '')}" data-tip-text="${esc(v.sentence)}" data-tip-el="${esc(b.element)}">${icon(v.icon, 'cv-img')}</span>`).join('');
+      const isRefill = !st.via.length;
+      return `<span class="c-arrow ${isRefill ? 'refill' : ''}">${via || '<span class="c-ref">refills</span>'}<i>→</i></span><span class="c-node n-${esc(st.to)}">${esc(nodeLabel(st.to))}</span>`;
+    }).join('');
+    const names = (st) => st.via.map((v) => v.piece);
+    const listN = (a) => (a.length <= 1 ? a[0] || '' : `${a.slice(0, -1).join(', ')} or ${a[a.length - 1]}`);
+    const words = c.steps.map((st, i) => {
+      const to = nodeLabel(st.to);
+      if (!st.via.length) return `that brings your ${to} back`;
+      return i === 0 ? `${listN(names(st))} ${st.to.endsWith('En') ? 'gives you' : 'turns it into'} ${to}` : `${listN(names(st))} ${st.to.endsWith('En') ? 'turns that into' : 'turns that into'} ${to}`;
+    });
+    const end = ` That refills your ${START_LABEL[c.start]}, so you can go again.`;
+    return `<div class="chain ${c.loops ? 'loops' : ''}">
+      <div class="c-row"><span class="c-node start">${esc(START_LABEL[c.start] || c.label)}</span>${steps}${c.loops ? '<span class="c-loop" title="Loops back">↺</span>' : ''}</div>
+      <div class="c-text">${hl(c.verb + ': ' + words.join(', then ') + (c.loops ? '.' + end : '.'))}</div>
+    </div>`;
+  };
+  const chains = (b.loop || []).filter((c) => c.steps.length);
+  const loopSteps = chains.length ? (b.summary?.steps || []).filter((x) => !/ is a hub:| cash(es)? in on it|comes from .* so it's up|all scale off/.test(x)) : (b.summary?.steps || []);
   const summaryHtml = b.summary ? `
     <div class="card summary ${esc(b.element)}">
       <div class="kicker">The play loop</div>
       <div class="title sm">${hl(b.summary.headline)}</div>
-      <ol>${b.summary.steps.map((x) => `<li>${hl(x)}</li>`).join('')}</ol>
+      ${chains.length ? `<div class="label">What each action sets off</div><div class="chains">${chains.map(chainHtml).join('')}</div><div class="label">Around it</div>` : ''}
+      <ol>${loopSteps.map((x) => `<li>${hl(x)}</li>`).join('')}</ol>
     </div>` : '';
 
   const supers = sc.abilities.filter((a) => a.kind === 'supers');
@@ -541,7 +566,7 @@ function renderBuild() {
   const tileScale = getLocal('tileScale', 1);
 
   el.innerHTML = `
-    <div class="build-bar ${esc(b.element)} ${exotic?.def.shot ? 'has-shot' : ''}" style="${exotic?.def.shot ? `--ex-shot:url('https://www.bungie.net${esc(exotic.def.shot)}')` : ''}">
+    <div class="build-bar ${esc(b.element)} ${exotic?.def.shot ? 'has-shot' : ''} slot-${esc(String(b.exoticSlot || '').toLowerCase())}" style="${exotic?.def.shot ? `--ex-shot:url('https://www.bungie.net${esc(exotic.def.shot)}')` : ''}">
       <div class="bb-top">
         <div class="modetabs" role="tablist">
           <button class="${state.filters.mode === 'pvp' ? '' : 'on'}" data-mode="pve">PvE</button>

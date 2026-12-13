@@ -636,3 +636,27 @@ button.toggle.on { color: var(--gold); border-color: var(--gold); background: rg
 
 /* exotic render in the build bar: zoomed out so the whole piece shows */
 .build-bar.has-shot::after { background-size: contain; background-position: center; opacity: .55; }
+/* only boots get the zoomed-out render; other slots keep the close crop */
+.build-bar.has-shot::after { background-size: cover; background-position: center 35%; opacity: .5; }
+.build-bar.has-shot.slot-legs::after { background-size: contain; background-position: center; opacity: .55; }
+
+/* play loop chains: action -> effect -> effect -> refill */
+.chains { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 6px; }
+.chain { padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,.03); border: 1px solid var(--line); }
+.chain.loops { border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); }
+.c-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 2px; }
+.c-node { display: inline-block; padding: 3px 9px; border-radius: 12px; font-size: 12px; font-weight: 700; background: rgba(255,255,255,.06); border: 1px solid var(--line); color: #e6edf3; white-space: nowrap; }
+.c-node.start { background: color-mix(in srgb, var(--gold) 18%, transparent); border-color: var(--gold); color: var(--gold); }
+.c-arrow { display: inline-flex; align-items: center; gap: 2px; padding: 0 4px; color: var(--muted); }
+.c-arrow i { font-style: normal; font-size: 14px; margin-left: 2px; }
+.c-ref { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; }
+.cv { display: inline-block; width: 22px; height: 22px; border-radius: 4px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); cursor: help; }
+.cv-img { width: 100%; height: 100%; display: block; }
+.c-loop { margin-left: 6px; color: var(--gold); font-size: 16px; font-weight: 900; }
+.c-text { margin-top: 6px; font-size: 13px; color: #c9d1d9; line-height: 1.45; }
+.c-node.n-scorch, .c-node.n-ignition, .c-node.n-radiant, .c-node.n-restoration, .c-node.n-cure, .c-node.n-sunspot, .c-node.n-firesprite { color: var(--solar); border-color: color-mix(in srgb, var(--solar) 50%, transparent); }
+.c-node.n-jolt, .c-node.n-blind, .c-node.n-amplified, .c-node.n-ionic, .c-node.n-bolt { color: var(--arc); border-color: color-mix(in srgb, var(--arc) 50%, transparent); }
+.c-node.n-volatile, .c-node.n-weaken, .c-node.n-suppress, .c-node.n-devour, .c-node.n-invis, .c-node.n-overshield, .c-node.n-breach { color: var(--void); border-color: color-mix(in srgb, var(--void) 50%, transparent); }
+.c-node.n-slow, .c-node.n-freeze, .c-node.n-shatter, .c-node.n-crystal, .c-node.n-shard, .c-node.n-frostArmor { color: var(--stasis); border-color: color-mix(in srgb, var(--stasis) 50%, transparent); }
+.c-node.n-sever, .c-node.n-suspend, .c-node.n-unravel, .c-node.n-threadling, .c-node.n-tangle, .c-node.n-woven { color: var(--strand); border-color: color-mix(in srgb, var(--strand) 50%, transparent); }
+.c-node.n-transcend { color: var(--prismatic); border-color: color-mix(in srgb, var(--prismatic) 50%, transparent); }
