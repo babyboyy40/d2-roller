@@ -463,3 +463,11 @@ main { padding-top: 0; }
 .subclass-card .plugs.lg.sc-grid .plug-img { width: calc(44px * var(--ts, 1)); height: calc(44px * var(--ts, 1)); }
 .subclass-card .plugs.sc-grid .plug.super { background: rgba(13,17,23,.35) !important; border: 1px solid color-mix(in srgb, var(--el) 70%, transparent) !important; font-size: 12px; padding: 0 8px 0 0; }
 .subclass-card .plugs.sc-grid .plug.super .plug-img { width: calc(40px * var(--ts, 1)); height: calc(40px * var(--ts, 1)); }
+
+/* highlighted names and keywords in the play loop */
+.hl { font-weight: 700; border-radius: 4px; }
+.hl-item { color: #fff; padding: 0 3px; background: color-mix(in srgb, var(--hl, var(--gold)) 22%, transparent); box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--hl, var(--gold)) 70%, transparent); }
+.hl-kw { color: var(--hl, var(--gold)); }
+.hl.solar { --hl: var(--solar); } .hl.arc { --hl: var(--arc); } .hl.void { --hl: var(--void); }
+.hl.stasis { --hl: var(--stasis); } .hl.strand { --hl: var(--strand); } .hl.prismatic { --hl: var(--prismatic); }
+.hl.kinetic { --hl: #d6dbe1; } .hl.general { --hl: #e9edf2; }

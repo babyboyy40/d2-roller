@@ -4,18 +4,19 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797134596';
-import { loadManifest } from './manifest.js?v=1797134596';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797134596';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797134596';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797134596';
-import { applyBuild } from './equip.js?v=1797134596';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797134596';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797134596';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797134596';
-import { fullText } from './manifest.js?v=1797134596';
-import { buildName, buildTagline } from './naming.js?v=1797134596';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797134596';
+} from './bungie.js?v=1797134691';
+import { loadManifest } from './manifest.js?v=1797134691';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797134691';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797134691';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797134691';
+import { applyBuild } from './equip.js?v=1797134691';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797134691';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797134691';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797134691';
+import { fullText } from './manifest.js?v=1797134691';
+import { buildName, buildTagline } from './naming.js?v=1797134691';
+import { makeHighlighter } from './highlight.js?v=1797134691';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797134691';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -404,11 +405,22 @@ function renderBuild() {
   const linksHtml = (b.links || []).map((l) => `
     <div class="link"><span class="pill kw">${esc(l.word)}</span> ${l.pieces.map(esc).join(' · ')}</div>`).join('');
 
+  const hlItems = [
+    { name: b.exoticName, kind: `${b.exoticSlot} exotic`, text: b.exoticBlurb },
+    ...sc.aspects.map((x) => ({ name: x.name, kind: 'Aspect', text: fullText(state.manifest, x.hash) })),
+    ...sc.fragments.map((x) => ({ name: x.name, kind: 'Fragment', text: fullText(state.manifest, x.hash) })),
+    ...sc.abilities.map((x) => ({ name: x.name, kind: KIND_LABEL[x.kind] || 'Ability', text: fullText(state.manifest, x.hash) })),
+    ...Object.values(b.weapons || {}).map((id) => byId.get(id)).filter(Boolean)
+      .map((w) => ({ name: w.name, kind: w.def.typeName, text: fullText(state.manifest, w.hash), el: DAMAGE[w.damage] })),
+    ...Object.values(b.armorMods || {}).flat().map((m) => ({ name: m.name, kind: 'Armor mod', text: fullText(state.manifest, m.hash) })),
+    ...(b.sets || []).map((st) => ({ name: st.name, kind: 'Armor set', text: st.perks.map((x) => `${x.count}pc ${x.name}: ${x.desc}`).join('\n') })),
+  ];
+  const hl = makeHighlighter(hlItems, b.element);
   const summaryHtml = b.summary ? `
     <div class="card summary ${esc(b.element)}">
       <div class="kicker">The play loop</div>
-      <div class="title sm">${esc(b.summary.headline)}</div>
-      <ol>${b.summary.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+      <div class="title sm">${hl(b.summary.headline)}</div>
+      <ol>${b.summary.steps.map((x) => `<li>${hl(x)}</li>`).join('')}</ol>
     </div>` : '';
 
   const supers = sc.abilities.filter((a) => a.kind === 'supers');
