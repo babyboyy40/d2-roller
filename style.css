@@ -512,3 +512,16 @@ main { padding-top: 0; }
 .enc-chip { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; padding: 2px 4px 2px 10px; border: 1px solid var(--gold); border-radius: 12px;
   color: var(--gold); letter-spacing: 1px; text-transform: none; font-size: 11px; }
 .enc-chip button { padding: 0 6px; font-size: 11px; border: 0; background: transparent; color: var(--gold); }
+
+/* How it links: keyword rows x source columns */
+.lk-table { display: grid; grid-template-columns: 104px repeat(5, minmax(0, 1fr)); column-gap: 8px; align-items: center; }
+.lk-h { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); padding: 0 0 6px; border-bottom: 1px solid var(--line); text-align: center; }
+.lk-table > div:first-child { border-bottom: 1px solid var(--line); align-self: stretch; }
+.lk-word, .lk-cell { padding: 6px 0; border-bottom: 1px solid rgba(42,49,60,.6); align-self: stretch; display: flex; align-items: center; }
+.lk-cell { flex-wrap: wrap; gap: 4px; justify-content: center; border-left: 1px dashed rgba(42,49,60,.7); }
+.lk-word .pill { font-size: 11px; }
+.lk-table .lk { width: calc(30px * var(--ts, 1)); height: calc(30px * var(--ts, 1)); }
+.lk-legend { margin: 8px 0 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.lk-key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--line); background: #0b0f14; }
+.lk-key.makes { border-color: var(--gold); box-shadow: 0 0 6px -1px var(--gold); }
+@media (max-width: 600px) { .lk-table { grid-template-columns: 78px repeat(5, minmax(0, 1fr)); column-gap: 4px; } .lk-h { font-size: 8.5px; letter-spacing: 0; } }
