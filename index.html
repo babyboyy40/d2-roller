@@ -10,16 +10,20 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
   <title>D2 Roller</title>
-  <link rel="stylesheet" href="style.css?v=1797133524">
+  <link rel="stylesheet" href="style.css?v=1797133933">
 </head>
 <body data-tab="build">
-  <header>
-    <div class="toprow">
+  <header class="crossbar">
+    <div class="xb-left">
       <button id="open-filters" class="hbtn">☰ Filters</button>
-      <div class="brand">D2 Roller</div>
+      <span class="xb-rule"></span>
+    </div>
+    <div id="chars" class="classbar"></div>
+    <div class="xb-right">
+      <span class="xb-rule"></span>
+      <div class="brand"><span class="brand-mark"></span><span class="brand-text">D2 ROLLER</span></div>
       <button id="open-fashion" class="hbtn">Armor ✦</button>
     </div>
-    <div id="chars" class="chars"></div>
   </header>
   <div id="status" class="status"></div>
   <div id="scrim"></div>
@@ -32,6 +36,8 @@
       <section id="tab-settings" class="tab" hidden><div id="settings"></div></section>
     </main>
     <aside id="fashion" class="drawer right"></aside>
+    <div class="splitter" data-side="left"></div>
+    <div class="splitter" data-side="right"></div>
   </div>
 
   <nav>
@@ -40,6 +46,6 @@
     <button data-tab="settings">Setup</button>
   </nav>
 
-  <script type="module" src="js/app.js?v=1797133524"></script>
+  <script type="module" src="js/app.js?v=1797133933"></script>
 </body>
 </html>

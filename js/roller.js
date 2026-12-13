@@ -11,8 +11,8 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797133524';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797133524';
+import { fullText } from './manifest.js?v=1797133933';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797133933';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -39,7 +39,11 @@ export const DEFAULT_FILTERS = {
   excludeTypes: [],       // weapon type names, e.g. 'Sword'
   godRollsOnly: false,    // only weapons that are 75%+ of a community god roll
   armorMode: 'sets',      // 'sets' = build around set bonuses, 'current' = keep equipped armor
+  mode: 'pve',            // 'pve' (default) or 'pvp'
 };
+
+// Primary-style weapons that do well in Crucible; a small nudge in PvP mode only.
+const PVP_TYPES = ['Hand Cannon', 'Pulse Rifle', 'Scout Rifle', 'Sniper Rifle', 'Shotgun', 'Submachine Gun', 'Sidearm', 'Fusion Rifle', 'Auto Rifle', 'Bow'];
 
 const lc = (s) => ` ${(s || '').toLowerCase()} `;
 const wordsIn = (text, words) => { const t = lc(text); return words.filter((w) => t.includes(w)); };
@@ -171,9 +175,11 @@ const STAT_WORDS = {
   Weapons: ['weapon damage', 'reload', 'heavy ammo', 'special ammo', 'surge', 'precision', 'handling'],
   Health: ['heal', 'healing', 'damage resistance', 'overshield', 'restoration', 'woven mail', 'frost armor', 'cure'],
 };
-export function autoStatPriority(kitText) {
+// PvP nudges Weapons and Health up a little; the kit still decides the top stat.
+export function autoStatPriority(kitText, mode = 'pve') {
   const t = lc(kitText);
-  const score = (stat) => STAT_WORDS[stat].reduce((a, w) => a + (t.split(w).length - 1), 0);
+  const bonus = mode === 'pvp' ? { Weapons: 1.5, Health: 1 } : {};
+  const score = (stat) => STAT_WORDS[stat].reduce((a, w) => a + (t.split(w).length - 1), 0) + (bonus[stat] || 0);
   return [...ARMOR_STATS].sort((a, b) => score(b) - score(a) || ARMOR_STATS.indexOf(a) - ARMOR_STATS.indexOf(b));
 }
 // Priority order -> weights. Balanced: 6,5,4,3,2,1. Focus: dump into the top stat.
@@ -339,6 +345,7 @@ function buildSummary({ exotic, element, subclassPlan, links, linkPieces, weapon
  */
 export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, score, filters = DEFAULT_FILTERS, statPriority = null, keepSets = false, statFocus = true }) {
   filters = { ...DEFAULT_FILTERS, ...filters };
+  const mode = filters.mode === 'pvp' ? 'pvp' : 'pve';
   const char = inv.characters.find((c) => c.id === charId);
   if (!char) throw new Error('Character not found');
   const byId = new Map(inv.items.map((i) => [i.id, i]));
@@ -433,7 +440,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   };
 
   // ---- 5. Armor with set bonuses, best copies for the stat priorities
-  const autoOrder = autoStatPriority(kitText);
+  const autoOrder = autoStatPriority(kitText, mode);
   const statOrder = statPriority && statPriority.length === ARMOR_STATS.length ? statPriority : autoOrder;
   const weights = weightsFor(statOrder, statFocus);
   if (!keep('exotic') || keepSets) {
@@ -458,14 +465,15 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     if (element === 'prismatic') { if (el && el !== 'kinetic') s += 1.5; }
     else if (el === element) s += 3;
     if (kitNamesType(w.def.typeName)) s += 4;
-    const wl = score ? score(w) : { score: 0 };
+    const wl = score ? score(w, mode) : { score: 0 };
+    if (mode === 'pvp' && PVP_TYPES.includes(w.def.typeName)) s += 1.5;
     s += wl.score * 2 + w.gearTier * 0.3 + (w.masterwork ? 0.3 : 0) + (w.crafted ? 0.4 : 0);
     return s;
   };
   const allowed = (w) => {
     if (excluded.has(w.def.typeName)) return false;
     if (filters.exoticWeapon === 'none' && w.exotic) return false;
-    if (filters.godRollsOnly && !w.exotic && score && score(w).score < 0.75) return false;
+    if (filters.godRollsOnly && !w.exotic && score && score(w, mode).score < 0.75) return false;
     return true;
   };
   const slotKeys = ['kinetic', 'energy', 'power'];
@@ -504,12 +512,12 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   }
   for (const [key, w] of Object.entries(weapons)) {
     const matched = perkNamesMatching(w, manifest, kitWords);
-    const wl = score ? score(w) : null;
+    const wl = score ? score(w, mode) : null;
     const bits = [];
     if (DAMAGE[w.damage] === element) bits.push(`${ELEMENT_LABEL[element]} damage`);
     if (kitNamesType(w.def.typeName)) bits.push(`kit buffs ${w.def.typeName}s`);
     if (matched.length) bits.push(matched.join(', '));
-    if (wl?.score >= 0.75) bits.push('god roll');
+    if (wl?.score >= 0.75) bits.push(mode === 'pvp' ? 'PvP god roll' : 'god roll');
     reasons[key] = bits.join(' · ');
   }
 
@@ -527,6 +535,17 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     s += Math.min(kitScore(fullText(manifest, d.hash)), 4) * 0.5;
     return s;
   };
+  // Staples so every socket gets something useful even when nothing ties to the kit.
+  // Matched by name words against the mods Colin actually has; a word that matches nothing is ignored.
+  const STAPLES = mode === 'pvp'
+    ? ['targeting', 'dexterity', 'loader', 'ammo finder', 'scavenger', 'reserves', 'recuperation', 'better already', 'firepower', 'heavy handed', 'distribution', 'outreach', 'bomber', 'sniper damage resistance', 'melee damage resistance', 'innervation', 'absolution']
+    : ['siphon', 'heavy ammo finder', 'ammo finder', 'ashes to assets', 'hands-on', 'loader', 'firepower', 'heavy handed', 'concussive dampener', 'reserves', 'surge', 'recuperation', 'innervation', 'absolution', 'invigoration', 'bomber', 'outreach', 'distribution', 'powerful attraction', 'time dilation', 'scavenger', 'targeting', 'dexterity'];
+  const stapleScore = (d) => {
+    const n = d.name.toLowerCase();
+    const i = STAPLES.findIndex((w) => n.includes(w));
+    if (i === -1) return /resistance$/.test(n) && !n.includes('damage') ? -5 : 0; // plain element resist last
+    return 2 - i * 0.05;
+  };
   const mods = [];
   for (const piece of Object.values(armor)) {
     const slots = armorModSockets(piece, manifest);
@@ -535,17 +554,26 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     const cap = piece.energy?.energyCapacity;
     let budget = cap ? cap - Math.max(0, (piece.energy.energyUsed || 0) - targetCost) : 99;
     const used = new Set();
-    for (const slot of slots) {
-      const ranked = slot.mods.filter((d) => !used.has(modKind(d)) && (d.cost || 0) <= budget)
-        .map((d) => ({ d, s: modScore(d) })).filter((x) => x.s >= 2.5).sort((a, b) => b.s - a.s);
-      if (!ranked.length) continue;
-      const pick = ranked[0].d;
+        slots.forEach((slot, si) => {
+      // keep enough energy for the remaining sockets' cheapest options
+      const reserve = slots.slice(si + 1).reduce((a, s2) => a + Math.min(...s2.mods.map((d) => d.cost || 0)), 0);
+      const affordable = slot.mods.filter((d) => !used.has(modKind(d)) && (d.cost || 0) <= budget - reserve);
+      const pool = affordable.length ? affordable : slot.mods.filter((d) => (d.cost || 0) <= budget);
+      if (!pool.length) return;
+      const ranked = pool.map((d) => ({ d, s: modScore(d) })).sort((a, b) => b.s - a.s);
+      let pick = ranked[0].s >= 2.5 ? ranked[0].d : null;
+      if (!pick) {
+        // nothing ties to the kit: keep a decent mod that is already there, else a staple
+        const cur = manifest.items[piece.sockets[slot.index]?.plug];
+        const curOk = cur && cur.name && !/^empty/i.test(cur.name) && pool.includes(cur) && stapleScore(cur) >= 0;
+        pick = curOk ? cur : pool.map((d) => ({ d, s: stapleScore(d) + modScore(d) })).sort((a, b) => b.s - a.s)[0].d;
+      }
       used.add(modKind(pick));
       budget -= pick.cost || 0;
       if (piece.sockets[slot.index]?.plug !== pick.hash) {
         mods.push({ itemId: piece.id, piece: SLOT_NAMES[piece.bucket], index: slot.index, hash: pick.hash, name: pick.name });
       }
-    }
+    });
   }
   // Full mod list per armor piece after changes (for reference / manual fixing)
   const armorMods = {};
@@ -581,8 +609,13 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   links.sort((a, b) => b.pieces.length - a.pieces.length);
 
   const summary = buildSummary({ exotic, element, subclassPlan, links, linkPieces, weapons, reasons, statOrder, setInfo });
+  if (mode === 'pvp') {
+    summary.headline = 'Crucible: ' + summary.headline;
+    summary.steps.push('PvP tuning: weapons favor rolls the god roll list tags for PvP, and Weapons and Health get a small stat nudge.');
+  }
 
   return {
+    mode,
     charId,
     createdAt: Date.now(),
     summary,

@@ -4,15 +4,17 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797133524';
-import { loadManifest } from './manifest.js?v=1797133524';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797133524';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797133524';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797133524';
-import { applyBuild } from './equip.js?v=1797133524';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797133524';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797133524';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797133524';
+} from './bungie.js?v=1797133933';
+import { loadManifest } from './manifest.js?v=1797133933';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797133933';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797133933';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797133933';
+import { applyBuild } from './equip.js?v=1797133933';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797133933';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797133933';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797133933';
+import { fullText } from './manifest.js?v=1797133933';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797133933';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -210,8 +212,12 @@ function renderAll() {
 function renderChars() {
   const el = $('#chars');
   if (!state.inv) { el.innerHTML = ''; return; }
-  el.innerHTML = state.inv.characters.map((c) =>
-    `<button class="chip ${c.id === state.charId ? 'on' : ''}" data-id="${esc(c.id)}">${esc(c.className)} <span class="muted">${c.light}</span></button>`).join('');
+  const ORDER = ['Warlock', 'Hunter', 'Titan'];
+  const chars = [...state.inv.characters].sort((a, b) => ORDER.indexOf(a.className) - ORDER.indexOf(b.className));
+  el.innerHTML = chars.map((c) =>
+    `<button class="cls ${c.id === state.charId ? 'on' : ''}" data-id="${esc(c.id)}" data-class="${esc(c.className.toLowerCase())}">
+      <span class="cls-in"><span class="cls-glyph"></span><span class="cls-name">${esc(c.className)}</span><span class="cls-light">${c.light}</span></span>
+    </button>`).join('');
   for (const b of el.querySelectorAll('button')) {
     b.onclick = () => {
       if (b.dataset.id === state.charId) return;
@@ -348,12 +354,15 @@ function renderBuild() {
 
   const sc = b.subclass;
   const plugIcon = (h) => state.manifest.items[h]?.icon;
-  const chips = (list, size = '') => (list.length ? `<div class="plugs ${size}">${list.map((x) => `
-      <div class="plug" title="${esc(x.name)}">${icon(plugIcon(x.hash), 'plug-img')}<span>${esc(x.name)}</span></div>`).join('')}</div>`
+  const KIND_LABEL = { supers: 'Super', grenades: 'Grenade', melee: 'Melee', class_abilities: 'Class ability', movement: 'Movement' };
+  const scEl = sc.element || b.element;
+  const tipAttrs = (hash, name, kind) => `data-tip-name="${esc(name)}" data-tip-kind="${esc(kind)}" data-tip-text="${esc(fullText(state.manifest, hash))}" data-tip-el="${esc(scEl)}"`;
+  const chips = (list, size = '', kindName = '') => (list.length ? `<div class="plugs ${size}">${list.map((x) => `
+      <div class="plug ${x.kind === 'supers' ? 'super' : ''}" ${tipAttrs(x.hash, x.name, KIND_LABEL[x.kind] || kindName)}>${icon(plugIcon(x.hash), 'plug-img')}<span>${esc(x.name)}</span></div>`).join('')}</div>`
     : '<span class="muted small">none found</span>');
 
   const modChips = (bk) => (b.armorMods?.[bk] || []).map((m) => `
-    <div class="modtile ${m.changed ? 'new' : ''}" title="${esc(m.name)}">
+    <div class="modtile ${m.changed ? 'new' : ''}" data-tip-name="${esc(m.name)}" data-tip-kind="Armor mod${m.cost ? ` · ${m.cost} energy` : ''}${m.changed ? ' · new' : ''}" data-tip-text="${esc(fullText(state.manifest, m.hash))}">
       <div class="mt-icon">${icon(m.icon, 'mt-img')}${m.cost ? `<b class="cost">${m.cost}</b>` : ''}</div>
       <div class="mt-name">${esc(m.name)}</div>
     </div>`).join('');
@@ -379,18 +388,11 @@ function renderBuild() {
       <ol>${b.summary.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
     </div>` : '';
 
-  el.innerHTML = `
-    <div class="build-bar">
-      <div><div class="kicker">${esc(state.inv.characters.find((c) => c.id === b.charId)?.className || '')} build</div>
-      <div class="title sm">${esc(b.elementLabel)} · ${esc(b.exoticName)}</div></div>
-      <div class="bar-actions">
-        <button class="primary" id="equip-top">Equip</button>
-        <button class="primary reroll-big" id="reroll-top">🎲 Reroll build</button>
-      </div>
-    </div>
-    <div class="build-cols">
-    <div class="build-a">
-    ${summaryHtml}
+  const supers = sc.abilities.filter((a) => a.kind === 'supers');
+  const others = sc.abilities.filter((a) => a.kind !== 'supers');
+  const cards = {
+    summary: summaryHtml,
+    exotic: `
     <div class="card hero ${esc(b.element)}">
       <div class="row">
         ${icon(exotic?.def.icon)}
@@ -401,33 +403,52 @@ function renderBuild() {
         ${lockBtn('exotic')}
       </div>
       <p class="blurb">${esc(b.exoticBlurb)}</p>
-    </div>
-
-    <div class="card subclass-card ${esc(sc.element || b.element)}" style="${b.art ? `--sc-art:url('https://www.bungie.net${esc(b.art)}')` : ''}">
+    </div>`,
+    subclass: `
+    <div class="card subclass-card ${esc(scEl)}" style="${b.art ? `--sc-art:url('https://www.bungie.net${esc(b.art)}')` : ''}">
       <div class="row">${icon(byId.get(sc.id)?.def.icon)}<div class="grow"><div class="kicker">Subclass</div><div class="title sm">${esc(sc.name)}</div></div>${lockBtn('subclass')}</div>
-      <div class="label">Abilities</div>${chips(sc.abilities, 'sm')}
-      <div class="label">Aspects</div>${chips(sc.aspects, 'lg')}
-      <div class="label">Fragments</div>${chips(sc.fragments, 'sm')}
-    </div>
-
-    </div>
-    <div class="build-b">
+      ${supers.length ? `<div class="label">Super</div>${chips(supers, 'super-row')}` : ''}
+      <div class="label">Abilities</div>${chips(others, 'sm')}
+      <div class="label">Aspects</div>${chips(sc.aspects, 'lg', 'Aspect')}
+      <div class="label">Fragments</div>${chips(sc.fragments, 'sm', 'Fragment')}
+    </div>`,
+    weapons: `
     <div class="card">
       <div class="kicker">Weapons</div>
       ${weaponRow('kinetic')}${weaponRow('energy')}${weaponRow('power')}
-    </div>
-
-    ${linksHtml ? `<div class="card"><div class="kicker">How it links</div>${linksHtml}</div>` : ''}
-
+    </div>`,
+    links: `<div class="card"><div class="kicker">How it links</div>${linksHtml || '<p class="muted small">No shared keywords this roll.</p>'}</div>`,
+    armor: `
     <details class="card" ${setsHtml ? 'open' : ''}>
       <summary>Armor, set bonuses & mods (${b.mods.length} mod changes)</summary>
       ${armorRows}
       ${setsHtml ? `<div class="label">Set bonuses</div>${setsHtml}` : '<p class="muted small">No set bonuses in this roll.</p>'}
       <p class="muted small">Gold-outlined mods are changes this build makes. The rest are already on the piece.</p>
       <button class="big wide" id="apply-mods">Apply mods only (${b.mods.length})</button>
-    </details>
+    </details>`,
+  };
+  const order = cardLayout(Object.keys(cards));
+  const slot = (k) => (cards[k] ? `<div class="slot" data-card="${k}"><div class="grip" title="Drag to move this card">⠿</div>${cards[k]}</div>` : '');
+  const tileScale = getLocal('tileScale', 1);
 
+  el.innerHTML = `
+    <div class="build-bar">
+      <div class="modetabs" role="tablist">
+        <button class="${state.filters.mode === 'pvp' ? '' : 'on'}" data-mode="pve">PvE</button>
+        <button class="${state.filters.mode === 'pvp' ? 'on' : ''}" data-mode="pvp">PvP</button>
+      </div>
+      <div class="grow"><div class="kicker">${esc(state.inv.characters.find((c) => c.id === b.charId)?.className || '')} build</div>
+      <div class="title sm">${esc(b.elementLabel)} · ${esc(b.exoticName)}</div></div>
+      <div class="bar-actions">
+        <label class="sizer" title="Icon size"><span>Icons</span><input type="range" id="tile-scale" min="0.8" max="1.6" step="0.05" value="${tileScale}"></label>
+        <button class="ghost" id="reset-layout" title="Put the cards and panels back where they started">Reset layout</button>
+        <button class="primary" id="equip-top">Equip</button>
+        <button class="primary reroll-big" id="reroll-top">🎲 Reroll build</button>
+      </div>
     </div>
+    <div class="build-cols" style="--ts:${tileScale}">
+      <div class="build-a" data-col="a">${order.a.map(slot).join('')}</div>
+      <div class="build-b" data-col="b">${order.b.map(slot).join('')}</div>
     </div>
     <div class="actions">
       <button class="primary big" id="equip">Equip</button>
@@ -437,6 +458,28 @@ function renderBuild() {
     <div id="equip-log" class="log" hidden></div>
   `;
 
+  enableCardDrag(el);
+  for (const t of el.querySelectorAll('[data-mode]')) {
+    t.onclick = () => {
+      if ((state.filters.mode || 'pve') === t.dataset.mode) return;
+      state.filters.mode = t.dataset.mode;
+      setLocal('filters', state.filters);
+      reroll(); renderBuild(); renderFashion();
+    };
+  }
+  $('#tile-scale').oninput = (e) => {
+    el.querySelector('.build-cols').style.setProperty('--ts', e.target.value);
+    setLocal('tileScale', Number(e.target.value));
+  };
+  $('#reset-layout').onclick = () => {
+    resetCardLayout();
+    setLocal('tileScale', 1);
+    setLocal('panelWidths', {});
+    const lay = document.querySelector('.layout');
+    lay.style.removeProperty('--left-w');
+    lay.style.removeProperty('--right-w');
+    renderBuild();
+  };
   for (const btn of el.querySelectorAll('[data-lock]')) {
     btn.onclick = () => {
       const k = btn.dataset.lock;
@@ -761,4 +804,6 @@ function renderSettings() {
   $('#s-signout').onclick = () => { signOut(); location.reload(); };
 }
 
+initTooltips();
+initSplitters();
 boot();
