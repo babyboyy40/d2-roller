@@ -404,10 +404,8 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     const n = d.name.toLowerCase();
     let s = 0;
     if (weaponTypes.some((t) => n.includes(t.toLowerCase()))) s += 4;          // e.g. Fusion Rifle Loader
-    const elementMatch = element !== 'prismatic' && n.includes(elementName.toLowerCase());
-    if (elementMatch && /siphon|surge/.test(n) && !n.includes('/')) s += 2.5; // Arc Siphon, Arc Weapon Surge
-    else if (elementMatch && !n.includes('/')) s += 0.5;
-    if (/harmonic/.test(n)) s += 1.5;
+    const elementMatch = (element !== 'prismatic' && n.includes(elementName.toLowerCase())) || n.includes('harmonic');
+    if (elementMatch && /siphon|surge/.test(n) && !n.includes('/')) s += 2.5; // Arc Siphon, Harmonic Siphon, Arc Weapon Surge
     s += Math.min(kitScore(fullText(manifest, d.hash)), 4) * 0.5;
     return s;
   };
