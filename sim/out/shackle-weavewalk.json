@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T22:22:12.731Z",
+ "generated": "2026-12-13T22:23:15.681Z",
  "variants": [
   {
    "name": "Roller build (Greenwire Pugilist)",
@@ -186,6 +186,22 @@
    "tranceUptime": 92,
    "nezarecUptime": 44,
    "wovenMailUptime": 76,
+   "statBonusesAbove100": {
+    "grenade": {
+     "pveGrenadeDamagePct": 9.8
+    },
+    "melee": {
+     "pveMeleeDamagePct": 0
+    },
+    "class": {
+     "pveClassAbilityDamagePct": 0,
+     "pveOvershieldHP": 0
+    },
+    "super": {
+     "superDamagePct": 0,
+     "superDurationPct": 0
+    }
+   },
    "classSources": {
     "passive": 23,
     "rift": 19,
@@ -227,6 +243,22 @@
    "tranceUptime": 88,
    "nezarecUptime": 35,
    "wovenMailUptime": 72,
+   "statBonusesAbove100": {
+    "grenade": {
+     "pveGrenadeDamagePct": 9.8
+    },
+    "melee": {
+     "pveMeleeDamagePct": 0
+    },
+    "class": {
+     "pveClassAbilityDamagePct": 0,
+     "pveOvershieldHP": 0
+    },
+    "super": {
+     "superDamagePct": 0,
+     "superDurationPct": 0
+    }
+   },
    "classSources": {
     "passive": 28,
     "rift": 26,
@@ -268,6 +300,22 @@
    "tranceUptime": 72,
    "nezarecUptime": 2,
    "wovenMailUptime": 49,
+   "statBonusesAbove100": {
+    "grenade": {
+     "pveGrenadeDamagePct": 9.8
+    },
+    "melee": {
+     "pveMeleeDamagePct": 0
+    },
+    "class": {
+     "pveClassAbilityDamagePct": 0,
+     "pveOvershieldHP": 0
+    },
+    "super": {
+     "superDamagePct": 0,
+     "superDurationPct": 0
+    }
+   },
    "classSources": {
     "passive": 47,
     "rift": 41,
@@ -309,6 +357,22 @@
    "tranceUptime": 59,
    "nezarecUptime": 0,
    "wovenMailUptime": 47,
+   "statBonusesAbove100": {
+    "grenade": {
+     "pveGrenadeDamagePct": 9.8
+    },
+    "melee": {
+     "pveMeleeDamagePct": 0
+    },
+    "class": {
+     "pveClassAbilityDamagePct": 0,
+     "pveOvershieldHP": 0
+    },
+    "super": {
+     "superDamagePct": 0,
+     "superDurationPct": 0
+    }
+   },
    "classSources": {
     "passive": 34,
     "rift": 22,
@@ -350,6 +414,22 @@
    "tranceUptime": 62,
    "nezarecUptime": 0,
    "wovenMailUptime": 48,
+   "statBonusesAbove100": {
+    "grenade": {
+     "pveGrenadeDamagePct": 9.8
+    },
+    "melee": {
+     "pveMeleeDamagePct": 0
+    },
+    "class": {
+     "pveClassAbilityDamagePct": 0,
+     "pveOvershieldHP": 0
+    },
+    "super": {
+     "superDamagePct": 0,
+     "superDurationPct": 0
+    }
+   },
    "classSources": {
     "passive": 40,
     "rift": 28,
@@ -391,6 +471,22 @@
    "tranceUptime": 69,
    "nezarecUptime": 0,
    "wovenMailUptime": 47,
+   "statBonusesAbove100": {
+    "grenade": {
+     "pveGrenadeDamagePct": 9.8
+    },
+    "melee": {
+     "pveMeleeDamagePct": 0
+    },
+    "class": {
+     "pveClassAbilityDamagePct": 0,
+     "pveOvershieldHP": 0
+    },
+    "super": {
+     "superDamagePct": 0,
+     "superDurationPct": 0
+    }
+   },
    "classSources": {
     "passive": 49,
     "rift": 41,
@@ -432,6 +528,22 @@
    "tranceUptime": 59,
    "nezarecUptime": 0,
    "wovenMailUptime": 47,
+   "statBonusesAbove100": {
+    "grenade": {
+     "pveGrenadeDamagePct": 9.8
+    },
+    "melee": {
+     "pveMeleeDamagePct": 0
+    },
+    "class": {
+     "pveClassAbilityDamagePct": 0,
+     "pveOvershieldHP": 0
+    },
+    "super": {
+     "superDamagePct": 0,
+     "superDurationPct": 0
+    }
+   },
    "classSources": {
     "passive": 34,
     "rift": 22,
@@ -473,6 +585,22 @@
    "tranceUptime": 62,
    "nezarecUptime": 0,
    "wovenMailUptime": 48,
+   "statBonusesAbove100": {
+    "grenade": {
+     "pveGrenadeDamagePct": 9.8
+    },
+    "melee": {
+     "pveMeleeDamagePct": 0
+    },
+    "class": {
+     "pveClassAbilityDamagePct": 0,
+     "pveOvershieldHP": 0
+    },
+    "super": {
+     "superDamagePct": 0,
+     "superDurationPct": 0
+    }
+   },
    "classSources": {
     "passive": 40,
     "rift": 28,
@@ -514,6 +642,22 @@
    "tranceUptime": 69,
    "nezarecUptime": 0,
    "wovenMailUptime": 47,
+   "statBonusesAbove100": {
+    "grenade": {
+     "pveGrenadeDamagePct": 9.8
+    },
+    "melee": {
+     "pveMeleeDamagePct": 0
+    },
+    "class": {
+     "pveClassAbilityDamagePct": 0,
+     "pveOvershieldHP": 0
+    },
+    "super": {
+     "superDamagePct": 0,
+     "superDurationPct": 0
+    }
+   },
    "classSources": {
     "passive": 49,
     "rift": 41,
@@ -555,6 +699,22 @@
    "tranceUptime": 93,
    "nezarecUptime": 44,
    "wovenMailUptime": 76,
+   "statBonusesAbove100": {
+    "grenade": {
+     "pveGrenadeDamagePct": 0
+    },
+    "melee": {
+     "pveMeleeDamagePct": 0
+    },
+    "class": {
+     "pveClassAbilityDamagePct": 0,
+     "pveOvershieldHP": 0
+    },
+    "super": {
+     "superDamagePct": 0,
+     "superDurationPct": 0
+    }
+   },
    "classSources": {
     "passive": 23,
     "rift": 19,
@@ -596,6 +756,22 @@
    "tranceUptime": 90,
    "nezarecUptime": 35,
    "wovenMailUptime": 74,
+   "statBonusesAbove100": {
+    "grenade": {
+     "pveGrenadeDamagePct": 0
+    },
+    "melee": {
+     "pveMeleeDamagePct": 0
+    },
+    "class": {
+     "pveClassAbilityDamagePct": 0,
+     "pveOvershieldHP": 0
+    },
+    "super": {
+     "superDamagePct": 0,
+     "superDurationPct": 0
+    }
+   },
    "classSources": {
     "passive": 27,
     "rift": 27,
@@ -637,6 +813,22 @@
    "tranceUptime": 81,
    "nezarecUptime": 2,
    "wovenMailUptime": 56,
+   "statBonusesAbove100": {
+    "grenade": {
+     "pveGrenadeDamagePct": 0
+    },
+    "melee": {
+     "pveMeleeDamagePct": 0
+    },
+    "class": {
+     "pveClassAbilityDamagePct": 0,
+     "pveOvershieldHP": 0
+    },
+    "super": {
+     "superDamagePct": 0,
+     "superDurationPct": 0
+    }
+   },
    "classSources": {
     "passive": 41,
     "rift": 47,

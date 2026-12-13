@@ -4,7 +4,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { load, cdScalar, gainScalar, rng, pick } from './lib.mjs';
+import { load, cdScalar, gainScalar, rng, pick, above100 } from './lib.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const P = load('strand-pieces.json');
@@ -123,6 +123,7 @@ export function simulate(build, scenKey, runs = 150) {
     grenadesPerMin: +(a.grenades * perMin).toFixed(2), riftsPerMin: +(a.rifts * perMin).toFixed(2), weavewalksPerMin: +(a.weavewalks * perMin).toFixed(2),
     tanglesPerMin: +(a.tangles * perMin).toFixed(2), orbsPerMin: +(a.orbs * perMin).toFixed(2), supersPer10Min: +(a.supers * perMin * 10).toFixed(2),
     tranceUptime: Math.round((100 * a.tranceUptime) / scen.duration), nezarecUptime: Math.round((100 * a.nezUptime) / scen.duration), wovenMailUptime: Math.round((100 * a.mailUptime) / scen.duration),
+    statBonusesAbove100: Object.fromEntries(['grenade', 'melee', 'class', 'super'].map((k) => [k, above100(k, build.stats[k])])),
     classSources: share('cls'), meleeSources: share('mel'), grenadeSources: share('gren'), superSources: share('sup'),
   };
 }

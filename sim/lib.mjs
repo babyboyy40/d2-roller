@@ -29,3 +29,9 @@ export function rng(seed) {
 }
 export const pick = (r, weights) => { let x = r() * Object.values(weights).reduce((a, b) => a + b, 0); for (const [k, w] of Object.entries(weights)) { if ((x -= w) <= 0) return k; } return Object.keys(weights)[0]; };
 
+
+// Bonuses from stat points above 100 (cooldowns stop improving at 100; these start there).
+export function above100(slot, stat) {
+  const f = Math.max(0, Math.min(100, stat - 100)) / 100;
+  return Object.fromEntries(Object.entries(curves.above100[slot]).map(([k, v]) => [k, +(v * f).toFixed(1)]));
+}
