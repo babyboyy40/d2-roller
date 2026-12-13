@@ -471,3 +471,17 @@ main { padding-top: 0; }
 .hl.solar { --hl: var(--solar); } .hl.arc { --hl: var(--arc); } .hl.void { --hl: var(--void); }
 .hl.stasis { --hl: var(--stasis); } .hl.strand { --hl: var(--strand); } .hl.prismatic { --hl: var(--prismatic); }
 .hl.kinetic { --hl: #d6dbe1; } .hl.general { --hl: #e9edf2; }
+
+/* How it links: icon rows, makers -> users */
+.lk-row { display: grid; grid-template-columns: 118px minmax(0, 1fr); align-items: center; gap: 10px; padding: 6px 0; }
+.lk-row .pill.kw { justify-self: start; }
+.lk-tiles { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.lk { position: relative; width: calc(38px * var(--ts, 1)); height: calc(38px * var(--ts, 1)); border-radius: 6px; overflow: visible; cursor: help;
+  border: 1px solid var(--line); background: #0b0f14; transition: transform .1s, border-color .15s; }
+.lk:hover { transform: translateY(-2px); border-color: var(--gold); }
+.lk.makes { border-color: color-mix(in srgb, var(--gold) 80%, transparent); box-shadow: 0 0 8px -2px var(--gold); }
+.lk-img { width: 100%; height: 100%; display: block; border-radius: 5px; }
+.lk-sub { position: absolute; right: -5px; bottom: -5px; width: 45%; height: 45%; border-radius: 4px; border: 1px solid #000; background: #0b0f14; }
+.lk-arrow { color: var(--muted); font-size: 20px; line-height: 1; padding: 0 2px; }
+/* subclass grid: two columns minimum on normal widths, not scaled by the icon slider */
+.subclass-card .plugs.sc-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }

@@ -4,19 +4,19 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797134691';
-import { loadManifest } from './manifest.js?v=1797134691';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797134691';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797134691';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797134691';
-import { applyBuild } from './equip.js?v=1797134691';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797134691';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797134691';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797134691';
-import { fullText } from './manifest.js?v=1797134691';
-import { buildName, buildTagline } from './naming.js?v=1797134691';
-import { makeHighlighter } from './highlight.js?v=1797134691';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797134691';
+} from './bungie.js?v=1797134794';
+import { loadManifest } from './manifest.js?v=1797134794';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797134794';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797134794';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797134794';
+import { applyBuild } from './equip.js?v=1797134794';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797134794';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797134794';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797134794';
+import { fullText } from './manifest.js?v=1797134794';
+import { buildName, buildTagline } from './naming.js?v=1797134794';
+import { makeHighlighter } from './highlight.js?v=1797134794';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797134794';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -402,8 +402,20 @@ function renderBuild() {
       ${s.perks.map((p) => `<div class="setperk ${p.active ? 'on' : ''}"><span>${p.count}pc</span> <b>${esc(p.name)}</b> ${esc(p.desc)}</div>`).join('')}
     </div>`).join('');
 
-  const linksHtml = (b.links || []).map((l) => `
-    <div class="link"><span class="pill kw">${esc(l.word)}</span> ${l.pieces.map(esc).join(' · ')}</div>`).join('');
+  const capW = (w) => w.replace(/\b\w/g, (c) => c.toUpperCase());
+  const linkTile = (it, word) => `
+      <div class="lk ${it.role}" data-tip-name="${esc(it.name)}" data-tip-kind="${it.role === 'makes' ? 'Makes' : 'Uses'} ${esc(capW(word))} · ${esc(it.kind || '')}" data-tip-text="${esc(it.text || '')}" data-tip-el="${esc(b.element)}">
+        ${icon(it.icon, 'lk-img')}${it.weaponIcon && it.weaponIcon !== it.icon ? icon(it.weaponIcon, 'lk-sub') : ''}
+      </div>`;
+  const linksHtml = (b.links || []).map((l) => {
+    if (!l.items) return `<div class="link"><span class="pill kw">${esc(l.word)}</span> ${l.pieces.map(esc).join(' · ')}</div>`;
+    const makers = l.items.filter((x) => x.role === 'makes');
+    const users = l.items.filter((x) => x.role !== 'makes');
+    return `<div class="link lk-row">
+      <span class="pill kw">${esc(l.word)}</span>
+      <div class="lk-tiles">${makers.map((x) => linkTile(x, l.word)).join('')}${makers.length && users.length ? '<span class="lk-arrow">›</span>' : ''}${users.map((x) => linkTile(x, l.word)).join('')}</div>
+    </div>`;
+  }).join('');
 
   const hlItems = [
     { name: b.exoticName, kind: `${b.exoticSlot} exotic`, text: b.exoticBlurb },

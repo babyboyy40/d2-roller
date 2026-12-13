@@ -11,8 +11,8 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797134691';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797134691';
+import { fullText } from './manifest.js?v=1797134794';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797134794';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -257,6 +257,7 @@ function chooseArmor({ inv, manifest, charId, char, exotic, filters, kitScore, w
     const set = manifest.sets[part.h];
     setInfo.push({
       name: set.name,
+      icon: set.icon || armor[part.slots[0]]?.def.icon,
       pieces: part.slots.length,
       perks: set.perks.map((p) => ({ ...p, active: part.slots.length >= p.count })),
     });
@@ -425,11 +426,13 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   }
 
   // ---- 4. Kit theme: everything the exotic + subclass kit talks about
+  const iconOf = (h) => manifest.items[h]?.icon;
+  const KIND = { supers: 'Super', grenades: 'Grenade', melee: 'Melee', class_abilities: 'Class ability', movement: 'Movement' };
   const kitPieces = [
-    { name: exotic.name, text: exoticText },
-    ...subclassPlan.aspects.map((a) => ({ name: a.name, text: fullText(manifest, a.hash) })),
-    ...subclassPlan.fragments.map((f) => ({ name: f.name, text: fullText(manifest, f.hash) })),
-    ...subclassPlan.abilities.map((a) => ({ name: a.name, text: fullText(manifest, a.hash) })),
+    { name: exotic.name, text: exoticText, icon: exotic.def.icon, kind: 'Exotic armor' },
+    ...subclassPlan.aspects.map((a) => ({ name: a.name, text: fullText(manifest, a.hash), icon: iconOf(a.hash), kind: 'Aspect' })),
+    ...subclassPlan.fragments.map((f) => ({ name: f.name, text: fullText(manifest, f.hash), icon: iconOf(f.hash), kind: 'Fragment' })),
+    ...subclassPlan.abilities.map((a) => ({ name: a.name, text: fullText(manifest, a.hash), icon: iconOf(a.hash), kind: KIND[a.kind] || 'Ability' })),
   ];
   const kitText = kitPieces.map((p) => p.text).join(' ');
   const kitWords = [...new Set([...wordsIn(kitText, ALL_WORDS), ...elementWords])];
@@ -592,19 +595,29 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   // ---- Links: which keyword ties which pieces together
   const linkPieces = [
     ...kitPieces,
-    ...setInfo.flatMap((s) => s.perks.filter((p) => p.active).map((p) => ({ name: `${s.name} ${p.count}pc`, text: p.name + ' ' + p.desc }))),
+    ...setInfo.flatMap((s) => s.perks.filter((p) => p.active).map((p) => ({ name: `${s.name} ${p.count}pc`, text: p.name + ': ' + p.desc, icon: s.icon, kind: 'Set bonus' }))),
     ...Object.values(weapons).flatMap((w) => perkNamesMatching(w, manifest, kitWords).map((n) => {
       const sock = w.sockets.find((s) => manifest.items[s.plug]?.name === n);
-      return { name: `${n} (${w.name})`, text: fullText(manifest, sock?.plug) };
+      return { name: `${n} (${w.name})`, text: fullText(manifest, sock?.plug), icon: iconOf(sock?.plug) || w.def.icon, weaponIcon: w.def.icon, kind: `Weapon perk · ${w.def.typeName}` };
     })),
-    ...mods.map((m) => ({ name: `${m.name} mod`, text: fullText(manifest, m.hash) })),
+    ...Object.values(armorMods).flat().map((m) => ({ name: `${m.name} mod`, text: fullText(manifest, m.hash), icon: m.icon, kind: 'Armor mod' })),
   ];
   const links = [];
   const BARE = new Set(['solar', 'arc ', 'void', 'stasis', 'strand', 'prismatic']);
   for (const w of kitWords) {
     if (BARE.has(w)) continue;
-    const who = [...new Set(linkPieces.filter((p) => wordsIn(p.text, [w]).length).map((p) => p.name))];
-    if (who.length >= 2) links.push({ word: w.trim(), pieces: who.slice(0, 8) });
+    const seen = new Set();
+    const hits = linkPieces.filter((p) => wordsIn(p.text, [w]).length && !seen.has(p.name) && seen.add(p.name));
+    if (hits.length >= 2) {
+      links.push({
+        word: w.trim(),
+        pieces: hits.slice(0, 8).map((p) => p.name),
+        items: hits.slice(0, 10).map((p) => {
+          const r = roleFor(p.text, ' ' + w.trim().toLowerCase());
+          return { name: p.name, icon: p.icon, weaponIcon: p.weaponIcon, kind: p.kind, text: p.text, role: r.made ? 'makes' : 'uses' };
+        }),
+      });
+    }
   }
   links.sort((a, b) => b.pieces.length - a.pieces.length);
 
