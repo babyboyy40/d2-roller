@@ -258,8 +258,6 @@ button.ghost:hover { color: var(--gold); border-color: var(--gold); }
 .plug.super .plug-img { width: calc(64px * var(--ts, 1)); height: calc(64px * var(--ts, 1)); background: transparent; border-radius: 50%;
   mix-blend-mode: screen; -webkit-mask-image: radial-gradient(circle, #000 55%, transparent 71%); mask-image: radial-gradient(circle, #000 55%, transparent 71%);
   filter: drop-shadow(0 0 8px var(--el, var(--gold))); }
-.subclass-card .plugs.super-row { position: static; }
-.subclass-card > .plugs.super-row { z-index: auto; }
 
 /* Tooltip that follows the mouse */
 #tip { position: fixed; top: 0; left: 0; z-index: 100; pointer-events: none; max-width: 340px; padding: 10px 12px; border-radius: 10px;
@@ -424,3 +422,8 @@ main { padding-top: 0; }
 .xb-icon.spin span { animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (max-width: 760px) { .xb-icon em { display: none; } }
+
+/* subclass card layers: art + tint sit under the content, so blend modes see the art */
+.subclass-card { isolation: isolate; }
+.subclass-card::before, .subclass-card::after { z-index: -1; }
+.subclass-card > * { z-index: auto; }
