@@ -7,10 +7,13 @@
 // Node vocabulary. Order matters: energy/resource terms are matched first and cut out of
 // the text so "grenade energy" doesn't also count as "grenade".
 const NODES = [
-  ['superEn', 'Super energy', /super energy/],
-  ['grenadeEn', 'Grenade energy', /grenade (?:ability )?energy/],
-  ['meleeEn', 'Melee energy', /melee (?:ability )?energy/],
-  ['classEn', 'Class ability energy', /class ability energy/],
+  ['superEn', 'Super energy', /super (?:energy|regeneration|recharge)/],
+  ['grenadeEn', 'Grenade energy', /grenade (?:ability )?(?:energy|regeneration|recharge)/],
+  ['meleeEn', 'Melee energy', /melee (?:ability )?(?:energy|regeneration|recharge)|(?:recharges?|refunds?) (?:your )?melee/],
+  ['classEn', 'Class ability energy', /class ability (?:energy|regeneration|recharge)/],
+  ['meleeDmg', 'Melee damage', /melee damage/],
+  ['grenadeDmg', 'Grenade damage', /grenade damage/],
+  ['weaponDmg', 'Weapon damage', /weapon damage|damage (?:bonus )?(?:to|for) (?:your )?weapons/],
   ['abilityEn', 'Ability energy', /ability energy|abilities? (?:recharge|regenerat)/],
   ['heavy', 'Heavy ammo', /heavy ammo/],
   ['orb', 'Orb of Power', /orbs? of (?:power|light)/],
@@ -66,7 +69,7 @@ export const STARTS = {
 };
 const KIND_START = { Grenade: 'grenade', Melee: 'melee', 'Class ability': 'classAb', Super: 'super' };
 
-const SPLIT = /\b(creates?|grants?|gives?|applies|apply|causes?|becomes?|become|spawns?|releases?|emits?|leaves?|returns?|regain|regains|recharges?|refunds?|restores?|makes?|inflicts?|triggers?|fires?|unleash(?:es)?|generates?|reduces?|increases?|extends?|refreshes?)\b/;
+const SPLIT = /\b(creates?|grants?|gives?|applies|apply|causes?|becomes?|become|spawns?|releases?|emits?|leaves?|returns?|regain|regains|recharges?|refunds?|restores?|makes?|inflicts?|triggers?|fires?|unleash(?:es)?|generates?|reduces?|increases?|extends?|refreshes?|increase|boosts?|improves?)\b/;
 
 function nodesIn(text) {
   let t = ` ${text.toLowerCase()} `;
@@ -103,8 +106,12 @@ function sentencesOf(text) {
   return String(text || '').replace(/\s+/g, ' ').split(/(?<=[.!?])\s+(?=[A-Z[])/).map((s) => s.trim()).filter((s) => s.length > 8);
 }
 
-// pieces: [{name, kind, icon, text}]
-export function buildEdges(pieces) {
+const ACTIONS = new Set(['grenade', 'melee', 'classAb', 'super', 'weapon']);
+// "grants either Bolt Charge, Restoration, ... based on your Super": keep only the one for this Super's element
+const BY_ELEMENT = { arc: 'bolt', solar: 'restoration', stasis: 'frostArmor', strand: 'woven', void: 'overshield' };
+
+// pieces: [{name, kind, icon, text}], superElement: 'arc' | 'solar' | ... (optional)
+export function buildEdges(pieces, superElement = null) {
   const edges = [];
   const seen = new Set();
   const add = (from, to, p, sentence) => {
@@ -115,7 +122,8 @@ export function buildEdges(pieces) {
     edges.push({ from, to, piece: p.name, kind: p.kind, icon: p.icon, sentence });
   };
   for (const p of pieces) {
-    const own = KIND_START[p.kind];
+    // An ability's own text is triggered by using it; a keyword's glossary text is triggered by the keyword itself.
+    const own = KIND_START[p.kind] || (p.kind === 'Keyword' ? nodesIn(p.name)[0] : null);
     for (const sen of sentencesOf(p.text)) {
       const lower = sen.toLowerCase();
       const m = lower.match(SPLIT);
@@ -136,6 +144,11 @@ export function buildEdges(pieces) {
       if (own && !trig.length) { trig = [own]; if (!eff.length) eff = nodesIn(lower).filter((x) => x !== own); }
       // Weapon perks: weapon kills are the trigger.
       if (!trig.length && /^Weapon perk/.test(p.kind || '')) trig = ['weapon'];
+      eff = eff.filter((x) => !ACTIONS.has(x)); // you can't "get" a grenade; only its energy
+      if (/\beither\b|based on/.test(lower) && superElement && BY_ELEMENT[superElement]) {
+        const opts = Object.values(BY_ELEMENT);
+        eff = eff.filter((x) => !opts.includes(x) || x === BY_ELEMENT[superElement]);
+      }
       for (const a of trig) for (const b of eff) add(a, b, p, sen);
     }
   }
@@ -143,8 +156,8 @@ export function buildEdges(pieces) {
 }
 
 // Walk outward from each action, keep the best chains.
-export function buildChains(pieces, { maxDepth = 5 } = {}) {
-  const edges = buildEdges(pieces);
+export function buildChains(pieces, { maxDepth = 5, superElement = null } = {}) {
+  const edges = buildEdges(pieces, superElement);
   // Energy refills its ability: that's how one action leads into the next.
   const REFILL = { grenadeEn: 'grenade', meleeEn: 'melee', classEn: 'classAb', superEn: 'super' };
   for (const [en, act] of Object.entries(REFILL)) {

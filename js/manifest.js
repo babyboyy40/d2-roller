@@ -2,8 +2,8 @@
 // needs, and caches it on the device. First load is slow (big download),
 // after that it loads from the device until Bungie ships a new version.
 
-import { api } from './bungie.js?v=1797141375';
-import { getBig, setBig } from './store.js?v=1797141375';
+import { api } from './bungie.js?v=1797141509';
+import { getBig, setBig } from './store.js?v=1797141509';
 
 const BASE = 'https://www.bungie.net';
 const KEEP_TYPES = new Set([2, 3, 16, 19]); // armor, weapon, subclass, mod/plug
@@ -56,9 +56,14 @@ export async function loadManifest(onProgress) {
   const info = await api('/Destiny2/Manifest/', { auth: false });
   const version = info.version + ':' + SCHEMA;
   const cached = await getBig('manifest');
-  if (cached && cached.version === version) return cached;
-
   const paths = info.jsonWorldComponentContentPaths.en;
+  if (cached && cached.version === version) {
+    if (!cached.keywords) { // added later: fetch just the keyword glossary
+      cached.keywords = await loadKeywords(paths, onProgress);
+      await setBig('manifest', cached);
+    }
+    return cached;
+  }
 
   // Inventory items: huge, so trim immediately and let the raw copy go.
   const items = {};
@@ -120,10 +125,27 @@ export async function loadManifest(onProgress) {
     }
   }
 
-  const manifest = { version, items, perks, plugSets, sets, stats };
+  const keywords = await loadKeywords(paths, onProgress);
+  const manifest = { version, items, perks, plugSets, sets, stats, keywords };
   onProgress?.('Saving to device...');
   await setBig('manifest', manifest);
   return manifest;
+}
+
+// Game keyword glossary (Jolt, Scorch, Ionic Trace...): what each one actually does.
+async function loadKeywords(paths, onProgress) {
+  const out = {};
+  if (!paths.DestinyTraitDefinition) return out;
+  try {
+    const raw = await fetchJson(paths.DestinyTraitDefinition, onProgress, 'keyword glossary');
+    for (const key in raw) {
+      const t = raw[key];
+      const name = t.displayProperties?.name;
+      const desc = t.displayProperties?.description;
+      if (name && desc && !out[name.toLowerCase()]) out[name.toLowerCase()] = { name, desc, icon: t.displayProperties?.icon || '' };
+    }
+  } catch (e) { console.warn('keywords', e); }
+  return out;
 }
 
 // Full text of a plug or item: its description plus its perk descriptions.

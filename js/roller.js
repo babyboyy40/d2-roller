@@ -11,9 +11,9 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797141375';
-import { buildChains } from './loop.js?v=1797141375';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797141375';
+import { fullText } from './manifest.js?v=1797141509';
+import { buildChains } from './loop.js?v=1797141509';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797141509';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -672,7 +672,24 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   }
 
   let loop = [];
-  try { loop = buildChains(linkPieces); } catch (e) { console.error(e); }
+  try {
+    // Which element is the Super? For Prismatic, read it off the Super's own description.
+    const superPiece = subclassPlan.abilities.find((a) => a.kind === 'supers');
+    let superElement = element;
+    if (element === 'prismatic' && superPiece) {
+      const t = lc(fullText(manifest, superPiece.hash));
+      superElement = Object.keys(ELEMENT_WORDS).find((el) => ELEMENT_WORDS[el].some((w) => t.includes(w))) || null;
+    }
+    // Add the game's own keyword definitions (e.g. what an Ionic Trace or Scorch does) as extra links.
+    const kw = manifest.keywords || {};
+    const kitLower = lc(linkPieces.map((p) => p.text).join(' '));
+    const KW_NAMES = ['ionic trace', 'jolt', 'blind', 'amplified', 'bolt charge', 'scorch', 'ignition', 'radiant', 'restoration', 'cure', 'sunspot', 'firesprite',
+      'volatile', 'weaken', 'suppression', 'devour', 'invisibility', 'overshield', 'void breach', 'slow', 'freeze', 'shatter', 'stasis crystal', 'frost armor', 'stasis shard',
+      'sever', 'suspend', 'unravel', 'threadling', 'tangle', 'woven mail', 'transcendence', 'orb of power', 'armor charge'];
+    const keywordPieces = KW_NAMES.filter((n) => kw[n] && kitLower.includes(n.split(' ')[0]))
+      .map((n) => ({ name: kw[n].name, kind: 'Keyword', icon: kw[n].icon, text: `${kw[n].name}: ${kw[n].desc}` }));
+    loop = buildChains([...linkPieces, ...keywordPieces], { superElement });
+  } catch (e) { console.error(e); }
 
   return {
     mode,
