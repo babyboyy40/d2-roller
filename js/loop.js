@@ -108,7 +108,13 @@ function sentencesOf(text) {
 
 const ACTIONS = new Set(['grenade', 'melee', 'classAb', 'super', 'weapon']);
 // "grants either Bolt Charge, Restoration, ... based on your Super": keep only the one for this Super's element
-const BY_ELEMENT = { arc: 'bolt', solar: 'restoration', stasis: 'frostArmor', strand: 'woven', void: 'overshield' };
+const EL_GROUP = {
+  arc: ['jolt', 'blind', 'amplified', 'ionic', 'bolt'],
+  solar: ['scorch', 'ignition', 'radiant', 'restoration', 'cure', 'sunspot', 'firesprite'],
+  void: ['volatile', 'weaken', 'suppress', 'devour', 'invis', 'overshield', 'breach'],
+  stasis: ['slow', 'freeze', 'shatter', 'crystal', 'shard', 'frostArmor'],
+  strand: ['sever', 'suspend', 'unravel', 'threadling', 'tangle', 'woven'],
+};
 
 // pieces: [{name, kind, icon, text}], superElement: 'arc' | 'solar' | ... (optional)
 export function buildEdges(pieces, superElement = null) {
@@ -145,9 +151,10 @@ export function buildEdges(pieces, superElement = null) {
       // Weapon perks: weapon kills are the trigger.
       if (!trig.length && /^Weapon perk/.test(p.kind || '')) trig = ['weapon'];
       eff = eff.filter((x) => !ACTIONS.has(x)); // you can't "get" a grenade; only its energy
-      if (/\beither\b|based on/.test(lower) && superElement && BY_ELEMENT[superElement]) {
-        const opts = Object.values(BY_ELEMENT);
-        eff = eff.filter((x) => !opts.includes(x) || x === BY_ELEMENT[superElement]);
+      if (/\beither\b|based on/.test(lower) && superElement && EL_GROUP[superElement]) {
+        // "jolts, scorches, slows... based on your Super": keep only the Super's element
+        const all = Object.values(EL_GROUP).flat();
+        eff = eff.filter((x) => !all.includes(x) || EL_GROUP[superElement].includes(x));
       }
       for (const a of trig) for (const b of eff) add(a, b, p, sen);
     }
