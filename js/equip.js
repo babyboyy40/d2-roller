@@ -2,8 +2,8 @@
 // sets subclass aspects/fragments/abilities, then armor mods.
 // Works only while you're in orbit or a social space (Bungie rule).
 
-import { transferItem, equipItems, insertPlugFree } from './bungie.js?v=1797136376';
-import { BUCKETS } from './profile.js?v=1797136376';
+import { transferItem, equipItems, insertPlugFree } from './bungie.js?v=1797137267';
+import { BUCKETS } from './profile.js?v=1797137267';
 
 const MAX_UNEQUIPPED_PER_BUCKET = 9;
 

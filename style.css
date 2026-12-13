@@ -577,3 +577,10 @@ button.toggle.on { color: var(--gold); border-color: var(--gold); background: rg
 .lk-table.show-makers .lk { opacity: .2; filter: grayscale(.8); }
 .lk-table.show-makers .lk.mk { opacity: 1; filter: none; border-color: var(--gold); box-shadow: 0 0 8px -2px var(--gold); }
 .lk-table.show-makers .lk-r:hover .lk:not(.mk) { opacity: .45; }
+/* quiet on/off switch */
+.mini-switch { display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px; border: 0; background: transparent; color: var(--muted); font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
+.mini-switch i { position: relative; width: 22px; height: 12px; border-radius: 6px; background: #2a313c; transition: background .15s; }
+.mini-switch i::after { content: ''; position: absolute; top: 2px; left: 2px; width: 8px; height: 8px; border-radius: 50%; background: #8b949e; transition: transform .15s, background .15s; }
+.mini-switch.on { color: var(--gold); }
+.mini-switch.on i { background: rgba(232,193,90,.35); }
+.mini-switch.on i::after { transform: translateX(10px); background: var(--gold); }

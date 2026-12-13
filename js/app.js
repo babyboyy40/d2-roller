@@ -4,20 +4,20 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797136376';
-import { loadManifest } from './manifest.js?v=1797136376';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797136376';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797136376';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797136376';
-import { applyBuild } from './equip.js?v=1797136376';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797136376';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797136376';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797136376';
-import { fullText } from './manifest.js?v=1797136376';
-import { buildName, buildTagline } from './naming.js?v=1797136376';
-import { makeHighlighter } from './highlight.js?v=1797136376';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797136376';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797136376';
+} from './bungie.js?v=1797137267';
+import { loadManifest } from './manifest.js?v=1797137267';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797137267';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797137267';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797137267';
+import { applyBuild } from './equip.js?v=1797137267';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797137267';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797137267';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797137267';
+import { fullText } from './manifest.js?v=1797137267';
+import { buildName, buildTagline } from './naming.js?v=1797137267';
+import { makeHighlighter } from './highlight.js?v=1797137267';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797137267';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797137267';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -481,7 +481,7 @@ function renderBuild() {
       <div class="kicker">Weapons</div>
       ${weaponRow('kinetic')}${weaponRow('energy')}${weaponRow('power')}
     </div>`,
-    links: `<div class="card"><div class="lk-top"><div class="kicker">How it links</div>${b.links?.some((l) => l.items) ? `<button id="lk-makers" class="ghost toggle ${getLocal('showMakers', false) ? 'on' : ''}" title="Highlight the pieces that create each effect">Show sources</button>` : ''}</div>${linksHtml || '<p class="muted small">No shared keywords this roll.</p>'}</div>`,
+    links: `<div class="card"><div class="lk-top"><div class="kicker">How it links</div>${b.links?.some((l) => l.items) ? `<button id="lk-makers" class="mini-switch ${getLocal('showMakers', false) ? 'on' : ''}" title="Highlight the pieces that create each effect" aria-pressed="${getLocal('showMakers', false)}"><i></i>Triggers</button>` : ''}</div>${linksHtml || '<p class="muted small">No shared keywords this roll.</p>'}</div>`,
     armor: `
     <details class="card" ${setsHtml ? 'open' : ''}>
       <summary>Armor, set bonuses & mods (${b.mods.length} mod changes)</summary>
