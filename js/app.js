@@ -4,21 +4,21 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797171915';
-import { loadManifest } from './manifest.js?v=1797171915';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797171915';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797171915';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797171915';
-import { applyBuild } from './equip.js?v=1797171915';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797171915';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797171915';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797171915';
-import { fullText } from './manifest.js?v=1797171915';
-import { buildName, buildTagline } from './naming.js?v=1797171915';
-import { makeHighlighter } from './highlight.js?v=1797171915';
-import { nodeLabel } from './loop.js?v=1797171915';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797171915';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797171915';
+} from './bungie.js?v=1797172186';
+import { loadManifest } from './manifest.js?v=1797172186';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797172186';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797172186';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797172186';
+import { applyBuild } from './equip.js?v=1797172186';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797172186';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797172186';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797172186';
+import { fullText } from './manifest.js?v=1797172186';
+import { buildName, buildTagline } from './naming.js?v=1797172186';
+import { makeHighlighter } from './highlight.js?v=1797172186';
+import { nodeLabel } from './loop.js?v=1797172186';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797172186';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797172186';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -369,6 +369,33 @@ function activeFilterCount() {
     Number(f.armorMode !== 'sets') + Number(Boolean(f.godRollsOnly)) + f.excludeTypes.length;
 }
 
+// Sample the exotic render's backdrop (top and bottom edge colors) so the bar
+// can paint the same gradient behind it and the picture has no visible box.
+const shotColors = new Map();
+function blendShot(bar, shot) {
+  if (!bar || !shot) return;
+  const apply = (c) => { if (c) { bar.style.setProperty('--ex-top', c[0]); bar.style.setProperty('--ex-bot', c[1]); } };
+  if (shotColors.has(shot)) return apply(shotColors.get(shot));
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => {
+    try {
+      const w = 64, h = 36, cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      const cx = cv.getContext('2d');
+      cx.drawImage(img, 0, 0, w, h);
+      const avg = (y) => {
+        const d = cx.getImageData(0, y, w, 1).data; let r = 0, g = 0, b2 = 0, n = 0;
+        for (let x = 0; x < w; x++) { if (x > 6 && x < w - 7) continue; r += d[x * 4]; g += d[x * 4 + 1]; b2 += d[x * 4 + 2]; n++; }
+        return `rgb(${Math.round(r / n)},${Math.round(g / n)},${Math.round(b2 / n)})`;
+      };
+      const c = [avg(1), avg(h - 2)];
+      shotColors.set(shot, c); apply(c);
+    } catch { shotColors.set(shot, null); }
+  };
+  img.src = `https://www.bungie.net${shot}`;
+}
+
 function renderBuild() {
   const el = $('#build');
   const n = activeFilterCount();
@@ -625,6 +652,7 @@ function renderBuild() {
   `;
 
   enableCardDrag(el);
+  blendShot(el.querySelector('.build-bar.has-shot'), exotic?.def.shot);
   const mkBtn = $('#lk-makers');
   if (mkBtn) mkBtn.onclick = () => {
     const on = !getLocal('showMakers', false);

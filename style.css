@@ -683,3 +683,14 @@ body[data-el="stasis"] { --page-el: var(--stasis); } body[data-el="strand"] { --
 .lk-table .lk.minor, .lk-table .lk { opacity: 1 !important; filter: none !important; }
 .lk-table.show-makers .lk { opacity: 1; filter: none; border-color: rgba(255,255,255,.08); box-shadow: none; }
 .lk-table.show-makers .lk.core { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 0 10px -2px var(--gold); }
+
+/* Exotic render: feather every edge so it melts into the bar (no square box) */
+.build-bar.has-shot::after {
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 35%, rgba(0,0,0,.6) 60%, transparent 100%);
+          mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 35%, rgba(0,0,0,.6) 60%, transparent 100%);
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+}
+/* the render's own backdrop gradient (sampled in JS) fills behind it, so letterbox edges vanish */
+.build-bar.has-shot::after { background-image: var(--ex-shot), linear-gradient(180deg, var(--ex-top, transparent), var(--ex-bot, transparent)); background-repeat: no-repeat; }
+.build-bar.has-shot.slot-legs::after { background-size: contain, 100% 100%; background-position: center, center; }
+.build-bar.has-shot:not(.slot-legs)::after { background-size: cover, 100% 100%; background-position: center 35%, center; }
