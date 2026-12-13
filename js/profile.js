@@ -120,5 +120,8 @@ export function plugHashesOf(item) {
 
 // Unlocked plugs for a plug set (character-scoped first, then account-wide). null = unknown.
 export function availablePlugs(inv, charId, plugSetHash) {
-  return inv.characterPlugs?.[charId]?.[plugSetHash] || inv.profilePlugs?.[plugSetHash] || null;
+  const a = inv.characterPlugs?.[charId]?.[plugSetHash];
+  const b = inv.profilePlugs?.[plugSetHash];
+  if (!a && !b) return null;
+  return [...new Set([...(a || []), ...(b || [])])];
 }

@@ -380,7 +380,8 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   for (const key of [...slotKeys].sort(() => Math.random() - 0.5)) {
     if (weapons[key]) continue;
     const pool = inv.items.filter((i) => i.def.type === 3 && i.bucket === BUCKETS[key] && canUse(i, charId) && allowed(i) && !(exoticWeaponTaken && i.exotic));
-    const w = pickWeighted(pool, weaponScore, 5);
+    const takenTypes = new Set(Object.values(weapons).map((x) => x.def.typeName));
+    const w = pickWeighted(pool, (x) => weaponScore(x) - (takenTypes.has(x.def.typeName) ? 4 : 0), 5);
     if (w) { weapons[key] = w; if (w.exotic) exoticWeaponTaken = true; }
   }
   for (const [key, w] of Object.entries(weapons)) {
@@ -397,11 +398,16 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   // ---- 7. Armor mods
   const weaponTypes = Object.values(weapons).map((w) => w.def.typeName).filter(Boolean);
   const elementName = ELEMENT_LABEL[element];
+  const MOD_KINDS = ['siphon', 'surge', 'loader', 'dexterity', 'scavenger', 'targeting', 'reserves', 'holster', 'finder', 'resistance', 'ammo generation', 'aim'];
+  const modKind = (d) => MOD_KINDS.find((k) => d.name.toLowerCase().includes(k)) || d.name;
   const modScore = (d) => {
+    const n = d.name.toLowerCase();
     let s = 0;
-    if (weaponTypes.some((t) => d.name.includes(t))) s += 3;
-    if (element !== 'prismatic' && d.name.includes(elementName)) s += 2;
-    if (/harmonic/i.test(d.name)) s += 1.5;
+    if (weaponTypes.some((t) => n.includes(t.toLowerCase()))) s += 4;          // e.g. Fusion Rifle Loader
+    const elementMatch = element !== 'prismatic' && n.includes(elementName.toLowerCase());
+    if (elementMatch && /siphon|surge/.test(n) && !n.includes('/')) s += 2.5; // Arc Siphon, Arc Weapon Surge
+    else if (elementMatch && !n.includes('/')) s += 0.5;
+    if (/harmonic/.test(n)) s += 1.5;
     s += Math.min(kitScore(fullText(manifest, d.hash)), 4) * 0.5;
     return s;
   };
@@ -414,11 +420,11 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     let budget = cap ? cap - Math.max(0, (piece.energy.energyUsed || 0) - targetCost) : 99;
     const used = new Set();
     for (const slot of slots) {
-      const ranked = slot.mods.filter((d) => !used.has(d.name) && (d.cost || 0) <= budget)
-        .map((d) => ({ d, s: modScore(d) })).filter((x) => x.s >= 2).sort((a, b) => b.s - a.s);
+      const ranked = slot.mods.filter((d) => !used.has(modKind(d)) && (d.cost || 0) <= budget)
+        .map((d) => ({ d, s: modScore(d) })).filter((x) => x.s >= 2.5).sort((a, b) => b.s - a.s);
       if (!ranked.length) continue;
       const pick = ranked[0].d;
-      used.add(pick.name);
+      used.add(modKind(pick));
       budget -= pick.cost || 0;
       if (piece.sockets[slot.index]?.plug !== pick.hash) {
         mods.push({ itemId: piece.id, piece: SLOT_NAMES[piece.bucket], index: slot.index, hash: pick.hash, name: pick.name });
@@ -437,9 +443,11 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     ...mods.map((m) => ({ name: `${m.name} mod`, text: fullText(manifest, m.hash) })),
   ];
   const links = [];
+  const BARE = new Set(['solar', 'arc ', 'void', 'stasis', 'strand', 'prismatic']);
   for (const w of kitWords) {
+    if (BARE.has(w)) continue;
     const who = [...new Set(linkPieces.filter((p) => wordsIn(p.text, [w]).length).map((p) => p.name))];
-    if (who.length >= 2) links.push({ word: w.trim(), pieces: who });
+    if (who.length >= 2) links.push({ word: w.trim(), pieces: who.slice(0, 8) });
   }
   links.sort((a, b) => b.pieces.length - a.pieces.length);
 
