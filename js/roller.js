@@ -11,8 +11,8 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797129429';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797129429';
+import { fullText } from './manifest.js?v=1797129523';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797129523';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -258,6 +258,75 @@ function chooseArmor({ inv, manifest, charId, char, exotic, filters, kitScore, w
   return { armor, setInfo, plan: plan.parts };
 }
 
+// ---- Play loop summary ----
+// For a keyword, decide if a piece MAKES it (creates/applies/grants) or USES it (while/against/when).
+const MAKE = /(creat|grant|appl|caus|spawn|becom|make|inflict|leav|emit|releas|unleash|gain|trigger)\w*/;
+const USE = /(while|when|against|on|defeat\w*|final blows?|kills?|damag\w* to|hits? on)\s+(\w+\s+){0,3}$/;
+function roleFor(text, word) {
+  const sentences = (text || '').toLowerCase().split(/(?<=[.!?])\s+/);
+  let made = false;
+  let used = false;
+  for (const sen of sentences) {
+    const i = (' ' + sen + ' ').indexOf(word);
+    if (i === -1) continue;
+    const before = (' ' + sen + ' ').slice(0, i);
+    if (USE.test(before)) used = true;
+    else if (MAKE.test(before)) made = true;
+    else used = true;
+  }
+  return { made, used };
+}
+const listNames = (arr) => (arr.length <= 1 ? arr.join('') : arr.slice(0, -1).join(', ') + ' and ' + arr[arr.length - 1]);
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const STAT_ABILITY = { Grenade: 'grenade', Melee: 'melee', Class: 'class ability', Super: 'super', Weapons: 'weapons', Health: 'survivability' };
+
+function buildSummary({ exotic, element, subclassPlan, links, linkPieces, weapons, reasons, statOrder, setInfo }) {
+  const top = links.slice(0, 3);
+  const words = top.map((l) => cap(l.word));
+  const headline = `${ELEMENT_LABEL[element]} ${words.length ? words.slice(0, 2).join(' + ') + ' ' : ''}build around ${exotic.name}.`;
+  const steps = [];
+
+  // 1. Opener: the ability the stats lean into
+  const lead = statOrder[0];
+  const kindFor = { Grenade: 'grenades', Melee: 'melee', Class: 'class_abilities', Super: 'supers' };
+  const ability = subclassPlan.abilities.find((a) => a.kind === kindFor[lead]);
+  if (ability) steps.push(`Lead with ${ability.name}. Your stats lean ${lead}, so it comes back fast.`);
+  else steps.push(`Your stats lean ${lead} and ${statOrder[1]}, so play around your ${STAT_ABILITY[lead]}.`);
+
+  // 2-4. Keyword chains: who makes it, who cashes in
+  const byName = new Map(linkPieces.map((p) => [p.name, p.text]));
+  for (const l of top) {
+    const makers = [];
+    const users = [];
+    for (const name of l.pieces) {
+      const r = roleFor(byName.get(name), ' ' + l.word.toLowerCase());
+      if (r.made) makers.push(name); else if (r.used) users.push(name);
+    }
+    const K = cap(l.word);
+    if (makers.length && users.length) steps.push(`${listNames(makers.slice(0, 3))} ${makers.length > 1 ? 'apply' : 'applies'} ${K}; ${listNames(users.slice(0, 3))} cash${users.length > 1 ? '' : 'es'} in on it.`);
+    else if (makers.length) steps.push(`${K} comes from ${listNames(makers.slice(0, 4))}, so it's up almost all the time.`);
+    else steps.push(`${listNames(users.slice(0, 4))} all scale off ${K}.`);
+  }
+
+  // Weapons
+  const ws = Object.entries(weapons);
+  const perkWeapon = ws.find(([k]) => reasons[k] && !/^(\w+ damage|god roll)$/.test(reasons[k]));
+  const heavy = weapons.power;
+  if (perkWeapon) steps.push(`Add-clear with ${perkWeapon[1].name} (${reasons[perkWeapon[0]]}) to keep the loop fed${heavy && heavy !== perkWeapon[1] ? `; swap to ${heavy.name} for majors and bosses` : ''}.`);
+  else if (heavy) steps.push(`${heavy.name} handles majors and bosses.`);
+
+  // Sustain
+  const sustainWords = ['heal', 'restoration', 'overshield', 'devour', 'woven mail', 'frost armor', 'damage resistance', ' cure'];
+  const sustain = linkPieces.filter((p) => wordsIn(p.text, sustainWords).length).map((p) => p.name);
+  if (sustain.length) steps.push(`Staying alive: ${listNames([...new Set(sustain)].slice(0, 3))}.`);
+
+  // Set bonus note
+  const activeSets = setInfo.filter((s) => s.perks.some((p) => p.active));
+  if (activeSets.length) steps.push(`Set bonuses: ${activeSets.map((s) => `${s.name} ${s.pieces}pc (${s.perks.filter((p) => p.active).map((p) => p.name).join(', ')})`).join('; ')}.`);
+
+  return { headline, steps };
+}
+
 /**
  * Roll a build.
  * inv: { characters, items }  charId: target character
@@ -495,9 +564,12 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   }
   links.sort((a, b) => b.pieces.length - a.pieces.length);
 
+  const summary = buildSummary({ exotic, element, subclassPlan, links, linkPieces, weapons, reasons, statOrder, setInfo });
+
   return {
     charId,
     createdAt: Date.now(),
+    summary,
     element,
     elementLabel: ELEMENT_LABEL[element],
     theme: [...new Set(exoticWords)].map((w) => w.trim()),

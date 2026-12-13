@@ -4,15 +4,15 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState,
-} from './bungie.js?v=1797129429';
-import { loadManifest } from './manifest.js?v=1797129429';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797129429';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797129429';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797129429';
-import { applyBuild } from './equip.js?v=1797129429';
-import { rollFashion, applyFashion } from './fashion.js?v=1797129429';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797129429';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797129429';
+} from './bungie.js?v=1797129523';
+import { loadManifest } from './manifest.js?v=1797129523';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797129523';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797129523';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797129523';
+import { applyBuild } from './equip.js?v=1797129523';
+import { rollFashion, applyFashion } from './fashion.js?v=1797129523';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797129523';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797129523';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -360,7 +360,15 @@ function renderBuild() {
   const linksHtml = (b.links || []).map((l) => `
     <div class="link"><span class="pill kw">${esc(l.word)}</span> ${l.pieces.map(esc).join(' · ')}</div>`).join('');
 
+  const summaryHtml = b.summary ? `
+    <div class="card summary ${esc(b.element)}">
+      <div class="kicker">The play loop</div>
+      <div class="title sm">${esc(b.summary.headline)}</div>
+      <ol>${b.summary.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+    </div>` : '';
+
   el.innerHTML = `
+    ${summaryHtml}
     <div class="card hero ${esc(b.element)}">
       <div class="row">
         ${icon(exotic?.def.icon)}
