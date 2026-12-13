@@ -11,9 +11,9 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797199632';
-import { buildChains, analyzeLoop } from './loop.js?v=1797199632';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797199632';
+import { fullText } from './manifest.js?v=1797199719';
+import { buildChains, analyzeLoop } from './loop.js?v=1797199719';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797199719';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -757,7 +757,7 @@ export function exoticWeaponsOwned(inv, charId) {
 // The weapon's own perks in Bungie's words, plus a short "Best at" line worked
 // out from that text and the weapon type (a guide, not a verdict).
 const ROLE_RULES = [
-  ['Boss damage', /bonus damage|increased damage|more damage|damage (is )?increased|damage bonus|bosses|precision damage|stacking damage|surge/i],
+  ['Boss damage', /damage over time|bonus damage|increased damage|more damage|damage (is )?increased|damage bonus|bosses|precision damage|stacking damage|surge/i],
   ['Add clear', /explo|detonat|chain|arcs? to|nearby (targets|enemies|combatants)|spread|area|ignit|scorch|swarm|micro-missile|cluster|splash|jolt|volatile|suppress|unravel|sever|shatter|freez|threadling|tracking|seek/i],
   ['Survival', /heal|restor|overshield|damage resistance|woven mail|cure|devour|frost armor|health|radiant/i],
   ['Ability energy', /(grenade|melee|class ability|super) energy|ability energy|recharge|refund/i],
