@@ -667,3 +667,13 @@ details.chain[open] { background: rgba(255,255,255,.05); }
 .c-why { margin: 8px 0 2px; padding-left: 20px; font-size: 12.5px; color: #c9d1d9; }
 .c-why li { margin: 4px 0; }
 .c-why .quote { color: #9aa4ae; font-style: italic; }
+
+/* calm page background: no subclass art behind the page, just a dark gradient with a faint element glow */
+#tab-build.has-art::before { display: none; }
+html { background: #0a0d11; }
+body { background:
+  radial-gradient(1200px 600px at 50% -10%, color-mix(in srgb, var(--page-el, #c8ced6) 7%, transparent), transparent 70%),
+  linear-gradient(180deg, #0d1117 0%, #0a0d11 100%) fixed; min-height: 100vh; }
+body[data-el="solar"] { --page-el: var(--solar); } body[data-el="arc"] { --page-el: var(--arc); } body[data-el="void"] { --page-el: var(--void); }
+body[data-el="stasis"] { --page-el: var(--stasis); } body[data-el="strand"] { --page-el: var(--strand); } body[data-el="prismatic"] { --page-el: var(--prismatic); }
+#tab-build .card { backdrop-filter: none; }
