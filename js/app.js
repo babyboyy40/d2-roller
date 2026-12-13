@@ -4,22 +4,22 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797201190';
-import { loadManifest } from './manifest.js?v=1797201190';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797201190';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797201190';
-import { GOALS, goalProfile } from './goals.js?v=1797201190';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797201190';
-import { applyBuild } from './equip.js?v=1797201190';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797201190';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797201190';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797201190';
-import { fullText } from './manifest.js?v=1797201190';
-import { buildName, buildTagline } from './naming.js?v=1797201190';
-import { makeHighlighter } from './highlight.js?v=1797201190';
-import { nodeLabel } from './loop.js?v=1797201190';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797201190';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797201190';
+} from './bungie.js?v=1797201322';
+import { loadManifest } from './manifest.js?v=1797201322';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797201322';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797201322';
+import { GOALS, goalProfile } from './goals.js?v=1797201322';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797201322';
+import { applyBuild } from './equip.js?v=1797201322';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797201322';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797201322';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797201322';
+import { fullText } from './manifest.js?v=1797201322';
+import { buildName, buildTagline } from './naming.js?v=1797201322';
+import { makeHighlighter } from './highlight.js?v=1797201322';
+import { nodeLabel } from './loop.js?v=1797201322';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797201322';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797201322';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

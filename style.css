@@ -703,3 +703,6 @@ body[data-el="stasis"] { --page-el: var(--stasis); } body[data-el="strand"] { --
 .goaltabs button:hover { color: #e9edf2; background: rgba(255,255,255,.05); }
 .goaltabs button.on { color: #0d1014; background: color-mix(in srgb, var(--el, #e9edf2) 75%, #fff); }
 @media (max-width: 1100px) { .bb-top { flex-wrap: wrap; } .goaltabs { order: 5; width: 100%; overflow-x: auto; } }
+/* Legs (zoomed out): size the box to the render's own 16:9 shape so the picture fills it
+   edge to edge and the feathered mask hides every edge (no lighter rectangle). */
+.build-bar.has-shot.slot-legs::after { width: auto; aspect-ratio: 16 / 9; right: 30%; background-size: cover, 100% 100%; background-position: center, center; }
