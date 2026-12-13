@@ -11,9 +11,10 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797199907';
-import { buildChains, analyzeLoop } from './loop.js?v=1797199907';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797199907';
+import { fullText } from './manifest.js?v=1797201190';
+import { mergeProfiles } from './goals.js?v=1797201190';
+import { buildChains, analyzeLoop } from './loop.js?v=1797201190';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797201190';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -37,6 +38,7 @@ export const DEFAULT_FILTERS = {
   exotic: 'any',          // 'any' or an exotic armor item hash
   element: 'any',         // 'any' or one of ELEMENTS
   exoticWeapon: 'any',    // 'any' | 'none' | 'only' | an exotic weapon item hash
+  goal: 'all',            // build goal from js/goals.js (Add clear, Boss DPS, Melee...)
   excludeTypes: [],       // weapon type names, e.g. 'Sword'
   godRollsOnly: false,    // only weapons that are 75%+ of a community god roll
   armorMode: 'sets',      // 'sets' = build around set bonuses, 'current' = keep equipped armor
@@ -346,11 +348,12 @@ function buildSummary({ exotic, element, subclassPlan, links, linkPieces, weapon
  * previous: last build (used for locked slots)
  * score: wishlist scorer   filters: see DEFAULT_FILTERS
  */
-export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, score, filters = DEFAULT_FILTERS, statPriority = null, keepSets = false, statFocus = true, encounter = null }) {
+export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, score, filters = DEFAULT_FILTERS, statPriority = null, keepSets = false, statFocus = true, encounter = null, goal = null }) {
   filters = { ...DEFAULT_FILTERS, ...filters };
   const mode = filters.mode === 'pvp' ? 'pvp' : 'pve';
   // Encounter tuning (Activities tab): what the fight needs pulls the whole roll toward it.
-  const enc = mode === 'pve' ? encounter : null;
+  // A build goal (Add clear, Boss DPS, Melee...) works in PvE and PvP.
+  const enc = mergeProfiles(mode === 'pve' ? encounter : null, goal);
   const J = enc?.jobs || { dps: 0, adclear: 0, survival: 0 };
   const deburr = (t) => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const ENC_WORDS = {
@@ -503,6 +506,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     Grenade: 4 * J.adclear + (topJob === 'adclear' ? 100 : 0),
     Class: 2.5 * J.adclear + 1.5 * J.survival,
     Health: 5 * J.survival + (topJob === 'survival' ? 100 : 0),
+    ...(enc.topStat ? { [enc.topStat]: 250 } : {}),
   } : null);
   const statOrder = statPriority && statPriority.length === ARMOR_STATS.length ? statPriority : autoOrder;
   const weights = weightsFor(statOrder, statFocus);
@@ -730,7 +734,8 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     mode,
     loop,
     loopCheck,
-    encounter: enc ? enc.label : null,
+    encounter: mode === 'pve' && encounter ? encounter.label : null,
+    goal: goal ? goal.label : null,
     charId,
     createdAt: Date.now(),
     summary,

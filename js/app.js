@@ -4,21 +4,22 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797199907';
-import { loadManifest } from './manifest.js?v=1797199907';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797199907';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797199907';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797199907';
-import { applyBuild } from './equip.js?v=1797199907';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797199907';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797199907';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797199907';
-import { fullText } from './manifest.js?v=1797199907';
-import { buildName, buildTagline } from './naming.js?v=1797199907';
-import { makeHighlighter } from './highlight.js?v=1797199907';
-import { nodeLabel } from './loop.js?v=1797199907';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797199907';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797199907';
+} from './bungie.js?v=1797201190';
+import { loadManifest } from './manifest.js?v=1797201190';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797201190';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797201190';
+import { GOALS, goalProfile } from './goals.js?v=1797201190';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797201190';
+import { applyBuild } from './equip.js?v=1797201190';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797201190';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797201190';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797201190';
+import { fullText } from './manifest.js?v=1797201190';
+import { buildName, buildTagline } from './naming.js?v=1797201190';
+import { makeHighlighter } from './highlight.js?v=1797201190';
+import { nodeLabel } from './loop.js?v=1797201190';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797201190';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797201190';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -193,6 +194,7 @@ function reroll() {
       locks: state.locks, previous: state.build, score: state.score, filters: state.filters,
       statPriority: state.statPriority, statFocus: state.statFocus,
       encounter: currentEncounter(),
+      goal: goalProfile(state.filters.goal || 'all'),
     };
     let best = null;
     const t0 = performance.now();
@@ -222,6 +224,7 @@ function rerollArmorOnly() {
       previous: state.build, score: state.score, filters: state.filters,
       statPriority: state.statPriority, statFocus: state.statFocus, keepSets: true,
       encounter: currentEncounter(),
+      goal: goalProfile(state.filters.goal || 'all'),
     });
     setLocal('build', state.build);
   } catch (e) {
@@ -625,6 +628,9 @@ function renderBuild() {
           <button class="${state.filters.mode === 'pvp' ? '' : 'on'}" data-mode="pve">PvE</button>
           <button class="${state.filters.mode === 'pvp' ? 'on' : ''}" data-mode="pvp">PvP</button>
         </div>
+        <div class="goaltabs" role="tablist" aria-label="Build goal">
+          ${GOALS.map((g) => `<button class="${(state.filters.goal || 'all') === g.id ? 'on' : ''}" data-goal="${g.id}" data-tip-name="${esc(g.label)}" data-tip-kind="Build goal" data-tip-text="${esc(g.tip)}">${esc(g.label)}</button>`).join('')}
+        </div>
         <div class="bb-meta">${esc(state.inv.characters.find((c) => c.id === b.charId)?.className || '')} · ${esc(b.elementLabel)}
           <span class="bb-ex" data-tip-name="${esc(b.exoticName)}" data-tip-kind="${esc(b.exoticSlot)} exotic" data-tip-text="${esc(b.exoticBlurb)}" data-tip-el="${esc(b.element)}">◆ ${esc(b.exoticName)}</span>${lockBtn('exotic')}
           ${b.encounter ? `<span class="enc-chip" title="Tuned for this encounter">⚔ ${esc(b.encounter)} <button id="enc-clear" title="Stop tuning for this encounter">✕</button></span>` : ''}</div>
@@ -667,6 +673,16 @@ function renderBuild() {
   };
   const encClear = $('#enc-clear');
   if (encClear) encClear.onclick = () => { state.encounter = null; setLocal('encounter', null); reroll(); renderBuild(); renderFashion(); renderActivities(); };
+  for (const t of el.querySelectorAll('[data-goal]')) {
+    t.onclick = () => {
+      if ((state.filters.goal || 'all') === t.dataset.goal) return;
+      state.filters.goal = t.dataset.goal;
+      setLocal('filters', state.filters);
+      // the goal picks the #1 stat, so drop any manual stat order
+      state.statPriority = null; setLocal('statPriority', null);
+      reroll(); renderBuild(); renderFashion();
+    };
+  }
   for (const t of el.querySelectorAll('[data-mode]')) {
     t.onclick = () => {
       if ((state.filters.mode || 'pve') === t.dataset.mode) return;
