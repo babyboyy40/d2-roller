@@ -11,8 +11,8 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797129279';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797129279';
+import { fullText } from './manifest.js?v=1797129373';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797129373';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -233,6 +233,12 @@ function chooseArmor({ inv, manifest, charId, char, exotic, filters, kitScore, w
     }
   }
   if (!plans.length) return fallback();
+  // Add how well the actual pieces fit the stat priorities
+  for (const plan of plans) {
+    let fit = 0;
+    for (const part of plan.parts) for (const b of part.slots) fit += statValue(best(bySet.get(part.h).get(b)), weights);
+    plan.value += fit / 150;
+  }
   const forcedOk = forcedPlan && forcedPlan.every((part) => part.slots.every((b) => bySet.get(part.h)?.has(b)));
   const plan = forcedOk ? { parts: forcedPlan } : pickWeighted(plans, (p) => p.value, 6);
 
@@ -358,6 +364,10 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   const autoOrder = autoStatPriority(kitText);
   const statOrder = statPriority && statPriority.length === ARMOR_STATS.length ? statPriority : autoOrder;
   const weights = weightsFor(statOrder);
+  if (!keep('exotic') || keepSets) {
+    const copies = inv.items.filter((i) => i.name === exotic.name && i.def.type === 2 && canUse(i, charId));
+    exotic = copies.sort((a, b) => statValue(b, weights) - statValue(a, weights))[0] || exotic;
+  }
   const forcedPlan = keepSets && previous?.charId === charId && previous.exoticId === exotic.id ? previous.setPlan : null;
   const { armor, setInfo, plan: setPlan } = chooseArmor({ inv, manifest, charId, char, exotic, filters, kitScore, weights, forcedPlan });
   const statTotals = Object.fromEntries(ARMOR_STATS.map((st) => [st, Object.values(armor).reduce((a, p) => a + (p.stats?.[st] || 0), 0)]));
