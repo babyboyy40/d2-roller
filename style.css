@@ -453,3 +453,13 @@ main { padding-top: 0; }
 .build-bar .bb-main::before { content: ''; position: absolute; left: 0; top: 50%; width: 68px; height: 68px; transform: translateY(-50%); border-radius: 50%;
   box-shadow: 0 0 26px 2px color-mix(in srgb, var(--el, var(--gold)) 55%, transparent); pointer-events: none; }
 @media (max-width: 760px) { .bb-main { flex-direction: row; flex-wrap: wrap; } .bb-exotic { width: 54px; height: 54px; } .build-bar .bb-main::before { width: 54px; height: 54px; top: 27px; } .bar-actions { width: 100%; } }
+
+/* subclass card: aspects, abilities, fragments in one shared column grid */
+.subclass-card .plugs.sc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(165px * var(--ts, 1)), 1fr)); gap: 6px; }
+.subclass-card .plugs.sc-grid .plug { min-width: 0; height: calc(42px * var(--ts, 1)); padding: 3px 8px 3px 3px; }
+.subclass-card .plugs.sc-grid .plug span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.subclass-card .plugs.sc-grid .plug-img { width: calc(34px * var(--ts, 1)); height: calc(34px * var(--ts, 1)); flex: none; }
+.subclass-card .plugs.lg.sc-grid .plug { height: calc(52px * var(--ts, 1)); }
+.subclass-card .plugs.lg.sc-grid .plug-img { width: calc(44px * var(--ts, 1)); height: calc(44px * var(--ts, 1)); }
+.subclass-card .plugs.sc-grid .plug.super { background: rgba(13,17,23,.35) !important; border: 1px solid color-mix(in srgb, var(--el) 70%, transparent) !important; font-size: 12px; padding: 0 8px 0 0; }
+.subclass-card .plugs.sc-grid .plug.super .plug-img { width: calc(40px * var(--ts, 1)); height: calc(40px * var(--ts, 1)); }
