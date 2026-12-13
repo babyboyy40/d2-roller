@@ -1,20 +1,22 @@
-// The app screen: wires sign-in, data loading, the Build Roller and the Vault Cleaner.
+// The app screen: sign-in, data loading, Filters (left), Build Roller (center),
+// Fashion (right), and the Vault Cleaner tab.
 
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState,
 } from './bungie.js';
-import { loadManifest, fullText } from './manifest.js';
-import { buildInventory, SLOT_NAMES, DAMAGE, BUCKETS, ARMOR_BUCKETS } from './profile.js';
+import { loadManifest } from './manifest.js';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS } from './profile.js';
 import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js';
-import { rollBuild } from './roller.js';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned } from './roller.js';
 import { applyBuild } from './equip.js';
+import { rollFashion, applyFashion } from './fashion.js';
 import { analyzeVault, pct, dimSearch } from './cleaner.js';
 import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const icon = (path) => (path ? `<img class="ic" loading="lazy" src="https://www.bungie.net${esc(path)}" alt="">` : '<span class="ic"></span>');
+const icon = (path, cls = 'ic') => (path ? `<img class="${cls}" loading="lazy" src="https://www.bungie.net${esc(path)}" alt="">` : `<span class="${cls}"></span>`);
 
 const state = {
   manifest: null,
@@ -23,9 +25,11 @@ const state = {
   charId: getLocal('charId'),
   build: getLocal('build'),
   locks: getLocal('locks', {}),
-  vault: null,
+  filters: { ...DEFAULT_FILTERS, ...getLocal('filters', {}) },
+  fashion: getLocal('fashion'),
+  fashionLocks: getLocal('fashionLocks', {}),
+  fashionOnEquip: getLocal('fashionOnEquip', true),
   busy: false,
-  tab: 'build',
 };
 
 // ---------- small UI helpers ----------
@@ -35,12 +39,21 @@ function status(msg, kind = '') {
   el.className = 'status ' + kind;
 }
 function showTab(name) {
-  state.tab = name;
   for (const t of document.querySelectorAll('.tab')) t.hidden = t.id !== 'tab-' + name;
   for (const b of document.querySelectorAll('nav button')) b.classList.toggle('on', b.dataset.tab === name);
+  document.body.dataset.tab = name;
+  closeDrawers();
+}
+function openDrawer(side) {
+  closeDrawers();
+  document.body.classList.add('open-' + side);
+}
+function closeDrawers() {
+  document.body.classList.remove('open-left', 'open-right');
 }
 function logLine(msg) {
   const el = $('#equip-log');
+  if (!el) return;
   el.hidden = false;
   el.insertAdjacentHTML('beforeend', `<div>${esc(msg)}</div>`);
   el.scrollTop = el.scrollHeight;
@@ -49,6 +62,9 @@ function logLine(msg) {
 // ---------- boot ----------
 async function boot() {
   for (const b of document.querySelectorAll('nav button')) b.onclick = () => showTab(b.dataset.tab);
+  $('#open-filters').onclick = () => openDrawer('left');
+  $('#open-fashion').onclick = () => openDrawer('right');
+  $('#scrim').onclick = closeDrawers;
   renderSettings();
 
   try {
@@ -83,7 +99,6 @@ function showSignIn() {
 
 async function loadEverything() {
   try {
-    // Fast path: show a build from what's saved on this device.
     const [cachedManifest, cachedProfile] = await Promise.all([getBig('manifest'), getBig('profile')]);
     if (cachedManifest && cachedProfile) {
       state.manifest = cachedManifest;
@@ -97,16 +112,15 @@ async function loadEverything() {
       $('#build').innerHTML = '<div class="card center"><p>First load: downloading the Destiny database. This takes a minute, only once.</p><div class="spinner"></div></div>';
     }
 
-    // Fresh data
+    const manifestBefore = state.manifest?.version;
     state.manifest = await loadManifest((m) => status(m));
     status('Loading your inventory...');
     const profile = await getProfile();
     await setBig('profile', profile);
     setInventory(profile);
-    rollIfNeeded(!cachedProfile);
+    rollIfNeeded(!cachedProfile || manifestBefore !== state.manifest.version);
     renderAll();
 
-    // Wishlist can take a bit; it only affects scoring, so do it last
     const url = getLocal('wishlistUrl') || DEFAULT_WISHLIST;
     const wl = await loadWishlist(url, (m) => status(m));
     state.score = makeScorer(wl, state.manifest);
@@ -126,7 +140,6 @@ function setInventory(profile) {
   }
 }
 
-// Roll a new build on open, or when the saved one no longer matches your gear.
 function rollIfNeeded(isOpen) {
   if (!state.inv || !state.charId) return;
   const b = state.build;
@@ -140,18 +153,35 @@ function reroll() {
   try {
     state.build = rollBuild({
       inv: state.inv, manifest: state.manifest, charId: state.charId,
-      locks: state.locks, previous: state.build, score: state.score,
+      locks: state.locks, previous: state.build, score: state.score, filters: state.filters,
     });
     setLocal('build', state.build);
   } catch (e) {
+    console.error(e);
     state.build = null;
     status(e.message, 'err');
+  }
+  rerollFashion();
+}
+
+function rerollFashion() {
+  try {
+    state.fashion = rollFashion({
+      inv: state.inv, manifest: state.manifest, build: state.build,
+      locks: state.fashionLocks, previous: state.fashion,
+    });
+    setLocal('fashion', state.fashion);
+  } catch (e) {
+    console.error(e);
+    state.fashion = null;
   }
 }
 
 function renderAll() {
   renderChars();
+  renderFilters();
   renderBuild();
+  renderFashion();
   renderVault();
 }
 
@@ -168,23 +198,109 @@ function renderChars() {
       setLocal('charId', state.charId);
       state.locks = {};
       setLocal('locks', state.locks);
+      state.filters.exotic = 'any';
+      setLocal('filters', state.filters);
       reroll();
       renderAll();
     };
   }
 }
 
-// ---------- Build tab ----------
-function lockBtn(key) {
-  const on = state.locks[key];
-  return `<button class="lock ${on ? 'on' : ''}" data-lock="${key}" aria-label="Lock">${on ? '🔒' : '🔓'}</button>`;
+// ---------- Filters (left) ----------
+function setFilter(key, value) {
+  state.filters[key] = value;
+  setLocal('filters', state.filters);
+  state.locks = {}; // a filter change should show up right away, so clear build locks
+  setLocal('locks', state.locks);
+  reroll();
+  renderFilters();
+  renderBuild();
+  renderFashion();
+}
+
+function seg(key, options) {
+  return `<div class="seg">${options.map(([v, label]) =>
+    `<button class="${String(state.filters[key]) === String(v) ? 'on' : ''}" data-f="${key}" data-v="${esc(v)}">${esc(label)}</button>`).join('')}</div>`;
+}
+
+function renderFilters() {
+  const el = $('#filters');
+  if (!state.inv) { el.innerHTML = '<div class="pad muted">Loading...</div>'; return; }
+  const f = state.filters;
+  const exotics = exoticArmorFor(state.inv, state.charId);
+  const types = weaponTypesOwned(state.inv);
+  el.innerHTML = `
+    <div class="pad">
+      <div class="drawer-head"><b>Filters</b><button class="x" data-close>✕</button></div>
+
+      <label>Exotic armor
+        <select id="f-exotic">
+          <option value="any">Any (random)</option>
+          ${exotics.map((e) => `<option value="${e.hash}" ${String(f.exotic) === String(e.hash) ? 'selected' : ''}>${esc(e.name)} · ${esc(SLOT_NAMES[e.bucket])}</option>`).join('')}
+        </select>
+      </label>
+
+      <div class="label">Element</div>
+      ${seg('element', [['any', 'Any'], ...ELEMENTS.map((e) => [e, ELEMENT_LABEL[e]])])}
+
+      <div class="label">Exotic weapon</div>
+      ${seg('exoticWeapon', [['any', 'Any'], ['none', 'None'], ['only', 'Must have']])}
+
+      <div class="label">Armor</div>
+      ${seg('armorMode', [['sets', 'Build on set bonuses'], ['current', 'Keep my armor']])}
+
+      <div class="label">Weapon rolls</div>
+      ${seg('godRollsOnly', [[false, 'Any roll'], [true, 'God rolls only']])}
+
+      <div class="label">Exclude weapon types <span class="muted small">(tap to exclude)</span></div>
+      <div class="chips">${types.map((t) => `<button class="chip ${f.excludeTypes.includes(t) ? 'off' : ''}" data-type="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+
+      <button id="f-reset" class="wide">Reset filters</button>
+    </div>`;
+
+  $('#f-exotic').onchange = (e) => setFilter('exotic', e.target.value);
+  for (const b of el.querySelectorAll('[data-f]')) {
+    b.onclick = () => {
+      let v = b.dataset.v;
+      if (v === 'true') v = true; else if (v === 'false') v = false;
+      setFilter(b.dataset.f, v);
+    };
+  }
+  for (const b of el.querySelectorAll('[data-type]')) {
+    b.onclick = () => {
+      const t = b.dataset.type;
+      const list = new Set(state.filters.excludeTypes);
+      if (list.has(t)) list.delete(t); else list.add(t);
+      setFilter('excludeTypes', [...list]);
+    };
+  }
+  $('#f-reset').onclick = () => { state.filters = { ...DEFAULT_FILTERS, excludeTypes: [] }; setFilter('exotic', 'any'); };
+  el.querySelector('[data-close]').onclick = closeDrawers;
+}
+
+// ---------- Build (center) ----------
+function lockBtn(key, locks = state.locks, attr = 'data-lock') {
+  const on = locks[key];
+  return `<button class="lock ${on ? 'on' : ''}" ${attr}="${key}" aria-label="Lock">${on ? '🔒' : '🔓'}</button>`;
+}
+
+function activeFilterCount() {
+  const f = state.filters;
+  return Number(f.exotic !== 'any') + Number(f.element !== 'any') + Number(f.exoticWeapon !== 'any') +
+    Number(f.armorMode !== 'sets') + Number(Boolean(f.godRollsOnly)) + f.excludeTypes.length;
 }
 
 function renderBuild() {
   const el = $('#build');
+  const n = activeFilterCount();
+  $('#open-filters').textContent = n ? `☰ Filters (${n})` : '☰ Filters';
   const b = state.build;
-  if (!b || !state.inv) return;
-  const m = state.manifest;
+  if (!state.inv) return;
+  if (!b) {
+    el.innerHTML = `<div class="card center"><p>No build fits these filters.</p><button id="reroll" class="big">Try again</button></div>`;
+    $('#reroll').onclick = () => { reroll(); renderBuild(); renderFashion(); };
+    return;
+  }
   const byId = new Map(state.inv.items.map((i) => [i.id, i]));
   const exotic = byId.get(b.exoticId);
   const where = (it) => (it.owner === 'vault' ? 'vault' : it.owner === b.charId ? (it.equipped ? 'equipped' : 'on you') : 'other char');
@@ -202,12 +318,20 @@ function renderBuild() {
   };
 
   const sc = b.subclass;
-  const chips = (list) => list.map((x) => `<span class="pill">${esc(x.name)}</span>`).join('');
+  const chips = (list) => (list.length ? list.map((x) => `<span class="pill">${esc(x.name)}</span>`).join('') : '<span class="muted small">none found</span>');
 
   const armorRows = ARMOR_BUCKETS.map((bk) => {
     const a = byId.get(b.armor[bk]);
-    return a ? `<div class="mini">${esc(SLOT_NAMES[bk])}: ${esc(a.name)}${a.exotic ? ' ★' : ''}</div>` : '';
+    return a ? `<div class="mini">${esc(SLOT_NAMES[bk])}: ${esc(a.name)}${a.exotic ? ' ★' : ''}${a.gearTier ? ` <span class="muted">T${a.gearTier}</span>` : ''}</div>` : '';
   }).join('');
+
+  const setsHtml = (b.sets || []).map((s) => `
+    <div class="set"><b>${esc(s.name)}</b> <span class="muted">${s.pieces} pc</span>
+      ${s.perks.map((p) => `<div class="setperk ${p.active ? 'on' : ''}"><span>${p.count}pc</span> <b>${esc(p.name)}</b> ${esc(p.desc)}</div>`).join('')}
+    </div>`).join('');
+
+  const linksHtml = (b.links || []).map((l) => `
+    <div class="link"><span class="pill kw">${esc(l.word)}</span> ${l.pieces.map(esc).join(' · ')}</div>`).join('');
 
   el.innerHTML = `
     <div class="card hero ${esc(b.element)}">
@@ -220,12 +344,11 @@ function renderBuild() {
         ${lockBtn('exotic')}
       </div>
       <p class="blurb">${esc(b.exoticBlurb)}</p>
-      ${b.theme.length ? `<div class="theme">Built around: ${b.theme.map((t) => `<span class="pill">${esc(t.trim())}</span>`).join('')}</div>` : ''}
     </div>
 
     <div class="card">
       <div class="row"><div class="grow"><div class="kicker">Subclass</div><div class="title sm">${esc(sc.name)}</div></div>${lockBtn('subclass')}</div>
-      ${sc.abilities.length ? `<div class="label">Abilities</div><div>${chips(sc.abilities)}</div>` : ''}
+      <div class="label">Abilities</div><div>${chips(sc.abilities)}</div>
       <div class="label">Aspects</div><div>${chips(sc.aspects)}</div>
       <div class="label">Fragments</div><div>${chips(sc.fragments)}</div>
     </div>
@@ -235,9 +358,12 @@ function renderBuild() {
       ${weaponRow('kinetic')}${weaponRow('energy')}${weaponRow('power')}
     </div>
 
-    <details class="card">
-      <summary>Armor & mods (${b.mods.length} mod changes)</summary>
+    ${linksHtml ? `<div class="card"><div class="kicker">How it links</div>${linksHtml}</div>` : ''}
+
+    <details class="card" ${setsHtml ? 'open' : ''}>
+      <summary>Armor, set bonuses & mods (${b.mods.length} mod changes)</summary>
       ${armorRows}
+      ${setsHtml ? `<div class="label">Set bonuses</div>${setsHtml}` : '<p class="muted small">No set bonuses in this roll.</p>'}
       ${b.mods.length ? `<div class="label">Mods</div>${b.mods.map((x) => `<div class="mini">${esc(x.piece)}: ${esc(x.name)}</div>`).join('')}` : ''}
     </details>
 
@@ -257,7 +383,7 @@ function renderBuild() {
       renderBuild();
     };
   }
-  $('#reroll').onclick = () => { reroll(); renderBuild(); };
+  $('#reroll').onclick = () => { reroll(); renderBuild(); renderFashion(); };
   $('#equip').onclick = doEquip;
 }
 
@@ -269,19 +395,12 @@ async function doEquip() {
   btn.textContent = 'Equipping...';
   $('#equip-log').innerHTML = '';
   try {
-    // Use fresh inventory so moves are based on where things really are
     const profile = await getProfile();
     await setBig('profile', profile);
     setInventory(profile);
     const problems = await applyBuild(state.build, state.inv, logLine);
-    if (problems.length) {
-      logLine('— Finished with issues:');
-      problems.forEach((p) => logLine('⚠ ' + p));
-      status('Equipped with some issues (see list).', 'warn');
-    } else {
-      logLine('✓ Done');
-      status('Build equipped.', 'ok');
-    }
+    if (state.fashionOnEquip && state.fashion) await applyFashion(state.fashion, state.inv, logLine, problems);
+    finishLog(problems, 'Build equipped.');
     const after = await getProfile();
     await setBig('profile', after);
     setInventory(after);
@@ -296,12 +415,82 @@ async function doEquip() {
   }
 }
 
+function finishLog(problems, okMsg) {
+  if (problems.length) {
+    logLine('— Finished with issues:');
+    problems.forEach((p) => logLine('⚠ ' + p));
+    status('Done with some issues (see list).', 'warn');
+  } else {
+    logLine('✓ Done');
+    status(okMsg, 'ok');
+  }
+}
+
+// ---------- Fashion (right) ----------
+function renderFashion() {
+  const el = $('#fashion');
+  const f = state.fashion;
+  if (!state.inv || !f) { el.innerHTML = '<div class="pad muted">Roll a build first.</div>'; return; }
+  const rows = ARMOR_BUCKETS.map((bk) => {
+    const p = f.pieces[bk];
+    if (!p) return '';
+    return `<div class="row">
+      ${icon(p.ornament?.icon)}
+      <div class="grow"><div class="sub">${esc(p.slot)} · ${esc(p.itemName)}</div>
+      <div class="name">${esc(p.ornament?.name || 'No ornaments unlocked')}</div></div>
+      ${lockBtn(bk, state.fashionLocks, 'data-flock')}</div>`;
+  }).join('');
+  el.innerHTML = `
+    <div class="pad">
+      <div class="drawer-head"><b>Fashion</b><button class="x" data-close>✕</button></div>
+      <div class="row">
+        ${icon(f.shader?.icon)}
+        <div class="grow"><div class="sub">Shader (all armor)</div><div class="name">${esc(f.shader?.name || 'None found')}</div></div>
+        ${lockBtn('shader', state.fashionLocks, 'data-flock')}
+      </div>
+      ${rows}
+      <div class="actions">
+        <button class="primary" id="fa-roll">Randomize</button>
+        <button id="fa-apply">Apply fashion</button>
+      </div>
+      <label class="check"><input type="checkbox" id="fa-onequip" ${state.fashionOnEquip ? 'checked' : ''}> Apply fashion when I tap Equip</label>
+      <div id="fashion-log" class="log" hidden></div>
+    </div>`;
+  for (const btn of el.querySelectorAll('[data-flock]')) {
+    btn.onclick = () => {
+      const k = btn.dataset.flock;
+      state.fashionLocks[k] = !state.fashionLocks[k];
+      setLocal('fashionLocks', state.fashionLocks);
+      renderFashion();
+    };
+  }
+  $('#fa-roll').onclick = () => { rerollFashion(); renderFashion(); };
+  $('#fa-onequip').onchange = (e) => { state.fashionOnEquip = e.target.checked; setLocal('fashionOnEquip', state.fashionOnEquip); };
+  $('#fa-apply').onclick = async () => {
+    if (state.busy) return;
+    state.busy = true;
+    const logEl = $('#fashion-log');
+    logEl.hidden = false;
+    logEl.innerHTML = '';
+    const log = (m) => logEl.insertAdjacentHTML('beforeend', `<div>${esc(m)}</div>`);
+    try {
+      const problems = await applyFashion(state.fashion, state.inv, log, []);
+      problems.forEach((p) => log('⚠ ' + p));
+      log(problems.length ? 'Done with issues.' : '✓ Done');
+    } catch (e) {
+      log('✗ ' + e.message);
+    } finally {
+      state.busy = false;
+    }
+  };
+  el.querySelector('[data-close]').onclick = closeDrawers;
+}
+
 // ---------- Vault tab ----------
 function renderVault() {
   const el = $('#vault');
   if (!state.inv) return;
   const v = analyzeVault(state.inv, state.score);
-  state.vault = v;
   const wlNote = state.score ? '' : '<p class="muted small">God roll list still loading; scores will fill in.</p>';
 
   const loc = (w) => (w.owner === 'vault' ? 'Vault' : (state.inv.characters.find((c) => c.id === w.owner)?.className || 'Char'));
@@ -355,14 +544,13 @@ function renderVault() {
   $('#copy-dim').onclick = async () => {
     const text = dimSearch(v.junk.map((x) => x.w));
     try { await navigator.clipboard.writeText(text); status('DIM search copied. Paste it in DIM to see the junk.', 'ok'); }
-    catch { prompt('Copy this into DIM search:', text); }
+    catch { window.prompt('Copy this into DIM search:', text); }
   };
 }
 
 async function bulkLock(items, lock, label) {
   if (state.busy || !items.length) { status('Nothing to change.', 'ok'); return; }
-  const ok = window.confirm(`${label}: ${items.length} weapons. Continue?`);
-  if (!ok) return;
+  if (!window.confirm(`${label}: ${items.length} weapons. Continue?`)) return;
   state.busy = true;
   const logEl = $('#vault-log');
   logEl.hidden = false;

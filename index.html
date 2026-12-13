@@ -12,18 +12,27 @@
   <title>D2 Roller</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-tab="build">
   <header>
-    <div class="brand">D2 Roller</div>
+    <div class="toprow">
+      <button id="open-filters" class="hbtn">☰ Filters</button>
+      <div class="brand">D2 Roller</div>
+      <button id="open-fashion" class="hbtn">Fashion ✦</button>
+    </div>
     <div id="chars" class="chars"></div>
   </header>
   <div id="status" class="status"></div>
+  <div id="scrim"></div>
 
-  <main>
-    <section id="tab-build" class="tab"><div id="build"></div></section>
-    <section id="tab-vault" class="tab" hidden><div id="vault"><div class="card center muted">Loading...</div></div></section>
-    <section id="tab-settings" class="tab" hidden><div id="settings"></div></section>
-  </main>
+  <div class="layout">
+    <aside id="filters" class="drawer left"></aside>
+    <main>
+      <section id="tab-build" class="tab"><div id="build"></div></section>
+      <section id="tab-vault" class="tab" hidden><div id="vault"><div class="card center muted">Loading...</div></div></section>
+      <section id="tab-settings" class="tab" hidden><div id="settings"></div></section>
+    </main>
+    <aside id="fashion" class="drawer right"></aside>
+  </div>
 
   <nav>
     <button data-tab="build" class="on">Build</button>

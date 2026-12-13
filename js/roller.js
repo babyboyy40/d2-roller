@@ -1,50 +1,57 @@
-// Build Roller: picks an exotic armor piece, then a subclass, aspects,
-// fragments, abilities, 3 weapons and armor mods that line up with it.
+// Build Roller.
 //
-// How synergy is scored: every exotic, aspect, fragment, ability and weapon
-// perk has description text in Bungie's database. We look for shared
-// keywords (Scorch, Jolt, Volatile, Sever, Freeze, grenade, melee, ...).
-// The exotic sets the "theme"; everything else is scored by how many theme
-// keywords its text shares. Picks are weighted-random among the top options
-// so rerolls give different but still coherent builds.
+// Order of decisions (each step feeds the next):
+//   1. Exotic armor (or the one you picked in Filters) sets the starting theme.
+//   2. Subclass element that best fits the exotic (or your element filter).
+//   3. Abilities, aspects and fragments that share the exotic's keywords.
+//   4. The "kit theme" = keywords from the exotic + chosen aspects/fragments/abilities.
+//   5. Armor: picks set combos (4-piece, 2+2, 2+best) whose set bonus text fits the kit.
+//   6. Weapons: element match, perk keywords, weapon types the kit names, god roll quality.
+//   7. Armor mods: weapon-type and element mods plus anything whose text fits the kit.
+// Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
+// The build also records "links": which keyword ties which pieces together.
 
 import { fullText } from './manifest.js';
-import { BUCKETS, WEAPON_BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES } from './profile.js';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, availablePlugs } from './profile.js';
 
+export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
   solar: ['solar', 'scorch', 'ignit', 'radiant', 'restoration', ' cure', 'sunspot', 'firesprite'],
   arc: ['arc ', 'jolt', 'blind', 'amplified', 'ionic trace', 'bolt charge'],
   void: ['void', 'volatile', 'weaken', 'suppress', 'devour', 'invisib', 'overshield'],
-  stasis: ['stasis', 'slow', 'freez', 'shatter', 'crystal', 'frost armor'],
+  stasis: ['stasis', ' slow', 'freez', 'shatter', 'crystal', 'frost armor'],
   strand: ['strand', 'sever', 'suspend', 'unravel', 'threadling', 'tangle', 'woven mail'],
 };
 const PRISMATIC_WORDS = ['prismatic', 'transcendence', 'light and darkness'];
 const ABILITY_WORDS = [
   'grenade', 'melee', 'class ability', 'super', 'rift', 'barricade', 'dodge',
-  'finisher', 'orb of power', 'orbs of power', 'armor charge', 'healing', 'precision',
-  'rapid', 'reload', 'ability energy',
+  'finisher', 'orb of power', 'orbs of power', 'armor charge', 'healing', 'heal',
+  'precision', 'reload', 'ability energy', 'damage resistance', 'heavy ammo',
+  'special ammo', 'weapon damage', 'surge', 'charged with light', 'powered melee',
 ];
 const ALL_WORDS = [...Object.values(ELEMENT_WORDS).flat(), ...PRISMATIC_WORDS, ...ABILITY_WORDS];
-const ELEMENT_LABEL = { solar: 'Solar', arc: 'Arc', void: 'Void', stasis: 'Stasis', strand: 'Strand', prismatic: 'Prismatic' };
+export const ELEMENT_LABEL = { solar: 'Solar', arc: 'Arc', void: 'Void', stasis: 'Stasis', strand: 'Strand', prismatic: 'Prismatic' };
+
+export const DEFAULT_FILTERS = {
+  exotic: 'any',          // 'any' or an exotic armor item hash
+  element: 'any',         // 'any' or one of ELEMENTS
+  exoticWeapon: 'any',    // 'any' | 'none' | 'only'
+  excludeTypes: [],       // weapon type names, e.g. 'Sword'
+  godRollsOnly: false,    // only weapons that are 75%+ of a community god roll
+  armorMode: 'sets',      // 'sets' = build around set bonuses, 'current' = keep equipped armor
+};
 
 const lc = (s) => ` ${(s || '').toLowerCase()} `;
-
-function wordsIn(text, words) {
-  const t = lc(text);
-  return words.filter((w) => t.includes(w));
-}
+const wordsIn = (text, words) => { const t = lc(text); return words.filter((w) => t.includes(w)); };
+const plural = (t) => (t ? [t.toLowerCase(), t.toLowerCase() + 's'] : []);
 
 function pickWeighted(list, scoreOf, topN = 4) {
   const scored = list.map((x) => ({ x, s: scoreOf(x) })).sort((a, b) => b.s - a.s);
   if (!scored.length) return null;
   const pool = scored.slice(0, topN);
   const weights = pool.map((p) => Math.pow(Math.max(p.s, 0) + 0.5, 2));
-  const total = weights.reduce((a, b) => a + b, 0);
-  let r = Math.random() * total;
-  for (let i = 0; i < pool.length; i++) {
-    r -= weights[i];
-    if (r <= 0) return pool[i].x;
-  }
+  let r = Math.random() * weights.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < pool.length; i++) { r -= weights[i]; if (r <= 0) return pool[i].x; }
   return pool[0].x;
 }
 
@@ -59,16 +66,17 @@ function pickTopDistinct(list, scoreOf, count, topN) {
   return chosen;
 }
 
-// Text of the perks actually on an item right now (exotic perk, weapon traits...)
+const COSMETIC = /shader|ornament|skins|tracker|memento|masterwork|transmog|enhancements|armor_stats|tuning|archetype/i;
+
+// Text of the perks actually on an item right now
 function itemPerkText(item, manifest) {
   const parts = [fullText(manifest, item.hash)];
   for (const s of item.sockets) {
     const d = manifest.items[s.plug];
-    if (!d || !s.enabled) continue;
-    if (/shader|ornament|tracker|memento|masterwork/i.test(d.typeName + ' ' + (d.pc || ''))) continue;
+    if (!d || !s.enabled || /^empty|no mod/i.test(d.name) || COSMETIC.test(d.typeName + ' ' + (d.pc || ''))) continue;
     parts.push(fullText(manifest, s.plug));
   }
-  return parts.join(' ');
+  return parts.join(' ').trim();
 }
 
 function perkNamesMatching(item, manifest, words) {
@@ -76,36 +84,47 @@ function perkNamesMatching(item, manifest, words) {
   for (const s of item.sockets) {
     const d = manifest.items[s.plug];
     if (!d || !d.name || !s.enabled) continue;
-    if (/shader|ornament|tracker|memento|masterwork|intrinsic/i.test(d.typeName + ' ' + (d.pc || ''))) continue;
-    const hits = wordsIn(fullText(manifest, s.plug), words);
-    if (hits.length) names.push(d.name);
+    if (COSMETIC.test(d.typeName + ' ' + (d.pc || '')) || /intrinsic/i.test(d.typeName + (d.pc || ''))) continue;
+    if (wordsIn(fullText(manifest, s.plug), words).length) names.push(d.name);
   }
   return [...new Set(names)];
 }
 
-function subclassElement(def) {
+// The exotic's own perk(s): "Name: what it does"
+function exoticPerks(item, manifest) {
+  const out = [];
+  for (const s of item.sockets) {
+    const d = manifest.items[s.plug];
+    if (!d || !/intrinsic/i.test((d.pc || '') + d.typeName) || !d.name) continue;
+    const t = fullText(manifest, s.plug);
+    if (t) out.push(`${d.name}: ${t}`);
+  }
+  return out.join('\n');
+}
+
+export function subclassElement(def) {
   if (/prismatic/i.test(def.name) || /prism/i.test(def.pc || '')) return 'prismatic';
   return DAMAGE[def.hud] || DAMAGE[def.dmg] || null;
 }
 
 // Group a subclass's sockets by what they hold (aspects, fragments, super...).
-export function subclassSockets(subclass, manifest) {
+// Options come from the socket's plug set, filtered to what you've unlocked.
+export function subclassSockets(subclass, manifest, inv, charId) {
   const groups = {};
-  for (const [idx, plugs] of Object.entries(subclass.reusable)) {
-    const usable = plugs.filter((p) => p.canInsert !== false && p.enabled !== false)
-      .map((p) => manifest.items[p.plugItemHash]).filter(Boolean);
-    const kinds = usable.map((d) => {
-      const m = (d.pc || '').match(/\.(aspects|fragments|supers|grenades|melee|class_abilities|movement)$/);
-      return m ? m[1] : null;
-    }).filter(Boolean);
-    if (!kinds.length) continue;
-    const kind = kinds.sort((a, b) => kinds.filter((k) => k === b).length - kinds.filter((k) => k === a).length)[0];
+  (subclass.def.sockets || []).forEach((sock, idx) => {
+    if (!sock.plugSet) return;
+    const unlocked = availablePlugs(inv, charId, sock.plugSet) || manifest.plugSets[sock.plugSet] || [];
+    const usable = unlocked.map((h) => manifest.items[h]).filter(Boolean);
+    const current = manifest.items[subclass.sockets[idx]?.plug];
+    const kindOf = (d) => (d?.pc || '').match(/\.(aspects|fragments|supers|grenades|melee|class_abilities|movement)$/)?.[1];
+    const kind = kindOf(current) || kindOf(usable.find((d) => kindOf(d)));
+    if (!kind) return;
     if (!groups[kind]) groups[kind] = { indexes: [], options: new Map() };
-    groups[kind].indexes.push(Number(idx));
+    groups[kind].indexes.push(idx);
     for (const d of usable) {
-      if (d.name && !/^empty/i.test(d.name) && (d.pc || '').endsWith(kind)) groups[kind].options.set(d.hash, d);
+      if (d.name && !/^empty/i.test(d.name) && kindOf(d) === kind) groups[kind].options.set(d.hash, d);
     }
-  }
+  });
   for (const g of Object.values(groups)) {
     g.indexes.sort((a, b) => a - b);
     g.options = [...g.options.values()];
@@ -126,14 +145,102 @@ function armorModSockets(item, manifest) {
 
 const canUse = (item, charId) => !item.equipped || item.owner === charId;
 
+// Exotic armor available to a character (used by Filters too)
+export function exoticArmorFor(inv, charId) {
+  const char = inv.characters.find((c) => c.id === charId);
+  if (!char) return [];
+  const byName = new Map();
+  for (const e of inv.items) {
+    if (e.def.type !== 2 || !e.exotic || e.classType !== char.classType || !canUse(e, charId)) continue;
+    const prev = byName.get(e.name);
+    if (!prev || e.gearTier > prev.gearTier || (e.owner === charId && prev.owner !== charId)) byName.set(e.name, e);
+  }
+  return [...byName.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export function weaponTypesOwned(inv) {
+  return [...new Set(inv.items.filter((i) => i.def.type === 3).map((i) => i.def.typeName).filter(Boolean))].sort();
+}
+
+// Pick armor for the 4 non-exotic slots, built around set bonuses.
+function chooseArmor({ inv, manifest, charId, char, exotic, filters, kitScore }) {
+  const slots = ARMOR_BUCKETS.filter((b) => b !== exotic.bucket);
+  const equipped = (b) => inv.items.find((i) => i.owner === charId && i.equipped && i.bucket === b);
+  const pool = inv.items.filter((i) => i.def.type === 2 && !i.exotic && i.classType === char.classType && canUse(i, charId));
+  const best = (list) => [...list].sort((a, b) => (b.gearTier - a.gearTier) || (b.power - a.power))[0];
+  const filler = (b) => { const e = equipped(b); return e && !e.exotic ? e : best(pool.filter((i) => i.bucket === b)); };
+
+  const fallback = () => {
+    const armor = { [exotic.bucket]: exotic };
+    for (const b of slots) { const p = filler(b); if (p) armor[b] = p; }
+    return { armor, setInfo: [] };
+  };
+  if (filters.armorMode === 'current') return fallback();
+
+  // Which set pieces do we own, per slot?
+  const bySet = new Map();
+  for (const p of pool) {
+    const setHash = p.def.set;
+    if (!setHash || !manifest.sets?.[setHash] || !slots.includes(p.bucket)) continue;
+    if (!bySet.has(setHash)) bySet.set(setHash, new Map());
+    const slotMap = bySet.get(setHash);
+    if (!slotMap.has(p.bucket)) slotMap.set(p.bucket, []);
+    slotMap.get(p.bucket).push(p);
+  }
+  if (!bySet.size) return fallback();
+
+  const setValue = (setHash, pieces) => {
+    let v = 0;
+    for (const perk of manifest.sets[setHash].perks) if (pieces >= perk.count) v += 1 + kitScore(perk.name + ' ' + perk.desc);
+    return v;
+  };
+
+  // Candidate plans: 4-piece, 2+2, 2+filler
+  const plans = [];
+  const entries = [...bySet.entries()];
+  for (const [h, slotMap] of entries) {
+    const covered = [...slotMap.keys()];
+    if (covered.length >= 4) plans.push({ parts: [{ h, slots: covered.slice(0, 4) }], value: setValue(h, 4) + 1 });
+    for (let i = 0; i < covered.length; i++) {
+      for (let j = i + 1; j < covered.length; j++) {
+        const two = [covered[i], covered[j]];
+        plans.push({ parts: [{ h, slots: two }], value: setValue(h, 2) });
+        for (const [h2, slotMap2] of entries) {
+          if (h2 === h) continue;
+          const rest = [...slotMap2.keys()].filter((b) => !two.includes(b));
+          if (rest.length >= 2) plans.push({ parts: [{ h, slots: two }, { h: h2, slots: rest.slice(0, 2) }], value: setValue(h, 2) + setValue(h2, 2) });
+        }
+      }
+    }
+  }
+  if (!plans.length) return fallback();
+  const plan = pickWeighted(plans, (p) => p.value, 6);
+
+  const armor = { [exotic.bucket]: exotic };
+  const setInfo = [];
+  for (const part of plan.parts) {
+    const slotMap = bySet.get(part.h);
+    for (const b of part.slots) armor[b] = best(slotMap.get(b));
+    const set = manifest.sets[part.h];
+    setInfo.push({
+      name: set.name,
+      pieces: part.slots.length,
+      perks: set.perks.map((p) => ({ ...p, active: part.slots.length >= p.count })),
+    });
+  }
+  for (const b of slots) if (!armor[b]) { const p = filler(b); if (p) armor[b] = p; }
+  return { armor, setInfo };
+}
+
 /**
  * Roll a build.
  * inv: { characters, items }  charId: target character
  * locks: { exotic, subclass, kinetic, energy, power } booleans
  * previous: last build (used for locked slots)
- * score: wishlist scorer
+ * score: wishlist scorer   filters: see DEFAULT_FILTERS
  */
-export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, score }) {
+export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, score, filters = DEFAULT_FILTERS }) {
+  filters = { ...DEFAULT_FILTERS, ...filters };
   const char = inv.characters.find((c) => c.id === charId);
   if (!char) throw new Error('Character not found');
   const byId = new Map(inv.items.map((i) => [i.id, i]));
@@ -142,61 +249,69 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   // ---- 1. Exotic armor anchor
   let exotic = keep('exotic') ? byId.get(previous.exoticId) : null;
   if (!exotic) {
-    const exotics = inv.items.filter((i) => i.def.type === 2 && i.exotic && i.classType === char.classType && canUse(i, charId));
-    if (!exotics.length) throw new Error(`No exotic armor found for your ${char.className}.`);
-    // Dedupe by name so a duplicate exotic doesn't double its chances
-    const byName = new Map();
-    for (const e of exotics) if (!byName.has(e.name) || e.gearTier > byName.get(e.name).gearTier) byName.set(e.name, e);
-    const list = [...byName.values()];
+    let list = exoticArmorFor(inv, charId);
+    if (filters.exotic !== 'any') {
+      const wantName = manifest.items[filters.exotic]?.name;
+      list = list.filter((e) => String(e.hash) === String(filters.exotic) || e.name === wantName);
+    }
+    if (!list.length) throw new Error(filters.exotic !== 'any' ? 'That exotic isn\'t available to this character.' : `No exotic armor found for your ${char.className}.`);
     exotic = list[Math.floor(Math.random() * list.length)];
   }
   const exoticText = itemPerkText(exotic, manifest);
-  const theme = wordsIn(exoticText, ALL_WORDS);
+  const exoticWords = wordsIn(exoticText, ALL_WORDS);
 
   // ---- 2. Subclass
-  const subclasses = inv.items.filter((i) => i.def.type === 16 && i.owner === charId)
+  let subclasses = inv.items.filter((i) => i.def.type === 16 && i.owner === charId)
     .map((s) => ({ item: s, element: subclassElement(s.def) })).filter((s) => s.element);
+  if (filters.element !== 'any') subclasses = subclasses.filter((s) => s.element === filters.element);
   let sub = keep('subclass') ? subclasses.find((s) => s.item.id === previous.subclass?.id) : null;
   if (!sub) {
     const scoreEl = (el) => el === 'prismatic'
       ? wordsIn(exoticText, PRISMATIC_WORDS).length * 3 + 0.6
       : wordsIn(exoticText, ELEMENT_WORDS[el]).length * 2;
     sub = pickWeighted(subclasses, (s) => scoreEl(s.element), 2);
-    if (!sub) throw new Error('No subclasses found on this character.');
+    if (!sub) throw new Error(filters.element !== 'any' ? `No ${ELEMENT_LABEL[filters.element]} subclass on this character.` : 'No subclasses found on this character.');
   }
   const element = sub.element;
   const elementWords = element === 'prismatic'
     ? [...PRISMATIC_WORDS, ...Object.values(ELEMENT_WORDS).flat()]
     : ELEMENT_WORDS[element];
-  const themeWords = [...new Set([...theme, ...elementWords])];
-  const textScore = (text) => {
+
+  const exoticThemeWords = [...new Set([...exoticWords, ...elementWords])];
+  const exoticScore = (text) => {
     let s = 0;
-    for (const w of wordsIn(text, themeWords)) s += theme.includes(w) ? 2 : 1;
+    for (const w of wordsIn(text, exoticThemeWords)) s += exoticWords.includes(w) ? 2 : 1;
     return s;
   };
 
+  // ---- 3. Subclass kit
   let subclassPlan;
   if (keep('subclass') && previous.subclass) {
     subclassPlan = previous.subclass;
   } else {
-    const groups = subclassSockets(sub.item, manifest);
+    const groups = subclassSockets(sub.item, manifest, inv, charId);
     const plan = { id: sub.item.id, name: sub.item.name, element, abilities: [], aspects: [], fragments: [], groups: {} };
     for (const [kind, g] of Object.entries(groups)) {
       plan.groups[kind] = g.indexes;
       if (kind === 'aspects') {
-        const picks = pickTopDistinct(g.options, (d) => textScore(fullText(manifest, d.hash)), g.indexes.length, 5);
+        const picks = pickTopDistinct(g.options, (d) => exoticScore(fullText(manifest, d.hash)), g.indexes.length, 5);
         plan.aspects = picks.map((d) => ({ hash: d.hash, name: d.name, cap: d.cap || 0 }));
       } else if (kind !== 'fragments') {
         const idx = g.indexes[0];
         const current = sub.item.sockets[idx]?.plug;
-        const best = pickWeighted(g.options, (d) => textScore(fullText(manifest, d.hash)) + (d.hash === current ? 0.5 : 0), 3);
+        const best = pickWeighted(g.options, (d) => exoticScore(fullText(manifest, d.hash)) + (d.hash === current ? 0.5 : 0), 3);
         if (best) plan.abilities.push({ kind, index: idx, hash: best.hash, name: best.name });
       }
     }
     const frag = groups.fragments;
     if (frag) {
       const capacity = Math.min(plan.aspects.reduce((a, b) => a + b.cap, 0) || frag.indexes.length, frag.indexes.length);
-      const picks = pickTopDistinct(frag.options, (d) => textScore(fullText(manifest, d.hash)), capacity, 7);
+      // Fragments are scored against the exotic AND the chosen aspects
+      const aspectWords = wordsIn(plan.aspects.map((a) => fullText(manifest, a.hash)).join(' '), ALL_WORDS);
+      const picks = pickTopDistinct(frag.options, (d) => {
+        const t = fullText(manifest, d.hash);
+        return exoticScore(t) + wordsIn(t, aspectWords).length;
+      }, capacity, 7);
       plan.fragments = picks.map((d) => ({ hash: d.hash, name: d.name }));
       plan.fragmentCapacity = capacity;
       plan.emptyFragment = sub.item.def.sockets?.[frag.indexes[0]]?.initial || 0;
@@ -204,57 +319,82 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     subclassPlan = plan;
   }
 
-  // ---- 3. Weapons (one per slot, max one exotic)
+  // ---- 4. Kit theme: everything the exotic + subclass kit talks about
+  const kitPieces = [
+    { name: exotic.name, text: exoticText },
+    ...subclassPlan.aspects.map((a) => ({ name: a.name, text: fullText(manifest, a.hash) })),
+    ...subclassPlan.fragments.map((f) => ({ name: f.name, text: fullText(manifest, f.hash) })),
+    ...subclassPlan.abilities.map((a) => ({ name: a.name, text: fullText(manifest, a.hash) })),
+  ];
+  const kitText = kitPieces.map((p) => p.text).join(' ');
+  const kitWords = [...new Set([...wordsIn(kitText, ALL_WORDS), ...elementWords])];
+  const kitScore = (text) => {
+    let s = 0;
+    for (const w of wordsIn(text, kitWords)) s += exoticWords.includes(w) ? 2 : 1;
+    return s;
+  };
+
+  // ---- 5. Armor with set bonuses
+  const { armor, setInfo } = chooseArmor({ inv, manifest, charId, char, exotic, filters, kitScore });
+  const setText = setInfo.flatMap((s) => s.perks.filter((p) => p.active).map((p) => p.name + ' ' + p.desc)).join(' ');
+  const fullKitLc = lc(kitText + ' ' + setText);
+  const kitNamesType = (typeName) => plural(typeName).some((t) => fullKitLc.includes(' ' + t + ' ') || fullKitLc.includes(' ' + t + ','));
+
+  // ---- 6. Weapons
   const weapons = {};
   const reasons = {};
   let exoticWeaponTaken = false;
+  const excluded = new Set(filters.excludeTypes || []);
   const weaponScore = (w) => {
-    let s = textScore(itemPerkText(w, manifest)) * 1.2;
+    let s = kitScore(itemPerkText(w, manifest)) * 1.2;
     const el = DAMAGE[w.damage];
     if (element === 'prismatic') { if (el && el !== 'kinetic') s += 1.5; }
     else if (el === element) s += 3;
+    if (kitNamesType(w.def.typeName)) s += 4;
     const wl = score ? score(w) : { score: 0 };
     s += wl.score * 2 + w.gearTier * 0.3 + (w.masterwork ? 0.3 : 0) + (w.crafted ? 0.4 : 0);
     return s;
   };
+  const allowed = (w) => {
+    if (excluded.has(w.def.typeName)) return false;
+    if (filters.exoticWeapon === 'none' && w.exotic) return false;
+    if (filters.godRollsOnly && !w.exotic && score && score(w).score < 0.75) return false;
+    return true;
+  };
   const slotKeys = ['kinetic', 'energy', 'power'];
-  // Locked slots first so the exotic-weapon limit respects them
   for (const key of slotKeys) {
     if (keep(key) && previous.weapons?.[key]) {
       const w = byId.get(previous.weapons[key]);
       if (w) { weapons[key] = w; if (w.exotic) exoticWeaponTaken = true; }
     }
   }
-  for (const key of slotKeys.sort(() => Math.random() - 0.5)) {
+  if (filters.exoticWeapon === 'only' && !exoticWeaponTaken) {
+    const exoticPool = inv.items.filter((i) => i.def.type === 3 && i.exotic && canUse(i, charId) && allowed(i) &&
+      slotKeys.some((k) => !weapons[k] && BUCKETS[k] === i.bucket));
+    const w = pickWeighted(exoticPool, weaponScore, 6);
+    if (w) {
+      weapons[slotKeys.find((k) => BUCKETS[k] === w.bucket)] = w;
+      exoticWeaponTaken = true;
+    }
+  }
+  for (const key of [...slotKeys].sort(() => Math.random() - 0.5)) {
     if (weapons[key]) continue;
-    const pool = inv.items.filter((i) => i.def.type === 3 && i.bucket === BUCKETS[key] && canUse(i, charId) && !(exoticWeaponTaken && i.exotic));
+    const pool = inv.items.filter((i) => i.def.type === 3 && i.bucket === BUCKETS[key] && canUse(i, charId) && allowed(i) && !(exoticWeaponTaken && i.exotic));
     const w = pickWeighted(pool, weaponScore, 5);
     if (w) { weapons[key] = w; if (w.exotic) exoticWeaponTaken = true; }
   }
   for (const [key, w] of Object.entries(weapons)) {
-    const matched = perkNamesMatching(w, manifest, themeWords);
+    const matched = perkNamesMatching(w, manifest, kitWords);
     const wl = score ? score(w) : null;
     const bits = [];
     if (DAMAGE[w.damage] === element) bits.push(`${ELEMENT_LABEL[element]} damage`);
+    if (kitNamesType(w.def.typeName)) bits.push(`kit buffs ${w.def.typeName}s`);
     if (matched.length) bits.push(matched.join(', '));
     if (wl?.score >= 0.75) bits.push('god roll');
     reasons[key] = bits.join(' · ');
   }
 
-  // ---- 4. Armor: exotic + current legendary pieces (swap any other exotic out)
-  const armor = {};
-  for (const b of ARMOR_BUCKETS) {
-    if (b === exotic.bucket) { armor[b] = exotic; continue; }
-    let piece = inv.items.find((i) => i.owner === charId && i.equipped && i.bucket === b);
-    if (!piece || piece.exotic) {
-      const options = inv.items.filter((i) => i.def.type === 2 && i.bucket === b && !i.exotic && i.classType === char.classType && canUse(i, charId))
-        .sort((a, c) => (c.gearTier - a.gearTier) || (c.power - a.power));
-      piece = options[0] || piece;
-    }
-    if (piece) armor[b] = piece;
-  }
-
-  // ---- 5. Armor mods that fit the weapons and element
+  // ---- 7. Armor mods
   const weaponTypes = Object.values(weapons).map((w) => w.def.typeName).filter(Boolean);
   const elementName = ELEMENT_LABEL[element];
   const modScore = (d) => {
@@ -262,7 +402,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     if (weaponTypes.some((t) => d.name.includes(t))) s += 3;
     if (element !== 'prismatic' && d.name.includes(elementName)) s += 2;
     if (/harmonic/i.test(d.name)) s += 1.5;
-    s += Math.min(textScore(fullText(manifest, d.hash)), 3) * 0.5;
+    s += Math.min(kitScore(fullText(manifest, d.hash)), 4) * 0.5;
     return s;
   };
   const mods = [];
@@ -286,24 +426,39 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     }
   }
 
-  const exoticBlurb = (exoticText.trim().split(/(?<=\.)\s/)[0] || '').slice(0, 220);
+  // ---- Links: which keyword ties which pieces together
+  const linkPieces = [
+    ...kitPieces,
+    ...setInfo.flatMap((s) => s.perks.filter((p) => p.active).map((p) => ({ name: `${s.name} ${p.count}pc`, text: p.name + ' ' + p.desc }))),
+    ...Object.values(weapons).flatMap((w) => perkNamesMatching(w, manifest, kitWords).map((n) => {
+      const sock = w.sockets.find((s) => manifest.items[s.plug]?.name === n);
+      return { name: `${n} (${w.name})`, text: fullText(manifest, sock?.plug) };
+    })),
+    ...mods.map((m) => ({ name: `${m.name} mod`, text: fullText(manifest, m.hash) })),
+  ];
+  const links = [];
+  for (const w of kitWords) {
+    const who = [...new Set(linkPieces.filter((p) => wordsIn(p.text, [w]).length).map((p) => p.name))];
+    if (who.length >= 2) links.push({ word: w.trim(), pieces: who });
+  }
+  links.sort((a, b) => b.pieces.length - a.pieces.length);
 
   return {
     charId,
     createdAt: Date.now(),
     element,
     elementLabel: ELEMENT_LABEL[element],
-    theme: [...new Set(theme)],
+    theme: [...new Set(exoticWords)].map((w) => w.trim()),
     exoticId: exotic.id,
     exoticName: exotic.name,
     exoticSlot: SLOT_NAMES[exotic.bucket],
-    exoticBlurb,
+    exoticBlurb: exoticPerks(exotic, manifest) || (exoticText.split(/(?<=\.)\s/)[0] || '').slice(0, 220),
     subclass: subclassPlan,
     weapons: Object.fromEntries(Object.entries(weapons).map(([k, w]) => [k, w.id])),
     weaponReasons: reasons,
     armor: Object.fromEntries(Object.entries(armor).map(([b, a]) => [b, a.id])),
+    sets: setInfo,
     mods,
+    links: links.slice(0, 8),
   };
 }
-
-export { WEAPON_BUCKETS };

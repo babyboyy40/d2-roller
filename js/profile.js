@@ -94,7 +94,19 @@ export function buildInventory(profile, manifest) {
     for (const raw of inv.items) add(raw, cid, true);
   }
 
-  return { characters, items };
+  // Unlocked plugs (shaders, ornaments, mods) shared across the account or per character
+  const plugAvail = (comp) => {
+    const out = {};
+    for (const [setHash, plugs] of Object.entries(comp?.plugs || {})) {
+      out[setHash] = plugs.filter((p) => p.canInsert).map((p) => p.plugItemHash);
+    }
+    return out;
+  };
+  const profilePlugs = plugAvail(profile.profilePlugSets?.data);
+  const characterPlugs = {};
+  for (const [cid, comp] of Object.entries(profile.characterPlugSets?.data || {})) characterPlugs[cid] = plugAvail(comp);
+
+  return { characters, items, profilePlugs, characterPlugs };
 }
 
 // All perk/plug names an item has or can switch to. Used for wishlist matching
@@ -104,4 +116,9 @@ export function plugHashesOf(item) {
   for (const s of item.sockets) if (s.plug) set.add(s.plug);
   for (const list of Object.values(item.reusable)) for (const p of list) set.add(p.plugItemHash);
   return set;
+}
+
+// Unlocked plugs for a plug set (character-scoped first, then account-wide). null = unknown.
+export function availablePlugs(inv, charId, plugSetHash) {
+  return inv.characterPlugs?.[charId]?.[plugSetHash] || inv.profilePlugs?.[plugSetHash] || null;
 }

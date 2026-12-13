@@ -7,6 +7,7 @@ import { getBig, setBig } from './store.js';
 
 const BASE = 'https://www.bungie.net';
 const KEEP_TYPES = new Set([2, 3, 16, 19]); // armor, weapon, subclass, mod/plug
+const SCHEMA = 2; // bump when the trimmed format changes
 
 function trimItem(d) {
   const out = {
@@ -26,6 +27,7 @@ function trimItem(d) {
   };
   if (d.talentGrid?.hudDamageType) out.hud = d.talentGrid.hudDamageType;
   if (d.equippingBlock?.ammoType) out.ammo = d.equippingBlock.ammoType;
+  if (d.equippingBlock?.equipableItemSetHash) out.set = d.equippingBlock.equipableItemSetHash;
   if (d.plug) {
     out.pc = d.plug.plugCategoryIdentifier || '';
     out.cost = d.plug.energyCost?.energyCost || 0;
@@ -51,7 +53,7 @@ async function fetchJson(path, onProgress, label) {
 
 export async function loadManifest(onProgress) {
   const info = await api('/Destiny2/Manifest/', { auth: false });
-  const version = info.version;
+  const version = info.version + ':' + SCHEMA;
   const cached = await getBig('manifest');
   if (cached && cached.version === version) return cached;
 
@@ -69,12 +71,33 @@ export async function loadManifest(onProgress) {
   }
 
   const perks = {};
+  const perkNames = {};
   {
     const raw = await fetchJson(paths.DestinySandboxPerkDefinition, onProgress, 'perk text');
     for (const key in raw) {
       const p = raw[key];
       const desc = p.displayProperties?.description;
       if (desc) perks[p.hash] = desc;
+      if (desc && p.displayProperties?.name) perkNames[p.hash] = p.displayProperties.name;
+    }
+  }
+
+  // Armor set bonuses (2-piece / 4-piece perks)
+  const sets = {};
+  if (paths.DestinyEquipableItemSetDefinition) {
+    const raw = await fetchJson(paths.DestinyEquipableItemSetDefinition, onProgress, 'armor sets');
+    for (const key in raw) {
+      const s = raw[key];
+      sets[s.hash] = {
+        hash: s.hash,
+        name: s.displayProperties?.name || 'Armor set',
+        icon: s.displayProperties?.icon || '',
+        perks: (s.setPerks || []).map((p) => ({
+          count: p.requiredSetCount,
+          name: perkNames[p.sandboxPerkHash] || '',
+          desc: perks[p.sandboxPerkHash] || '',
+        })).sort((a, b) => a.count - b.count),
+      };
     }
   }
 
@@ -87,7 +110,7 @@ export async function loadManifest(onProgress) {
     }
   }
 
-  const manifest = { version, items, perks, plugSets };
+  const manifest = { version, items, perks, plugSets, sets };
   onProgress?.('Saving to device...');
   await setBig('manifest', manifest);
   return manifest;
