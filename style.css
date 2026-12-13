@@ -694,3 +694,5 @@ body[data-el="stasis"] { --page-el: var(--stasis); } body[data-el="strand"] { --
 .build-bar.has-shot::after { background-image: var(--ex-shot), linear-gradient(180deg, var(--ex-top, transparent), var(--ex-bot, transparent)); background-repeat: no-repeat; }
 .build-bar.has-shot.slot-legs::after { background-size: contain, 100% 100%; background-position: center, center; }
 .build-bar.has-shot:not(.slot-legs)::after { background-size: cover, 100% 100%; background-position: center 35%, center; }
+#tip .tip-best { margin: -2px 0 7px; font-size: 12px; color: #fff; }
+#tip .tip-best b { font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--tip-el, var(--gold)); margin-right: 6px; }

@@ -1,7 +1,7 @@
 // Layout helpers: mouse-following tooltips, resizable side panels,
 // and drag-to-rearrange build cards. Everything is remembered in localStorage.
 
-import { getLocal, setLocal } from './store.js?v=1797172186';
+import { getLocal, setLocal } from './store.js?v=1797199540';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -31,11 +31,12 @@ export function initTooltips() {
     if (t === current) return;
     current = t;
     if (!t) { tip.hidden = true; return; }
-    const { tipName, tipKind, tipText, tipEl } = t.dataset;
+    const { tipName, tipKind, tipText, tipEl, tipBest } = t.dataset;
     tip.className = tipEl || '';
     tip.innerHTML = `
       ${tipKind ? `<div class="tip-kind">${esc(tipKind)}</div>` : ''}
       <div class="tip-name">${esc(tipName)}</div>
+      ${tipBest ? `<div class="tip-best"><b>Best at</b> ${esc(tipBest)}</div>` : ''}
       ${tipText ? `<div class="tip-text">${esc(tipText)}</div>` : ''}`;
     tip.hidden = false;
     place(e.clientX, e.clientY);

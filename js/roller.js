@@ -11,9 +11,9 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797172186';
-import { buildChains, analyzeLoop } from './loop.js?v=1797172186';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797172186';
+import { fullText } from './manifest.js?v=1797199540';
+import { buildChains, analyzeLoop } from './loop.js?v=1797199540';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797199540';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -751,4 +751,42 @@ export function exoticWeaponsOwned(inv, charId) {
     if (!byName.has(w.name)) byName.set(w.name, w);
   }
   return [...byName.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+// ---------- Weapon hover info ----------
+// The weapon's own perks in Bungie's words, plus a short "Best at" line worked
+// out from that text and the weapon type (a guide, not a verdict).
+const ROLE_RULES = [
+  ['Boss damage', /bonus damage|increased damage|more damage|damage (is )?increased|damage bonus|bosses|precision damage|stacking damage|surge/i],
+  ['Add clear', /explo|detonat|chain|arcs? to|nearby (targets|enemies|combatants)|spread|area|ignit|scorch|jolt|volatile|suppress|unravel|sever|shatter|freez|threadling|tracking|seek/i],
+  ['Survival', /heal|restor|overshield|damage resistance|woven mail|cure|devour|frost armor|health|radiant/i],
+  ['Ability energy', /(grenade|melee|class ability|super) energy|ability energy|recharge|refund/i],
+  ['Team support', /allies|teammates|fireteam|weaken|debuff/i],
+  ['Champions', /anti-barrier|unstoppable|overload|stun/i],
+];
+const HEAVY_DPS_TYPES = /rocket launcher|linear fusion|sword|machine gun|grenade launcher/i;
+
+export function weaponTip(w, manifest) {
+  const perks = [];
+  for (const s of w.sockets || []) {
+    const d = manifest.items[s.plug];
+    if (!d || !d.name || /^empty|kill tracker|ornament/i.test(d.name)) continue;
+    const pc = d.pc || '';
+    const isPerk = w.exotic
+      ? /intrinsics|frames/.test(pc) || /catalyst/i.test(d.name)
+      : /frames|^(v\d+\.)?(weapons\.)?(traits?)$/i.test(pc) || /trait/i.test(d.typeName);
+    if (!isPerk) continue;
+    const t = fullText(manifest, s.plug);
+    if (t && !perks.some((p) => p.name === d.name)) perks.push({ name: d.name, text: t });
+  }
+  const all = perks.map((p) => p.text).join(' ');
+  const roles = ROLE_RULES.map(([label, re]) => [label, (all.match(new RegExp(re.source, 'gi')) || []).length]).filter(([, n]) => n);
+  if (HEAVY_DPS_TYPES.test(w.def.typeName) && w.def.ammo === 3) roles.push(['Boss damage', 1.5]);
+  const best = [...new Map(roles.sort((a, b) => b[1] - a[1])).keys()].slice(0, 3);
+  const ammo = { 1: 'Primary', 2: 'Special', 3: 'Heavy' }[w.def.ammo] || '';
+  return {
+    kind: [w.exotic ? 'Exotic' : '', w.def.typeName, ammo].filter(Boolean).join(' · '),
+    best: best.join(', '),
+    text: perks.map((p) => `${p.name}: ${p.text}`).join('\n\n'),
+  };
 }

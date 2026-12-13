@@ -4,21 +4,21 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797172186';
-import { loadManifest } from './manifest.js?v=1797172186';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797172186';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797172186';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797172186';
-import { applyBuild } from './equip.js?v=1797172186';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797172186';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797172186';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797172186';
-import { fullText } from './manifest.js?v=1797172186';
-import { buildName, buildTagline } from './naming.js?v=1797172186';
-import { makeHighlighter } from './highlight.js?v=1797172186';
-import { nodeLabel } from './loop.js?v=1797172186';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797172186';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797172186';
+} from './bungie.js?v=1797199540';
+import { loadManifest } from './manifest.js?v=1797199540';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797199540';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797199540';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797199540';
+import { applyBuild } from './equip.js?v=1797199540';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797199540';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797199540';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797199540';
+import { fullText } from './manifest.js?v=1797199540';
+import { buildName, buildTagline } from './naming.js?v=1797199540';
+import { makeHighlighter } from './highlight.js?v=1797199540';
+import { nodeLabel } from './loop.js?v=1797199540';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797199540';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797199540';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -317,7 +317,7 @@ function renderFilters() {
       <div class="label">Exotic weapon <span class="muted small">${['any', 'none', 'only'].includes(String(f.exoticWeapon)) ? '' : esc(exoticWeapons.find((w) => String(w.hash) === String(f.exoticWeapon))?.name || '')}</span></div>
       ${seg('exoticWeapon', [['any', 'Any'], ['none', 'None'], ['only', 'Must have']])}
       <div class="grid">
-        ${exoticWeapons.map((w) => `<button class="tile ${String(f.exoticWeapon) === String(w.hash) ? 'on' : ''}" data-exw="${w.hash}" title="${esc(w.name)}">${icon(w.def.icon, 'tile-img')}</button>`).join('')}
+        ${exoticWeapons.map((w) => `<button class="tile ${String(f.exoticWeapon) === String(w.hash) ? 'on' : ''}" data-exw="${w.hash}" ${weaponTipAttrs(w)}>${icon(w.def.icon, 'tile-img')}</button>`).join('')}
       </div>
 
       <div class="label">Armor</div>
@@ -396,6 +396,11 @@ function blendShot(bar, shot) {
   img.src = `https://www.bungie.net${shot}`;
 }
 
+function weaponTipAttrs(w) {
+  const t = weaponTip(w, state.manifest);
+  return `data-tip-name="${esc(w.name)}" data-tip-kind="${esc(t.kind)}" data-tip-best="${esc(t.best)}" data-tip-text="${esc(t.text)}" data-tip-el="${esc(DAMAGE[w.damage] || '')}"`;
+}
+
 function renderBuild() {
   const el = $('#build');
   const n = activeFilterCount();
@@ -459,7 +464,7 @@ function renderBuild() {
     const w = byId.get(b.weapons[key]);
     if (!w) return '';
     const el2 = DAMAGE[w.damage];
-    return `<div class="row">
+    return `<div class="row" ${weaponTipAttrs(w)}>
       ${icon(w.def.icon)}
       <div class="grow"><div class="name">${esc(w.name)} ${w.exotic ? '<span class="tag ex">Exotic</span>' : ''}</div>
       <div class="sub"><span class="dmg ${esc(el2)}">${esc(el2 || '')}</span> ${esc(w.def.typeName)} · ${where(w)}</div>
