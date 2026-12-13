@@ -593,3 +593,5 @@ button.toggle.on { color: var(--gold); border-color: var(--gold); background: rg
 .bb-ex { margin-left: 10px; color: color-mix(in srgb, var(--el, var(--gold)) 70%, #fff); letter-spacing: 1.5px; cursor: help; }
 .bb-meta .lock { margin-left: 4px; padding: 0 6px; font-size: 11px; line-height: 18px; background: transparent; border: 0; opacity: .5; }
 .bb-meta .lock:hover, .bb-meta .lock.on { opacity: 1; }
+.build-bar.has-shot::after { right: 22%; width: 42%; opacity: .5; background-position: center 35%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%, #000 70%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 30%, #000 70%, transparent 100%); }
