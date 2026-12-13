@@ -4,15 +4,15 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797129678';
-import { loadManifest } from './manifest.js?v=1797129678';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797129678';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797129678';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797129678';
-import { applyBuild } from './equip.js?v=1797129678';
-import { rollFashion, applyFashion } from './fashion.js?v=1797129678';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797129678';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797129678';
+} from './bungie.js?v=1797129763';
+import { loadManifest } from './manifest.js?v=1797129763';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797129763';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797129763';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797129763';
+import { applyBuild } from './equip.js?v=1797129763';
+import { rollFashion, applyFashion } from './fashion.js?v=1797129763';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797129763';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797129763';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

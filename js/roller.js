@@ -11,8 +11,8 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797129678';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797129678';
+import { fullText } from './manifest.js?v=1797129763';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797129763';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -303,7 +303,9 @@ function buildSummary({ exotic, element, subclassPlan, links, linkPieces, weapon
       if (r.made) makers.push(name); else if (r.used) users.push(name);
     }
     const K = cap(l.word);
-    if (makers.length && users.length) steps.push(`${listNames(makers.slice(0, 3))} ${makers.length > 1 ? 'apply' : 'applies'} ${K}; ${listNames(users.slice(0, 3))} cash${users.length > 1 ? '' : 'es'} in on it.`);
+    const isAbility = ['grenade', 'melee', 'super', 'class ability', 'powered melee', 'finisher', 'rift', 'barricade', 'dodge', 'ability energy'].includes(l.word.toLowerCase());
+    if (isAbility) steps.push(`${K} is a hub: ${listNames(l.pieces.slice(0, 4))} all key off it, so spam it whenever it's up.`);
+    else if (makers.length && users.length) steps.push(`${listNames(makers.slice(0, 3))} ${makers.length > 1 ? 'apply' : 'applies'} ${K}; ${listNames(users.slice(0, 3))} cash${users.length > 1 ? '' : 'es'} in on it.`);
     else if (makers.length) steps.push(`${K} comes from ${listNames(makers.slice(0, 4))}, so it's up almost all the time.`);
     else steps.push(`${listNames(users.slice(0, 4))} all scale off ${K}.`);
   }
