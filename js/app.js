@@ -4,20 +4,20 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797139364';
-import { loadManifest } from './manifest.js?v=1797139364';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797139364';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797139364';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797139364';
-import { applyBuild } from './equip.js?v=1797139364';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797139364';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797139364';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797139364';
-import { fullText } from './manifest.js?v=1797139364';
-import { buildName, buildTagline } from './naming.js?v=1797139364';
-import { makeHighlighter } from './highlight.js?v=1797139364';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797139364';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797139364';
+} from './bungie.js?v=1797139612';
+import { loadManifest } from './manifest.js?v=1797139612';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797139612';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797139612';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797139612';
+import { applyBuild } from './equip.js?v=1797139612';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797139612';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797139612';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797139612';
+import { fullText } from './manifest.js?v=1797139612';
+import { buildName, buildTagline } from './naming.js?v=1797139612';
+import { makeHighlighter } from './highlight.js?v=1797139612';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797139612';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797139612';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -373,6 +373,46 @@ function renderBuild() {
   const exotic = byId.get(b.exoticId);
   const where = (it) => (it.owner === 'vault' ? 'vault' : it.owner === b.charId ? (it.equipped ? 'equipped' : 'on you') : 'other char');
 
+  // Weapon mod + masterwork as they are on your copy, plus a suggested mod for this build.
+  const encJob = (() => { const e = currentEncounter(); if (!e) return null; return Object.entries(e.jobs).sort((x, y) => y[1] - x[1])[0][0]; })();
+  const weaponMods = (w) => {
+    const M = state.manifest.items;
+    let modIdx = -1; let mw = null;
+    w.sockets.forEach((sk, i) => {
+      const d = M[sk.plug];
+      const pc = d?.pc || '';
+      if (pc.startsWith('v400.weapon.mod_')) modIdx = i;
+      if (pc.startsWith('v400.plugs.weapons.masterworks.stat')) mw = d;
+    });
+    if (modIdx === -1) {
+      const di = (w.def.sockets || []).findIndex((sd) => (M[sd.initial]?.pc || '').startsWith('v400.weapon.mod_'));
+      modIdx = di;
+    }
+    const cur = modIdx >= 0 ? M[w.sockets[modIdx]?.plug] : null;
+    const curName = cur && !/^empty/i.test(cur.name) ? cur : null;
+    // suggestion among mods you own that fit this socket
+    const setHash = modIdx >= 0 ? w.def.sockets?.[modIdx]?.plugSet : null;
+    const owned = setHash ? (availablePlugs(state.inv, b.charId, setHash) || state.manifest.plugSets[setHash] || []) : [];
+    const opts = owned.map((h) => M[h]).filter((d) => d && d.name && !/^empty/i.test(d.name) && (w.def.adept || !/^adept/i.test(d.name)));
+    const t = w.def.typeName || '';
+    const heavy = w.bucket === BUCKETS.power;
+    const special = /Sniper|Shotgun|Fusion|Glaive|Grenade Launcher|Trace/.test(t) && !heavy;
+    let prefs;
+    if (heavy || encJob === 'dps') prefs = ['boss spec', 'major spec', 'adept big', 'backup mag', 'targeting'];
+    else if (special) prefs = ['backup mag', 'adept mag', 'quick access', 'major spec', 'minor spec', 'targeting'];
+    else prefs = ['minor spec', 'counterbalance', 'targeting', 'freehand', 'backup mag', 'icarus', 'radar'];
+    let pick = null;
+    for (const p of prefs) { pick = opts.find((d) => d.name.toLowerCase().includes(p)); if (pick) break; }
+    const suggest = pick && (!curName || curName.hash !== pick.hash) && (!curName || !prefs.slice(0, 2).some((p) => curName.name.toLowerCase().includes(p))) ? pick : null;
+    const chip = (d, cls, kind) => `<span class="wmod ${cls}" data-tip-name="${esc(d.name)}" data-tip-kind="${esc(kind)}" data-tip-text="${esc(fullText(state.manifest, d.hash))}">${icon(d.icon, 'wm-img')}${esc(d.name)}</span>`;
+    const mwName = mw?.name ? mw.name.replace(/^Tier (\d+):\s*(.+)$/, '$2 T$1') : '';
+    return `<div class="wmods">
+      ${curName ? chip(curName, '', 'Weapon mod (on your copy)') : '<span class="wmod empty">No mod</span>'}
+      ${suggest ? `<span class="wm-arrow">→</span>${chip(suggest, 'sug', 'Suggested weapon mod for this build')}` : ''}
+      ${mwName ? `<span class="wmod mw" title="Masterwork">MW · ${esc(mwName)}</span>` : (w.crafted ? '<span class="wmod mw">MW · crafted</span>' : '')}
+    </div>`;
+  };
+
   const weaponRow = (key) => {
     const w = byId.get(b.weapons[key]);
     if (!w) return '';
@@ -381,7 +421,8 @@ function renderBuild() {
       ${icon(w.def.icon)}
       <div class="grow"><div class="name">${esc(w.name)} ${w.exotic ? '<span class="tag ex">Exotic</span>' : ''}</div>
       <div class="sub"><span class="dmg ${esc(el2)}">${esc(el2 || '')}</span> ${esc(w.def.typeName)} · ${where(w)}</div>
-      ${b.weaponReasons[key] ? `<div class="why">${esc(b.weaponReasons[key])}</div>` : ''}</div>
+      ${b.weaponReasons[key] ? `<div class="why">${esc(b.weaponReasons[key])}</div>` : ''}
+      ${weaponMods(w)}</div>
       ${lockBtn(key)}</div>`;
   };
 
@@ -516,8 +557,8 @@ function renderBuild() {
           <div class="build-tag">${esc(buildTagline(b))}</div>
         </div>
         <div class="bar-actions">
-          <button class="act act-equip" id="equip-top"><span class="act-ic">⬢</span><span>Equip</span></button>
-          <button class="act act-reroll" id="reroll-top"><span class="act-ic">🎲</span><span>Reroll</span></button>
+          <button class="act act-equip" id="equip-top">Equip</button>
+          <button class="act act-reroll" id="reroll-top">Reroll</button>
         </div>
       </div>
     </div>

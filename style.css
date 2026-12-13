@@ -611,3 +611,19 @@ button.toggle.on { color: var(--gold); border-color: var(--gold); background: rg
 .act:hover { filter: none; background: linear-gradient(180deg, color-mix(in srgb, var(--el, var(--gold)) 28%, transparent), color-mix(in srgb, var(--el, var(--gold)) 10%, transparent)) !important; }
 .act-equip:hover { background: linear-gradient(180deg, rgba(232,193,90,.28), rgba(232,193,90,.10)) !important; }
 .act-ic { opacity: .9; }
+
+/* weapon mods + masterwork under each weapon */
+.wmods { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 5px; }
+.wmod { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px 0 2px; font-size: 11px; border-radius: 5px;
+  background: rgba(255,255,255,.04); border: 1px solid var(--line); color: #c9d1d9; cursor: help; }
+.wmod.empty, .wmod.mw { padding-left: 8px; color: var(--muted); cursor: default; }
+.wmod.sug { border-color: rgba(232,193,90,.6); color: var(--gold); }
+.wm-img { width: 18px; height: 18px; border-radius: 3px; }
+.wm-arrow { color: var(--muted); font-size: 12px; }
+
+/* Equip / Reroll v3: clean text plates, equal width, element underline */
+.act { min-width: 150px; justify-content: center; clip-path: none; border-radius: 8px; padding: 12px 22px; font-size: 14px; letter-spacing: 3px;
+  position: relative; overflow: hidden; }
+.act::after { content: ''; position: absolute; left: 18%; right: 18%; bottom: 0; height: 2px; border-radius: 2px; background: var(--el, var(--gold)); opacity: .7; transition: left .2s, right .2s, opacity .2s; }
+.act-equip::after { background: var(--gold); }
+.act:hover::after { left: 0; right: 0; opacity: 1; }
