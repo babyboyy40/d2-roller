@@ -4,20 +4,20 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797139120';
-import { loadManifest } from './manifest.js?v=1797139120';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797139120';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797139120';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797139120';
-import { applyBuild } from './equip.js?v=1797139120';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797139120';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797139120';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797139120';
-import { fullText } from './manifest.js?v=1797139120';
-import { buildName, buildTagline } from './naming.js?v=1797139120';
-import { makeHighlighter } from './highlight.js?v=1797139120';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797139120';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797139120';
+} from './bungie.js?v=1797139364';
+import { loadManifest } from './manifest.js?v=1797139364';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797139364';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797139364';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797139364';
+import { applyBuild } from './equip.js?v=1797139364';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797139364';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797139364';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797139364';
+import { fullText } from './manifest.js?v=1797139364';
+import { buildName, buildTagline } from './naming.js?v=1797139364';
+import { makeHighlighter } from './highlight.js?v=1797139364';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797139364';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797139364';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -551,7 +551,10 @@ function renderBuild() {
       reroll(); renderBuild(); renderFashion();
     };
   }
+  const fillOf = (inp) => inp.style.setProperty('--fill', ((inp.value - inp.min) / (inp.max - inp.min) * 100) + '%');
+  fillOf($('#tile-scale'));
   $('#tile-scale').oninput = (e) => {
+    fillOf(e.target);
     el.querySelector('.build-cols').style.setProperty('--ts', e.target.value);
     setLocal('tileScale', Number(e.target.value));
   };

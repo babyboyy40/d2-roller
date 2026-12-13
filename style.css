@@ -595,3 +595,19 @@ button.toggle.on { color: var(--gold); border-color: var(--gold); background: rg
 .bb-meta .lock:hover, .bb-meta .lock.on { opacity: 1; }
 .build-bar.has-shot::after { right: 22%; width: 42%; opacity: .5; background-position: center 35%;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%, #000 70%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 30%, #000 70%, transparent 100%); }
+
+/* Icons slider: custom track so the fill and thumb reach both ends */
+.sizer input[type=range] { -webkit-appearance: none; appearance: none; width: 110px; height: 14px; margin: 0; padding: 0; background: transparent; cursor: pointer; }
+.sizer input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--el, var(--gold)) 0 var(--fill, 50%), #2a313c var(--fill, 50%) 100%); }
+.sizer input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -4px; border-radius: 50%; background: #e9edf2; border: 0; box-shadow: 0 0 0 3px rgba(0,0,0,.35); }
+.sizer input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: #2a313c; }
+.sizer input[type=range]::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--el, var(--gold)); }
+.sizer input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #e9edf2; border: 0; }
+
+/* Equip / Reroll: dark glass that matches the bar, element-tinted, brighter on hover */
+.act { background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)) !important; color: #e9edf2 !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--el, var(--gold)) 55%, transparent); font-size: 15px; padding: 12px 26px 12px 22px; }
+.act-equip { color: color-mix(in srgb, var(--gold) 85%, #fff) !important; box-shadow: inset 0 0 0 1px rgba(232,193,90,.55); }
+.act:hover { filter: none; background: linear-gradient(180deg, color-mix(in srgb, var(--el, var(--gold)) 28%, transparent), color-mix(in srgb, var(--el, var(--gold)) 10%, transparent)) !important; }
+.act-equip:hover { background: linear-gradient(180deg, rgba(232,193,90,.28), rgba(232,193,90,.10)) !important; }
+.act-ic { opacity: .9; }
