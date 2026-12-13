@@ -222,3 +222,50 @@ export function buildChains(pieces, { maxDepth = 5, superElement = null } = {}) 
 }
 
 export const nodeLabel = (id) => LABEL[id] || id;
+
+// ---- Loop check: does everything in the build feed something? ----
+// "unfed": a piece whose trigger never happens in this build (e.g. needs Suppress, nothing suppresses).
+// "deadEnds": something the build makes that nothing uses (e.g. melee energy, but the melee sets nothing off).
+const PAYOFF = new Set(['heal', 'restoration', 'cure', 'overshield', 'frostArmor', 'woven', 'weaponDmg', 'meleeDmg', 'grenadeDmg',
+  'radiant', 'invis', 'superEn', 'heavy', 'armorCharge', 'amplified', 'transcend']);
+export function analyzeLoop(pieces, { superElement = null } = {}) {
+  const edges = buildEdges(pieces, superElement);
+  const REFILL = { grenadeEn: 'grenade', meleeEn: 'melee', classEn: 'classAb', superEn: 'super' };
+  const all = [...edges];
+  for (const [en, act] of Object.entries(REFILL)) all.push({ from: en, to: act, piece: '', refill: true });
+  all.push({ from: 'abilityEn', to: 'grenade', piece: '', refill: true }, { from: 'abilityEn', to: 'melee', piece: '', refill: true }, { from: 'abilityEn', to: 'classAb', piece: '', refill: true });
+  const out = new Map();
+  for (const e of all) { if (!out.has(e.from)) out.set(e.from, []); out.get(e.from).push(e); }
+  // what actually happens when you play: start from the things you press
+  const reach = new Set(Object.keys(STARTS));
+  const queue = [...reach];
+  while (queue.length) {
+    const n = queue.shift();
+    for (const e of out.get(n) || []) if (!reach.has(e.to)) { reach.add(e.to); queue.push(e.to); }
+  }
+  // pieces with effects whose triggers never come up
+  const byPiece = new Map();
+  for (const e of edges) { if (!byPiece.has(e.piece)) byPiece.set(e.piece, []); byPiece.get(e.piece).push(e); }
+  const unfed = [];
+  for (const [piece, es] of byPiece) {
+    if (es.some((e) => reach.has(e.from))) continue;
+    const p = pieces.find((x) => x.name === piece);
+    if (!p || p.kind === 'Keyword') continue;
+    const needs = [...new Set(es.map((e) => e.from))];
+    unfed.push({ piece, kind: p.kind, icon: p.icon, needs, sentence: es[0].sentence });
+  }
+  // things you make that lead nowhere
+  const actionLeads = (act) => (out.get(act) || []).some((e) => !e.refill);
+  const deadEnds = [];
+  for (const n of reach) {
+    if (STARTS[n] || PAYOFF.has(n)) continue;
+    if (REFILL[n]) { if (!actionLeads(REFILL[n])) deadEnds.push({ node: n, why: `your ${LABEL[REFILL[n]]} doesn't set anything else off` }); continue; }
+    if (n === 'abilityEn') continue;
+    if (!(out.get(n) || []).length) deadEnds.push({ node: n, why: 'nothing in the build uses it' });
+  }
+  const chains = buildChains(pieces, { superElement });
+  const loops = chains.filter((c) => c.loops).length;
+  const usefulReach = [...reach].filter((n) => !STARTS[n]).length;
+  const score = loops * 5 + usefulReach * 0.6 - unfed.length * 3 - deadEnds.length * 1.5;
+  return { score, loops, unfed, deadEnds, reach: [...reach] };
+}

@@ -11,9 +11,9 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797170842';
-import { buildChains } from './loop.js?v=1797170842';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797170842';
+import { fullText } from './manifest.js?v=1797171642';
+import { buildChains, analyzeLoop } from './loop.js?v=1797171642';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797171642';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -672,6 +672,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   }
 
   let loop = [];
+  let loopCheck = null;
   try {
     // Which element is the Super? For Prismatic, read it off the Super's own description.
     const superPiece = subclassPlan.abilities.find((a) => a.kind === 'supers');
@@ -689,11 +690,13 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     const keywordPieces = KW_NAMES.filter((n) => kw[n] && kitLower.includes(n.split(' ')[0]))
       .map((n) => ({ name: kw[n].name, kind: 'Keyword', icon: kw[n].icon, text: `${kw[n].name}: ${kw[n].desc}` }));
     loop = buildChains([...linkPieces, ...keywordPieces], { superElement });
+    loopCheck = analyzeLoop([...linkPieces, ...keywordPieces], { superElement });
   } catch (e) { console.error(e); }
 
   return {
     mode,
     loop,
+    loopCheck,
     encounter: enc ? enc.label : null,
     charId,
     createdAt: Date.now(),

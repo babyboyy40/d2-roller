@@ -4,21 +4,21 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797170842';
-import { loadManifest } from './manifest.js?v=1797170842';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797170842';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797170842';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797170842';
-import { applyBuild } from './equip.js?v=1797170842';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797170842';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797170842';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797170842';
-import { fullText } from './manifest.js?v=1797170842';
-import { buildName, buildTagline } from './naming.js?v=1797170842';
-import { makeHighlighter } from './highlight.js?v=1797170842';
-import { nodeLabel } from './loop.js?v=1797170842';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797170842';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797170842';
+} from './bungie.js?v=1797171642';
+import { loadManifest } from './manifest.js?v=1797171642';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797171642';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797171642';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797171642';
+import { applyBuild } from './equip.js?v=1797171642';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797171642';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797171642';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797171642';
+import { fullText } from './manifest.js?v=1797171642';
+import { buildName, buildTagline } from './naming.js?v=1797171642';
+import { makeHighlighter } from './highlight.js?v=1797171642';
+import { nodeLabel } from './loop.js?v=1797171642';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797171642';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797171642';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -187,12 +187,22 @@ function currentEncounter() {
 
 function reroll() {
   try {
-    state.build = rollBuild({
+    // Roll several candidates and keep the one whose pieces feed each other best.
+    const args = {
       inv: state.inv, manifest: state.manifest, charId: state.charId,
       locks: state.locks, previous: state.build, score: state.score, filters: state.filters,
       statPriority: state.statPriority, statFocus: state.statFocus,
       encounter: currentEncounter(),
-    });
+    };
+    let best = null;
+    const t0 = performance.now();
+    for (let i = 0; i < 16; i++) {
+      const cand = rollBuild(args);
+      const sc = cand.loopCheck ? cand.loopCheck.score : 0;
+      if (!best || sc > best.sc) best = { b: cand, sc };
+      if (performance.now() - t0 > 900) break; // keep rerolls snappy
+    }
+    state.build = best.b;
     setLocal('build', state.build);
   } catch (e) {
     console.error(e);
@@ -530,6 +540,14 @@ function renderBuild() {
     <div class="card summary ${esc(b.element)}">
       <div class="kicker">The play loop</div>
       <div class="title sm">${hl(b.summary.headline)}</div>
+      ${b.loopCheck ? (() => {
+        const lc2 = b.loopCheck;
+        const items = [];
+        items.push(`<li class="ok">${lc2.loops ? `${lc2.loops} chain${lc2.loops > 1 ? 's' : ''} loop back to where they started.` : 'No chain loops back to where it started yet.'}</li>`);
+        for (const u of lc2.unfed.slice(0, 4)) items.push(`<li class="warn" data-tip-name="${esc(u.piece)}" data-tip-kind="Never triggers in this build" data-tip-text="${esc(u.sentence)}">${hl(u.piece)} needs ${esc(u.needs.map(nodeLabel).join(' or '))}, but nothing in this build makes it.</li>`);
+        for (const d of lc2.deadEnds.slice(0, 4)) items.push(`<li class="dead">${esc(nodeLabel(d.node))} goes nowhere: ${esc(d.why)}.</li>`);
+        return `<div class="label">Loop check</div><ul class="loopcheck">${items.join('')}</ul>`;
+      })() : ''}
       ${chains.length ? `<div class="label">What each action sets off <span class="muted">(click a row for the why)</span></div><div class="chains">${chains.map(chainHtml).join('')}</div><div class="label">Around it</div>` : ''}
       <ol>${loopSteps.map((x) => `<li>${hl(x)}</li>`).join('')}</ol>
     </div>` : '';
