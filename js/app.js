@@ -4,17 +4,18 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797133933';
-import { loadManifest } from './manifest.js?v=1797133933';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797133933';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797133933';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797133933';
-import { applyBuild } from './equip.js?v=1797133933';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797133933';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797133933';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797133933';
-import { fullText } from './manifest.js?v=1797133933';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797133933';
+} from './bungie.js?v=1797134083';
+import { loadManifest } from './manifest.js?v=1797134083';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797134083';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797134083';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797134083';
+import { applyBuild } from './equip.js?v=1797134083';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797134083';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797134083';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797134083';
+import { fullText } from './manifest.js?v=1797134083';
+import { buildName, buildTagline } from './naming.js?v=1797134083';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797134083';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -135,6 +136,28 @@ async function loadEverything() {
     console.error(e);
     if (e instanceof NeedLogin) { showSignIn(); status('Please sign in again.', 'warn'); return; }
     status(e.message, 'err');
+  }
+}
+
+// Re-pull inventory from Bungie without throwing away the current build (unless items moved away).
+async function refreshInventory() {
+  const btn = $('#refresh-api');
+  if (btn.classList.contains('spin') || !state.manifest) return;
+  btn.classList.add('spin');
+  status('Refreshing from Bungie...');
+  try {
+    const profile = await getProfile();
+    await setBig('profile', profile);
+    setInventory(profile);
+    rollIfNeeded(false);
+    renderAll();
+    status(`Refreshed ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`, 'ok');
+  } catch (e) {
+    console.error(e);
+    if (e instanceof NeedLogin) { showSignIn(); status('Please sign in again.', 'warn'); }
+    else status(e.message, 'err');
+  } finally {
+    btn.classList.remove('spin');
   }
 }
 
@@ -432,18 +455,27 @@ function renderBuild() {
   const tileScale = getLocal('tileScale', 1);
 
   el.innerHTML = `
-    <div class="build-bar">
-      <div class="modetabs" role="tablist">
-        <button class="${state.filters.mode === 'pvp' ? '' : 'on'}" data-mode="pve">PvE</button>
-        <button class="${state.filters.mode === 'pvp' ? 'on' : ''}" data-mode="pvp">PvP</button>
+    <div class="build-bar ${esc(b.element)}">
+      <div class="bb-top">
+        <div class="modetabs" role="tablist">
+          <button class="${state.filters.mode === 'pvp' ? '' : 'on'}" data-mode="pve">PvE</button>
+          <button class="${state.filters.mode === 'pvp' ? 'on' : ''}" data-mode="pvp">PvP</button>
+        </div>
+        <div class="bb-meta">${esc(state.inv.characters.find((c) => c.id === b.charId)?.className || '')} · ${esc(b.elementLabel)}</div>
+        <div class="bb-tools">
+          <label class="sizer" title="Icon size"><span>Icons</span><input type="range" id="tile-scale" min="0.8" max="1.6" step="0.05" value="${tileScale}"></label>
+          <button class="ghost" id="reset-layout" title="Put the cards and panels back where they started">Reset layout</button>
+        </div>
       </div>
-      <div class="grow"><div class="kicker">${esc(state.inv.characters.find((c) => c.id === b.charId)?.className || '')} build</div>
-      <div class="title sm">${esc(b.elementLabel)} · ${esc(b.exoticName)}</div></div>
-      <div class="bar-actions">
-        <label class="sizer" title="Icon size"><span>Icons</span><input type="range" id="tile-scale" min="0.8" max="1.6" step="0.05" value="${tileScale}"></label>
-        <button class="ghost" id="reset-layout" title="Put the cards and panels back where they started">Reset layout</button>
-        <button class="primary" id="equip-top">Equip</button>
-        <button class="primary reroll-big" id="reroll-top">🎲 Reroll build</button>
+      <div class="bb-main">
+        <div class="bb-name">
+          <div class="build-name">${esc(buildName(b))}</div>
+          <div class="build-tag">${esc(buildTagline(b))}</div>
+        </div>
+        <div class="bar-actions">
+          <button class="act act-equip" id="equip-top"><span class="act-ic">⬢</span><span>Equip</span></button>
+          <button class="act act-reroll" id="reroll-top"><span class="act-ic">🎲</span><span>Reroll</span></button>
+        </div>
       </div>
     </div>
     <div class="build-cols" style="--ts:${tileScale}">
@@ -806,4 +838,8 @@ function renderSettings() {
 
 initTooltips();
 initSplitters();
+$('#refresh-api').onclick = refreshInventory;
+// Keep a CSS variable with the header height so sticky panels line up exactly under it.
+new ResizeObserver(([e]) => document.documentElement.style.setProperty('--header-h', Math.ceil(e.target.getBoundingClientRect().height) + 'px'))
+  .observe(document.querySelector('header'));
 boot();
