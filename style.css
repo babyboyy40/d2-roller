@@ -525,3 +525,7 @@ main { padding-top: 0; }
 .lk-key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--line); background: #0b0f14; }
 .lk-key.makes { border-color: var(--gold); box-shadow: 0 0 6px -1px var(--gold); }
 @media (max-width: 600px) { .lk-table { grid-template-columns: 78px repeat(5, minmax(0, 1fr)); column-gap: 4px; } .lk-h { font-size: 8.5px; letter-spacing: 0; } }
+.lk-table { grid-template-columns: 96px 48px repeat(4, minmax(0, 1fr)); }
+.lk-table .lk { width: 28px; height: 28px; }
+.lk-cell { gap: 3px; padding: 4px 2px; }
+.lk-word, .lk-cell { padding-top: 4px; padding-bottom: 4px; }
