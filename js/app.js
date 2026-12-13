@@ -4,20 +4,20 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797137267';
-import { loadManifest } from './manifest.js?v=1797137267';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797137267';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797137267';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797137267';
-import { applyBuild } from './equip.js?v=1797137267';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797137267';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797137267';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797137267';
-import { fullText } from './manifest.js?v=1797137267';
-import { buildName, buildTagline } from './naming.js?v=1797137267';
-import { makeHighlighter } from './highlight.js?v=1797137267';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797137267';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797137267';
+} from './bungie.js?v=1797139049';
+import { loadManifest } from './manifest.js?v=1797139049';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS } from './profile.js?v=1797139049';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797139049';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797139049';
+import { applyBuild } from './equip.js?v=1797139049';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797139049';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797139049';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797139049';
+import { fullText } from './manifest.js?v=1797139049';
+import { buildName, buildTagline } from './naming.js?v=1797139049';
+import { makeHighlighter } from './highlight.js?v=1797139049';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797139049';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797139049';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -496,13 +496,14 @@ function renderBuild() {
   const tileScale = getLocal('tileScale', 1);
 
   el.innerHTML = `
-    <div class="build-bar ${esc(b.element)}">
+    <div class="build-bar ${esc(b.element)} ${exotic?.def.shot ? 'has-shot' : ''}" style="${exotic?.def.shot ? `--ex-shot:url('https://www.bungie.net${esc(exotic.def.shot)}')` : ''}">
       <div class="bb-top">
         <div class="modetabs" role="tablist">
           <button class="${state.filters.mode === 'pvp' ? '' : 'on'}" data-mode="pve">PvE</button>
           <button class="${state.filters.mode === 'pvp' ? 'on' : ''}" data-mode="pvp">PvP</button>
         </div>
         <div class="bb-meta">${esc(state.inv.characters.find((c) => c.id === b.charId)?.className || '')} · ${esc(b.elementLabel)}
+          <span class="bb-ex" data-tip-name="${esc(b.exoticName)}" data-tip-kind="${esc(b.exoticSlot)} exotic" data-tip-text="${esc(b.exoticBlurb)}" data-tip-el="${esc(b.element)}">◆ ${esc(b.exoticName)}</span>${lockBtn('exotic')}
           ${b.encounter ? `<span class="enc-chip" title="Tuned for this encounter">⚔ ${esc(b.encounter)} <button id="enc-clear" title="Stop tuning for this encounter">✕</button></span>` : ''}</div>
         <div class="bb-tools">
           <label class="sizer" title="Icon size"><span>Icons</span><input type="range" id="tile-scale" min="0.8" max="1.6" step="0.05" value="${tileScale}"></label>
@@ -510,10 +511,6 @@ function renderBuild() {
         </div>
       </div>
       <div class="bb-main">
-        <div class="bb-exotic" data-tip-name="${esc(b.exoticName)}" data-tip-kind="${esc(b.exoticSlot)} exotic" data-tip-text="${esc(b.exoticBlurb)}" data-tip-el="${esc(b.element)}">
-          ${icon(exotic?.def.icon, 'bb-ex-img')}
-          ${lockBtn('exotic')}
-        </div>
         <div class="bb-name">
           <div class="build-name">${esc(buildName(b))}</div>
           <div class="build-tag">${esc(buildTagline(b))}</div>
