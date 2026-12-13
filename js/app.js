@@ -4,20 +4,20 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797139705';
-import { loadManifest } from './manifest.js?v=1797139705';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797139705';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797139705';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797139705';
-import { applyBuild } from './equip.js?v=1797139705';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797139705';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797139705';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797139705';
-import { fullText } from './manifest.js?v=1797139705';
-import { buildName, buildTagline } from './naming.js?v=1797139705';
-import { makeHighlighter } from './highlight.js?v=1797139705';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797139705';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797139705';
+} from './bungie.js?v=1797139786';
+import { loadManifest } from './manifest.js?v=1797139786';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797139786';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797139786';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797139786';
+import { applyBuild } from './equip.js?v=1797139786';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797139786';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797139786';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797139786';
+import { fullText } from './manifest.js?v=1797139786';
+import { buildName, buildTagline } from './naming.js?v=1797139786';
+import { makeHighlighter } from './highlight.js?v=1797139786';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797139786';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797139786';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -394,8 +394,8 @@ function renderBuild() {
     const setHash = modIdx >= 0 ? w.def.sockets?.[modIdx]?.plugSet : null;
     const owned = setHash ? (availablePlugs(state.inv, b.charId, setHash) || state.manifest.plugSets[setHash] || []) : [];
     const usable = (list) => list.map((h) => M[h]).filter((d) => d && d.name && !/^empty/i.test(d.name) && (w.def.adept || !/^adept/i.test(d.name)));
-    let opts = usable(owned);
-    if (!opts.length && setHash) opts = usable(state.manifest.plugSets[setHash] || []); // Bungie doesn't list owned weapon mods; use the socket's full list
+    // Bungie's plug lists only show a few special weapon mods as "owned", so use the socket's full list.
+    const opts = usable([...new Set([...owned, ...(setHash ? state.manifest.plugSets[setHash] || [] : [])])]);
     const t = w.def.typeName || '';
     const heavy = w.bucket === BUCKETS.power;
     const special = /Sniper|Shotgun|Fusion|Glaive|Grenade Launcher|Trace/.test(t) && !heavy;
