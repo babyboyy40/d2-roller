@@ -157,3 +157,4 @@ select { display: block; width: 100%; margin-top: 4px; padding: 10px; font: inhe
 #tab-build.has-art { position: relative; }
 #tab-build.has-art::before { content: ''; position: fixed; inset: 0; z-index: -1; background: var(--art) center / cover no-repeat; opacity: .16; filter: saturate(1.2); pointer-events: none; }
 #tab-build .card { background: rgba(22,27,34,.9); backdrop-filter: blur(4px); }
+body { background: transparent; }
