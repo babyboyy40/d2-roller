@@ -535,3 +535,9 @@ main { padding-top: 0; }
 .lk-h { text-align: left; padding-left: 8px; border-left: 1px dashed rgba(42,49,60,.7); align-self: stretch; display: flex; align-items: flex-end; }
 .lk-table .lk:hover { transform: none; }
 .lk-word { padding-left: 0; }
+/* link grid v3: fixed icon slots so every row lines up, fits narrow cards */
+.lk-table { grid-template-columns: 84px 40px repeat(4, minmax(0, 1fr)); column-gap: 0; }
+.lk-cell { display: grid; grid-template-columns: repeat(auto-fill, 26px); grid-auto-rows: 26px; gap: 4px; align-content: center; justify-content: start; padding: 6px 4px 6px 6px; }
+.lk-table .lk { width: 26px; height: 26px; }
+.lk-h { padding: 0 4px 6px 6px; font-size: 9.5px; line-height: 1.15; }
+.lk-table .lk-sub { right: -3px; bottom: -3px; }
