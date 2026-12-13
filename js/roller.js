@@ -11,9 +11,9 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797141509';
-import { buildChains } from './loop.js?v=1797141509';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797141509';
+import { fullText } from './manifest.js?v=1797141600';
+import { buildChains } from './loop.js?v=1797141600';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797141600';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -683,7 +683,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     // Add the game's own keyword definitions (e.g. what an Ionic Trace or Scorch does) as extra links.
     const kw = manifest.keywords || {};
     const kitLower = lc(linkPieces.map((p) => p.text).join(' '));
-    const KW_NAMES = ['ionic trace', 'jolt', 'blind', 'amplified', 'bolt charge', 'scorch', 'ignition', 'radiant', 'restoration', 'cure', 'sunspot', 'firesprite',
+    const KW_NAMES = ['ionic trace', 'jolted', 'blind', 'amplified', 'bolt charge', 'scorch', 'ignition', 'radiant', 'restoration', 'cure', 'sunspot', 'firesprite',
       'volatile', 'weaken', 'suppression', 'devour', 'invisibility', 'overshield', 'void breach', 'slow', 'freeze', 'shatter', 'stasis crystal', 'frost armor', 'stasis shard',
       'sever', 'suspend', 'unravel', 'threadling', 'tangle', 'woven mail', 'transcendence', 'orb of power', 'armor charge'];
     const keywordPieces = KW_NAMES.filter((n) => kw[n] && kitLower.includes(n.split(' ')[0]))
