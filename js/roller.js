@@ -11,9 +11,9 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797199813';
-import { buildChains, analyzeLoop } from './loop.js?v=1797199813';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797199813';
+import { fullText } from './manifest.js?v=1797199907';
+import { buildChains, analyzeLoop } from './loop.js?v=1797199907';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797199907';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -522,11 +522,24 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   const reasons = {};
   let exoticWeaponTaken = false;
   const excluded = new Set(filters.excludeTypes || []);
+  // How much the kit leans on weapons of a given element (Strand weapon final blows
+  // make threadlings, Solar weapon kills cause Ignitions, etc). Counted per piece.
+  const WEAPON_ELEMS = ['arc', 'solar', 'void', 'stasis', 'strand'];
+  const weaponDemand = {};
+  for (const el of WEAPON_ELEMS) {
+    const E = ELEMENT_LABEL[el];
+    const re = new RegExp(`${E} (weapon|final blow|kill|damage)|weapons? (that deal|dealing|of) ${E}|${E}[- ]damage weapon`, 'i');
+    const generic = /matching (subclass|element|damage)|weapon (damage )?matching your (subclass|super)/i;
+    weaponDemand[el] = kitPieces.filter((p) => re.test(p.text) || (el === element && generic.test(p.text))).map((p) => p.name);
+  }
+  const demandOf = (el) => weaponDemand[el]?.length || 0;
   const weaponScore = (w) => {
     let s = kitScore(itemPerkText(w, manifest)) * 1.2;
     const el = DAMAGE[w.damage];
     if (element === 'prismatic') { if (el && el !== 'kinetic') s += 1.5; }
     else if (el === element) s += 3;
+    // Kit pieces that only work with this element's weapons: weigh hard, so most slots match
+    if (el && demandOf(el)) s += Math.min(4 * demandOf(el), 12);
     if (kitNamesType(w.def.typeName)) s += 4;
     const wl = score ? score(w, mode) : { score: 0 };
     if (mode === 'pvp' && PVP_TYPES.includes(w.def.typeName)) s += 1.5;
@@ -578,7 +591,9 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     const matched = perkNamesMatching(w, manifest, kitWords);
     const wl = score ? score(w, mode) : null;
     const bits = [];
-    if (DAMAGE[w.damage] === element) bits.push(`${ELEMENT_LABEL[element]} damage`);
+    const wel = DAMAGE[w.damage];
+    if (wel && demandOf(wel)) bits.push(`${ELEMENT_LABEL[wel]} weapon feeds ${weaponDemand[wel].slice(0, 2).join(', ')}`);
+    else if (wel === element) bits.push(`${ELEMENT_LABEL[element]} damage`);
     if (kitNamesType(w.def.typeName)) bits.push(`kit buffs ${w.def.typeName}s`);
     if (matched.length) bits.push(matched.join(', '));
     if (wl?.score >= 0.75) bits.push(mode === 'pvp' ? 'PvP god roll' : 'god roll');
@@ -726,6 +741,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     exoticName: exotic.name,
     exoticSlot: SLOT_NAMES[exotic.bucket],
     art: sub.item.def.shot || exotic.def.shot || '',
+    weaponDemand,
     exoticBlurb: exoticPerks(exotic, manifest) || (exoticText.split(/(?<=\.)\s/)[0] || '').slice(0, 220),
     subclass: subclassPlan,
     weapons: Object.fromEntries(Object.entries(weapons).map(([k, w]) => [k, w.id])),
