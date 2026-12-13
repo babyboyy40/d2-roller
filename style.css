@@ -558,3 +558,4 @@ main { padding-top: 0; }
 .lk-key { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--muted); background: transparent; box-shadow: none; }
 .lk-key.makes { border: 0; background: var(--gold); box-shadow: none; }
 @media (max-width: 600px) { .lk-r { grid-template-columns: 70px 34px repeat(4, minmax(0, 1fr)); } .lk-table .lk-h { font-size: 8.5px; letter-spacing: 0; } }
+.lk-table { align-items: stretch; }
