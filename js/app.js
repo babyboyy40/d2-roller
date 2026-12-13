@@ -4,22 +4,23 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797201322';
-import { loadManifest } from './manifest.js?v=1797201322';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797201322';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797201322';
-import { GOALS, goalProfile } from './goals.js?v=1797201322';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797201322';
-import { applyBuild } from './equip.js?v=1797201322';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797201322';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797201322';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797201322';
-import { fullText } from './manifest.js?v=1797201322';
-import { buildName, buildTagline } from './naming.js?v=1797201322';
-import { makeHighlighter } from './highlight.js?v=1797201322';
-import { nodeLabel } from './loop.js?v=1797201322';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797201322';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797201322';
+} from './bungie.js?v=1797202687';
+import { loadManifest } from './manifest.js?v=1797202687';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797202687';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797202687';
+import { GOALS, goalProfile } from './goals.js?v=1797202687';
+import { loadSimTables, simScore } from './simscore.js?v=1797202687';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797202687';
+import { applyBuild } from './equip.js?v=1797202687';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797202687';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797202687';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797202687';
+import { fullText } from './manifest.js?v=1797202687';
+import { buildName, buildTagline } from './naming.js?v=1797202687';
+import { makeHighlighter } from './highlight.js?v=1797202687';
+import { nodeLabel } from './loop.js?v=1797202687';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797202687';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797202687';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -125,6 +126,7 @@ async function loadEverything() {
 
     const manifestBefore = state.manifest?.version;
     state.manifest = await loadManifest((m) => status(m));
+    try { await loadSimTables(); } catch (e) { console.warn('sim tables', e); }
     status('Loading your inventory...');
     const profile = await getProfile();
     await setBig('profile', profile);
@@ -200,7 +202,11 @@ function reroll() {
     const t0 = performance.now();
     for (let i = 0; i < 16; i++) {
       const cand = rollBuild(args);
-      const sc = cand.loopCheck ? cand.loopCheck.score : 0;
+      // Offline simulator score for the chosen goal (Warlock tables so far; others score 0)
+      const byIdW = (id) => state.inv.items.find((x) => x.id === id);
+      const weaponElements = ['kinetic', 'energy', 'power'].map((k) => DAMAGE[byIdW(cand.weapons?.[k])?.damage]).filter(Boolean);
+      try { cand.sim = simScore(cand, state.filters.goal || 'all', { weaponElements }); } catch (e) { cand.sim = null; }
+      const sc = (cand.loopCheck ? cand.loopCheck.score : 0) + (cand.sim && !cand.sim.missing ? 5 * cand.sim.score : 0);
       if (!best || sc > best.sc) best = { b: cand, sc };
       if (performance.now() - t0 > 900) break; // keep rerolls snappy
     }
@@ -584,6 +590,15 @@ function renderBuild() {
         items.push(`<li class="ok">${lc2.loops ? `${lc2.loops} chain${lc2.loops > 1 ? 's' : ''} loop back to where they started.` : 'No chain loops back to where it started yet.'}</li>`);
         for (const u of lc2.unfed.slice(0, 4)) items.push(`<li class="warn" data-tip-name="${esc(u.piece)}" data-tip-kind="Never triggers in this build" data-tip-text="${esc(u.sentence)}">${hl(u.piece)} needs ${esc(u.needs.map(nodeLabel).join(' or '))}, but nothing in this build makes it.</li>`);
         for (const d of lc2.deadEnds.slice(0, 4)) items.push(`<li class="dead">${esc(nodeLabel(d.node))} goes nowhere: ${esc(d.why)}.</li>`);
+        const sim = b.sim && !b.sim.missing ? b.sim : null;
+        if (sim) {
+          const fmt = (v) => (v > 0 ? '+' : '') + Number(v).toFixed(1);
+          const JL = { dps: 'boss DPS', adclear: 'add clear', survival: 'survival' };
+          const parts = Object.entries(sim.parts).map(([k, v]) => `${JL[k]} ${fmt(v)}`).join(' · ');
+          const why = sim.why.map((w) => `${fmt(w.value)} ${JL[w.job]}: ${String(w.what).replace(/\b(grenade|melee|class|super):/g, '')}`).join('\n');
+          const goalLabel = GOALS.find((g) => g.id === (state.filters.goal || 'all'))?.label || 'All-around';
+          items.push(`<li class="${sim.score >= 0 ? 'ok' : 'warn'}" data-tip-name="Simulator: ${esc(goalLabel)}" data-tip-kind="0 = average build for this subclass" data-tip-text="${esc(why)}">Simulator (${esc(goalLabel)}): ${esc(fmt(sim.score))} vs an average ${esc(b.subclass?.name || '')} build. ${esc(parts)}</li>`);
+        }
         return `<div class="label">Loop check</div><ul class="loopcheck">${items.join('')}</ul>`;
       })() : ''}
       ${chains.length ? `<div class="label">What each action sets off <span class="muted">(click a row for the why)</span></div><div class="chains">${chains.map(chainHtml).join('')}</div><div class="label">Around it</div>` : ''}
