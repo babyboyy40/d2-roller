@@ -11,8 +11,8 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797134962';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797134962';
+import { fullText } from './manifest.js?v=1797135047';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797135047';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -477,7 +477,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
 
   // ---- 5. Armor with set bonuses, best copies for the stat priorities
   const autoOrder = autoStatPriority(kitText, mode, enc ? {
-    Weapons: 2 * J.dps + 0.5 * J.adclear, Super: 1.5 * J.dps, Grenade: 1.5 * J.adclear, Class: J.adclear + 0.5 * J.survival, Health: 2 * J.survival,
+    Weapons: 6 * J.dps + 1.5 * J.adclear, Super: 3 * J.dps, Grenade: 4 * J.adclear, Class: 2.5 * J.adclear + 1.5 * J.survival, Health: 5 * J.survival,
   } : null);
   const statOrder = statPriority && statPriority.length === ARMOR_STATS.length ? statPriority : autoOrder;
   const weights = weightsFor(statOrder, statFocus);
