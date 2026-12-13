@@ -11,8 +11,8 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797135047';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797135047';
+import { fullText } from './manifest.js?v=1797135127';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797135127';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -476,8 +476,14 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   };
 
   // ---- 5. Armor with set bonuses, best copies for the stat priorities
+  // The encounter's main job always sets the #1 stat; the rest follow the kit.
+  const topJob = enc ? Object.entries(J).sort((a, b) => b[1] - a[1])[0][0] : null;
   const autoOrder = autoStatPriority(kitText, mode, enc ? {
-    Weapons: 6 * J.dps + 1.5 * J.adclear, Super: 3 * J.dps, Grenade: 4 * J.adclear, Class: 2.5 * J.adclear + 1.5 * J.survival, Health: 5 * J.survival,
+    Weapons: 6 * J.dps + 1.5 * J.adclear + (topJob === 'dps' ? 100 : 0),
+    Super: 3 * J.dps,
+    Grenade: 4 * J.adclear + (topJob === 'adclear' ? 100 : 0),
+    Class: 2.5 * J.adclear + 1.5 * J.survival,
+    Health: 5 * J.survival + (topJob === 'survival' ? 100 : 0),
   } : null);
   const statOrder = statPriority && statPriority.length === ARMOR_STATS.length ? statPriority : autoOrder;
   const weights = weightsFor(statOrder, statFocus);
