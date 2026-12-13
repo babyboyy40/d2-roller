@@ -4,20 +4,20 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797139786';
-import { loadManifest } from './manifest.js?v=1797139786';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797139786';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797139786';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797139786';
-import { applyBuild } from './equip.js?v=1797139786';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797139786';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797139786';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797139786';
-import { fullText } from './manifest.js?v=1797139786';
-import { buildName, buildTagline } from './naming.js?v=1797139786';
-import { makeHighlighter } from './highlight.js?v=1797139786';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797139786';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797139786';
+} from './bungie.js?v=1797139864';
+import { loadManifest } from './manifest.js?v=1797139864';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797139864';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797139864';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797139864';
+import { applyBuild } from './equip.js?v=1797139864';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797139864';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797139864';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797139864';
+import { fullText } from './manifest.js?v=1797139864';
+import { buildName, buildTagline } from './naming.js?v=1797139864';
+import { makeHighlighter } from './highlight.js?v=1797139864';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797139864';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797139864';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -409,7 +409,7 @@ function renderBuild() {
     for (const p of prefs) { pick = opts.find((d) => d.name.toLowerCase().includes(p)); if (pick) break; }
     const suggest = pick && (!curName || curName.hash !== pick.hash) && (!curName || !prefs.slice(0, 2).some((p) => curName.name.toLowerCase().includes(p))) ? pick : null;
     const chip = (d, cls, kind) => `<span class="wmod ${cls}" data-tip-name="${esc(d.name)}" data-tip-kind="${esc(kind)}" data-tip-text="${esc(fullText(state.manifest, d.hash))}">${icon(d.icon, 'wm-img')}${esc(d.name)}</span>`;
-    const mwName = mw?.name ? mw.name.replace(/^Tier (\d+):\s*(.+)$/, '$2 T$1') : '';
+    const mwName = mw?.name ? mw.name.replace(/^Masterworked:\s*/i, '').replace(/^Tier (\d+):\s*(.+)$/, '$2 T$1') : '';
     return `<div class="wmods">
       ${curName ? chip(curName, '', 'Weapon mod (on your copy)') : '<span class="wmod empty">No mod</span>'}
       ${suggest ? `<span class="wm-arrow">→</span>${chip(suggest, 'sug', 'Suggested weapon mod for this build')}` : ''}
