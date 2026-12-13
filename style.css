@@ -684,3 +684,7 @@ body[data-el="stasis"] { --page-el: var(--stasis); } body[data-el="strand"] { --
 .loopcheck li.warn::before { content: '!'; color: var(--gold); left: 4px; }
 .loopcheck li.dead::before { content: '×'; color: var(--bad); left: 2px; }
 .loopcheck li.warn { cursor: help; }
+/* How it links: everything equal; the Core switch only outlines the core pieces */
+.lk-table .lk.minor, .lk-table .lk { opacity: 1 !important; filter: none !important; }
+.lk-table.show-makers .lk { opacity: 1; filter: none; border-color: rgba(255,255,255,.08); box-shadow: none; }
+.lk-table.show-makers .lk.core { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 0 10px -2px var(--gold); }

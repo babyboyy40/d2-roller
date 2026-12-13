@@ -4,21 +4,21 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797171642';
-import { loadManifest } from './manifest.js?v=1797171642';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797171642';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797171642';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797171642';
-import { applyBuild } from './equip.js?v=1797171642';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797171642';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797171642';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797171642';
-import { fullText } from './manifest.js?v=1797171642';
-import { buildName, buildTagline } from './naming.js?v=1797171642';
-import { makeHighlighter } from './highlight.js?v=1797171642';
-import { nodeLabel } from './loop.js?v=1797171642';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797171642';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797171642';
+} from './bungie.js?v=1797171725';
+import { loadManifest } from './manifest.js?v=1797171725';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797171725';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797171725';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797171725';
+import { applyBuild } from './equip.js?v=1797171725';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797171725';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797171725';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797171725';
+import { fullText } from './manifest.js?v=1797171725';
+import { buildName, buildTagline } from './naming.js?v=1797171725';
+import { makeHighlighter } from './highlight.js?v=1797171725';
+import { nodeLabel } from './loop.js?v=1797171725';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797171725';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797171725';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -469,7 +469,7 @@ function renderBuild() {
 
   const capW = (w) => w.replace(/\b\w/g, (c) => c.toUpperCase());
   const linkTile = (it, word) => `
-      <div class="lk ${weightOf(it) >= coreCut ? 'core' : 'minor'} ${it.role === 'makes' ? 'mk' : ''}" data-tip-name="${esc(it.name)}" data-tip-kind="${esc(it.kind || '')} · ${it.role === 'makes' ? 'makes' : 'uses'} ${esc(capW(word))}${weightOf(it) >= coreCut ? ' · core' : ''}" data-tip-text="${esc(it.text || '')}" data-tip-el="${esc(b.element)}">
+      <div class="lk ${isCore(it) ? 'core' : ''}" data-tip-name="${esc(it.name)}" data-tip-kind="${esc(it.kind || '')} · ${it.role === 'makes' ? 'makes' : 'uses'} ${esc(capW(word))}${isCore(it) ? ' · core' : ''}" data-tip-text="${esc(it.text || '')}" data-tip-el="${esc(b.element)}">
         ${icon(it.icon, 'lk-img')}
       </div>`;
   const LINK_COLS = [
@@ -488,6 +488,9 @@ function renderBuild() {
   const weights = [...new Set((b.links || []).flatMap((l) => (l.items || []).map((x) => x.name)))]
     .map((n) => weightOf((b.links || []).flatMap((l) => l.items || []).find((x) => x.name === n))).sort((a, c) => c - a);
   const coreCut = weights.length ? weights[Math.max(0, Math.ceil(weights.length * 0.35) - 1)] : 0;
+  // Core = pieces that sit in a chain that loops back (the engine of the build); fallback: most-linked pieces.
+  const loopPieces = new Set((b.loop || []).filter((c) => c.loops).flatMap((c) => c.steps.flatMap((st) => st.via.map((v) => v.piece))));
+  const isCore = (it) => (loopPieces.size ? loopPieces.has(it.name) : weightOf(it) >= coreCut);
   const linkRows = (b.links || []).filter((l) => l.items).map((l) => {
     const cells = LINK_COLS.map(([key]) => {
       const its = l.items.filter((x) => colOf(x.kind) === key).sort((a, c) => (a.role === 'makes' ? 0 : 1) - (c.role === 'makes' ? 0 : 1));
@@ -500,7 +503,7 @@ function renderBuild() {
       <div class="lk-r lk-head"><div class="lk-h"></div>${LINK_COLS.map(([, label]) => `<div class="lk-h">${esc(label)}</div>`).join('')}</div>
       ${linkRows}
     </div>
-    <p class="muted small lk-legend">Bright = core to the build. Faded = extra synergy.</p>`
+    `
     : (b.links || []).map((l) => `<div class="link"><span class="pill kw">${esc(l.word)}</span> ${l.pieces.map(esc).join(' · ')}</div>`).join('');
 
   const hlItems = [
@@ -569,7 +572,7 @@ function renderBuild() {
       <div class="kicker">Weapons</div>
       ${weaponRow('kinetic')}${weaponRow('energy')}${weaponRow('power')}
     </div>`,
-    links: `<div class="card"><div class="lk-top"><div class="kicker">How it links</div>${b.links?.some((l) => l.items) ? `<button id="lk-makers" class="mini-switch ${getLocal('showMakers', false) ? 'on' : ''}" title="Highlight the pieces that create each effect" aria-pressed="${getLocal('showMakers', false)}"><i></i>Triggers</button>` : ''}</div>${linksHtml || '<p class="muted small">No shared keywords this roll.</p>'}</div>`,
+    links: `<div class="card"><div class="lk-top"><div class="kicker">How it links</div>${b.links?.some((l) => l.items) ? `<button id="lk-makers" class="mini-switch ${getLocal('showMakers', false) ? 'on' : ''}" title="Highlight the core pieces: the ones in chains that loop back" aria-pressed="${getLocal('showMakers', false)}"><i></i>Core</button>` : ''}</div>${linksHtml || '<p class="muted small">No shared keywords this roll.</p>'}</div>`,
     armor: `
     <details class="card" ${setsHtml ? 'open' : ''}>
       <summary>Armor, set bonuses & mods (${b.mods.length} mod changes)</summary>
