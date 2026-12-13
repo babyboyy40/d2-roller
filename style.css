@@ -189,7 +189,21 @@ body { background: transparent; }
 .subclass-card.prismatic { --el: #e58dc8; --el-a: rgba(229,141,200,.5); --el-b: rgba(122,199,245,.35); }
 #tab-build .card.subclass-card { background: #0d1117; backdrop-filter: none; }
 .ok { color: var(--ok); } .theme-name { color: var(--gold); text-transform: none; }
-.topright { display: flex; gap: 6px; align-items: center; }
-.reroll-top { padding: 10px 16px; font-size: 15px; font-weight: 800; border-radius: 10px; box-shadow: 0 0 14px rgba(232,193,90,.35); }
-body:not([data-tab="build"]) .reroll-top { visibility: hidden; }
-@media (max-width: 480px) { .reroll-top { padding: 8px 10px; font-size: 13px; } .brand { font-size: 13px; } }
+
+/* ---- Build bar + full-width desktop ---- */
+.build-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 10px 0; padding: 10px 12px; background: rgba(22,27,34,.92); border: 1px solid var(--line); border-radius: 12px; position: sticky; top: 92px; z-index: 4; }
+.bar-actions { display: flex; gap: 8px; }
+.reroll-big { padding: 12px 20px; font-size: 16px; font-weight: 800; box-shadow: 0 0 14px rgba(232,193,90,.35); }
+@media (max-width: 600px) { .build-bar { top: 84px; } .build-bar .title { font-size: 14px; } .reroll-big { padding: 10px 12px; font-size: 14px; } #equip-top { display: none; } }
+@media (min-width: 1100px) {
+  .layout { max-width: none; grid-template-columns: 320px minmax(0, 1fr) 380px; }
+  main { max-width: none; }
+  .build-bar { top: 80px; }
+}
+@media (min-width: 1700px) {
+  .layout { grid-template-columns: 360px minmax(0, 1fr) 440px; gap: 18px; padding: 0 18px; }
+  .build-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+  .build-cols .card { margin-top: 0; }
+  .build-a > .card, .build-b > .card { margin-bottom: 14px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); }
+}
