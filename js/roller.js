@@ -11,8 +11,8 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797129373';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797129373';
+import { fullText } from './manifest.js?v=1797129429';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797129429';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -368,7 +368,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     const copies = inv.items.filter((i) => i.name === exotic.name && i.def.type === 2 && canUse(i, charId));
     exotic = copies.sort((a, b) => statValue(b, weights) - statValue(a, weights))[0] || exotic;
   }
-  const forcedPlan = keepSets && previous?.charId === charId && previous.exoticId === exotic.id ? previous.setPlan : null;
+  const forcedPlan = keepSets && previous?.charId === charId && previous.exoticName === exotic.name ? previous.setPlan : null;
   const { armor, setInfo, plan: setPlan } = chooseArmor({ inv, manifest, charId, char, exotic, filters, kitScore, weights, forcedPlan });
   const statTotals = Object.fromEntries(ARMOR_STATS.map((st) => [st, Object.values(armor).reduce((a, p) => a + (p.stats?.[st] || 0), 0)]));
   const setText = setInfo.flatMap((s) => s.perks.filter((p) => p.active).map((p) => p.name + ' ' + p.desc)).join(' ');
