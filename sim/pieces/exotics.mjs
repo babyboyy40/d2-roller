@@ -68,7 +68,7 @@ export const EXOTICS = {
     on: { cast(ctx, { bar }) { if (bar === 'class') for (let k = 1; k <= 11; k += 5) ctx.later(k, () => { const hit = ctx.targets(Math.round(3 * ctx.scen.density)); for (const e of hit) if (ctx.chance({ minor: 0.4, elite: 0.05 }[e.rank] ?? 0)) ctx.kill(e, { source: 'class', element: 'arc' }); }); } },
   },
   'Contraverse Hold': { survive(ctx) { return ctx.has('Chaos Accelerant') && ctx.active('overcharging') ? 0.2 : 0; }, on: { damage(ctx, ev) { if (ev.source === 'grenade' && ctx.has('Chaos Accelerant')) { ctx.buff('contraverse', 1.75); } } }, regen(ctx) { if (ctx.active('contraverse')) ctx.regenBonus.grenade += { 'Axion Bolt': 50, 'Scatter Grenade': 37, 'Vortex Grenade': 34 }[ctx.build.grenade] || 0; } },
-  Eunoia: { on: { damage(ctx, ev) { if (ev.source === 'hellion') ctx.applyArea(1, 'scorch', 4, 20); } } },
+  Eunoia: { on: { damage(ctx, ev) { if (ev.hellion) ctx.applyArea(1, 'scorch', 4, 20); } } },
   'Phoenix Protocol': { on: { kill(ctx, ev) { if (ctx.active('well') && ctx.bar.super < 0.5) ctx.energy('super', Math.max(0.04, 0.10 - 0.015 * ctx.count('phoenixKills')), 'Phoenix Protocol', { raw: true }); } } },
   'Chromatic Fire': { on: { kill(ctx, ev) { if (ev.source === 'weapon' && ev.slot === 'primary' && ev.weapon?.element === 'kinetic') { const el = superEl(ctx); const deb = { arc: ['jolt', 4], solar: ['scorch', 4, 40], void: ['volatile', 6], stasis: ['slow', 4, 40], strand: ['unravel', 6] }[el]; if (deb) ctx.applyArea(2, ...deb); } } } },
   "Speaker's Sight": { on: { cast(ctx, { bar }) { if (bar === 'grenade' && ctx.build.grenade === 'Healing Grenade') ctx.buff('restoration', 9); } } },

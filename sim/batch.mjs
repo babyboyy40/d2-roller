@@ -12,6 +12,11 @@ import { simulate, SCENARIOS } from './engine.mjs';
 import { STRAND } from './pieces/strand.mjs';
 import { EXOTICS, NOT_MODELED, EXOTIC_ELEMENTS } from './pieces/exotics.mjs';
 import { MODS } from './pieces/mods.mjs';
+import { VOID, VOID_CORE } from './pieces/void.mjs';
+import { SOLAR, SOLAR_CORE } from './pieces/solar.mjs';
+import { ARC, ARC_CORE } from './pieces/arc.mjs';
+import { STASIS, STASIS_CORE } from './pieces/stasis.mjs';
+import { PRISMATIC, PRISM_CORE } from './pieces/prismatic.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const ROSTER = load('warlock-roster.json');
@@ -22,8 +27,7 @@ GRENADE_EL['Healing Grenade'] = 'solar';
 const SUPER_EL = {};
 for (const sc of Object.values(ROSTER.subclasses)) if (sc.element !== 'prismatic') for (const s of sc.super) SUPER_EL[s] = sc.element;
 
-export const PIECE_SETS = { Broodweaver: STRAND };
-export const ALL_PIECES = { ...STRAND, ...EXOTICS, ...MODS };
+export const ALL_PIECES = { ...STRAND, ...VOID, ...SOLAR, ...ARC, ...STASIS, ...PRISMATIC, ...EXOTICS, ...MODS, _voidCore: VOID_CORE, _solarCore: SOLAR_CORE, _arcCore: ARC_CORE, _stasisCore: STASIS_CORE, _prismCore: PRISM_CORE };
 
 export function randomBuild(subclass, r) {
   const sc = ROSTER.subclasses[subclass];
@@ -92,7 +96,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         // keep only synergies that are clearly bigger than random noise (4 standard errors, since thousands of pairs get tested) and big enough to matter
         if (Math.abs(syn) > 4 * se && Math.abs(syn) > 0.03 * Math.abs(mean)) pairs[`${pf[a]} + ${pf[c]}`] = +syn.toFixed(3);
       }
-      tables[s][metric] = { mean: +mean.toFixed(3), main, pairs };
+      tables[s][metric] = { mean: +mean.toFixed(3), sd: +sd.toFixed(3), main, pairs };
     }
   }
   mkdirSync(join(here, 'out'), { recursive: true });

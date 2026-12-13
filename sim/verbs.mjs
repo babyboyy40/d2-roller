@@ -29,8 +29,8 @@ export const VERBS = {
       debuff(ctx, { kind, enemy }) {
         const d = enemy.debuff[kind];
         // Scorch 100 stacks -> Ignition (K); Slow 100 stacks -> Freeze (Maxroll)
-        if (kind === 'scorch' && d.stacks >= 100) { enemy.debuff.scorch = { until: -1, stacks: 0 }; ctx.count('ignitions'); ctx.emit('ignite', { enemy }); explodeKills(ctx, 3, 'ignition', 'solar'); ctx.kill(enemy, { source: 'ignition', element: 'solar' }); }
-        if (kind === 'slow' && d.stacks >= 100) { enemy.debuff.slow = { until: -1, stacks: 0 }; ctx.debuff(enemy, 'frozen', 4); ctx.emit('freeze', { enemy }); }
+        if (kind === 'scorch' && d.stacks >= 100) { enemy.debuff.scorch = { until: -1, stacks: 0 }; if (!ctx.ready('ignitionGlobal', 0.4)) return; /* cap: at most one Ignition per 0.4s (keeps chain reactions finite; GUESS) */ ctx.count('ignitions'); ctx.later(0.3, () => { ctx.emit('ignite', { enemy }); explodeKills(ctx, 3, 'ignition', 'solar'); ctx.kill(enemy, { source: 'ignition', element: 'solar' }); }); }
+        if (kind === 'slow' && d.stacks >= 100) { enemy.debuff.slow = { until: -1, stacks: 0 }; ctx.later(0.1, () => { ctx.debuff(enemy, 'frozen', 4); ctx.emit('freeze', { enemy }); }); }
       },
       kill(ctx, ev) {
         const has = (k) => ev.debuffs.includes(k);
@@ -85,10 +85,13 @@ export const VERBS = {
       if (ctx.active('empoweringRift')) emp = Math.max(emp, KEY.empoweringRiftDmg);
       if (ctx.active('empower')) emp = Math.max(emp, ctx.counters.empowerPct || 0);
       // Debuff on the target: highest wins
-      const boss = ctx.enemies.find((e) => e.immortal) || ctx.enemies[0];
+      // Debuff on what you're shooting: the boss in boss fights, otherwise the share of enemies debuffed
+      const pool = ctx.scen.boss ? ctx.enemies.filter((e) => e.immortal) : ctx.enemies;
       let deb = 0;
-      if (boss && ctx.hasDebuff(boss, 'weaken')) deb = Math.max(deb, KEY.weakenDmg);
-      if (boss && ctx.hasDebuff(boss, 'strongWeaken')) deb = Math.max(deb, 0.30);
+      for (const e of pool) {
+        const v = ctx.hasDebuff(e, 'strongWeaken') ? 0.30 : ctx.hasDebuff(e, 'weaken') ? KEY.weakenDmg : 0;
+        deb += v / pool.length;
+      }
       return { emp, deb };
     },
   },

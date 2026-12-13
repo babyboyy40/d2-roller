@@ -1,0 +1,2212 @@
+{
+ "generated": "2026-12-13T22:56:04.533Z",
+ "subclass": "Voidwalker",
+ "builds": 4000,
+ "runsPerBuild": 3,
+ "stats": "all 70",
+ "tables": {
+  "dense-adds": {
+   "dps": {
+    "mean": 1.055,
+    "sd": 0.057,
+    "main": {
+     "Child of the Old Gods": 0.007,
+     "Feed the Void": -0.001,
+     "Echo of Harvest": -0.001,
+     "Echo of Domineering": -0.004,
+     "Echo of Expulsion": 0,
+     "Echo of Undermining": 0.019,
+     "Sanguine Alchemy": 0.005,
+     "grenade:Vortex Grenade": 0.003,
+     "class:Empowering Rift": 0.085,
+     "super:Nova Bomb: Cataclysm": -0.001,
+     "matchingWeapons:1": -0.002,
+     "Chaos Accelerant": -0.003,
+     "Echo of Vigilance": -0.002,
+     "Echo of Leeching": -0.001,
+     "Echo of Cessation": -0.002,
+     "Claws of Ahamkara": -0.013,
+     "grenade:Magnetic Grenade": -0.004,
+     "class:Healing Rift": -0.085,
+     "super:Nova Warp": 0.001,
+     "matchingWeapons:2": 0.004,
+     "Echo of Exchange": -0.005,
+     "Felwinter's Helm": 0.006,
+     "matchingWeapons:3": -0.001,
+     "Soul Siphon": -0.003,
+     "Echo of Dilation": 0,
+     "Echo of Obscurity": -0.002,
+     "Echo of Starvation": 0,
+     "Secant Filaments": 0.056,
+     "grenade:Void Spike": -0.002,
+     "Echo of Persistence": 0,
+     "grenade:Scatter Grenade": 0.001,
+     "super:Nova Bomb: Vortex": 0,
+     "Echo of Reprisal": -0.002,
+     "Winter's Guile": -0.017,
+     "grenade:Axion Bolt": -0.003,
+     "matchingWeapons:0": -0.003,
+     "Echo of Remnants": -0.006,
+     "grenade:Suppressor Grenade": 0.001,
+     "Skull of Dire Ahamkara": -0.015,
+     "grenade:Void Wall": 0.005,
+     "Nezarec's Sin": 0.036,
+     "Echo of Provision": 0.002,
+     "Mantle of Battle Harmony": 0.003,
+     "Echo of Instability": 0.004,
+     "Vesper of Radius": 0.089,
+     "Apotheosis Veil": -0.014,
+     "Karnstein Armlets": -0.02,
+     "The Stag": -0.013,
+     "Briarbinds": -0.015,
+     "Rain of Fire": 0.012,
+     "Boots of the Assembler": 0.008,
+     "Eye of Another World": -0.005,
+     "Astrocyte Verse": -0.02,
+     "Nothing Manacles": -0.018,
+     "Verity's Brow": -0.012,
+     "Chromatic Fire": -0.014,
+     "Contraverse Hold": -0.014
+    },
+    "pairs": {
+     "Echo of Domineering + Vesper of Radius": 0.053,
+     "class:Empowering Rift + Secant Filaments": 0.104,
+     "class:Empowering Rift + Nezarec's Sin": 0.076,
+     "class:Empowering Rift + Vesper of Radius": 0.132,
+     "class:Empowering Rift + Rain of Fire": -0.039,
+     "class:Healing Rift + Secant Filaments": -0.104,
+     "class:Healing Rift + Nezarec's Sin": -0.076,
+     "class:Healing Rift + Vesper of Radius": -0.132,
+     "class:Healing Rift + Rain of Fire": 0.039,
+     "matchingWeapons:2 + Nezarec's Sin": 0.039,
+     "grenade:Void Wall + Nezarec's Sin": -0.053
+    }
+   },
+   "adclear": {
+    "mean": 76.128,
+    "sd": 15.01,
+    "main": {
+     "Child of the Old Gods": -7.313,
+     "Feed the Void": 7.446,
+     "Echo of Harvest": -1.52,
+     "Echo of Domineering": -2.268,
+     "Echo of Expulsion": 2.575,
+     "Echo of Undermining": -1.723,
+     "Sanguine Alchemy": -3.871,
+     "grenade:Vortex Grenade": 3.52,
+     "class:Empowering Rift": 5.182,
+     "super:Nova Bomb: Cataclysm": -1.456,
+     "matchingWeapons:1": -2.655,
+     "Chaos Accelerant": 2.125,
+     "Echo of Vigilance": -2.143,
+     "Echo of Leeching": -1.507,
+     "Echo of Cessation": -0.871,
+     "Claws of Ahamkara": 0.918,
+     "grenade:Magnetic Grenade": -5.922,
+     "class:Healing Rift": -5.182,
+     "super:Nova Warp": 1.64,
+     "matchingWeapons:2": 2.68,
+     "Echo of Exchange": -1.003,
+     "Felwinter's Helm": -4.716,
+     "matchingWeapons:3": 2.975,
+     "Soul Siphon": -2.259,
+     "Echo of Dilation": -1.852,
+     "Echo of Obscurity": -1.652,
+     "Echo of Starvation": 1.249,
+     "Secant Filaments": 2.615,
+     "grenade:Void Spike": -2.225,
+     "Echo of Persistence": -1.221,
+     "grenade:Scatter Grenade": 7.73,
+     "super:Nova Bomb: Vortex": -0.148,
+     "Echo of Reprisal": 0.925,
+     "Winter's Guile": -2.333,
+     "grenade:Axion Bolt": -6.083,
+     "matchingWeapons:0": -5.71,
+     "Echo of Remnants": 1.597,
+     "grenade:Suppressor Grenade": -1.054,
+     "Skull of Dire Ahamkara": -1.01,
+     "grenade:Void Wall": 4.627,
+     "Nezarec's Sin": 14.03,
+     "Echo of Provision": 1.568,
+     "Mantle of Battle Harmony": 1.964,
+     "Echo of Instability": 7.629,
+     "Vesper of Radius": 17.707,
+     "Apotheosis Veil": -2.149,
+     "Karnstein Armlets": -4.434,
+     "The Stag": -3.989,
+     "Briarbinds": -3.542,
+     "Rain of Fire": -3.442,
+     "Boots of the Assembler": -4.387,
+     "Eye of Another World": -1.087,
+     "Astrocyte Verse": -5.711,
+     "Nothing Manacles": -1.395,
+     "Verity's Brow": -1.37,
+     "Chromatic Fire": -2.711,
+     "Contraverse Hold": 18.634
+    },
+    "pairs": {
+     "Child of the Old Gods + Feed the Void": -4.701,
+     "Child of the Old Gods + Chaos Accelerant": -4.42,
+     "Child of the Old Gods + Soul Siphon": 9.398,
+     "Child of the Old Gods + grenade:Scatter Grenade": -5.8,
+     "Child of the Old Gods + Contraverse Hold": -11.948,
+     "Feed the Void + Chaos Accelerant": 9.45,
+     "Feed the Void + Soul Siphon": -4.323,
+     "Feed the Void + Echo of Starvation": -4.89,
+     "Feed the Void + grenade:Scatter Grenade": 8.687,
+     "Feed the Void + grenade:Axion Bolt": -6.46,
+     "Feed the Void + Echo of Instability": 4.975,
+     "Echo of Expulsion + Contraverse Hold": 18.078,
+     "grenade:Vortex Grenade + Echo of Remnants": 9.29,
+     "grenade:Vortex Grenade + Contraverse Hold": 43.962,
+     "Chaos Accelerant + Soul Siphon": -4.63,
+     "Chaos Accelerant + Contraverse Hold": 39.869,
+     "grenade:Magnetic Grenade + Contraverse Hold": -24.937,
+     "matchingWeapons:3 + Echo of Instability": 6.467,
+     "matchingWeapons:3 + Contraverse Hold": -14.579,
+     "Soul Siphon + grenade:Scatter Grenade": -7.201,
+     "Soul Siphon + Contraverse Hold": -24.439,
+     "grenade:Void Spike + Contraverse Hold": -23.287,
+     "grenade:Scatter Grenade + Contraverse Hold": 50.137,
+     "Echo of Reprisal + Contraverse Hold": 14.644,
+     "grenade:Suppressor Grenade + Contraverse Hold": -23.016,
+     "grenade:Void Wall + Echo of Provision": 7.633,
+     "grenade:Void Wall + Contraverse Hold": -25.143
+    }
+   },
+   "survival": {
+    "mean": 23.594,
+    "sd": 10.718,
+    "main": {
+     "Child of the Old Gods": -2.454,
+     "Feed the Void": 11.233,
+     "Echo of Harvest": -0.774,
+     "Echo of Domineering": -1.438,
+     "Echo of Expulsion": -1.107,
+     "Echo of Undermining": -0.76,
+     "Sanguine Alchemy": -2.297,
+     "grenade:Vortex Grenade": -0.726,
+     "class:Empowering Rift": 4.783,
+     "super:Nova Bomb: Cataclysm": -0.731,
+     "matchingWeapons:1": -0.646,
+     "Chaos Accelerant": -10.236,
+     "Echo of Vigilance": 1.556,
+     "Echo of Leeching": 0.686,
+     "Echo of Cessation": -0.079,
+     "Claws of Ahamkara": 1.312,
+     "grenade:Magnetic Grenade": -0.765,
+     "class:Healing Rift": -4.783,
+     "super:Nova Warp": 0.562,
+     "matchingWeapons:2": 0.728,
+     "Echo of Exchange": -1.174,
+     "Felwinter's Helm": -3.548,
+     "matchingWeapons:3": -0.003,
+     "Soul Siphon": 1.455,
+     "Echo of Dilation": -1.132,
+     "Echo of Obscurity": -1.265,
+     "Echo of Starvation": 6.051,
+     "Secant Filaments": 9.15,
+     "grenade:Void Spike": -0.219,
+     "Echo of Persistence": 1.046,
+     "grenade:Scatter Grenade": -0.13,
+     "super:Nova Bomb: Vortex": 0.181,
+     "Echo of Reprisal": -1.421,
+     "Winter's Guile": -1.269,
+     "grenade:Axion Bolt": -1.093,
+     "matchingWeapons:0": -0.368,
+     "Echo of Remnants": -1.147,
+     "grenade:Suppressor Grenade": 3.138,
+     "Skull of Dire Ahamkara": -2.967,
+     "grenade:Void Wall": -0.135,
+     "Nezarec's Sin": 7.958,
+     "Echo of Provision": 0.909,
+     "Mantle of Battle Harmony": -1.251,
+     "Echo of Instability": -0.058,
+     "Vesper of Radius": 14.655,
+     "Apotheosis Veil": -1.562,
+     "Karnstein Armlets": 1.625,
+     "The Stag": -0.014,
+     "Briarbinds": -2.55,
+     "Rain of Fire": -3.727,
+     "Boots of the Assembler": -2.007,
+     "Eye of Another World": -0.226,
+     "Astrocyte Verse": -2.737,
+     "Nothing Manacles": -2.336,
+     "Verity's Brow": -2.707,
+     "Chromatic Fire": -1.433,
+     "Contraverse Hold": 2.223
+    },
+    "pairs": {
+     "Child of the Old Gods + class:Empowering Rift": 8.569,
+     "Child of the Old Gods + class:Healing Rift": -8.569,
+     "Child of the Old Gods + Echo of Starvation": 3.22,
+     "Child of the Old Gods + Secant Filaments": 11.971,
+     "Child of the Old Gods + Vesper of Radius": 13.34,
+     "Feed the Void + class:Empowering Rift": -5.415,
+     "Feed the Void + class:Healing Rift": 5.415,
+     "Feed the Void + Echo of Starvation": -12.993,
+     "Feed the Void + Secant Filaments": -14.513,
+     "class:Empowering Rift + Chaos Accelerant": -3.302,
+     "class:Empowering Rift + Secant Filaments": 18.688,
+     "Chaos Accelerant + class:Healing Rift": 3.302,
+     "Chaos Accelerant + Echo of Starvation": 6.031,
+     "Chaos Accelerant + Contraverse Hold": 7.59,
+     "Echo of Vigilance + Soul Siphon": -3.554,
+     "class:Healing Rift + Secant Filaments": -18.688,
+     "Soul Siphon + Echo of Starvation": 3.761,
+     "Echo of Starvation + matchingWeapons:0": -7.234
+    }
+   }
+  },
+  "mixed-room": {
+   "dps": {
+    "mean": 1.056,
+    "sd": 0.053,
+    "main": {
+     "Child of the Old Gods": 0.008,
+     "Feed the Void": -0.005,
+     "Echo of Harvest": 0.001,
+     "Echo of Domineering": -0.002,
+     "Echo of Expulsion": 0.001,
+     "Echo of Undermining": 0.014,
+     "Sanguine Alchemy": 0.016,
+     "grenade:Vortex Grenade": 0.001,
+     "class:Empowering Rift": 0.091,
+     "super:Nova Bomb: Cataclysm": -0.002,
+     "matchingWeapons:1": -0.002,
+     "Chaos Accelerant": -0.004,
+     "Echo of Vigilance": -0.001,
+     "Echo of Leeching": -0.001,
+     "Echo of Cessation": -0.001,
+     "Claws of Ahamkara": -0.006,
+     "grenade:Magnetic Grenade": -0.003,
+     "class:Healing Rift": -0.091,
+     "super:Nova Warp": 0.002,
+     "matchingWeapons:2": 0.003,
+     "Echo of Exchange": -0.004,
+     "Felwinter's Helm": 0.006,
+     "matchingWeapons:3": 0,
+     "Soul Siphon": 0,
+     "Echo of Dilation": 0.002,
+     "Echo of Obscurity": -0.002,
+     "Echo of Starvation": -0.001,
+     "Secant Filaments": 0.038,
+     "grenade:Void Spike": -0.001,
+     "Echo of Persistence": -0.002,
+     "grenade:Scatter Grenade": 0,
+     "super:Nova Bomb: Vortex": 0,
+     "Echo of Reprisal": -0.001,
+     "Winter's Guile": -0.012,
+     "grenade:Axion Bolt": -0.001,
+     "matchingWeapons:0": -0.003,
+     "Echo of Remnants": -0.004,
+     "grenade:Suppressor Grenade": 0.002,
+     "Skull of Dire Ahamkara": -0.009,
+     "grenade:Void Wall": 0.002,
+     "Nezarec's Sin": 0.04,
+     "Echo of Provision": -0.002,
+     "Mantle of Battle Harmony": 0,
+     "Echo of Instability": 0.002,
+     "Vesper of Radius": -0.007,
+     "Apotheosis Veil": -0.008,
+     "Karnstein Armlets": -0.015,
+     "The Stag": -0.007,
+     "Briarbinds": -0.008,
+     "Rain of Fire": 0.015,
+     "Boots of the Assembler": 0.019,
+     "Eye of Another World": 0.003,
+     "Astrocyte Verse": -0.014,
+     "Nothing Manacles": -0.013,
+     "Verity's Brow": -0.006,
+     "Chromatic Fire": -0.009,
+     "Contraverse Hold": -0.009
+    },
+    "pairs": {
+     "class:Empowering Rift + Secant Filaments": 0.07,
+     "class:Empowering Rift + Nezarec's Sin": 0.082,
+     "class:Empowering Rift + Boots of the Assembler": 0.044,
+     "class:Healing Rift + Secant Filaments": -0.07,
+     "class:Healing Rift + Nezarec's Sin": -0.082,
+     "class:Healing Rift + Boots of the Assembler": -0.044,
+     "matchingWeapons:2 + Nezarec's Sin": 0.044,
+     "grenade:Void Wall + Nezarec's Sin": -0.055
+    }
+   },
+   "adclear": {
+    "mean": 39.788,
+    "sd": 3.811,
+    "main": {
+     "Child of the Old Gods": -1.352,
+     "Feed the Void": 0.908,
+     "Echo of Harvest": -0.217,
+     "Echo of Domineering": -0.362,
+     "Echo of Expulsion": 0.437,
+     "Echo of Undermining": -0.225,
+     "Sanguine Alchemy": -0.912,
+     "grenade:Vortex Grenade": 0.963,
+     "class:Empowering Rift": 1.738,
+     "super:Nova Bomb: Cataclysm": -0.278,
+     "matchingWeapons:1": -0.607,
+     "Chaos Accelerant": 0.465,
+     "Echo of Vigilance": -0.377,
+     "Echo of Leeching": -0.293,
+     "Echo of Cessation": -0.234,
+     "Claws of Ahamkara": 0.686,
+     "grenade:Magnetic Grenade": -1.484,
+     "class:Healing Rift": -1.738,
+     "super:Nova Warp": 0.242,
+     "matchingWeapons:2": 0.744,
+     "Echo of Exchange": -0.099,
+     "Felwinter's Helm": -0.928,
+     "matchingWeapons:3": 0.319,
+     "Soul Siphon": -0.021,
+     "Echo of Dilation": -0.148,
+     "Echo of Obscurity": -0.242,
+     "Echo of Starvation": 0.152,
+     "Secant Filaments": 0.722,
+     "grenade:Void Spike": -0.56,
+     "Echo of Persistence": -0.179,
+     "grenade:Scatter Grenade": 1.748,
+     "super:Nova Bomb: Vortex": 0.042,
+     "Echo of Reprisal": -0.11,
+     "Winter's Guile": -0.317,
+     "grenade:Axion Bolt": -1.384,
+     "matchingWeapons:0": -1.074,
+     "Echo of Remnants": 0.716,
+     "grenade:Suppressor Grenade": -0.272,
+     "Skull of Dire Ahamkara": -0.042,
+     "grenade:Void Wall": 1.141,
+     "Nezarec's Sin": 3.354,
+     "Echo of Provision": -0.056,
+     "Mantle of Battle Harmony": 0.442,
+     "Echo of Instability": 1.196,
+     "Vesper of Radius": 0.491,
+     "Apotheosis Veil": -0.455,
+     "Karnstein Armlets": -0.857,
+     "The Stag": -0.911,
+     "Briarbinds": -0.767,
+     "Rain of Fire": -0.561,
+     "Boots of the Assembler": -0.834,
+     "Eye of Another World": 0.196,
+     "Astrocyte Verse": -1.313,
+     "Nothing Manacles": -0.559,
+     "Verity's Brow": -0.139,
+     "Chromatic Fire": -0.595,
+     "Contraverse Hold": 5.758
+    },
+    "pairs": {
+     "Child of the Old Gods + Soul Siphon": 1.757,
+     "Child of the Old Gods + Contraverse Hold": -2.773,
+     "Feed the Void + Chaos Accelerant": 1.764,
+     "Feed the Void + grenade:Scatter Grenade": 1.477,
+     "Echo of Expulsion + Contraverse Hold": 5.048,
+     "grenade:Vortex Grenade + Echo of Remnants": 2.745,
+     "grenade:Vortex Grenade + Contraverse Hold": 13.478,
+     "Chaos Accelerant + Contraverse Hold": 12.026,
+     "Echo of Vigilance + Contraverse Hold": -3.035,
+     "grenade:Magnetic Grenade + Contraverse Hold": -7.132,
+     "matchingWeapons:3 + Contraverse Hold": -5.101,
+     "Soul Siphon + grenade:Scatter Grenade": -1.42,
+     "Soul Siphon + Contraverse Hold": -7.426,
+     "grenade:Void Spike + Contraverse Hold": -6.961,
+     "grenade:Scatter Grenade + Contraverse Hold": 12.494,
+     "Echo of Reprisal + Contraverse Hold": 4.553,
+     "grenade:Axion Bolt + Contraverse Hold": 5.689,
+     "matchingWeapons:0 + Nezarec's Sin": -4.124,
+     "grenade:Suppressor Grenade + Contraverse Hold": -6.993,
+     "grenade:Void Wall + Contraverse Hold": -6.958
+    }
+   },
+   "survival": {
+    "mean": 21.199,
+    "sd": 9.227,
+    "main": {
+     "Child of the Old Gods": -3.154,
+     "Feed the Void": 11.49,
+     "Echo of Harvest": -0.443,
+     "Echo of Domineering": -0.851,
+     "Echo of Expulsion": -0.847,
+     "Echo of Undermining": -0.623,
+     "Sanguine Alchemy": -1.346,
+     "grenade:Vortex Grenade": -0.556,
+     "class:Empowering Rift": 5.034,
+     "super:Nova Bomb: Cataclysm": -0.612,
+     "matchingWeapons:1": -0.811,
+     "Chaos Accelerant": -10.311,
+     "Echo of Vigilance": 0.877,
+     "Echo of Leeching": 0.075,
+     "Echo of Cessation": -0.059,
+     "Claws of Ahamkara": 2.321,
+     "grenade:Magnetic Grenade": -0.318,
+     "class:Healing Rift": -5.034,
+     "super:Nova Warp": 0.556,
+     "matchingWeapons:2": 0.655,
+     "Echo of Exchange": -0.952,
+     "Felwinter's Helm": -2.543,
+     "matchingWeapons:3": 0.686,
+     "Soul Siphon": 1.973,
+     "Echo of Dilation": -0.717,
+     "Echo of Obscurity": -0.947,
+     "Echo of Starvation": 4.537,
+     "Secant Filaments": 7.007,
+     "grenade:Void Spike": -0.093,
+     "Echo of Persistence": 1.31,
+     "grenade:Scatter Grenade": 0.256,
+     "super:Nova Bomb: Vortex": 0.068,
+     "Echo of Reprisal": -0.834,
+     "Winter's Guile": -0.353,
+     "grenade:Axion Bolt": -0.626,
+     "matchingWeapons:0": -0.879,
+     "Echo of Remnants": -0.617,
+     "grenade:Suppressor Grenade": 1.364,
+     "Skull of Dire Ahamkara": -1.998,
+     "grenade:Void Wall": -0.009,
+     "Nezarec's Sin": 7.205,
+     "Echo of Provision": 0.137,
+     "Mantle of Battle Harmony": -0.359,
+     "Echo of Instability": -0.134,
+     "Vesper of Radius": -1.408,
+     "Apotheosis Veil": -0.791,
+     "Karnstein Armlets": 1.258,
+     "The Stag": 1.906,
+     "Briarbinds": -1.67,
+     "Rain of Fire": -2.449,
+     "Boots of the Assembler": -0.879,
+     "Eye of Another World": 0.984,
+     "Astrocyte Verse": -1.893,
+     "Nothing Manacles": -1.438,
+     "Verity's Brow": -1.979,
+     "Chromatic Fire": -0.458,
+     "Contraverse Hold": 3.19
+    },
+    "pairs": {
+     "Child of the Old Gods + class:Empowering Rift": 7.572,
+     "Child of the Old Gods + class:Healing Rift": -7.572,
+     "Child of the Old Gods + Secant Filaments": 8.244,
+     "Feed the Void + class:Empowering Rift": -5.267,
+     "Feed the Void + class:Healing Rift": 5.267,
+     "Feed the Void + Echo of Starvation": -8.549,
+     "Feed the Void + Secant Filaments": -11.223,
+     "class:Empowering Rift + Chaos Accelerant": -3.537,
+     "class:Empowering Rift + Secant Filaments": 13.406,
+     "Chaos Accelerant + class:Healing Rift": 3.537,
+     "Chaos Accelerant + Echo of Starvation": 4.519,
+     "Chaos Accelerant + Contraverse Hold": 7.265,
+     "class:Healing Rift + Secant Filaments": -13.406,
+     "matchingWeapons:3 + Echo of Starvation": 4.456,
+     "Echo of Starvation + Echo of Persistence": 3.494,
+     "Echo of Starvation + matchingWeapons:0": -6.546
+    }
+   }
+  },
+  "boss-dps": {
+   "dps": {
+    "mean": 1.494,
+    "sd": 0.223,
+    "main": {
+     "Child of the Old Gods": 0.007,
+     "Feed the Void": -0.046,
+     "Echo of Harvest": 0.001,
+     "Echo of Domineering": -0.014,
+     "Echo of Expulsion": 0.001,
+     "Echo of Undermining": 0.043,
+     "Sanguine Alchemy": 0.007,
+     "grenade:Vortex Grenade": 0.059,
+     "class:Empowering Rift": 0.273,
+     "super:Nova Bomb: Cataclysm": 0.087,
+     "matchingWeapons:1": -0.009,
+     "Chaos Accelerant": 0.042,
+     "Echo of Vigilance": -0.004,
+     "Echo of Leeching": -0.001,
+     "Echo of Cessation": -0.01,
+     "Claws of Ahamkara": 0.034,
+     "grenade:Magnetic Grenade": 0.055,
+     "class:Healing Rift": -0.273,
+     "super:Nova Warp": -0.139,
+     "matchingWeapons:2": 0.014,
+     "Echo of Exchange": -0.006,
+     "Felwinter's Helm": 0.015,
+     "matchingWeapons:3": -0.011,
+     "Soul Siphon": -0.004,
+     "Echo of Dilation": 0.011,
+     "Echo of Obscurity": -0.003,
+     "Echo of Starvation": -0.014,
+     "Secant Filaments": 0.013,
+     "grenade:Void Spike": 0.043,
+     "Echo of Persistence": -0.002,
+     "grenade:Scatter Grenade": 0.002,
+     "super:Nova Bomb: Vortex": 0.049,
+     "Echo of Reprisal": 0.01,
+     "Winter's Guile": -0.049,
+     "grenade:Axion Bolt": -0.06,
+     "matchingWeapons:0": -0.001,
+     "Echo of Remnants": -0.004,
+     "grenade:Suppressor Grenade": -0.076,
+     "Skull of Dire Ahamkara": -0.039,
+     "grenade:Void Wall": -0.022,
+     "Nezarec's Sin": 0.09,
+     "Echo of Provision": -0.014,
+     "Mantle of Battle Harmony": -0.035,
+     "Echo of Instability": 0.007,
+     "Vesper of Radius": -0.018,
+     "Apotheosis Veil": 0.023,
+     "Karnstein Armlets": -0.071,
+     "The Stag": -0.017,
+     "Briarbinds": 0.01,
+     "Rain of Fire": -0.014,
+     "Boots of the Assembler": 0.013,
+     "Eye of Another World": 0.037,
+     "Astrocyte Verse": -0.053,
+     "Nothing Manacles": -0.047,
+     "Verity's Brow": -0.031,
+     "Chromatic Fire": -0.033,
+     "Contraverse Hold": 0.299
+    },
+    "pairs": {
+     "Child of the Old Gods + Contraverse Hold": -0.187,
+     "Feed the Void + Contraverse Hold": -0.189,
+     "Echo of Expulsion + Contraverse Hold": 0.179,
+     "grenade:Vortex Grenade + Chaos Accelerant": 0.093,
+     "grenade:Vortex Grenade + Contraverse Hold": 1.024,
+     "Chaos Accelerant + Contraverse Hold": 0.709,
+     "grenade:Magnetic Grenade + Contraverse Hold": -0.435,
+     "matchingWeapons:3 + Contraverse Hold": -0.358,
+     "Soul Siphon + Contraverse Hold": -0.337,
+     "grenade:Void Spike + Contraverse Hold": -0.442,
+     "grenade:Scatter Grenade + Contraverse Hold": 0.54,
+     "Echo of Reprisal + Contraverse Hold": 0.206,
+     "grenade:Axion Bolt + Contraverse Hold": 0.357,
+     "grenade:Suppressor Grenade + Contraverse Hold": -0.413,
+     "grenade:Void Wall + Contraverse Hold": -0.398
+    }
+   },
+   "adclear": {
+    "mean": 10.164,
+    "sd": 2.991,
+    "main": {
+     "Child of the Old Gods": 0.971,
+     "Feed the Void": -1.077,
+     "Echo of Harvest": 0.019,
+     "Echo of Domineering": -0.173,
+     "Echo of Expulsion": 0.089,
+     "Echo of Undermining": -0.075,
+     "Sanguine Alchemy": -0.6,
+     "grenade:Vortex Grenade": 0.757,
+     "class:Empowering Rift": 2.402,
+     "super:Nova Bomb: Cataclysm": -0.325,
+     "matchingWeapons:1": -0.04,
+     "Chaos Accelerant": -0.179,
+     "Echo of Vigilance": -0.072,
+     "Echo of Leeching": 0.101,
+     "Echo of Cessation": -0.156,
+     "Claws of Ahamkara": 0.902,
+     "grenade:Magnetic Grenade": -0.915,
+     "class:Healing Rift": -2.402,
+     "super:Nova Warp": 0.544,
+     "matchingWeapons:2": 0.141,
+     "Echo of Exchange": 0.056,
+     "Felwinter's Helm": -0.688,
+     "matchingWeapons:3": -0.2,
+     "Soul Siphon": 0.285,
+     "Echo of Dilation": 0.133,
+     "Echo of Obscurity": -0.123,
+     "Echo of Starvation": -0.157,
+     "Secant Filaments": 0.07,
+     "grenade:Void Spike": -0.536,
+     "Echo of Persistence": -0.098,
+     "grenade:Scatter Grenade": 1.121,
+     "super:Nova Bomb: Vortex": -0.208,
+     "Echo of Reprisal": 0.073,
+     "Winter's Guile": -0.522,
+     "grenade:Axion Bolt": -0.557,
+     "matchingWeapons:0": 0.035,
+     "Echo of Remnants": 0.129,
+     "grenade:Suppressor Grenade": -0.242,
+     "Skull of Dire Ahamkara": -0.361,
+     "grenade:Void Wall": 0.467,
+     "Nezarec's Sin": 1.401,
+     "Echo of Provision": -0.171,
+     "Mantle of Battle Harmony": -0.42,
+     "Echo of Instability": 0.418,
+     "Vesper of Radius": 1.181,
+     "Apotheosis Veil": 0.214,
+     "Karnstein Armlets": -0.618,
+     "The Stag": -0.644,
+     "Briarbinds": -0.521,
+     "Rain of Fire": -0.239,
+     "Boots of the Assembler": -0.604,
+     "Eye of Another World": 0.667,
+     "Astrocyte Verse": -0.742,
+     "Nothing Manacles": -0.458,
+     "Verity's Brow": -0.4,
+     "Chromatic Fire": -0.189,
+     "Contraverse Hold": 4.434
+    },
+    "pairs": {
+     "Child of the Old Gods + Contraverse Hold": -2.491,
+     "Feed the Void + class:Empowering Rift": -0.783,
+     "Feed the Void + class:Healing Rift": 0.783,
+     "Echo of Expulsion + Contraverse Hold": 2.623,
+     "grenade:Vortex Grenade + Contraverse Hold": 10.601,
+     "Chaos Accelerant + Contraverse Hold": 9.625,
+     "grenade:Magnetic Grenade + Contraverse Hold": -5.647,
+     "matchingWeapons:3 + Contraverse Hold": -4.65,
+     "Soul Siphon + Contraverse Hold": -5.416,
+     "grenade:Void Spike + Contraverse Hold": -5.46,
+     "grenade:Scatter Grenade + Contraverse Hold": 9.313,
+     "Echo of Reprisal + Contraverse Hold": 2.729,
+     "grenade:Axion Bolt + Contraverse Hold": 5.523,
+     "grenade:Suppressor Grenade + Contraverse Hold": -5.332,
+     "grenade:Void Wall + Contraverse Hold": -6.025
+    }
+   },
+   "survival": {
+    "mean": 20.389,
+    "sd": 8.889,
+    "main": {
+     "Child of the Old Gods": -1.332,
+     "Feed the Void": 9.191,
+     "Echo of Harvest": -0.335,
+     "Echo of Domineering": -0.58,
+     "Echo of Expulsion": -0.381,
+     "Echo of Undermining": -0.272,
+     "Sanguine Alchemy": -1.238,
+     "grenade:Vortex Grenade": -0.284,
+     "class:Empowering Rift": 7.884,
+     "super:Nova Bomb: Cataclysm": -0.472,
+     "matchingWeapons:1": -0.47,
+     "Chaos Accelerant": -11.077,
+     "Echo of Vigilance": 0.256,
+     "Echo of Leeching": 0.701,
+     "Echo of Cessation": -0.253,
+     "Claws of Ahamkara": 2.156,
+     "grenade:Magnetic Grenade": -0.848,
+     "class:Healing Rift": -7.884,
+     "super:Nova Warp": 0.859,
+     "matchingWeapons:2": 0.32,
+     "Echo of Exchange": -0.871,
+     "Felwinter's Helm": -2.512,
+     "matchingWeapons:3": -0.073,
+     "Soul Siphon": 3.216,
+     "Echo of Dilation": -0.147,
+     "Echo of Obscurity": -0.715,
+     "Echo of Starvation": 0.731,
+     "Secant Filaments": 4.705,
+     "grenade:Void Spike": -0.147,
+     "Echo of Persistence": 2.713,
+     "grenade:Scatter Grenade": 0.76,
+     "super:Nova Bomb: Vortex": -0.368,
+     "Echo of Reprisal": -0.413,
+     "Winter's Guile": -0.875,
+     "grenade:Axion Bolt": -0.388,
+     "matchingWeapons:0": 0.47,
+     "Echo of Remnants": -0.39,
+     "grenade:Suppressor Grenade": 0.708,
+     "Skull of Dire Ahamkara": -1.372,
+     "grenade:Void Wall": 0.261,
+     "Nezarec's Sin": 3.229,
+     "Echo of Provision": -0.332,
+     "Mantle of Battle Harmony": -0.676,
+     "Echo of Instability": 0.199,
+     "Vesper of Radius": -0.405,
+     "Apotheosis Veil": -0.338,
+     "Karnstein Armlets": 1.251,
+     "The Stag": 5.442,
+     "Briarbinds": -1.907,
+     "Rain of Fire": -2.048,
+     "Boots of the Assembler": -1.245,
+     "Eye of Another World": 2.063,
+     "Astrocyte Verse": -1.651,
+     "Nothing Manacles": -1.098,
+     "Verity's Brow": -1.868,
+     "Chromatic Fire": 0,
+     "Contraverse Hold": 3.449
+    },
+    "pairs": {
+     "Child of the Old Gods + class:Empowering Rift": 7.85,
+     "Child of the Old Gods + class:Healing Rift": -7.85,
+     "Feed the Void + class:Empowering Rift": -4.555,
+     "Feed the Void + class:Healing Rift": 4.555,
+     "Feed the Void + Secant Filaments": -8.634,
+     "class:Empowering Rift + Chaos Accelerant": -6.423,
+     "class:Empowering Rift + Soul Siphon": 3.136,
+     "class:Empowering Rift + Secant Filaments": 9.426,
+     "class:Empowering Rift + The Stag": 6.208,
+     "Chaos Accelerant + class:Healing Rift": 6.423,
+     "Chaos Accelerant + Contraverse Hold": 7.918,
+     "class:Healing Rift + Soul Siphon": -3.136,
+     "class:Healing Rift + Secant Filaments": -9.426,
+     "class:Healing Rift + The Stag": -6.208,
+     "matchingWeapons:2 + Echo of Provision": -2.861,
+     "Echo of Starvation + Echo of Persistence": 3.407
+    }
+   }
+  }
+ },
+ "topBuilds": {
+  "dense-adds": {
+   "dps": [
+    {
+     "score": 1.29,
+     "build": {
+      "grenade": "Scatter Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Vortex",
+      "aspects": [
+       "Feed the Void",
+       "Chaos Accelerant"
+      ],
+      "fragments": [
+       "Echo of Remnants",
+       "Echo of Undermining",
+       "Echo of Vigilance",
+       "Echo of Instability"
+      ],
+      "exotic": "Vesper of Radius",
+      "weapons": {
+       "primary": {
+        "element": "arc"
+       },
+       "special": {
+        "element": "solar",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.289,
+     "build": {
+      "grenade": "Scatter Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Vortex",
+      "aspects": [
+       "Feed the Void",
+       "Child of the Old Gods"
+      ],
+      "fragments": [
+       "Echo of Domineering",
+       "Echo of Undermining",
+       "Echo of Provision",
+       "Echo of Persistence"
+      ],
+      "exotic": "Vesper of Radius",
+      "weapons": {
+       "primary": {
+        "element": "void"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.288,
+     "build": {
+      "grenade": "Void Wall",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Cataclysm",
+      "aspects": [
+       "Chaos Accelerant",
+       "Feed the Void"
+      ],
+      "fragments": [
+       "Echo of Remnants",
+       "Echo of Starvation",
+       "Echo of Exchange",
+       "Echo of Undermining"
+      ],
+      "exotic": "Vesper of Radius",
+      "weapons": {
+       "primary": {
+        "element": "void"
+       },
+       "special": {
+        "element": "arc",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "strand"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.285,
+     "build": {
+      "grenade": "Void Wall",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Cataclysm",
+      "aspects": [
+       "Child of the Old Gods",
+       "Feed the Void"
+      ],
+      "fragments": [
+       "Echo of Persistence",
+       "Echo of Expulsion",
+       "Echo of Provision",
+       "Echo of Undermining"
+      ],
+      "exotic": "Vesper of Radius",
+      "weapons": {
+       "primary": {
+        "element": "strand"
+       },
+       "special": {
+        "element": "kinetic",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "stasis"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.278,
+     "build": {
+      "grenade": "Void Wall",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Vortex",
+      "aspects": [
+       "Child of the Old Gods",
+       "Chaos Accelerant"
+      ],
+      "fragments": [
+       "Echo of Obscurity",
+       "Echo of Undermining",
+       "Echo of Cessation",
+       "Echo of Dilation"
+      ],
+      "exotic": "Vesper of Radius",
+      "weapons": {
+       "primary": {
+        "element": "arc"
+       },
+       "special": {
+        "element": "strand",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "arc"
+       }
+      }
+     }
+    }
+   ],
+   "adclear": [
+    {
+     "score": 283.933,
+     "build": {
+      "grenade": "Scatter Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Vortex",
+      "aspects": [
+       "Chaos Accelerant",
+       "Feed the Void"
+      ],
+      "fragments": [
+       "Echo of Instability",
+       "Echo of Starvation",
+       "Echo of Reprisal",
+       "Echo of Expulsion"
+      ],
+      "exotic": "Contraverse Hold",
+      "weapons": {
+       "primary": {
+        "element": "void"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 249,
+     "build": {
+      "grenade": "Scatter Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Healing Rift",
+      "super": "Nova Bomb: Vortex",
+      "aspects": [
+       "Chaos Accelerant",
+       "Feed the Void"
+      ],
+      "fragments": [
+       "Echo of Expulsion",
+       "Echo of Persistence",
+       "Echo of Starvation",
+       "Echo of Exchange"
+      ],
+      "exotic": "Contraverse Hold",
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 240.733,
+     "build": {
+      "grenade": "Vortex Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Healing Rift",
+      "super": "Nova Bomb: Cataclysm",
+      "aspects": [
+       "Chaos Accelerant",
+       "Feed the Void"
+      ],
+      "fragments": [
+       "Echo of Expulsion",
+       "Echo of Remnants",
+       "Echo of Obscurity",
+       "Echo of Undermining"
+      ],
+      "exotic": "Contraverse Hold",
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 237.733,
+     "build": {
+      "grenade": "Scatter Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Healing Rift",
+      "super": "Nova Bomb: Vortex",
+      "aspects": [
+       "Chaos Accelerant",
+       "Feed the Void"
+      ],
+      "fragments": [
+       "Echo of Remnants",
+       "Echo of Instability",
+       "Echo of Provision",
+       "Echo of Leeching"
+      ],
+      "exotic": "Contraverse Hold",
+      "weapons": {
+       "primary": {
+        "element": "arc"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    },
+    {
+     "score": 229.933,
+     "build": {
+      "grenade": "Scatter Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Healing Rift",
+      "super": "Nova Warp",
+      "aspects": [
+       "Feed the Void",
+       "Chaos Accelerant"
+      ],
+      "fragments": [
+       "Echo of Reprisal",
+       "Echo of Cessation",
+       "Echo of Domineering",
+       "Echo of Persistence"
+      ],
+      "exotic": "Contraverse Hold",
+      "weapons": {
+       "primary": {
+        "element": "void"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    }
+   ],
+   "survival": [
+    {
+     "score": 65.567,
+     "build": {
+      "grenade": "Vortex Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Cataclysm",
+      "aspects": [
+       "Child of the Old Gods",
+       "Soul Siphon"
+      ],
+      "fragments": [
+       "Echo of Harvest",
+       "Echo of Cessation",
+       "Echo of Undermining",
+       "Echo of Starvation"
+      ],
+      "exotic": "Vesper of Radius",
+      "weapons": {
+       "primary": {
+        "element": "void"
+       },
+       "special": {
+        "element": "strand",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 65.067,
+     "build": {
+      "grenade": "Suppressor Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Vortex",
+      "aspects": [
+       "Child of the Old Gods",
+       "Soul Siphon"
+      ],
+      "fragments": [
+       "Echo of Domineering",
+       "Echo of Cessation",
+       "Echo of Persistence",
+       "Echo of Provision"
+      ],
+      "exotic": "Secant Filaments",
+      "weapons": {
+       "primary": {
+        "element": "void"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "stasis"
+       }
+      }
+     }
+    },
+    {
+     "score": 64.467,
+     "build": {
+      "grenade": "Scatter Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Cataclysm",
+      "aspects": [
+       "Soul Siphon",
+       "Child of the Old Gods"
+      ],
+      "fragments": [
+       "Echo of Harvest",
+       "Echo of Provision",
+       "Echo of Obscurity",
+       "Echo of Expulsion"
+      ],
+      "exotic": "Secant Filaments",
+      "weapons": {
+       "primary": {
+        "element": "arc"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    },
+    {
+     "score": 63.7,
+     "build": {
+      "grenade": "Suppressor Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Warp",
+      "aspects": [
+       "Soul Siphon",
+       "Child of the Old Gods"
+      ],
+      "fragments": [
+       "Echo of Provision",
+       "Echo of Cessation",
+       "Echo of Dilation",
+       "Echo of Exchange"
+      ],
+      "exotic": "Secant Filaments",
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "stasis",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "stasis"
+       }
+      }
+     }
+    },
+    {
+     "score": 62.667,
+     "build": {
+      "grenade": "Scatter Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Warp",
+      "aspects": [
+       "Soul Siphon",
+       "Child of the Old Gods"
+      ],
+      "fragments": [
+       "Echo of Obscurity",
+       "Echo of Reprisal",
+       "Echo of Exchange",
+       "Echo of Harvest"
+      ],
+      "exotic": "Secant Filaments",
+      "weapons": {
+       "primary": {
+        "element": "void"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "stasis"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "mixed-room": {
+   "dps": [
+    {
+     "score": 1.25,
+     "build": {
+      "grenade": "Void Wall",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Vortex",
+      "aspects": [
+       "Soul Siphon",
+       "Chaos Accelerant"
+      ],
+      "fragments": [
+       "Echo of Undermining",
+       "Echo of Expulsion",
+       "Echo of Provision",
+       "Echo of Starvation"
+      ],
+      "exotic": "Nezarec's Sin",
+      "weapons": {
+       "primary": {
+        "element": "void"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.246,
+     "build": {
+      "grenade": "Scatter Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Warp",
+      "aspects": [
+       "Feed the Void",
+       "Child of the Old Gods"
+      ],
+      "fragments": [
+       "Echo of Dilation",
+       "Echo of Undermining",
+       "Echo of Leeching",
+       "Echo of Cessation"
+      ],
+      "exotic": "Nezarec's Sin",
+      "weapons": {
+       "primary": {
+        "element": "void"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.238,
+     "build": {
+      "grenade": "Vortex Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Cataclysm",
+      "aspects": [
+       "Child of the Old Gods",
+       "Chaos Accelerant"
+      ],
+      "fragments": [
+       "Echo of Dilation",
+       "Echo of Obscurity",
+       "Echo of Reprisal",
+       "Echo of Undermining"
+      ],
+      "exotic": "Nezarec's Sin",
+      "weapons": {
+       "primary": {
+        "element": "void"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.236,
+     "build": {
+      "grenade": "Suppressor Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Vortex",
+      "aspects": [
+       "Chaos Accelerant",
+       "Child of the Old Gods"
+      ],
+      "fragments": [
+       "Echo of Obscurity",
+       "Echo of Dilation",
+       "Echo of Reprisal",
+       "Echo of Domineering"
+      ],
+      "exotic": "Rain of Fire",
+      "weapons": {
+       "primary": {
+        "element": "void"
+       },
+       "special": {
+        "element": "void",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.232,
+     "build": {
+      "grenade": "Suppressor Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Warp",
+      "aspects": [
+       "Child of the Old Gods",
+       "Soul Siphon"
+      ],
+      "fragments": [
+       "Echo of Starvation",
+       "Echo of Vigilance",
+       "Echo of Undermining",
+       "Echo of Dilation"
+      ],
+      "exotic": "Nezarec's Sin",
+      "weapons": {
+       "primary": {
+        "element": "void"
+       },
+       "special": {
+        "element": "stasis",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    }
+   ],
+   "adclear": [
+    {
+     "score": 90.933,
+     "build": {
+      "grenade": "Scatter Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Vortex",
+      "aspects": [
+       "Chaos Accelerant",
+       "Feed the Void"
+      ],
+      "fragments": [
+       "Echo of Instability",
+       "Echo of Starvation",
+       "Echo of Reprisal",
+       "Echo of Expulsion"
+      ],
+      "exotic": "Contraverse Hold",
+      "weapons": {
+       "primary": {
+        "element": "void"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 82.6,
+     "build": {
+      "grenade": "Scatter Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Healing Rift",
+      "super": "Nova Bomb: Vortex",
+      "aspects": [
+       "Chaos Accelerant",
+       "Feed the Void"
+      ],
+      "fragments": [
+       "Echo of Expulsion",
+       "Echo of Persistence",
+       "Echo of Starvation",
+       "Echo of Exchange"
+      ],
+      "exotic": "Contraverse Hold",
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 81.8,
+     "build": {
+      "grenade": "Vortex Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Healing Rift",
+      "super": "Nova Bomb: Cataclysm",
+      "aspects": [
+       "Chaos Accelerant",
+       "Feed the Void"
+      ],
+      "fragments": [
+       "Echo of Persistence",
+       "Echo of Remnants",
+       "Echo of Leeching",
+       "Echo of Obscurity"
+      ],
+      "exotic": "Contraverse Hold",
+      "weapons": {
+       "primary": {
+        "element": "void"
+       },
+       "special": {
+        "element": "solar",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 81,
+     "build": {
+      "grenade": "Vortex Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Healing Rift",
+      "super": "Nova Bomb: Cataclysm",
+      "aspects": [
+       "Chaos Accelerant",
+       "Feed the Void"
+      ],
+      "fragments": [
+       "Echo of Expulsion",
+       "Echo of Remnants",
+       "Echo of Obscurity",
+       "Echo of Undermining"
+      ],
+      "exotic": "Contraverse Hold",
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 81,
+     "build": {
+      "grenade": "Vortex Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Vortex",
+      "aspects": [
+       "Chaos Accelerant",
+       "Feed the Void"
+      ],
+      "fragments": [
+       "Echo of Remnants",
+       "Echo of Persistence",
+       "Echo of Expulsion",
+       "Echo of Domineering"
+      ],
+      "exotic": "Contraverse Hold",
+      "weapons": {
+       "primary": {
+        "element": "stasis"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "strand"
+       }
+      }
+     }
+    }
+   ],
+   "survival": [
+    {
+     "score": 54.9,
+     "build": {
+      "grenade": "Suppressor Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Vortex",
+      "aspects": [
+       "Child of the Old Gods",
+       "Soul Siphon"
+      ],
+      "fragments": [
+       "Echo of Domineering",
+       "Echo of Cessation",
+       "Echo of Persistence",
+       "Echo of Provision"
+      ],
+      "exotic": "Secant Filaments",
+      "weapons": {
+       "primary": {
+        "element": "void"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "stasis"
+       }
+      }
+     }
+    },
+    {
+     "score": 54.633,
+     "build": {
+      "grenade": "Scatter Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Vortex",
+      "aspects": [
+       "Soul Siphon",
+       "Child of the Old Gods"
+      ],
+      "fragments": [
+       "Echo of Persistence",
+       "Echo of Provision",
+       "Echo of Starvation",
+       "Echo of Exchange"
+      ],
+      "exotic": "Secant Filaments",
+      "weapons": {
+       "primary": {
+        "element": "void"
+       },
+       "special": {
+        "element": "kinetic",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 53.4,
+     "build": {
+      "grenade": "Void Wall",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Cataclysm",
+      "aspects": [
+       "Soul Siphon",
+       "Child of the Old Gods"
+      ],
+      "fragments": [
+       "Echo of Harvest",
+       "Echo of Reprisal",
+       "Echo of Instability",
+       "Echo of Domineering"
+      ],
+      "exotic": "Secant Filaments",
+      "weapons": {
+       "primary": {
+        "element": "void"
+       },
+       "special": {
+        "element": "void",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 51.933,
+     "build": {
+      "grenade": "Axion Bolt",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Cataclysm",
+      "aspects": [
+       "Soul Siphon",
+       "Child of the Old Gods"
+      ],
+      "fragments": [
+       "Echo of Starvation",
+       "Echo of Instability",
+       "Echo of Obscurity",
+       "Echo of Provision"
+      ],
+      "exotic": "Secant Filaments",
+      "weapons": {
+       "primary": {
+        "element": "void"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 51.433,
+     "build": {
+      "grenade": "Suppressor Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Warp",
+      "aspects": [
+       "Soul Siphon",
+       "Child of the Old Gods"
+      ],
+      "fragments": [
+       "Echo of Provision",
+       "Echo of Cessation",
+       "Echo of Dilation",
+       "Echo of Exchange"
+      ],
+      "exotic": "Secant Filaments",
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "stasis",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "stasis"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "boss-dps": {
+   "dps": [
+    {
+     "score": 3.716,
+     "build": {
+      "grenade": "Vortex Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Healing Rift",
+      "super": "Nova Bomb: Cataclysm",
+      "aspects": [
+       "Chaos Accelerant",
+       "Feed the Void"
+      ],
+      "fragments": [
+       "Echo of Expulsion",
+       "Echo of Remnants",
+       "Echo of Obscurity",
+       "Echo of Undermining"
+      ],
+      "exotic": "Contraverse Hold",
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 3.71,
+     "build": {
+      "grenade": "Vortex Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Vortex",
+      "aspects": [
+       "Chaos Accelerant",
+       "Soul Siphon"
+      ],
+      "fragments": [
+       "Echo of Leeching",
+       "Echo of Undermining",
+       "Echo of Cessation",
+       "Echo of Reprisal"
+      ],
+      "exotic": "Contraverse Hold",
+      "weapons": {
+       "primary": {
+        "element": "strand"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    },
+    {
+     "score": 3.692,
+     "build": {
+      "grenade": "Vortex Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Vortex",
+      "aspects": [
+       "Chaos Accelerant",
+       "Feed the Void"
+      ],
+      "fragments": [
+       "Echo of Remnants",
+       "Echo of Persistence",
+       "Echo of Expulsion",
+       "Echo of Domineering"
+      ],
+      "exotic": "Contraverse Hold",
+      "weapons": {
+       "primary": {
+        "element": "stasis"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "strand"
+       }
+      }
+     }
+    },
+    {
+     "score": 3.597,
+     "build": {
+      "grenade": "Vortex Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Warp",
+      "aspects": [
+       "Chaos Accelerant",
+       "Feed the Void"
+      ],
+      "fragments": [
+       "Echo of Provision",
+       "Echo of Exchange",
+       "Echo of Obscurity",
+       "Echo of Vigilance"
+      ],
+      "exotic": "Contraverse Hold",
+      "weapons": {
+       "primary": {
+        "element": "void"
+       },
+       "special": {
+        "element": "arc",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 3.59,
+     "build": {
+      "grenade": "Vortex Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Cataclysm",
+      "aspects": [
+       "Child of the Old Gods",
+       "Chaos Accelerant"
+      ],
+      "fragments": [
+       "Echo of Domineering",
+       "Echo of Dilation",
+       "Echo of Remnants",
+       "Echo of Cessation"
+      ],
+      "exotic": "Contraverse Hold",
+      "weapons": {
+       "primary": {
+        "element": "void"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "strand"
+       }
+      }
+     }
+    }
+   ],
+   "adclear": [
+    {
+     "score": 48.667,
+     "build": {
+      "grenade": "Scatter Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Healing Rift",
+      "super": "Nova Bomb: Vortex",
+      "aspects": [
+       "Chaos Accelerant",
+       "Feed the Void"
+      ],
+      "fragments": [
+       "Echo of Remnants",
+       "Echo of Instability",
+       "Echo of Provision",
+       "Echo of Leeching"
+      ],
+      "exotic": "Contraverse Hold",
+      "weapons": {
+       "primary": {
+        "element": "arc"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    },
+    {
+     "score": 42.22,
+     "build": {
+      "grenade": "Scatter Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Healing Rift",
+      "super": "Nova Bomb: Vortex",
+      "aspects": [
+       "Soul Siphon",
+       "Chaos Accelerant"
+      ],
+      "fragments": [
+       "Echo of Provision",
+       "Echo of Exchange",
+       "Echo of Harvest",
+       "Echo of Instability"
+      ],
+      "exotic": "Contraverse Hold",
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 41.553,
+     "build": {
+      "grenade": "Scatter Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Vortex",
+      "aspects": [
+       "Chaos Accelerant",
+       "Child of the Old Gods"
+      ],
+      "fragments": [
+       "Echo of Undermining",
+       "Echo of Expulsion",
+       "Echo of Vigilance",
+       "Echo of Instability"
+      ],
+      "exotic": "Contraverse Hold",
+      "weapons": {
+       "primary": {
+        "element": "arc"
+       },
+       "special": {
+        "element": "kinetic",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "stasis"
+       }
+      }
+     }
+    },
+    {
+     "score": 40.887,
+     "build": {
+      "grenade": "Scatter Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Healing Rift",
+      "super": "Nova Bomb: Vortex",
+      "aspects": [
+       "Chaos Accelerant",
+       "Feed the Void"
+      ],
+      "fragments": [
+       "Echo of Expulsion",
+       "Echo of Persistence",
+       "Echo of Starvation",
+       "Echo of Exchange"
+      ],
+      "exotic": "Contraverse Hold",
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 37.333,
+     "build": {
+      "grenade": "Vortex Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Vortex",
+      "aspects": [
+       "Chaos Accelerant",
+       "Feed the Void"
+      ],
+      "fragments": [
+       "Echo of Remnants",
+       "Echo of Persistence",
+       "Echo of Expulsion",
+       "Echo of Domineering"
+      ],
+      "exotic": "Contraverse Hold",
+      "weapons": {
+       "primary": {
+        "element": "stasis"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "strand"
+       }
+      }
+     }
+    }
+   ],
+   "survival": [
+    {
+     "score": 49.667,
+     "build": {
+      "grenade": "Axion Bolt",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Cataclysm",
+      "aspects": [
+       "Child of the Old Gods",
+       "Soul Siphon"
+      ],
+      "fragments": [
+       "Echo of Leeching",
+       "Echo of Undermining",
+       "Echo of Persistence",
+       "Echo of Harvest"
+      ],
+      "exotic": "Secant Filaments",
+      "weapons": {
+       "primary": {
+        "element": "void"
+       },
+       "special": {
+        "element": "kinetic",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "stasis"
+       }
+      }
+     }
+    },
+    {
+     "score": 48.567,
+     "build": {
+      "grenade": "Void Spike",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Cataclysm",
+      "aspects": [
+       "Soul Siphon",
+       "Child of the Old Gods"
+      ],
+      "fragments": [
+       "Echo of Undermining",
+       "Echo of Dilation",
+       "Echo of Instability",
+       "Echo of Reprisal"
+      ],
+      "exotic": "Secant Filaments",
+      "weapons": {
+       "primary": {
+        "element": "stasis"
+       },
+       "special": {
+        "element": "strand",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 48.5,
+     "build": {
+      "grenade": "Scatter Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Cataclysm",
+      "aspects": [
+       "Soul Siphon",
+       "Child of the Old Gods"
+      ],
+      "fragments": [
+       "Echo of Harvest",
+       "Echo of Provision",
+       "Echo of Obscurity",
+       "Echo of Expulsion"
+      ],
+      "exotic": "Secant Filaments",
+      "weapons": {
+       "primary": {
+        "element": "arc"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    },
+    {
+     "score": 48.4,
+     "build": {
+      "grenade": "Magnetic Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Bomb: Vortex",
+      "aspects": [
+       "Child of the Old Gods",
+       "Soul Siphon"
+      ],
+      "fragments": [
+       "Echo of Leeching",
+       "Echo of Harvest",
+       "Echo of Provision",
+       "Echo of Remnants"
+      ],
+      "exotic": "Secant Filaments",
+      "weapons": {
+       "primary": {
+        "element": "void"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 47.967,
+     "build": {
+      "grenade": "Scatter Grenade",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "super": "Nova Warp",
+      "aspects": [
+       "Soul Siphon",
+       "Child of the Old Gods"
+      ],
+      "fragments": [
+       "Echo of Obscurity",
+       "Echo of Reprisal",
+       "Echo of Exchange",
+       "Echo of Harvest"
+      ],
+      "exotic": "Secant Filaments",
+      "weapons": {
+       "primary": {
+        "element": "void"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "stasis"
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

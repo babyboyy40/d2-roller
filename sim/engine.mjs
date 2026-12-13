@@ -15,7 +15,7 @@ export function makeFight(build, scenKey, seed, PIECES) {
   const scen = SCENARIOS[scenKey];
   const r = rng(seed);
   const dt = 0.2;
-  const pieces = [VERBS._verbs, ABILITY_PIECE._abilities, ...build.pieces.map((n) => PIECES[n]).filter(Boolean), ...(PIECES._always ? [PIECES._always] : [])];
+  const pieces = [VERBS._verbs, ABILITY_PIECE._abilities, ...build.pieces.map((n) => PIECES[n]).filter(Boolean), ...Object.entries(PIECES).filter(([k]) => k.startsWith('_')).map(([, p]) => p)];
   const missing = build.pieces.filter((n) => !PIECES[n]);
 
   // ---- ability numbers ----
@@ -25,7 +25,7 @@ export function makeFight(build, scenKey, seed, PIECES) {
   const statOf = (bar) => build.stats[bar] ?? 50;
 
   const ctx = {
-    build, scen, r, t: 0, dt, scenKey,
+    build, scen, r, t: 0, dt, scenKey, ab,
     bar: { grenade: 1, melee: 1, class: 1, super: scen.startSuper ?? 0 },
     regenBonus: { grenade: 0, melee: 0, class: 0, super: 0 }, // recomputed each tick from pieces
     cdMult: { grenade: 1, melee: 1, class: 1, super: 1 },     // cooldown multipliers from aspects/exotics
