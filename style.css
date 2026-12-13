@@ -661,3 +661,9 @@ button.toggle.on { color: var(--gold); border-color: var(--gold); background: rg
 .c-node.n-sever, .c-node.n-suspend, .c-node.n-unravel, .c-node.n-threadling, .c-node.n-tangle, .c-node.n-woven { color: var(--strand); border-color: color-mix(in srgb, var(--strand) 50%, transparent); }
 .c-node.n-transcend { color: var(--prismatic); border-color: color-mix(in srgb, var(--prismatic) 50%, transparent); }
 .subclass-card .sc-super { margin-top: 6px; }
+details.chain > summary { list-style: none; cursor: pointer; }
+details.chain > summary::-webkit-details-marker { display: none; }
+details.chain[open] { background: rgba(255,255,255,.05); }
+.c-why { margin: 8px 0 2px; padding-left: 20px; font-size: 12.5px; color: #c9d1d9; }
+.c-why li { margin: 4px 0; }
+.c-why .quote { color: #9aa4ae; font-style: italic; }

@@ -4,21 +4,21 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797141676';
-import { loadManifest } from './manifest.js?v=1797141676';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797141676';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797141676';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797141676';
-import { applyBuild } from './equip.js?v=1797141676';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797141676';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797141676';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797141676';
-import { fullText } from './manifest.js?v=1797141676';
-import { buildName, buildTagline } from './naming.js?v=1797141676';
-import { makeHighlighter } from './highlight.js?v=1797141676';
-import { nodeLabel } from './loop.js?v=1797141676';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797141676';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797141676';
+} from './bungie.js?v=1797141757';
+import { loadManifest } from './manifest.js?v=1797141757';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797141757';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797141757';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned } from './roller.js?v=1797141757';
+import { applyBuild } from './equip.js?v=1797141757';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797141757';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797141757';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797141757';
+import { fullText } from './manifest.js?v=1797141757';
+import { buildName, buildTagline } from './naming.js?v=1797141757';
+import { makeHighlighter } from './highlight.js?v=1797141757';
+import { nodeLabel } from './loop.js?v=1797141757';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797141757';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797141757';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -512,18 +512,17 @@ function renderBuild() {
       const isRefill = !st.via.length;
       return `<span class="c-arrow ${isRefill ? 'refill' : ''}">${via || '<span class="c-ref">refills</span>'}<i>→</i></span><span class="c-node n-${esc(st.to)}">${esc(nodeLabel(st.to))}</span>`;
     }).join('');
-    const names = (st) => st.via.map((v) => v.piece);
-    const listN = (a) => (a.length <= 1 ? a[0] || '' : `${a.slice(0, -1).join(', ')} or ${a[a.length - 1]}`);
-    const words = c.steps.map((st, i) => {
-      const to = nodeLabel(st.to);
-      if (!st.via.length) return `that brings your ${to} back`;
-      return i === 0 ? `${listN(names(st))} ${st.to.endsWith('En') ? 'gives you' : 'turns it into'} ${to}` : `${listN(names(st))} ${st.to.endsWith('En') ? 'turns that into' : 'turns that into'} ${to}`;
-    });
-    const end = ` That refills your ${START_LABEL[c.start]}, so you can go again.`;
-    return `<div class="chain ${c.loops ? 'loops' : ''}">
-      <div class="c-row"><span class="c-node start">${esc(START_LABEL[c.start] || c.label)}</span>${steps}${c.loops ? '<span class="c-loop" title="Loops back">↺</span>' : ''}</div>
-      <div class="c-text">${hl(c.verb + ': ' + words.join(', then ') + (c.loops ? '.' + end : '.'))}</div>
-    </div>`;
+    // "Why": each step with the exact sentence it comes from
+    const why = c.steps.map((st) => {
+      if (!st.via.length) return `<li><b>${esc(nodeLabel(st.to))}</b> comes back, so you can use it again.</li>`;
+      const v = st.via[0];
+      const more = st.via.length > 1 ? ` <span class="muted">(also ${st.via.slice(1).map((x) => esc(x.piece)).join(', ')})</span>` : '';
+      return `<li><b>${esc(nodeLabel(st.to))}</b> from ${hl(v.piece)}${more}: <span class="quote">“${esc(v.sentence)}”</span></li>`;
+    }).join('');
+    return `<details class="chain ${c.loops ? 'loops' : ''}">
+      <summary class="c-row"><span class="c-node start">${esc(START_LABEL[c.start] || c.label)}</span>${steps}${c.loops ? '<span class="c-loop" title="Loops back to the start">↺</span>' : ''}</summary>
+      <ol class="c-why">${why}</ol>
+    </details>`;
   };
   const chains = (b.loop || []).filter((c) => c.steps.length);
   const loopSteps = chains.length ? (b.summary?.steps || []).filter((x) => !/ is a hub:| cash(es)? in on it|comes from .* so it's up|all scale off/.test(x)) : (b.summary?.steps || []);
@@ -531,7 +530,7 @@ function renderBuild() {
     <div class="card summary ${esc(b.element)}">
       <div class="kicker">The play loop</div>
       <div class="title sm">${hl(b.summary.headline)}</div>
-      ${chains.length ? `<div class="label">What each action sets off</div><div class="chains">${chains.map(chainHtml).join('')}</div><div class="label">Around it</div>` : ''}
+      ${chains.length ? `<div class="label">What each action sets off <span class="muted">(click a row for the why)</span></div><div class="chains">${chains.map(chainHtml).join('')}</div><div class="label">Around it</div>` : ''}
       <ol>${loopSteps.map((x) => `<li>${hl(x)}</li>`).join('')}</ol>
     </div>` : '';
 
