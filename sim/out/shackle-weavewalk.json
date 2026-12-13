@@ -1,0 +1,670 @@
+{
+ "generated": "2026-12-13T22:22:12.731Z",
+ "variants": [
+  {
+   "name": "Roller build (Greenwire Pugilist)",
+   "stats": {
+    "grenade": 115,
+    "melee": 72,
+    "class": 46,
+    "super": 77
+   },
+   "pieces": [
+    "Mindspun Invocation",
+    "Weavewalk",
+    "Thread of Mind",
+    "Thread of Transmutation",
+    "Thread of Continuity",
+    "Thread of Wisdom",
+    "Thread of Fury",
+    "Nezarec's Sin"
+   ],
+   "mods": [
+    "Harmonic Siphon",
+    "Ashes to Assets",
+    "Dynamo",
+    "Firepower",
+    "Grenade Font",
+    "Distribution",
+    "Powerful Attraction",
+    "Time Dilation"
+   ],
+   "weapons": {
+    "primary": {
+     "strand": true,
+     "perks": [
+      "Classy Contender"
+     ]
+    },
+    "special": {
+     "void": true
+    },
+    "heavy": {
+     "strand": true
+    }
+   }
+  },
+  {
+   "name": "No exotic effect (Nezarec's off)",
+   "stats": {
+    "grenade": 115,
+    "melee": 72,
+    "class": 46,
+    "super": 77
+   },
+   "pieces": [
+    "Mindspun Invocation",
+    "Weavewalk",
+    "Thread of Mind",
+    "Thread of Transmutation",
+    "Thread of Continuity",
+    "Thread of Wisdom",
+    "Thread of Fury"
+   ],
+   "mods": [
+    "Harmonic Siphon",
+    "Ashes to Assets",
+    "Dynamo",
+    "Firepower",
+    "Grenade Font",
+    "Distribution",
+    "Powerful Attraction",
+    "Time Dilation"
+   ],
+   "weapons": {
+    "primary": {
+     "strand": true,
+     "perks": [
+      "Classy Contender"
+     ]
+    },
+    "special": {
+     "void": true
+    },
+    "heavy": {
+     "strand": true
+    }
+   }
+  },
+  {
+   "name": "Strand special instead of Ruinous Effigy",
+   "stats": {
+    "grenade": 115,
+    "melee": 72,
+    "class": 46,
+    "super": 77
+   },
+   "pieces": [
+    "Mindspun Invocation",
+    "Weavewalk",
+    "Thread of Mind",
+    "Thread of Transmutation",
+    "Thread of Continuity",
+    "Thread of Wisdom",
+    "Thread of Fury",
+    "Nezarec's Sin"
+   ],
+   "mods": [
+    "Harmonic Siphon",
+    "Ashes to Assets",
+    "Dynamo",
+    "Firepower",
+    "Grenade Font",
+    "Distribution",
+    "Powerful Attraction",
+    "Time Dilation"
+   ],
+   "weapons": {
+    "primary": {
+     "strand": true,
+     "perks": [
+      "Classy Contender"
+     ]
+    },
+    "special": {
+     "strand": true
+    },
+    "heavy": {
+     "strand": true
+    }
+   }
+  },
+  {
+   "name": "Stats moved: Grenade 100, Class 61",
+   "stats": {
+    "grenade": 100,
+    "melee": 72,
+    "class": 61,
+    "super": 77
+   },
+   "pieces": [
+    "Mindspun Invocation",
+    "Weavewalk",
+    "Thread of Mind",
+    "Thread of Transmutation",
+    "Thread of Continuity",
+    "Thread of Wisdom",
+    "Thread of Fury",
+    "Nezarec's Sin"
+   ],
+   "mods": [
+    "Harmonic Siphon",
+    "Ashes to Assets",
+    "Dynamo",
+    "Firepower",
+    "Grenade Font",
+    "Distribution",
+    "Powerful Attraction",
+    "Time Dilation"
+   ],
+   "weapons": {
+    "primary": {
+     "strand": true,
+     "perks": [
+      "Classy Contender"
+     ]
+    },
+    "special": {
+     "void": true
+    },
+    "heavy": {
+     "strand": true
+    }
+   }
+  }
+ ],
+ "results": [
+  {
+   "variant": "Roller build (Greenwire Pugilist)",
+   "scenario": "dense-adds",
+   "grenadesPerMin": 2.82,
+   "riftsPerMin": 3.49,
+   "weavewalksPerMin": 6.79,
+   "tanglesPerMin": 4.21,
+   "orbsPerMin": 20.4,
+   "supersPer10Min": 8.02,
+   "tranceUptime": 92,
+   "nezarecUptime": 44,
+   "wovenMailUptime": 76,
+   "classSources": {
+    "passive": 23,
+    "rift": 19,
+    "nezarec": 20,
+    "mind": 19,
+    "classy": 16,
+    "distribution": 2
+   },
+   "meleeSources": {
+    "passive": 21,
+    "rift": 25,
+    "nezarec": 35,
+    "fury": 17,
+    "distribution": 2
+   },
+   "grenadeSources": {
+    "passive": 30,
+    "rift": 28,
+    "nezarec": 40,
+    "distribution": 2
+   },
+   "superSources": {
+    "passive": 14,
+    "nezarec": 12,
+    "orbs": 49,
+    "dynamo": 17,
+    "distribution": 8
+   }
+  },
+  {
+   "variant": "Roller build (Greenwire Pugilist)",
+   "scenario": "mixed-room",
+   "grenadesPerMin": 2.66,
+   "riftsPerMin": 2.92,
+   "weavewalksPerMin": 6.38,
+   "tanglesPerMin": 3.87,
+   "orbsPerMin": 13.08,
+   "supersPer10Min": 5.99,
+   "tranceUptime": 88,
+   "nezarecUptime": 35,
+   "wovenMailUptime": 72,
+   "classSources": {
+    "passive": 28,
+    "rift": 26,
+    "nezarec": 19,
+    "mind": 17,
+    "classy": 9,
+    "distribution": 2
+   },
+   "meleeSources": {
+    "passive": 23,
+    "rift": 30,
+    "nezarec": 29,
+    "fury": 16,
+    "distribution": 2
+   },
+   "grenadeSources": {
+    "passive": 32,
+    "rift": 33,
+    "nezarec": 33,
+    "distribution": 2
+   },
+   "superSources": {
+    "passive": 18,
+    "nezarec": 13,
+    "orbs": 42,
+    "dynamo": 18,
+    "distribution": 9
+   }
+  },
+  {
+   "variant": "Roller build (Greenwire Pugilist)",
+   "scenario": "boss-dps",
+   "grenadesPerMin": 1.78,
+   "riftsPerMin": 1.72,
+   "weavewalksPerMin": 3.97,
+   "tanglesPerMin": 1.51,
+   "orbsPerMin": 2.46,
+   "supersPer10Min": 2.11,
+   "tranceUptime": 72,
+   "nezarecUptime": 2,
+   "wovenMailUptime": 49,
+   "classSources": {
+    "passive": 47,
+    "rift": 41,
+    "nezarec": 2,
+    "mind": 4,
+    "classy": 4,
+    "distribution": 2
+   },
+   "meleeSources": {
+    "passive": 40,
+    "rift": 45,
+    "nezarec": 3,
+    "fury": 11,
+    "distribution": 2
+   },
+   "grenadeSources": {
+    "passive": 48,
+    "rift": 47,
+    "nezarec": 3,
+    "distribution": 2
+   },
+   "superSources": {
+    "passive": 43,
+    "nezarec": 2,
+    "orbs": 18,
+    "dynamo": 25,
+    "distribution": 12
+   }
+  },
+  {
+   "variant": "No exotic effect (Nezarec's off)",
+   "scenario": "dense-adds",
+   "grenadesPerMin": 1.51,
+   "riftsPerMin": 2.37,
+   "weavewalksPerMin": 3.86,
+   "tanglesPerMin": 3.06,
+   "orbsPerMin": 18.89,
+   "supersPer10Min": 6.03,
+   "tranceUptime": 59,
+   "nezarecUptime": 0,
+   "wovenMailUptime": 47,
+   "classSources": {
+    "passive": 34,
+    "rift": 22,
+    "nezarec": 0,
+    "mind": 18,
+    "classy": 24,
+    "distribution": 2
+   },
+   "meleeSources": {
+    "passive": 41,
+    "rift": 34,
+    "nezarec": 0,
+    "fury": 22,
+    "distribution": 3
+   },
+   "grenadeSources": {
+    "passive": 56,
+    "rift": 40,
+    "nezarec": 0,
+    "distribution": 3
+   },
+   "superSources": {
+    "passive": 18,
+    "nezarec": 0,
+    "orbs": 60,
+    "dynamo": 15,
+    "distribution": 7
+   }
+  },
+  {
+   "variant": "No exotic effect (Nezarec's off)",
+   "scenario": "mixed-room",
+   "grenadesPerMin": 1.56,
+   "riftsPerMin": 2.03,
+   "weavewalksPerMin": 3.94,
+   "tanglesPerMin": 2.96,
+   "orbsPerMin": 11.86,
+   "supersPer10Min": 4.33,
+   "tranceUptime": 62,
+   "nezarecUptime": 0,
+   "wovenMailUptime": 48,
+   "classSources": {
+    "passive": 40,
+    "rift": 28,
+    "nezarec": 0,
+    "mind": 17,
+    "classy": 13,
+    "distribution": 2
+   },
+   "meleeSources": {
+    "passive": 40,
+    "rift": 36,
+    "nezarec": 0,
+    "fury": 21,
+    "distribution": 2
+   },
+   "grenadeSources": {
+    "passive": 55,
+    "rift": 43,
+    "nezarec": 0,
+    "distribution": 3
+   },
+   "superSources": {
+    "passive": 25,
+    "nezarec": 0,
+    "orbs": 50,
+    "dynamo": 17,
+    "distribution": 8
+   }
+  },
+  {
+   "variant": "No exotic effect (Nezarec's off)",
+   "scenario": "boss-dps",
+   "grenadesPerMin": 1.7,
+   "riftsPerMin": 1.66,
+   "weavewalksPerMin": 3.81,
+   "tanglesPerMin": 1.48,
+   "orbsPerMin": 2.33,
+   "supersPer10Min": 2.01,
+   "tranceUptime": 69,
+   "nezarecUptime": 0,
+   "wovenMailUptime": 47,
+   "classSources": {
+    "passive": 49,
+    "rift": 41,
+    "nezarec": 0,
+    "mind": 4,
+    "classy": 4,
+    "distribution": 2
+   },
+   "meleeSources": {
+    "passive": 42,
+    "rift": 45,
+    "nezarec": 0,
+    "fury": 11,
+    "distribution": 2
+   },
+   "grenadeSources": {
+    "passive": 50,
+    "rift": 48,
+    "nezarec": 0,
+    "distribution": 2
+   },
+   "superSources": {
+    "passive": 45,
+    "nezarec": 0,
+    "orbs": 18,
+    "dynamo": 25,
+    "distribution": 12
+   }
+  },
+  {
+   "variant": "Strand special instead of Ruinous Effigy",
+   "scenario": "dense-adds",
+   "grenadesPerMin": 1.51,
+   "riftsPerMin": 2.37,
+   "weavewalksPerMin": 3.86,
+   "tanglesPerMin": 3.06,
+   "orbsPerMin": 22.91,
+   "supersPer10Min": 6.95,
+   "tranceUptime": 59,
+   "nezarecUptime": 0,
+   "wovenMailUptime": 47,
+   "classSources": {
+    "passive": 34,
+    "rift": 22,
+    "nezarec": 0,
+    "mind": 18,
+    "classy": 24,
+    "distribution": 2
+   },
+   "meleeSources": {
+    "passive": 41,
+    "rift": 34,
+    "nezarec": 0,
+    "fury": 22,
+    "distribution": 3
+   },
+   "grenadeSources": {
+    "passive": 56,
+    "rift": 40,
+    "nezarec": 0,
+    "distribution": 3
+   },
+   "superSources": {
+    "passive": 16,
+    "nezarec": 0,
+    "orbs": 64,
+    "dynamo": 13,
+    "distribution": 6
+   }
+  },
+  {
+   "variant": "Strand special instead of Ruinous Effigy",
+   "scenario": "mixed-room",
+   "grenadesPerMin": 1.56,
+   "riftsPerMin": 2.03,
+   "weavewalksPerMin": 3.94,
+   "tanglesPerMin": 2.96,
+   "orbsPerMin": 15.85,
+   "supersPer10Min": 5.11,
+   "tranceUptime": 62,
+   "nezarecUptime": 0,
+   "wovenMailUptime": 48,
+   "classSources": {
+    "passive": 40,
+    "rift": 28,
+    "nezarec": 0,
+    "mind": 17,
+    "classy": 13,
+    "distribution": 2
+   },
+   "meleeSources": {
+    "passive": 40,
+    "rift": 36,
+    "nezarec": 0,
+    "fury": 21,
+    "distribution": 2
+   },
+   "grenadeSources": {
+    "passive": 55,
+    "rift": 43,
+    "nezarec": 0,
+    "distribution": 3
+   },
+   "superSources": {
+    "passive": 21,
+    "nezarec": 0,
+    "orbs": 58,
+    "dynamo": 14,
+    "distribution": 7
+   }
+  },
+  {
+   "variant": "Strand special instead of Ruinous Effigy",
+   "scenario": "boss-dps",
+   "grenadesPerMin": 1.7,
+   "riftsPerMin": 1.66,
+   "weavewalksPerMin": 3.81,
+   "tanglesPerMin": 1.48,
+   "orbsPerMin": 2.47,
+   "supersPer10Min": 2.02,
+   "tranceUptime": 69,
+   "nezarecUptime": 0,
+   "wovenMailUptime": 47,
+   "classSources": {
+    "passive": 49,
+    "rift": 41,
+    "nezarec": 0,
+    "mind": 4,
+    "classy": 4,
+    "distribution": 2
+   },
+   "meleeSources": {
+    "passive": 42,
+    "rift": 45,
+    "nezarec": 0,
+    "fury": 11,
+    "distribution": 2
+   },
+   "grenadeSources": {
+    "passive": 50,
+    "rift": 48,
+    "nezarec": 0,
+    "distribution": 2
+   },
+   "superSources": {
+    "passive": 44,
+    "nezarec": 0,
+    "orbs": 19,
+    "dynamo": 25,
+    "distribution": 12
+   }
+  },
+  {
+   "variant": "Stats moved: Grenade 100, Class 61",
+   "scenario": "dense-adds",
+   "grenadesPerMin": 2.84,
+   "riftsPerMin": 4.07,
+   "weavewalksPerMin": 6.81,
+   "tanglesPerMin": 4.19,
+   "orbsPerMin": 20.31,
+   "supersPer10Min": 8.37,
+   "tranceUptime": 93,
+   "nezarecUptime": 44,
+   "wovenMailUptime": 76,
+   "classSources": {
+    "passive": 23,
+    "rift": 19,
+    "nezarec": 20,
+    "mind": 19,
+    "classy": 17,
+    "distribution": 2
+   },
+   "meleeSources": {
+    "passive": 21,
+    "rift": 26,
+    "nezarec": 35,
+    "fury": 16,
+    "distribution": 3
+   },
+   "grenadeSources": {
+    "passive": 30,
+    "rift": 29,
+    "nezarec": 39,
+    "distribution": 3
+   },
+   "superSources": {
+    "passive": 13,
+    "nezarec": 12,
+    "orbs": 47,
+    "dynamo": 19,
+    "distribution": 9
+   }
+  },
+  {
+   "variant": "Stats moved: Grenade 100, Class 61",
+   "scenario": "mixed-room",
+   "grenadesPerMin": 2.73,
+   "riftsPerMin": 3.47,
+   "weavewalksPerMin": 6.52,
+   "tanglesPerMin": 3.87,
+   "orbsPerMin": 13.15,
+   "supersPer10Min": 6.27,
+   "tranceUptime": 90,
+   "nezarecUptime": 35,
+   "wovenMailUptime": 74,
+   "classSources": {
+    "passive": 27,
+    "rift": 27,
+    "nezarec": 19,
+    "mind": 17,
+    "classy": 9,
+    "distribution": 2
+   },
+   "meleeSources": {
+    "passive": 22,
+    "rift": 31,
+    "nezarec": 29,
+    "fury": 16,
+    "distribution": 2
+   },
+   "grenadeSources": {
+    "passive": 31,
+    "rift": 35,
+    "nezarec": 32,
+    "distribution": 3
+   },
+   "superSources": {
+    "passive": 18,
+    "nezarec": 12,
+    "orbs": 40,
+    "dynamo": 21,
+    "distribution": 10
+   }
+  },
+  {
+   "variant": "Stats moved: Grenade 100, Class 61",
+   "scenario": "boss-dps",
+   "grenadesPerMin": 2.03,
+   "riftsPerMin": 2.25,
+   "weavewalksPerMin": 4.54,
+   "tanglesPerMin": 1.67,
+   "orbsPerMin": 2.58,
+   "supersPer10Min": 2.82,
+   "tranceUptime": 81,
+   "nezarecUptime": 2,
+   "wovenMailUptime": 56,
+   "classSources": {
+    "passive": 41,
+    "rift": 47,
+    "nezarec": 2,
+    "mind": 4,
+    "classy": 3,
+    "distribution": 2
+   },
+   "meleeSources": {
+    "passive": 34,
+    "rift": 52,
+    "nezarec": 2,
+    "fury": 10,
+    "distribution": 2
+   },
+   "grenadeSources": {
+    "passive": 42,
+    "rift": 54,
+    "nezarec": 3,
+    "distribution": 2
+   },
+   "superSources": {
+    "passive": 38,
+    "nezarec": 2,
+    "orbs": 17,
+    "dynamo": 29,
+    "distribution": 14
+   }
+  }
+ ]
+}

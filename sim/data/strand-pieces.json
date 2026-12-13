@@ -1,55 +1,248 @@
 {
-  "_about": "Every number the simulator uses for Strand pieces. Each entry says where it came from. 'clarity' = Clarity perk database (Live-Clarity-Database descriptions/clarity.json). 'charstats' = Clarity Character-Stats v2 work in progress. 'wiki' = community wiki. 'GUESS' = nobody publishes this number; it is our assumption and must be checked in game.",
-
-  "abilities": {
-    "Threadling Grenade": { "slot": "grenade", "baseCooldown": 175.7, "chunkScalar": 0.625, "src": "charstats" },
-    "Arcane Needle":      { "slot": "melee",   "baseCooldown": 125.9, "chunkScalar": 0.8,   "src": "charstats" },
-    "Healing Rift":       { "slot": "class",   "baseCooldown": 118.8, "chunkScalar": 0.5,   "src": "charstats" },
-    "Empowering Rift":    { "slot": "class",   "baseCooldown": 118.8, "chunkScalar": 0.5,   "src": "charstats" },
-    "Needlestorm":        { "slot": "super",   "baseCooldown": 500,                        "src": "charstats" }
+ "_about": "Every number the simulator uses for Strand pieces. Each entry says where it came from. 'clarity' = Clarity perk database (Live-Clarity-Database descriptions/clarity.json). 'charstats' = Clarity Character-Stats v2 work in progress. 'wiki' = community wiki. 'GUESS' = nobody publishes this number; it is our assumption and must be checked in game.",
+ "abilities": {
+  "Threadling Grenade": {
+   "slot": "grenade",
+   "baseCooldown": 175.7,
+   "chunkScalar": 0.625,
+   "src": "charstats"
   },
-  "classModifiers": {
-    "Warlock": { "grenadeCooldownMult": 0.9090909091, "src": "charstats (Warlock override on all grenades)" }
+  "Arcane Needle": {
+   "slot": "melee",
+   "baseCooldown": 125.9,
+   "chunkScalar": 0.8,
+   "src": "charstats"
   },
-
-  "threadlingGrenade": {
-    "threadlingsOnImpact": 3, "src": "wiki (destinypedia: splits into three eggs)"
+  "Healing Rift": {
+   "slot": "class",
+   "baseCooldown": 118.8,
+   "chunkScalar": 0.5,
+   "src": "charstats"
   },
-  "Mindspun Invocation": {
-    "nestInstant": 3, "nestEvery": 5, "nestDuration": 17.5,
-    "src": "clarity: charged Threadling Grenade makes a nest, 3 Threadlings instantly then 1 every 5s for 17.5s"
+  "Empowering Rift": {
+   "slot": "class",
+   "baseCooldown": 118.8,
+   "chunkScalar": 0.5,
+   "src": "charstats"
   },
-  "Weaver's Call": {
-    "maxPerched": 5, "maxPerchedSrc": "wiki (up to 5 perch at a time)",
-    "damageGenMinInterval": 2, "damageGenSrc": "clarity: damage generates Perched Threadlings, at most one every 2s",
-    "killProgress": { "minor": 0.33, "elite": 0.33, "miniboss": 0.33, "boss": 1.0 }, "killProgressSrc": "clarity",
-    "onClassCast": 3, "onClassCastSrc": "clarity: class ability makes 3 Threadlings and deploys all Perched",
-    "classEnergyPerHit": 0.10, "classEnergyPerHitSrc": "clarity: Threadlings grant 10% class energy per hit"
+  "Needlestorm": {
+   "slot": "super",
+   "baseCooldown": 500,
+   "src": "charstats"
   },
-  "Thread of Rebirth": {
-    "progress": { "minor": [0.34, 1], "elite": [0.67, 2], "miniboss": [1.0, 3], "boss": [1.0, 3] },
-    "src": "clarity: Strand WEAPON kills only. [progress, threadlings spawned]"
-  },
-  "Thread of Generation": {
-    "grenadeEnergyPerHit": 0.004,
-    "src": "GUESS. Clarity only says 'varies, more damage means more energy'. 0.4% per weapon hit before scalars."
-  },
-  "Thread of Evolution": { "threadlingDamageMult": 1.33, "src": "clarity: +33% Threadling damage in PvE" },
-  "Thread of Warding":   { "wovenMailOnOrb": 5, "src": "clarity (survival only, not part of the energy loop)" },
-  "Hatchling": {
-    "trigger": "precision kill, or 3 kills within 3s", "threadlings": 1,
-    "precisionKillChance": 0.4, "precisionSrc": "GUESS: 40% of primary kills are precision kills",
-    "src": "clarity"
-  },
-  "Firepower":     { "superPerOrb": 0.008, "cooldown": 10, "src": "clarity (1 mod: 0.8% super per orb, 10s cooldown, grenade kills)" },
-  "Strand Siphon": { "superPerOrb": 0.025, "killsNeeded": 2, "window": 3, "windowSrc": "GUESS: Clarity lists the time window as '?'", "src": "clarity (1 mod: 2.5% super per orb, 2 Strand weapon kills)" },
-
-  "threadlingKillChance": {
-    "minor": 0.55, "elite": 0.08, "miniboss": 0.0, "boss": 0.0,
-    "src": "GUESS. No published Threadling damage numbers. Chance one Threadling hit kills, before Thread of Evolution (Evolution raises it by its damage bonus)."
-  },
-  "chunkEnergyFormula": {
-    "formula": "listed % x ability chunk scalar x stat energy-gain scalar",
-    "src": "GUESS on how they combine. Both scalars are from charstats; the stacking order is not documented."
+  "Shackle Grenade": {
+   "slot": "grenade",
+   "baseCooldown": 219.6,
+   "chunkScalar": 0.5,
+   "src": "charstats"
   }
+ },
+ "classModifiers": {
+  "Warlock": {
+   "grenadeCooldownMult": 0.9090909091,
+   "src": "charstats (Warlock override on all grenades)"
+  }
+ },
+ "threadlingGrenade": {
+  "threadlingsOnImpact": 3,
+  "src": "wiki (destinypedia: splits into three eggs)"
+ },
+ "Mindspun Invocation": {
+  "nestInstant": 3,
+  "nestEvery": 5,
+  "nestDuration": 17.5,
+  "src": "clarity: charged Threadling Grenade makes a nest, 3 Threadlings instantly then 1 every 5s for 17.5s"
+ },
+ "Weaver's Call": {
+  "maxPerched": 5,
+  "maxPerchedSrc": "wiki (up to 5 perch at a time)",
+  "damageGenMinInterval": 2,
+  "damageGenSrc": "clarity: damage generates Perched Threadlings, at most one every 2s",
+  "killProgress": {
+   "minor": 0.33,
+   "elite": 0.33,
+   "miniboss": 0.33,
+   "boss": 1.0
+  },
+  "killProgressSrc": "clarity",
+  "onClassCast": 3,
+  "onClassCastSrc": "clarity: class ability makes 3 Threadlings and deploys all Perched",
+  "classEnergyPerHit": 0.1,
+  "classEnergyPerHitSrc": "clarity: Threadlings grant 10% class energy per hit"
+ },
+ "Thread of Rebirth": {
+  "progress": {
+   "minor": [
+    0.34,
+    1
+   ],
+   "elite": [
+    0.67,
+    2
+   ],
+   "miniboss": [
+    1.0,
+    3
+   ],
+   "boss": [
+    1.0,
+    3
+   ]
+  },
+  "src": "clarity: Strand WEAPON kills only. [progress, threadlings spawned]"
+ },
+ "Thread of Generation": {
+  "grenadeEnergyPerHit": 0.004,
+  "src": "GUESS. Clarity only says 'varies, more damage means more energy'. 0.4% per weapon hit before scalars."
+ },
+ "Thread of Evolution": {
+  "threadlingDamageMult": 1.33,
+  "src": "clarity: +33% Threadling damage in PvE"
+ },
+ "Thread of Warding": {
+  "wovenMailOnOrb": 5,
+  "src": "clarity (survival only, not part of the energy loop)"
+ },
+ "Hatchling": {
+  "trigger": "precision kill, or 3 kills within 3s",
+  "threadlings": 1,
+  "precisionKillChance": 0.4,
+  "precisionSrc": "GUESS: 40% of primary kills are precision kills",
+  "src": "clarity"
+ },
+ "Firepower": {
+  "superPerOrb": 0.008,
+  "cooldown": 10,
+  "src": "clarity (1 mod: 0.8% super per orb, 10s cooldown, grenade kills)"
+ },
+ "Strand Siphon": {
+  "superPerOrb": 0.025,
+  "killsNeeded": 2,
+  "window": 3,
+  "windowSrc": "GUESS: Clarity lists the time window as '?'",
+  "src": "clarity (1 mod: 2.5% super per orb, 2 Strand weapon kills)"
+ },
+ "threadlingKillChance": {
+  "minor": 0.55,
+  "elite": 0.08,
+  "miniboss": 0.0,
+  "boss": 0.0,
+  "src": "GUESS. No published Threadling damage numbers. Chance one Threadling hit kills, before Thread of Evolution (Evolution raises it by its damage bonus)."
+ },
+ "chunkEnergyFormula": {
+  "formula": "listed % x ability chunk scalar x stat energy-gain scalar",
+  "src": "GUESS on how they combine. Both scalars are from charstats; the stacking order is not documented."
+ },
+ "Shackle (Mindspun)": {
+  "tranceDuration": 25,
+  "src": "clarity: consume Shackle for Weaver's Trance 25s; kills during Trance explode and Suspend nearby enemies (radius and duration listed as '?')",
+  "suspendedPerExplosion": 2,
+  "suspendedPerExplosionSrc": "GUESS: each Trance kill Suspends about 2 nearby enemies",
+  "tranceKillsCountAsGrenadeKills": false,
+  "tranceKillsSrc": "GUESS/unknown: assume Trance explosions do NOT count as grenade kills, so Firepower and Ashes to Assets never fire"
+ },
+ "suspendedKillShare": {
+  "inTrance": 0.6,
+  "src": "GUESS: share of kills during Trance that land on Suspended targets"
+ },
+ "Thread of Mind": {
+  "classEnergy": {
+   "minor": 0.1,
+   "elite": 0.15,
+   "miniboss": 0.3,
+   "boss": 0.3
+  },
+  "cooldown": 1,
+  "src": "clarity (T1 minor 10%, T3 minor/T2 elite 15%, higher 30%; elites simplified to 15%)"
+ },
+ "Thread of Wisdom": {
+  "superPerOrb": 0.025,
+  "cooldown": 10,
+  "src": "clarity"
+ },
+ "Thread of Transmutation": {
+  "tangleCooldown": 12,
+  "src": "clarity: weapon kills while Woven Mail spawn a Tangle, 12s global cooldown"
+ },
+ "Thread of Fury": {
+  "meleeEnergy": {
+   "minor": 0.1,
+   "elite": 0.18,
+   "miniboss": 0.3,
+   "boss": 0.3
+  },
+  "src": "clarity (per Tangle damage instance)"
+ },
+ "tangle": {
+  "hits": {
+   "minor": 3,
+   "elite": 0.5
+  },
+  "kills": {
+   "minor": 1.5,
+   "elite": 0.1
+  },
+  "useChance": 0.8,
+  "src": "GUESS: a shot or thrown Tangle hits ~3 minors and kills ~1.5; you use 80% of Tangles"
+ },
+ "Weavewalk": {
+  "activationCost": 0.2,
+  "drainPerSec": 0.25,
+  "perchedEvery": 0.5,
+  "wovenMailMin": 2,
+  "wovenMailMax": 20,
+  "wovenMailSrc": "clarity says 2 to 20s based on time active; GUESS: linear, 20s at 10s active",
+  "src": "clarity",
+  "useWhenFull": true,
+  "activeSecs": 2.0,
+  "activeSecsSrc": "GUESS: you Weavewalk about 2s to reposition"
+ },
+ "Empowering Rift": {
+  "grenMeleeRegenBonus": 2.6,
+  "classRegenBonus": 2.3,
+  "duration": 15,
+  "src": "clarity (+260% grenade/melee, +230% class base regen inside the rift)",
+  "standInRift": {
+   "dense-adds": 0.5,
+   "mixed-room": 0.6,
+   "boss-dps": 0.9
+  },
+  "standSrc": "GUESS: share of the 15s you stay inside it"
+ },
+ "Nezarec's Sin": {
+  "window": 2.5,
+  "maxWindow": 20,
+  "grenMeleeRegenBonus": 3.0,
+  "classSuperRegenBonus": 2.0,
+  "src": "clarity: Void kills grant 2.5s of +300% grenade/melee, +200% class/super base regen"
+ },
+ "Classy Contender": {
+  "classEnergy": 0.05,
+  "src": "clarity: kills grant 5% class energy"
+ },
+ "Harmonic Siphon": {
+  "superPerOrb": 0.025,
+  "killsNeeded": 2,
+  "window": 3,
+  "src": "clarity (window is '?', GUESS 3s)"
+ },
+ "Dynamo": {
+  "superOnClass": 0.025,
+  "warlockMult": 2,
+  "src": "clarity: 2.5% x2 for Warlocks, 1 mod"
+ },
+ "Distribution": {
+  "abilityEnergy": 0.04,
+  "superEnergy": 0.02,
+  "src": "clarity (1 mod)"
+ },
+ "Grenade Font": {
+  "grenadeStat": 20,
+  "src": "clarity: +20 Grenade stat with Armor Charge (1 mod). Cooldowns only read stat up to 100."
+ },
+ "armorCharge": {
+  "max": 3,
+  "decayEvery": 15,
+  "src": "clarity: decay 1 per 10s, Time Dilation (1 mod) 15s; max 3 stacks is GUESS (base cap, not in Clarity)"
+ }
 }
