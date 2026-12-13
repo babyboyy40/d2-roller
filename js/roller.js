@@ -11,9 +11,9 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797199540';
-import { buildChains, analyzeLoop } from './loop.js?v=1797199540';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797199540';
+import { fullText } from './manifest.js?v=1797199632';
+import { buildChains, analyzeLoop } from './loop.js?v=1797199632';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797199632';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -758,11 +758,11 @@ export function exoticWeaponsOwned(inv, charId) {
 // out from that text and the weapon type (a guide, not a verdict).
 const ROLE_RULES = [
   ['Boss damage', /bonus damage|increased damage|more damage|damage (is )?increased|damage bonus|bosses|precision damage|stacking damage|surge/i],
-  ['Add clear', /explo|detonat|chain|arcs? to|nearby (targets|enemies|combatants)|spread|area|ignit|scorch|jolt|volatile|suppress|unravel|sever|shatter|freez|threadling|tracking|seek/i],
+  ['Add clear', /explo|detonat|chain|arcs? to|nearby (targets|enemies|combatants)|spread|area|ignit|scorch|swarm|micro-missile|cluster|splash|jolt|volatile|suppress|unravel|sever|shatter|freez|threadling|tracking|seek/i],
   ['Survival', /heal|restor|overshield|damage resistance|woven mail|cure|devour|frost armor|health|radiant/i],
   ['Ability energy', /(grenade|melee|class ability|super) energy|ability energy|recharge|refund/i],
   ['Team support', /allies|teammates|fireteam|weaken|debuff/i],
-  ['Champions', /anti-barrier|unstoppable|overload|stun/i],
+  ['Champions', /anti-barrier|barrier champion|shield-piercing|unstoppable|overload|disrupt|stagger|stun/i],
 ];
 const HEAVY_DPS_TYPES = /rocket launcher|linear fusion|sword|machine gun|grenade launcher/i;
 
@@ -776,7 +776,9 @@ export function weaponTip(w, manifest) {
       ? /intrinsics|frames/.test(pc) || /catalyst/i.test(d.name)
       : /frames|^(v\d+\.)?(weapons\.)?(traits?)$/i.test(pc) || /trait/i.test(d.typeName);
     if (!isPerk) continue;
-    const t = fullText(manifest, s.plug);
+    const seen = new Set();
+    const t = fullText(manifest, s.plug).split(/(?<=[.!])\s+/)
+      .filter((x) => { const k = x.trim().toLowerCase(); if (!k || seen.has(k)) return false; seen.add(k); return true; }).join(' ');
     if (t && !perks.some((p) => p.name === d.name)) perks.push({ name: d.name, text: t });
   }
   const all = perks.map((p) => p.text).join(' ');
