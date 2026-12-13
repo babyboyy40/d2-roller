@@ -559,3 +559,9 @@ main { padding-top: 0; }
 .lk-key.makes { border: 0; background: var(--gold); box-shadow: none; }
 @media (max-width: 600px) { .lk-r { grid-template-columns: 70px 34px repeat(4, minmax(0, 1fr)); } .lk-table .lk-h { font-size: 8.5px; letter-spacing: 0; } }
 .lk-table { align-items: stretch; }
+.lk-r { grid-template-columns: 112px 44px repeat(4, minmax(0, 1fr)); }
+.lk-word { align-self: center; white-space: normal; line-height: 1.2; overflow: visible; }
+.lk-table .lk-cell { align-self: center; }
+@container (max-width: 1px) {}
+.build-name { white-space: normal; overflow: visible; text-overflow: clip; font-size: clamp(20px, 1.9vw, 34px); }
+.build-tag { white-space: normal; }
