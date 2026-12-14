@@ -1,9 +1,9 @@
 // Seasonal artifact: reads which artifact is live (profile component 104), its
 // 5 columns and unlock thresholds (DestinyArtifactDefinition), and picks the
 // perks that fit a rolled build. Perk names, text and icons come from the manifest.
-import { api, getMembership } from './bungie.js?v=1797218398';
-import { getLocal, setLocal } from './store.js?v=1797218398';
-import { fullText } from './manifest.js?v=1797218398';
+import { api, getMembership } from './bungie.js?v=1797218491';
+import { getLocal, setLocal } from './store.js?v=1797218491';
+import { fullText } from './manifest.js?v=1797218491';
 
 export const ARTIFACT_POINTS = 12; // long-standing cap; not confirmed for every artifact
 
@@ -76,7 +76,8 @@ export function pickArtifactPerks(art, manifest, ctx, points = ARTIFACT_POINTS) 
     name: art.name, icon: art.icon, points, pointsAcquired: art.pointsAcquired,
     perks: picked.map((p) => {
       const d = manifest.items[p.h] || {};
-      return { hash: p.h, name: d.name, icon: d.icon, tier: p.ti, text: fullText(manifest, p.h), why: p.why.slice(0, 3), score: +p.s.toFixed(1) };
+      const filler = p.s <= 0.5 && !p.why.length;
+      return { hash: p.h, name: d.name, icon: d.icon, tier: p.ti, text: fullText(manifest, p.h), why: filler ? ['filler, only here to unlock the next column'] : p.why.slice(0, 3), filler, score: +p.s.toFixed(1) };
     }),
     tiers: art.tiers.map((t) => t.min),
   };

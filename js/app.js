@@ -4,25 +4,25 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797218398';
-import { loadManifest } from './manifest.js?v=1797218398';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797218398';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797218398';
-import { GOALS, goalProfile } from './goals.js?v=1797218398';
-import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797218398';
-import { weeklyGMActivities } from './weekly.js?v=1797218398';
-import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797218398';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797218398';
-import { applyBuild } from './equip.js?v=1797218398';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797218398';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797218398';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797218398';
-import { fullText } from './manifest.js?v=1797218398';
-import { buildName, buildTagline } from './naming.js?v=1797218398';
-import { makeHighlighter } from './highlight.js?v=1797218398';
-import { nodeLabel } from './loop.js?v=1797218398';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797218398';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797218398';
+} from './bungie.js?v=1797218491';
+import { loadManifest } from './manifest.js?v=1797218491';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797218491';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797218491';
+import { GOALS, goalProfile } from './goals.js?v=1797218491';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797218491';
+import { weeklyGMActivities } from './weekly.js?v=1797218491';
+import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797218491';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797218491';
+import { applyBuild } from './equip.js?v=1797218491';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797218491';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797218491';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797218491';
+import { fullText } from './manifest.js?v=1797218491';
+import { buildName, buildTagline } from './naming.js?v=1797218491';
+import { makeHighlighter } from './highlight.js?v=1797218491';
+import { nodeLabel } from './loop.js?v=1797218491';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797218491';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797218491';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
