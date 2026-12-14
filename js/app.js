@@ -4,25 +4,25 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797218583';
-import { loadManifest } from './manifest.js?v=1797218583';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797218583';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797218583';
-import { GOALS, goalProfile } from './goals.js?v=1797218583';
-import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797218583';
-import { weeklyGMActivities } from './weekly.js?v=1797218583';
-import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797218583';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797218583';
-import { applyBuild } from './equip.js?v=1797218583';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797218583';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797218583';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797218583';
-import { fullText } from './manifest.js?v=1797218583';
-import { buildName, buildTagline } from './naming.js?v=1797218583';
-import { makeHighlighter } from './highlight.js?v=1797218583';
-import { nodeLabel } from './loop.js?v=1797218583';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797218583';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797218583';
+} from './bungie.js?v=1797219527';
+import { loadManifest } from './manifest.js?v=1797219527';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797219527';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797219527';
+import { GOALS, goalProfile } from './goals.js?v=1797219527';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797219527';
+import { weeklyGMActivities } from './weekly.js?v=1797219527';
+import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797219527';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797219527';
+import { applyBuild } from './equip.js?v=1797219527';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797219527';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797219527';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797219527';
+import { fullText } from './manifest.js?v=1797219527';
+import { buildName, buildTagline } from './naming.js?v=1797219527';
+import { makeHighlighter } from './highlight.js?v=1797219527';
+import { nodeLabel } from './loop.js?v=1797219527';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797219527';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797219527';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -237,13 +237,23 @@ function reroll() {
       // Offline simulator score for the chosen goal (Warlock tables so far; others score 0)
       const byIdW = (id) => state.inv.items.find((x) => x.id === id);
       const weaponElements = ['kinetic', 'energy', 'power'].map((k) => DAMAGE[byIdW(cand.weapons?.[k])?.damage]).filter(Boolean);
-      try { cand.sim = simScore(cand, state.filters.goal || 'all', { weaponElements, gm: gmArgs() }); } catch (e) { cand.sim = null; }
+      // Sim weapon-type ids by ammo slot (anti-champion artifact perks need the matching weapon)
+      const SIM_TYPE = { 'hand cannon': 'handcannon', 'pulse rifle': 'pulse', 'submachine gun': 'smg', 'auto rifle': 'auto', 'scout rifle': 'scout', 'combat bow': 'bow', 'crossbow': 'crossbow', 'sidearm': 'sidearm', 'sniper rifle': 'sniper', 'fusion rifle': 'fusion', 'shotgun': 'shotgun', 'glaive': 'glaive', 'trace rifle': 'trace', 'machine gun': 'machinegun', 'rocket launcher': 'rocket', 'linear fusion rifle': 'linearfusion', 'sword': 'sword', 'grenade launcher': 'grenadelauncher' };
+      const weaponTypes = {};
+      for (const k of ['kinetic', 'energy', 'power']) {
+        const w = byIdW(cand.weapons?.[k]); if (!w) continue;
+        const slot = { 1: 'primary', 2: 'special', 3: 'heavy' }[w.def.ammo];
+        const t = SIM_TYPE[(w.def.typeName || '').toLowerCase()];
+        if (slot && t && !weaponTypes[slot]) weaponTypes[slot] = t;
+      }
+      addArtifact(cand);
+      try { cand.sim = simScore(cand, state.filters.goal || 'all', { weaponElements, weaponTypes, gm: gmArgs() }); } catch (e) { cand.sim = null; }
       const sc = (cand.loopCheck ? cand.loopCheck.score : 0) + (cand.sim && !cand.sim.missing ? 5 * cand.sim.score : 0);
       if (!best || sc > best.sc) best = { b: cand, sc };
       if (performance.now() - t0 > 900) break; // keep rerolls snappy
     }
     state.build = best.b;
-    addArtifact(state.build);
+    if (!state.build.artifact) addArtifact(state.build);
     setLocal('build', state.build);
   } catch (e) {
     console.error(e);
