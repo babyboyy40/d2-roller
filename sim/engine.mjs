@@ -5,6 +5,7 @@
 import { load, cdScalar, gainScalar, rng, pick, above100 } from './lib.mjs';
 import { VERBS } from './verbs.mjs';
 import { ABILITY_PIECE } from './abilities.mjs';
+import { GM_PIECE, addChampions, champScores } from './gm.mjs';
 
 const CS = load('cooldowns.json');      // ability cooldowns + chunk scalars (Clarity Character-Stats v2)
 export const SCENARIOS = load('scenarios-v2.json');
@@ -15,7 +16,7 @@ export function makeFight(build, scenKey, seed, PIECES) {
   const scen = SCENARIOS[scenKey];
   const r = rng(seed);
   const dt = 0.2;
-  const pieces = [VERBS._verbs, ABILITY_PIECE._abilities, ...build.pieces.map((n) => PIECES[n]).filter(Boolean), ...Object.entries(PIECES).filter(([k]) => k.startsWith('_')).map(([, p]) => p)];
+  const pieces = [VERBS._verbs, ABILITY_PIECE._abilities, ...build.pieces.map((n) => PIECES[n]).filter(Boolean), ...Object.entries(PIECES).filter(([k]) => k.startsWith('_')).map(([, p]) => p), ...(scen.champions ? [GM_PIECE] : [])];
   const missing = build.pieces.filter((n) => !PIECES[n]);
 
   // ---- ability numbers ----
@@ -42,6 +43,7 @@ export function makeFight(build, scenKey, seed, PIECES) {
   const newEnemy = () => ({ rank: pick(r, scen.pool), debuff: {} });
   for (let i = 0; i < scen.poolSize; i++) ctx.enemies.push(newEnemy());
   if (scen.boss) ctx.enemies[0] = { rank: 'boss', debuff: {}, immortal: true };
+  if (scen.champions) addChampions(ctx);
 
   // ---- helpers pieces use ----
   ctx.buff = (name, secs, stacks = 1, max = 99) => {
@@ -86,7 +88,9 @@ export function makeFight(build, scenKey, seed, PIECES) {
 
   // Kill an enemy: source = weapon | grenade | melee | class | super | <ability name>
   ctx.kill = (e, info) => {
-    if (!e || e.immortal) return;
+    if (!e || e.immortal || (e.champ && !info.champKill)) return; // champions only die through gm.mjs
+    // GM-style tanky enemies: an ability or chain hit that would kill only finishes the job 1/tough of the time
+    if (scen.tough && info.source !== 'weapon' && !info.champKill && r() > 1 / scen.tough) return;
     const deb = Object.keys(e.debuff).filter((k) => ctx.hasDebuff(e, k));
     const ev = { ...info, rank: e.rank, debuffs: deb, enemy: e };
     ctx.stats.kills[info.source] = (ctx.stats.kills[info.source] || 0) + 1;
@@ -150,7 +154,8 @@ export function makeFight(build, scenKey, seed, PIECES) {
       if (p.dmg) { const d = p.dmg(ctx) || {}; emp = Math.max(emp, d.emp || 0); deb = Math.max(deb, d.deb || 0); surge += d.surge || 0; }
       if (p.survive) keep *= 1 - Math.min(0.9, p.survive(ctx) || 0);
     }
-    ctx.stats.weaponMult += (1 + emp) * (1 + deb) * (1 + surge) * dt;
+    ctx.lastMult = (1 + emp) * (1 + deb) * (1 + surge);
+    ctx.stats.weaponMult += ctx.lastMult * dt;
     ctx.stats.dr += (1 - keep) * dt;
     // buff uptime
     for (const [n, bf] of Object.entries(ctx.buffs)) if (bf.until > t) ctx.stats.uptime[n] = (ctx.stats.uptime[n] || 0) + dt;
@@ -170,6 +175,7 @@ export function scoresOf(s, duration) {
     dps: +((s.weaponMult + bossSecs) / duration).toFixed(3),
     adclear: +((kills * 60) / duration).toFixed(2),
     survival: +((100 * s.dr) / duration).toFixed(1),
+    ...champScores(s, duration),
   };
 }
 
@@ -183,10 +189,10 @@ export function runFight(build, scenKey, seed, PIECES) {
 export function simulate(build, scenKey, PIECES, runs = 40, seed0 = 1) {
   const scen = SCENARIOS[scenKey];
   const acc = { casts: { grenade: 0, melee: 0, class: 0, super: 0 }, kills: {}, gain: {}, uptime: {} };
-  const score = { dps: 0, adclear: 0, survival: 0 };
+  const score = {};
   for (let i = 0; i < runs; i++) {
     const s = runFight(build, scenKey, seed0 + i * 7919, PIECES);
-    const sc = scoresOf(s, scen.duration); for (const k in score) score[k] += sc[k];
+    const sc = scoresOf(s, scen.duration); for (const k in sc) score[k] = (score[k] || 0) + sc[k];
     for (const k of BARS) acc.casts[k] += s.casts[k];
     for (const g of ['kills', 'gain', 'uptime']) for (const [k, v] of Object.entries(s[g])) acc[g][k] = (acc[g][k] || 0) + v;
   }

@@ -1,5 +1,5 @@
 {
- "_about": "Preset fights for the rules engine. ALL numbers are GUESSES to tune after in-game checks. density scales how many enemies an AoE ability catches (1 = dense).",
+ "_about": "Preset fights for the rules engine. ALL numbers are GUESSES to tune after in-game checks. density scales how many enemies an AoE ability catches (1 = dense). gm-* = Grandmaster Conquest style fights (solo model): tough = ability kills land 1/tough as often; champions = one of each type (see gm.mjs).",
  "dense-adds": {
   "label": "Dense adds",
   "duration": 300,
@@ -24,7 +24,12 @@
    "special": 0.25,
    "heavy": 0.1
   },
-  "riftStand": 0.6
+  "riftStand": 0.6,
+  "metrics": [
+   "dps",
+   "adclear",
+   "survival"
+  ]
  },
  "mixed-room": {
   "label": "Mixed room",
@@ -50,7 +55,12 @@
    "special": 0.3,
    "heavy": 0.2
   },
-  "riftStand": 0.7
+  "riftStand": 0.7,
+  "metrics": [
+   "dps",
+   "adclear",
+   "survival"
+  ]
  },
  "boss-dps": {
   "label": "Boss DPS phase (90s, start with Super ready)",
@@ -75,6 +85,108 @@
    "heavy": 0.5
   },
   "riftStand": 0.9,
-  "startSuper": 1
+  "startSuper": 1,
+  "metrics": [
+   "dps",
+   "adclear",
+   "survival"
+  ]
+ },
+ "gm-champions": {
+  "label": "GM: champion check (one of each type)",
+  "duration": 240,
+  "poolSize": 9,
+  "density": 0.5,
+  "boss": false,
+  "tough": 2.5,
+  "pool": {
+   "minor": 0.5,
+   "elite": 0.45,
+   "miniboss": 0.05
+  },
+  "champions": {
+   "barrier": 1,
+   "overload": 1,
+   "unstoppable": 1
+  },
+  "weaponKillsPerSec": {
+   "minor": 0.2,
+   "elite": 0.05,
+   "miniboss": 0.004
+  },
+  "weaponHitsPerSec": 4,
+  "precisionShare": 0.4,
+  "orbPickup": 0.6,
+  "slotShare": {
+   "primary": 0.4,
+   "special": 0.4,
+   "heavy": 0.2
+  },
+  "riftStand": 0.6,
+  "metrics": [
+   "champ_barrier",
+   "champ_overload",
+   "champ_unstoppable"
+  ]
+ },
+ "gm-adds": {
+  "label": "GM: tanky adds, heavy incoming damage",
+  "duration": 300,
+  "poolSize": 8,
+  "density": 0.6,
+  "boss": false,
+  "tough": 2.5,
+  "pool": {
+   "minor": 0.55,
+   "elite": 0.4,
+   "miniboss": 0.05
+  },
+  "weaponKillsPerSec": {
+   "minor": 0.25,
+   "elite": 0.06,
+   "miniboss": 0.005
+  },
+  "weaponHitsPerSec": 4,
+  "precisionShare": 0.4,
+  "orbPickup": 0.6,
+  "slotShare": {
+   "primary": 0.45,
+   "special": 0.35,
+   "heavy": 0.2
+  },
+  "riftStand": 0.5,
+  "metrics": [
+   "adclear",
+   "survival"
+  ]
+ },
+ "gm-boss": {
+  "label": "GM: boss DPS (90s, Super ready)",
+  "duration": 90,
+  "poolSize": 4,
+  "density": 0.2,
+  "boss": true,
+  "tough": 2.5,
+  "pool": {
+   "minor": 0.7,
+   "elite": 0.3
+  },
+  "weaponKillsPerSec": {
+   "minor": 0.04,
+   "elite": 0.008
+  },
+  "weaponHitsPerSec": 5,
+  "precisionShare": 0.5,
+  "orbPickup": 0.5,
+  "slotShare": {
+   "primary": 0.25,
+   "special": 0.25,
+   "heavy": 0.5
+  },
+  "riftStand": 0.8,
+  "startSuper": 1,
+  "metrics": [
+   "dps"
+  ]
  }
 }

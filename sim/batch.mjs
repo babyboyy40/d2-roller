@@ -3,8 +3,9 @@
 // For every scenario and every score (dps / adclear / survival):
 //   main  = how much a piece changes the score on average when it's in the build
 //   pairs = extra boost two pieces give together beyond their separate effects (synergy)
-// Usage: node sim/batch.mjs Broodweaver [builds=1200] [runs=3]
-import { writeFileSync, mkdirSync } from 'node:fs';
+// Usage: node sim/batch.mjs Broodweaver [builds=1200] [runs=3] [--only gm]
+//   --only <prefix> runs just the scenarios starting with <prefix> and merges them into the existing out file
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load, rng } from './lib.mjs';
@@ -62,7 +63,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const subclass = process.argv[2] || 'Broodweaver';
   const N = +(process.argv[3] || 1200), RUNS = +(process.argv[4] || 3);
   const r = rng(42);
-  const scenKeys = Object.keys(SCENARIOS).filter((k) => !k.startsWith('_'));
+  const oi = process.argv.indexOf('--only'); const only = oi > 0 ? process.argv[oi + 1] : null;
+  const scenKeys = Object.keys(SCENARIOS).filter((k) => !k.startsWith('_') && (!only || k.startsWith(only)));
+  const metricsOf = (s) => SCENARIOS[s].metrics || ['dps', 'adclear', 'survival'];
   const rows = [];
   const t0 = Date.now();
   for (let i = 0; i < N; i++) {
@@ -75,7 +78,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const tables = {};
   for (const s of scenKeys) {
     tables[s] = {};
-    for (const metric of ['dps', 'adclear', 'survival']) {
+    for (const metric of metricsOf(s)) {
       const y = rows.map((x) => x.res[s][metric]);
       const mean = y.reduce((a, b) => a + b, 0) / y.length;
       const feats = [...new Set(rows.flatMap((x) => x.f))];
@@ -101,10 +104,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   mkdirSync(join(here, 'out'), { recursive: true });
   const top = {};
-  for (const s of scenKeys) for (const metric of ['dps', 'adclear', 'survival']) {
+  for (const s of scenKeys) for (const metric of metricsOf(s)) {
     const best = [...rows].sort((a, b) => b.res[s][metric] - a.res[s][metric]).slice(0, 5).map((x) => ({ score: x.res[s][metric], build: { grenade: x.b.grenade, melee: x.b.melee, class: x.b.class, super: x.b.super, aspects: x.b.aspects, fragments: x.b.fragments, exotic: x.b.exotic, weapons: x.b.weapons } }));
     (top[s] ||= {})[metric] = best;
   }
-  writeFileSync(join(here, 'out', `warlock-${subclass.toLowerCase().replace(/\s+/g, '-')}.json`), JSON.stringify({ generated: new Date().toISOString(), subclass, builds: N, runsPerBuild: RUNS, stats: 'all 70', tables, topBuilds: top }, null, 1));
+  const outFile = join(here, 'out', `warlock-${subclass.toLowerCase().replace(/\s+/g, '-')}.json`);
+  let out = { generated: new Date().toISOString(), subclass, builds: N, runsPerBuild: RUNS, stats: 'all 70', tables: {}, topBuilds: {} };
+  if (only && existsSync(outFile)) { const prev = JSON.parse(readFileSync(outFile, 'utf8')); out = { ...prev, generated: out.generated }; }
+  Object.assign(out.tables, tables); Object.assign(out.topBuilds, top);
+  writeFileSync(outFile, JSON.stringify(out, null, 1));
   console.error(`done in ${((Date.now() - t0) / 1000).toFixed(0)}s`);
 }

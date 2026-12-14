@@ -1,3 +1,4 @@
+import { aimChampion } from './gm.mjs';
 // What each grenade, melee, class ability and Super does when cast.
 // hits = enemies caught at full density (dense adds); debuffs applied to those enemies;
 // boss = boss damage in "seconds of your weapon DPS" (so it adds onto weapon damage).
@@ -49,12 +50,13 @@ export const ABILITY_PIECE = {
           if (name === 'Empowering Rift' || name === 'Healing Rift') ctx.counters.inRift = ctx.t + (name === 'Empowering Rift' ? 15 : 10);
           if (a.extra?.threadlings) ctx.emit('spawnThreadlings', { n: a.extra.threadlings, source: bar });
           const hitN = Math.max(0, a.hits * ctx.scen.density);
-          const hit = ctx.targets(Math.floor(hitN) + (ctx.r() < hitN % 1 ? 1 : 0), (e) => !e.immortal);
+          let hit = ctx.targets(Math.floor(hitN) + (ctx.r() < hitN % 1 ? 1 : 0), (e) => !e.immortal);
+          if (ctx.scen.champions && bar !== 'class') hit = aimChampion(ctx, a.debuffs, hit);
           for (const [kind, secs, stacks] of a.debuffs) for (const e of hit) ctx.debuff(e, kind, secs, stacks);
           // kills: each caught minor dies 65%, elite 15% (GUESS); supers kill almost everything caught
           const p = bar === 'super' ? { minor: 0.95, elite: 0.7, miniboss: 0.2 } : { minor: 0.65, elite: 0.15, miniboss: 0.03 };
           for (const e of hit) if (ctx.chance(p[e.rank] ?? 0)) ctx.kill(e, { source: bar, element: a.element, ability: name });
-          ctx.damage({ source: bar, element: a.element, ability: name, targets: hit.length });
+          ctx.damage({ source: bar, element: a.element, ability: name, targets: hit.length, enemies: hit, boss: a.boss });
           if (ctx.scen.boss && a.boss) {
             const b = ctx.enemies.find((e) => e.immortal);
             for (const [kind, secs, stacks] of a.debuffs) if (b && bar !== 'class') ctx.debuff(b, kind, secs, stacks);

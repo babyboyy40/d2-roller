@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T23:06:57.605Z",
+ "generated": "2026-12-14T00:34:26.445Z",
  "subclass": "Dawnblade",
  "builds": 4000,
  "runsPerBuild": 3,
@@ -743,6 +743,505 @@
      "class:Healing Rift + grenade:Healing Grenade": -2.967,
      "class:Empowering Rift + grenade:Healing Grenade": 4.873,
      "class:Empowering Rift + The Stag": 14.029
+    }
+   }
+  },
+  "gm-champions": {
+   "champ_barrier": {
+    "mean": 0.359,
+    "sd": 0.66,
+    "main": {
+     "Touch of Flame": -0.012,
+     "Heat Rises": 0.018,
+     "Ember of Ashes": -0.126,
+     "Ember of Blistering": -0.123,
+     "Ember of Singeing": -0.082,
+     "Ember of Torches": 1.299,
+     "Mantle of Battle Harmony": 0.14,
+     "grenade:Solar Grenade": 0.012,
+     "melee:Celestial Fire": -0.087,
+     "class:Phoenix Dive": -0.113,
+     "super:Song of Flame": -0.013,
+     "matchingWeapons:2": 0.009,
+     "Icarus Dash": -0.004,
+     "Ember of Mercy": -0.134,
+     "Ember of Tempering": -0.074,
+     "Ember of Resolve": -0.153,
+     "Claws of Ahamkara": -0.027,
+     "grenade:Firebolt Grenade": 0.066,
+     "melee:Incinerator Snap": 0.087,
+     "class:Healing Rift": 0.015,
+     "super:Daybreak": 0.022,
+     "Ember of Beams": -0.121,
+     "Starfire Protocol": -0.105,
+     "grenade:Fusion Grenade": -0.025,
+     "class:Empowering Rift": 0.097,
+     "matchingWeapons:3": 0.034,
+     "Hellion": -0.002,
+     "Ember of Solace": -0.009,
+     "Ember of Wonder": -0.102,
+     "Ember of Searing": -0.075,
+     "Dawn Chorus": -0.068,
+     "grenade:Tripmine Grenade": -0.039,
+     "matchingWeapons:0": -0.036,
+     "Ember of Char": -0.098,
+     "grenade:Swarm Grenade": -0.038,
+     "super:Well of Radiance": -0.008,
+     "Ember of Combustion": -0.129,
+     "Winter's Guile": -0.161,
+     "grenade:Healing Grenade": -0.006,
+     "matchingWeapons:1": -0.018,
+     "Ember of Empyrean": 0.069,
+     "Karnstein Armlets": -0.045,
+     "Vesper of Radius": -0.036,
+     "grenade:Incendiary Grenade": -0.005,
+     "Nezarec's Sin": -0.068,
+     "Ember of Benevolence": -0.058,
+     "grenade:Thermite Grenade": 0.027,
+     "Ember of Eruption": -0.06,
+     "Sanguine Alchemy": -0.013,
+     "Apotheosis Veil": -0.115,
+     "Sunbracers": 0.003,
+     "Felwinter's Helm": -0.045,
+     "Rain of Fire": 0.312,
+     "Eunoia": -0.029,
+     "Boots of the Assembler": -0.032,
+     "Verity's Brow": 0.026,
+     "Promethium Spur": 0.411,
+     "Speaker's Sight": -0.044,
+     "The Stag": 0.02,
+     "Eye of Another World": 0.063,
+     "Chromatic Fire": -0.051,
+     "Phoenix Protocol": -0.077
+    },
+    "pairs": {
+     "Ember of Torches + melee:Celestial Fire": -0.287,
+     "Ember of Torches + class:Phoenix Dive": -0.272,
+     "Ember of Torches + melee:Incinerator Snap": 0.287,
+     "Ember of Torches + class:Healing Rift": -0.361,
+     "Ember of Torches + class:Empowering Rift": 0.649,
+     "Ember of Torches + Ember of Solace": 0.341,
+     "Ember of Torches + Ember of Empyrean": 0.601,
+     "class:Phoenix Dive + Promethium Spur": -0.745,
+     "class:Healing Rift + Promethium Spur": 1.377,
+     "class:Empowering Rift + Promethium Spur": -0.681
+    }
+   },
+   "champ_overload": {
+    "mean": 0,
+    "sd": 0.004,
+    "main": {
+     "Touch of Flame": 0,
+     "Heat Rises": 0,
+     "Ember of Ashes": 0,
+     "Ember of Blistering": 0,
+     "Ember of Singeing": 0,
+     "Ember of Torches": 0,
+     "Mantle of Battle Harmony": 0.002,
+     "grenade:Solar Grenade": 0,
+     "melee:Celestial Fire": 0,
+     "class:Phoenix Dive": 0,
+     "super:Song of Flame": 0,
+     "matchingWeapons:2": 0,
+     "Icarus Dash": 0,
+     "Ember of Mercy": 0,
+     "Ember of Tempering": 0,
+     "Ember of Resolve": 0,
+     "Claws of Ahamkara": 0,
+     "grenade:Firebolt Grenade": 0,
+     "melee:Incinerator Snap": 0,
+     "class:Healing Rift": 0,
+     "super:Daybreak": 0,
+     "Ember of Beams": 0,
+     "Starfire Protocol": 0,
+     "grenade:Fusion Grenade": 0,
+     "class:Empowering Rift": 0,
+     "matchingWeapons:3": 0,
+     "Hellion": 0,
+     "Ember of Solace": 0,
+     "Ember of Wonder": 0,
+     "Ember of Searing": 0,
+     "Dawn Chorus": 0,
+     "grenade:Tripmine Grenade": 0,
+     "matchingWeapons:0": 0,
+     "Ember of Char": 0,
+     "grenade:Swarm Grenade": 0,
+     "super:Well of Radiance": 0,
+     "Ember of Combustion": 0,
+     "Winter's Guile": 0,
+     "grenade:Healing Grenade": 0,
+     "matchingWeapons:1": 0,
+     "Ember of Empyrean": 0,
+     "Karnstein Armlets": 0,
+     "Vesper of Radius": 0,
+     "grenade:Incendiary Grenade": 0,
+     "Nezarec's Sin": 0,
+     "Ember of Benevolence": 0,
+     "grenade:Thermite Grenade": 0,
+     "Ember of Eruption": 0,
+     "Sanguine Alchemy": 0.001,
+     "Apotheosis Veil": 0,
+     "Sunbracers": 0,
+     "Felwinter's Helm": 0,
+     "Rain of Fire": 0,
+     "Eunoia": 0,
+     "Boots of the Assembler": 0,
+     "Verity's Brow": 0,
+     "Promethium Spur": 0,
+     "Speaker's Sight": 0,
+     "The Stag": 0,
+     "Eye of Another World": 0,
+     "Chromatic Fire": 0,
+     "Phoenix Protocol": 0
+    },
+    "pairs": {
+     "Touch of Flame + Sanguine Alchemy": -0.003,
+     "Heat Rises + Sanguine Alchemy": 0.003,
+     "Ember of Singeing + Sanguine Alchemy": 0.005,
+     "Mantle of Battle Harmony + class:Empowering Rift": 0.004,
+     "Mantle of Battle Harmony + grenade:Swarm Grenade": 0.005,
+     "grenade:Solar Grenade + Boots of the Assembler": 0.005,
+     "melee:Celestial Fire + Sanguine Alchemy": -0.003,
+     "super:Song of Flame + Sanguine Alchemy": 0.003,
+     "matchingWeapons:2 + Sanguine Alchemy": 0.003,
+     "melee:Incinerator Snap + Sanguine Alchemy": 0.003,
+     "Ember of Beams + Sanguine Alchemy": 0.003,
+     "class:Empowering Rift + Sanguine Alchemy": 0.003,
+     "Hellion + Sanguine Alchemy": 0.003,
+     "Ember of Searing + Sanguine Alchemy": 0.006,
+     "Ember of Char + Sanguine Alchemy": 0.004,
+     "grenade:Thermite Grenade + Sanguine Alchemy": 0.006
+    }
+   },
+   "champ_unstoppable": {
+    "mean": 0.172,
+    "sd": 0.217,
+    "main": {
+     "Touch of Flame": -0.058,
+     "Heat Rises": -0.134,
+     "Ember of Ashes": 0.081,
+     "Ember of Blistering": -0.021,
+     "Ember of Singeing": 0.074,
+     "Ember of Torches": -0.012,
+     "Mantle of Battle Harmony": 0.004,
+     "grenade:Solar Grenade": 0.014,
+     "melee:Celestial Fire": -0.01,
+     "class:Phoenix Dive": -0.055,
+     "super:Song of Flame": -0.003,
+     "matchingWeapons:2": 0.005,
+     "Icarus Dash": -0.064,
+     "Ember of Mercy": 0,
+     "Ember of Tempering": 0.011,
+     "Ember of Resolve": -0.019,
+     "Claws of Ahamkara": -0.018,
+     "grenade:Firebolt Grenade": -0.042,
+     "melee:Incinerator Snap": 0.01,
+     "class:Healing Rift": -0.078,
+     "super:Daybreak": -0.002,
+     "Ember of Beams": -0.021,
+     "Starfire Protocol": 0.001,
+     "grenade:Fusion Grenade": 0.046,
+     "class:Empowering Rift": 0.13,
+     "matchingWeapons:3": -0.002,
+     "Hellion": 0.256,
+     "Ember of Solace": -0.024,
+     "Ember of Wonder": -0.01,
+     "Ember of Searing": 0.01,
+     "Dawn Chorus": 0.002,
+     "grenade:Tripmine Grenade": -0.023,
+     "matchingWeapons:0": -0.02,
+     "Ember of Char": -0.008,
+     "grenade:Swarm Grenade": -0.086,
+     "super:Well of Radiance": 0.006,
+     "Ember of Combustion": -0.004,
+     "Winter's Guile": -0.005,
+     "grenade:Healing Grenade": -0.119,
+     "matchingWeapons:1": 0.004,
+     "Ember of Empyrean": -0.023,
+     "Karnstein Armlets": -0.037,
+     "Vesper of Radius": -0.031,
+     "grenade:Incendiary Grenade": 0.242,
+     "Nezarec's Sin": 0.017,
+     "Ember of Benevolence": -0.011,
+     "grenade:Thermite Grenade": -0.013,
+     "Ember of Eruption": -0.026,
+     "Sanguine Alchemy": 0.019,
+     "Apotheosis Veil": -0.021,
+     "Sunbracers": -0.046,
+     "Felwinter's Helm": -0.014,
+     "Rain of Fire": 0.003,
+     "Eunoia": 0.127,
+     "Boots of the Assembler": -0.026,
+     "Verity's Brow": -0.038,
+     "Promethium Spur": 0.103,
+     "Speaker's Sight": -0.02,
+     "The Stag": -0.013,
+     "Eye of Another World": 0.054,
+     "Chromatic Fire": -0.029,
+     "Phoenix Protocol": 0.003
+    },
+    "pairs": {
+     "Touch of Flame + Ember of Ashes": -0.068,
+     "Heat Rises + Ember of Singeing": -0.077,
+     "Heat Rises + class:Healing Rift": 0.079,
+     "Heat Rises + class:Empowering Rift": -0.11,
+     "Heat Rises + grenade:Swarm Grenade": 0.086,
+     "Heat Rises + grenade:Healing Grenade": 0.1,
+     "Heat Rises + grenade:Incendiary Grenade": -0.125,
+     "Ember of Ashes + Hellion": 0.156,
+     "Ember of Singeing + class:Empowering Rift": 0.089,
+     "Ember of Singeing + Hellion": 0.144,
+     "class:Phoenix Dive + Hellion": -0.059,
+     "class:Phoenix Dive + grenade:Incendiary Grenade": -0.089,
+     "class:Phoenix Dive + Promethium Spur": -0.147,
+     "Icarus Dash + grenade:Incendiary Grenade": 0.109,
+     "class:Healing Rift + Hellion": -0.119,
+     "class:Healing Rift + grenade:Incendiary Grenade": -0.093,
+     "class:Empowering Rift + Hellion": 0.169,
+     "class:Empowering Rift + grenade:Healing Grenade": -0.111,
+     "class:Empowering Rift + grenade:Incendiary Grenade": 0.189,
+     "class:Empowering Rift + Promethium Spur": 0.216,
+     "Hellion + grenade:Healing Grenade": -0.127,
+     "Hellion + Eunoia": 0.265,
+     "grenade:Incendiary Grenade + Eye of Another World": 0.292
+    }
+   }
+  },
+  "gm-adds": {
+   "adclear": {
+    "mean": 19.841,
+    "sd": 1.397,
+    "main": {
+     "Touch of Flame": -0.099,
+     "Heat Rises": -0.527,
+     "Ember of Ashes": 0.358,
+     "Ember of Blistering": -0.079,
+     "Ember of Singeing": 0.364,
+     "Ember of Torches": -0.043,
+     "Mantle of Battle Harmony": 0.365,
+     "grenade:Solar Grenade": 0.092,
+     "melee:Celestial Fire": -0.116,
+     "class:Phoenix Dive": -0.172,
+     "super:Song of Flame": 0.053,
+     "matchingWeapons:2": -0.012,
+     "Icarus Dash": -0.324,
+     "Ember of Mercy": -0.132,
+     "Ember of Tempering": 0.123,
+     "Ember of Resolve": -0.138,
+     "Claws of Ahamkara": -0.13,
+     "grenade:Firebolt Grenade": 0.255,
+     "melee:Incinerator Snap": 0.116,
+     "class:Healing Rift": -0.257,
+     "super:Daybreak": -0.027,
+     "Ember of Beams": -0.089,
+     "Starfire Protocol": -0.142,
+     "grenade:Fusion Grenade": 0.029,
+     "class:Empowering Rift": 0.42,
+     "matchingWeapons:3": 0.2,
+     "Hellion": 0.951,
+     "Ember of Solace": -0.102,
+     "Ember of Wonder": -0.061,
+     "Ember of Searing": 0.019,
+     "Dawn Chorus": -0.029,
+     "grenade:Tripmine Grenade": -0.167,
+     "matchingWeapons:0": -0.161,
+     "Ember of Char": 0.08,
+     "grenade:Swarm Grenade": -0.107,
+     "super:Well of Radiance": -0.027,
+     "Ember of Combustion": -0.074,
+     "Winter's Guile": -0.148,
+     "grenade:Healing Grenade": -0.477,
+     "matchingWeapons:1": -0.049,
+     "Ember of Empyrean": -0.119,
+     "Karnstein Armlets": -0.268,
+     "Vesper of Radius": 0.369,
+     "grenade:Incendiary Grenade": 0.379,
+     "Nezarec's Sin": 0.151,
+     "Ember of Benevolence": -0.083,
+     "grenade:Thermite Grenade": -0.004,
+     "Ember of Eruption": -0.04,
+     "Sanguine Alchemy": -0.121,
+     "Apotheosis Veil": -0.017,
+     "Sunbracers": -0.185,
+     "Felwinter's Helm": -0.168,
+     "Rain of Fire": -0.035,
+     "Eunoia": 0.553,
+     "Boots of the Assembler": -0.057,
+     "Verity's Brow": -0.027,
+     "Promethium Spur": 0.272,
+     "Speaker's Sight": -0.069,
+     "The Stag": -0.084,
+     "Eye of Another World": 0.173,
+     "Chromatic Fire": -0.287,
+     "Phoenix Protocol": -0.045
+    },
+    "pairs": {
+     "Ember of Ashes + Hellion": 0.769,
+     "Ember of Singeing + Hellion": 0.72,
+     "Hellion + grenade:Incendiary Grenade": 0.612,
+     "Hellion + Eunoia": 1.383
+    }
+   },
+   "survival": {
+    "mean": 3.983,
+    "sd": 4.348,
+    "main": {
+     "Touch of Flame": 0.701,
+     "Heat Rises": 0.021,
+     "Ember of Ashes": -0.76,
+     "Ember of Blistering": -0.676,
+     "Ember of Singeing": 0.175,
+     "Ember of Torches": -0.648,
+     "Mantle of Battle Harmony": 0.524,
+     "grenade:Solar Grenade": -0.737,
+     "melee:Celestial Fire": 0.036,
+     "class:Phoenix Dive": -2.098,
+     "super:Song of Flame": -0.139,
+     "matchingWeapons:2": 0.214,
+     "Icarus Dash": -0.762,
+     "Ember of Mercy": 0.973,
+     "Ember of Tempering": 5.851,
+     "Ember of Resolve": -0.572,
+     "Claws of Ahamkara": -0.228,
+     "grenade:Firebolt Grenade": -0.441,
+     "melee:Incinerator Snap": -0.036,
+     "class:Healing Rift": 2.976,
+     "super:Daybreak": -0.417,
+     "Ember of Beams": -0.726,
+     "Starfire Protocol": -0.275,
+     "grenade:Fusion Grenade": -0.267,
+     "class:Empowering Rift": -0.828,
+     "matchingWeapons:3": 2.475,
+     "Hellion": 0.04,
+     "Ember of Solace": -0.388,
+     "Ember of Wonder": -0.711,
+     "Ember of Searing": -0.315,
+     "Dawn Chorus": -0.628,
+     "grenade:Tripmine Grenade": -0.818,
+     "matchingWeapons:0": -1.882,
+     "Ember of Char": -0.485,
+     "grenade:Swarm Grenade": -0.737,
+     "super:Well of Radiance": 0.548,
+     "Ember of Combustion": -0.417,
+     "Winter's Guile": -0.258,
+     "grenade:Healing Grenade": 4.259,
+     "matchingWeapons:1": -1.034,
+     "Ember of Empyrean": 0.136,
+     "Karnstein Armlets": 0.491,
+     "Vesper of Radius": -0.368,
+     "grenade:Incendiary Grenade": -0.474,
+     "Nezarec's Sin": 0.349,
+     "Ember of Benevolence": -0.894,
+     "grenade:Thermite Grenade": -0.8,
+     "Ember of Eruption": -0.657,
+     "Sanguine Alchemy": -0.324,
+     "Apotheosis Veil": 0.145,
+     "Sunbracers": -0.09,
+     "Felwinter's Helm": -0.723,
+     "Rain of Fire": -1.073,
+     "Eunoia": 0.249,
+     "Boots of the Assembler": -0.563,
+     "Verity's Brow": -0.255,
+     "Promethium Spur": 1.954,
+     "Speaker's Sight": 0.219,
+     "The Stag": 2.074,
+     "Eye of Another World": 0.929,
+     "Chromatic Fire": -0.456,
+     "Phoenix Protocol": -0.57
+    },
+    "pairs": {
+     "Touch of Flame + Heat Rises": 2.018,
+     "Touch of Flame + Hellion": -1.397,
+     "Heat Rises + Icarus Dash": -1.393,
+     "Heat Rises + grenade:Healing Grenade": -3.171,
+     "Ember of Singeing + class:Healing Rift": 2.16,
+     "class:Phoenix Dive + The Stag": -3.877,
+     "matchingWeapons:2 + Ember of Tempering": 2.459,
+     "Icarus Dash + Hellion": 2.022,
+     "Ember of Mercy + Ember of Tempering": 5.554,
+     "Ember of Tempering + matchingWeapons:3": 3.863,
+     "Ember of Tempering + matchingWeapons:0": -6.586,
+     "Ember of Tempering + matchingWeapons:1": -2.652,
+     "class:Empowering Rift + grenade:Healing Grenade": 1.88,
+     "class:Empowering Rift + The Stag": 5.358,
+     "matchingWeapons:3 + super:Well of Radiance": 1.632,
+     "grenade:Healing Grenade + Ember of Empyrean": 2.119
+    }
+   }
+  },
+  "gm-boss": {
+   "dps": {
+    "mean": 1.321,
+    "sd": 0.107,
+    "main": {
+     "Touch of Flame": -0.008,
+     "Heat Rises": -0.046,
+     "Ember of Ashes": 0.001,
+     "Ember of Blistering": -0.004,
+     "Ember of Singeing": 0.028,
+     "Ember of Torches": 0.038,
+     "Mantle of Battle Harmony": 0.001,
+     "grenade:Solar Grenade": -0.001,
+     "melee:Celestial Fire": -0.006,
+     "class:Phoenix Dive": -0.065,
+     "super:Song of Flame": 0.071,
+     "matchingWeapons:2": -0.004,
+     "Icarus Dash": -0.021,
+     "Ember of Mercy": 0.001,
+     "Ember of Tempering": -0.003,
+     "Ember of Resolve": -0.01,
+     "Claws of Ahamkara": -0.004,
+     "grenade:Firebolt Grenade": 0.018,
+     "melee:Incinerator Snap": 0.006,
+     "class:Healing Rift": -0.072,
+     "super:Daybreak": 0.053,
+     "Ember of Beams": -0.003,
+     "Starfire Protocol": -0.005,
+     "grenade:Fusion Grenade": 0.065,
+     "class:Empowering Rift": 0.135,
+     "matchingWeapons:3": 0.004,
+     "Hellion": 0.075,
+     "Ember of Solace": -0.004,
+     "Ember of Wonder": -0.004,
+     "Ember of Searing": 0.004,
+     "Dawn Chorus": 0.007,
+     "grenade:Tripmine Grenade": -0.006,
+     "matchingWeapons:0": -0.007,
+     "Ember of Char": -0.009,
+     "grenade:Swarm Grenade": -0.01,
+     "super:Well of Radiance": -0.124,
+     "Ember of Combustion": -0.009,
+     "Winter's Guile": -0.014,
+     "grenade:Healing Grenade": -0.044,
+     "matchingWeapons:1": 0.004,
+     "Ember of Empyrean": -0.014,
+     "Karnstein Armlets": -0.017,
+     "Vesper of Radius": -0.004,
+     "grenade:Incendiary Grenade": -0.012,
+     "Nezarec's Sin": -0.003,
+     "Ember of Benevolence": -0.007,
+     "grenade:Thermite Grenade": -0.01,
+     "Ember of Eruption": -0.005,
+     "Sanguine Alchemy": 0.047,
+     "Apotheosis Veil": 0.024,
+     "Sunbracers": -0.021,
+     "Felwinter's Helm": 0.032,
+     "Rain of Fire": 0.006,
+     "Eunoia": -0.003,
+     "Boots of the Assembler": 0.009,
+     "Verity's Brow": -0.02,
+     "Promethium Spur": 0.005,
+     "Speaker's Sight": -0.008,
+     "The Stag": -0.007,
+     "Eye of Another World": 0.03,
+     "Chromatic Fire": -0.023,
+     "Phoenix Protocol": -0.014
+    },
+    "pairs": {
+     "Ember of Singeing + class:Empowering Rift": 0.058,
+     "grenade:Fusion Grenade + class:Empowering Rift": 0.063,
+     "class:Empowering Rift + grenade:Healing Grenade": -0.048,
+     "class:Empowering Rift + Boots of the Assembler": 0.091
     }
    }
   }
@@ -2202,6 +2701,984 @@
        },
        "special": {
         "element": "solar",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "gm-champions": {
+   "champ_barrier": [
+    {
+     "score": 3.333,
+     "build": {
+      "grenade": "Swarm Grenade",
+      "melee": "Incinerator Snap",
+      "class": "Empowering Rift",
+      "super": "Song of Flame",
+      "aspects": [
+       "Hellion",
+       "Touch of Flame"
+      ],
+      "fragments": [
+       "Ember of Torches",
+       "Ember of Solace",
+       "Ember of Blistering",
+       "Ember of Empyrean"
+      ],
+      "exotic": null,
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "solar",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    },
+    {
+     "score": 3.167,
+     "build": {
+      "grenade": "Fusion Grenade",
+      "melee": "Incinerator Snap",
+      "class": "Empowering Rift",
+      "super": "Daybreak",
+      "aspects": [
+       "Hellion",
+       "Touch of Flame"
+      ],
+      "fragments": [
+       "Ember of Wonder",
+       "Ember of Torches",
+       "Ember of Char",
+       "Ember of Empyrean"
+      ],
+      "exotic": "Rain of Fire",
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "solar",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    },
+    {
+     "score": 3.167,
+     "build": {
+      "grenade": "Tripmine Grenade",
+      "melee": "Incinerator Snap",
+      "class": "Empowering Rift",
+      "super": "Well of Radiance",
+      "aspects": [
+       "Hellion",
+       "Icarus Dash"
+      ],
+      "fragments": [
+       "Ember of Solace",
+       "Ember of Empyrean",
+       "Ember of Torches",
+       "Ember of Wonder"
+      ],
+      "exotic": "Vesper of Radius",
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "solar",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    },
+    {
+     "score": 3.167,
+     "build": {
+      "grenade": "Tripmine Grenade",
+      "melee": "Celestial Fire",
+      "class": "Empowering Rift",
+      "super": "Daybreak",
+      "aspects": [
+       "Touch of Flame",
+       "Hellion"
+      ],
+      "fragments": [
+       "Ember of Empyrean",
+       "Ember of Solace",
+       "Ember of Torches",
+       "Ember of Wonder"
+      ],
+      "exotic": null,
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "solar",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "arc"
+       }
+      }
+     }
+    },
+    {
+     "score": 3.083,
+     "build": {
+      "grenade": "Tripmine Grenade",
+      "melee": "Incinerator Snap",
+      "class": "Empowering Rift",
+      "super": "Daybreak",
+      "aspects": [
+       "Heat Rises",
+       "Hellion"
+      ],
+      "fragments": [
+       "Ember of Beams",
+       "Ember of Torches",
+       "Ember of Singeing",
+       "Ember of Tempering"
+      ],
+      "exotic": "Rain of Fire",
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "solar",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    }
+   ],
+   "champ_overload": [
+    {
+     "score": 0.167,
+     "build": {
+      "grenade": "Thermite Grenade",
+      "melee": "Incinerator Snap",
+      "class": "Empowering Rift",
+      "super": "Song of Flame",
+      "aspects": [
+       "Hellion",
+       "Heat Rises"
+      ],
+      "fragments": [
+       "Ember of Singeing",
+       "Ember of Char",
+       "Ember of Beams",
+       "Ember of Searing"
+      ],
+      "exotic": "Sanguine Alchemy",
+      "weapons": {
+       "primary": {
+        "element": "stasis"
+       },
+       "special": {
+        "element": "solar",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    },
+    {
+     "score": 0.083,
+     "build": {
+      "grenade": "Healing Grenade",
+      "melee": "Incinerator Snap",
+      "class": "Empowering Rift",
+      "super": "Daybreak",
+      "aspects": [
+       "Icarus Dash",
+       "Heat Rises"
+      ],
+      "fragments": [
+       "Ember of Char",
+       "Ember of Ashes",
+       "Ember of Blistering",
+       "Ember of Solace"
+      ],
+      "exotic": "Mantle of Battle Harmony",
+      "weapons": {
+       "primary": {
+        "element": "stasis"
+       },
+       "special": {
+        "element": "solar",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "arc"
+       }
+      }
+     }
+    },
+    {
+     "score": 0.083,
+     "build": {
+      "grenade": "Swarm Grenade",
+      "melee": "Incinerator Snap",
+      "class": "Empowering Rift",
+      "super": "Song of Flame",
+      "aspects": [
+       "Hellion",
+       "Heat Rises"
+      ],
+      "fragments": [
+       "Ember of Searing",
+       "Ember of Wonder",
+       "Ember of Empyrean",
+       "Ember of Singeing"
+      ],
+      "exotic": "Sanguine Alchemy",
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "solar",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 0.083,
+     "build": {
+      "grenade": "Fusion Grenade",
+      "melee": "Celestial Fire",
+      "class": "Empowering Rift",
+      "super": "Song of Flame",
+      "aspects": [
+       "Heat Rises",
+       "Touch of Flame"
+      ],
+      "fragments": [
+       "Ember of Singeing",
+       "Ember of Char",
+       "Ember of Resolve",
+       "Ember of Empyrean"
+      ],
+      "exotic": "Mantle of Battle Harmony",
+      "weapons": {
+       "primary": {
+        "element": "strand"
+       },
+       "special": {
+        "element": "solar",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    },
+    {
+     "score": 0.083,
+     "build": {
+      "grenade": "Swarm Grenade",
+      "melee": "Celestial Fire",
+      "class": "Empowering Rift",
+      "super": "Song of Flame",
+      "aspects": [
+       "Hellion",
+       "Touch of Flame"
+      ],
+      "fragments": [
+       "Ember of Combustion",
+       "Ember of Benevolence",
+       "Ember of Mercy",
+       "Ember of Tempering"
+      ],
+      "exotic": "Mantle of Battle Harmony",
+      "weapons": {
+       "primary": {
+        "element": "arc"
+       },
+       "special": {
+        "element": "solar",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    }
+   ],
+   "champ_unstoppable": [
+    {
+     "score": 1.583,
+     "build": {
+      "grenade": "Incendiary Grenade",
+      "melee": "Celestial Fire",
+      "class": "Empowering Rift",
+      "super": "Well of Radiance",
+      "aspects": [
+       "Icarus Dash",
+       "Hellion"
+      ],
+      "fragments": [
+       "Ember of Searing",
+       "Ember of Char",
+       "Ember of Eruption",
+       "Ember of Singeing"
+      ],
+      "exotic": "Eye of Another World",
+      "weapons": {
+       "primary": {
+        "element": "kinetic"
+       },
+       "special": {
+        "element": "arc",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.583,
+     "build": {
+      "grenade": "Incendiary Grenade",
+      "melee": "Celestial Fire",
+      "class": "Empowering Rift",
+      "super": "Daybreak",
+      "aspects": [
+       "Icarus Dash",
+       "Hellion"
+      ],
+      "fragments": [
+       "Ember of Torches",
+       "Ember of Singeing",
+       "Ember of Searing",
+       "Ember of Wonder"
+      ],
+      "exotic": "Promethium Spur",
+      "weapons": {
+       "primary": {
+        "element": "arc"
+       },
+       "special": {
+        "element": "solar",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.583,
+     "build": {
+      "grenade": "Incendiary Grenade",
+      "melee": "Incinerator Snap",
+      "class": "Empowering Rift",
+      "super": "Daybreak",
+      "aspects": [
+       "Hellion",
+       "Touch of Flame"
+      ],
+      "fragments": [
+       "Ember of Tempering",
+       "Ember of Singeing",
+       "Ember of Searing",
+       "Ember of Combustion"
+      ],
+      "exotic": "Eye of Another World",
+      "weapons": {
+       "primary": {
+        "element": "kinetic"
+       },
+       "special": {
+        "element": "solar",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.417,
+     "build": {
+      "grenade": "Incendiary Grenade",
+      "melee": "Celestial Fire",
+      "class": "Empowering Rift",
+      "super": "Well of Radiance",
+      "aspects": [
+       "Icarus Dash",
+       "Hellion"
+      ],
+      "fragments": [
+       "Ember of Combustion",
+       "Ember of Singeing",
+       "Ember of Searing",
+       "Ember of Mercy"
+      ],
+      "exotic": "Promethium Spur",
+      "weapons": {
+       "primary": {
+        "element": "void"
+       },
+       "special": {
+        "element": "solar",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.333,
+     "build": {
+      "grenade": "Fusion Grenade",
+      "melee": "Celestial Fire",
+      "class": "Empowering Rift",
+      "super": "Daybreak",
+      "aspects": [
+       "Icarus Dash",
+       "Hellion"
+      ],
+      "fragments": [
+       "Ember of Singeing",
+       "Ember of Char",
+       "Ember of Wonder",
+       "Ember of Beams"
+      ],
+      "exotic": "Eunoia",
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "kinetic",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "gm-adds": {
+   "adclear": [
+    {
+     "score": 28.333,
+     "build": {
+      "grenade": "Firebolt Grenade",
+      "melee": "Celestial Fire",
+      "class": "Empowering Rift",
+      "super": "Daybreak",
+      "aspects": [
+       "Icarus Dash",
+       "Hellion"
+      ],
+      "fragments": [
+       "Ember of Ashes",
+       "Ember of Wonder",
+       "Ember of Torches",
+       "Ember of Singeing"
+      ],
+      "exotic": "Eunoia",
+      "weapons": {
+       "primary": {
+        "element": "arc"
+       },
+       "special": {
+        "element": "solar",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    },
+    {
+     "score": 27.933,
+     "build": {
+      "grenade": "Incendiary Grenade",
+      "melee": "Celestial Fire",
+      "class": "Empowering Rift",
+      "super": "Daybreak",
+      "aspects": [
+       "Hellion",
+       "Touch of Flame"
+      ],
+      "fragments": [
+       "Ember of Searing",
+       "Ember of Tempering",
+       "Ember of Ashes",
+       "Ember of Char"
+      ],
+      "exotic": "Verity's Brow",
+      "weapons": {
+       "primary": {
+        "element": "strand"
+       },
+       "special": {
+        "element": "solar",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    },
+    {
+     "score": 27.533,
+     "build": {
+      "grenade": "Thermite Grenade",
+      "melee": "Celestial Fire",
+      "class": "Empowering Rift",
+      "super": "Song of Flame",
+      "aspects": [
+       "Touch of Flame",
+       "Hellion"
+      ],
+      "fragments": [
+       "Ember of Char",
+       "Ember of Ashes",
+       "Ember of Singeing",
+       "Ember of Empyrean"
+      ],
+      "exotic": "Felwinter's Helm",
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "solar",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    },
+    {
+     "score": 27.467,
+     "build": {
+      "grenade": "Tripmine Grenade",
+      "melee": "Incinerator Snap",
+      "class": "Empowering Rift",
+      "super": "Well of Radiance",
+      "aspects": [
+       "Hellion",
+       "Touch of Flame"
+      ],
+      "fragments": [
+       "Ember of Benevolence",
+       "Ember of Char",
+       "Ember of Ashes",
+       "Ember of Singeing"
+      ],
+      "exotic": "Promethium Spur",
+      "weapons": {
+       "primary": {
+        "element": "arc"
+       },
+       "special": {
+        "element": "strand",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    },
+    {
+     "score": 27.2,
+     "build": {
+      "grenade": "Solar Grenade",
+      "melee": "Celestial Fire",
+      "class": "Empowering Rift",
+      "super": "Daybreak",
+      "aspects": [
+       "Touch of Flame",
+       "Hellion"
+      ],
+      "fragments": [
+       "Ember of Char",
+       "Ember of Tempering",
+       "Ember of Singeing",
+       "Ember of Empyrean"
+      ],
+      "exotic": "Nezarec's Sin",
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "solar",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    }
+   ],
+   "survival": [
+    {
+     "score": 26.6,
+     "build": {
+      "grenade": "Healing Grenade",
+      "melee": "Incinerator Snap",
+      "class": "Empowering Rift",
+      "super": "Well of Radiance",
+      "aspects": [
+       "Hellion",
+       "Icarus Dash"
+      ],
+      "fragments": [
+       "Ember of Singeing",
+       "Ember of Tempering",
+       "Ember of Mercy",
+       "Ember of Resolve"
+      ],
+      "exotic": "Eye of Another World",
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "solar",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    },
+    {
+     "score": 26.167,
+     "build": {
+      "grenade": "Tripmine Grenade",
+      "melee": "Incinerator Snap",
+      "class": "Phoenix Dive",
+      "super": "Well of Radiance",
+      "aspects": [
+       "Touch of Flame",
+       "Icarus Dash"
+      ],
+      "fragments": [
+       "Ember of Empyrean",
+       "Ember of Wonder",
+       "Ember of Tempering",
+       "Ember of Mercy"
+      ],
+      "exotic": null,
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "solar",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    },
+    {
+     "score": 25.6,
+     "build": {
+      "grenade": "Thermite Grenade",
+      "melee": "Incinerator Snap",
+      "class": "Phoenix Dive",
+      "super": "Song of Flame",
+      "aspects": [
+       "Hellion",
+       "Icarus Dash"
+      ],
+      "fragments": [
+       "Ember of Mercy",
+       "Ember of Tempering",
+       "Ember of Solace",
+       "Ember of Empyrean"
+      ],
+      "exotic": "Apotheosis Veil",
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "solar",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    },
+    {
+     "score": 24.433,
+     "build": {
+      "grenade": "Firebolt Grenade",
+      "melee": "Incinerator Snap",
+      "class": "Empowering Rift",
+      "super": "Well of Radiance",
+      "aspects": [
+       "Hellion",
+       "Icarus Dash"
+      ],
+      "fragments": [
+       "Ember of Searing",
+       "Ember of Solace",
+       "Ember of Tempering",
+       "Ember of Mercy"
+      ],
+      "exotic": "Winter's Guile",
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "solar",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    },
+    {
+     "score": 24.033,
+     "build": {
+      "grenade": "Incendiary Grenade",
+      "melee": "Incinerator Snap",
+      "class": "Empowering Rift",
+      "super": "Daybreak",
+      "aspects": [
+       "Hellion",
+       "Heat Rises"
+      ],
+      "fragments": [
+       "Ember of Ashes",
+       "Ember of Mercy",
+       "Ember of Solace",
+       "Ember of Tempering"
+      ],
+      "exotic": "The Stag",
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "solar",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "solar"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "gm-boss": {
+   "dps": [
+    {
+     "score": 1.786,
+     "build": {
+      "grenade": "Fusion Grenade",
+      "melee": "Celestial Fire",
+      "class": "Empowering Rift",
+      "super": "Daybreak",
+      "aspects": [
+       "Hellion",
+       "Touch of Flame"
+      ],
+      "fragments": [
+       "Ember of Singeing",
+       "Ember of Searing",
+       "Ember of Blistering",
+       "Ember of Char"
+      ],
+      "exotic": null,
+      "weapons": {
+       "primary": {
+        "element": "kinetic"
+       },
+       "special": {
+        "element": "solar",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "strand"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.772,
+     "build": {
+      "grenade": "Fusion Grenade",
+      "melee": "Celestial Fire",
+      "class": "Empowering Rift",
+      "super": "Daybreak",
+      "aspects": [
+       "Hellion",
+       "Touch of Flame"
+      ],
+      "fragments": [
+       "Ember of Beams",
+       "Ember of Resolve",
+       "Ember of Tempering",
+       "Ember of Singeing"
+      ],
+      "exotic": "Vesper of Radius",
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "solar",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "strand"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.769,
+     "build": {
+      "grenade": "Firebolt Grenade",
+      "melee": "Celestial Fire",
+      "class": "Empowering Rift",
+      "super": "Song of Flame",
+      "aspects": [
+       "Touch of Flame",
+       "Hellion"
+      ],
+      "fragments": [
+       "Ember of Singeing",
+       "Ember of Mercy",
+       "Ember of Ashes",
+       "Ember of Eruption"
+      ],
+      "exotic": "Sanguine Alchemy",
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "solar",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "arc"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.75,
+     "build": {
+      "grenade": "Fusion Grenade",
+      "melee": "Incinerator Snap",
+      "class": "Empowering Rift",
+      "super": "Daybreak",
+      "aspects": [
+       "Touch of Flame",
+       "Hellion"
+      ],
+      "fragments": [
+       "Ember of Searing",
+       "Ember of Singeing",
+       "Ember of Resolve",
+       "Ember of Solace"
+      ],
+      "exotic": "Chromatic Fire",
+      "weapons": {
+       "primary": {
+        "element": "void"
+       },
+       "special": {
+        "element": "void",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.742,
+     "build": {
+      "grenade": "Fusion Grenade",
+      "melee": "Celestial Fire",
+      "class": "Empowering Rift",
+      "super": "Daybreak",
+      "aspects": [
+       "Icarus Dash",
+       "Hellion"
+      ],
+      "fragments": [
+       "Ember of Singeing",
+       "Ember of Char",
+       "Ember of Wonder",
+       "Ember of Beams"
+      ],
+      "exotic": "Eunoia",
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "kinetic",
         "type": "other"
        },
        "heavy": {
