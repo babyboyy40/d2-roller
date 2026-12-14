@@ -8,6 +8,9 @@
 //   s.why    -> top reasons (pieces and pairs that helped or hurt the most)
 // Grandmaster mode: pass gm to score against the GM fights instead (tanky adds, champions, GM boss):
 //   simScore(build, goalId, { weaponElements, gm: { champions: ['barrier', 'overload'], surges: ['solar', 'arc'] } })
+// Artifact: pass the active perk names and equipped weapon types (handcannon, pulse, smg, auto, scout, bow, crossbow, sidearm,
+//   sniper, fusion, shotgun, glaive, trace, machinegun, rocket, linearfusion, sword, grenadelauncher):
+//   simScore(build, goalId, { weaponElements, artifact: ['Dielectric', 'Overload Submachine Gun'], weaponTypes: { primary: 'smg', special: 'sniper', heavy: 'rocket' } })
 //   champions = this week's champion types (empty = all three); surges = this week's surge elements.
 //   s.parts.champions -> how well the kit stuns AND kills those champion types solo (no artifact mods counted)
 import { goalProfile } from './goals.js';
@@ -39,7 +42,24 @@ const SUPER_ELEMENT = {
   Daybreak: 'solar', 'Well of Radiance': 'solar', 'Song of Flame': 'solar', Needlestorm: 'strand',
 };
 
-export function featuresOf(build, weaponElements = []) {
+// Artifact (Implement of Curiosity). Anti-champion perks only count when the matching weapon type is equipped.
+export const ARTIFACT_CHAMPION_PERKS = {
+  'Anti-Barrier Hand Cannon': ['barrier', 'primary', ['handcannon']], 'Anti-Barrier Sniper Rifle': ['barrier', 'special', ['sniper']],
+  'Shield-Shattering Rounds': ['barrier', 'heavy', ['machinegun']], 'Overload Pulse Rifle': ['overload', 'primary', ['pulse']],
+  'Overload Submachine Gun': ['overload', 'primary', ['smg']], 'Unstoppable Bow': ['unstoppable', 'primary', ['bow', 'crossbow']],
+  'Stunning Fusion': ['unstoppable', 'special', ['fusion', 'linearfusion']],
+};
+export function artifactFeatures(perks = [], weaponTypes = {}) {
+  const f = [];
+  for (const n of perks) {
+    const c = ARTIFACT_CHAMPION_PERKS[n];
+    if (!c) f.push(`artifact:${n}`);
+    else if (c[2].includes(weaponTypes[c[1]]) || (c[1] === 'special' && c[2].includes(weaponTypes.heavy))) f.push(`artifactStun:${c[0]}`);
+  }
+  return [...new Set(f)];
+}
+
+export function featuresOf(build, weaponElements = [], artifact = [], weaponTypes = {}) {
   const sc = build.subclass || {};
   const f = [...(sc.aspects || []).map((a) => a.name), ...(sc.fragments || []).map((x) => x.name)];
   if (build.exoticName) f.push(build.exoticName);
@@ -47,6 +67,7 @@ export function featuresOf(build, weaponElements = []) {
   for (const a of sc.abilities || []) { const k = KIND[a.kind]; if (k) f.push(`${k}:${a.name}`); if (k === 'super') superName = a.name; }
   const superEl = SUPER_ELEMENT[superName] || build.element;
   if (weaponElements.length) f.push(`matchingWeapons:${weaponElements.filter((e) => e === superEl).length}`);
+  f.push(...artifactFeatures(artifact, weaponTypes));
   return f;
 }
 
@@ -61,12 +82,13 @@ function tableScore(tab, feats, job, why) {
   return v / tab.sd;
 }
 
-export function simScore(build, goalId = 'all', { weaponElements = [], gm = null } = {}) {
+export function simScore(build, goalId = 'all', { weaponElements = [], gm = null, artifact = [], weaponTypes = {} } = {}) {
   const t = TABLES[build.subclass?.name];
   if (!t) return { score: 0, parts: {}, why: [], missing: true };
   const prof = goalProfile(goalId);
   const jobs = { ...(prof ? prof.jobs : { dps: 1, adclear: 1, survival: 1 }) };
-  const feats = featuresOf(build, weaponElements);
+  const perks = artifact.length ? artifact : (build.artifact?.perks || []).map((x) => x.name);
+  const feats = featuresOf(build, weaponElements, perks, weaponTypes);
   const parts = {}, why = [];
   let total = 0, wsum = 0;
   const useGM = gm && t.tables['gm-adds'];

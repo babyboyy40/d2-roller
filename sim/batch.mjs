@@ -18,6 +18,7 @@ import { SOLAR, SOLAR_CORE } from './pieces/solar.mjs';
 import { ARC, ARC_CORE } from './pieces/arc.mjs';
 import { STASIS, STASIS_CORE } from './pieces/stasis.mjs';
 import { PRISMATIC, PRISM_CORE } from './pieces/prismatic.mjs';
+import { ARTIFACT, ARTIFACT_DATA } from './pieces/artifact.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const ROSTER = load('warlock-roster.json');
@@ -28,7 +29,7 @@ GRENADE_EL['Healing Grenade'] = 'solar';
 const SUPER_EL = {};
 for (const sc of Object.values(ROSTER.subclasses)) if (sc.element !== 'prismatic') for (const s of sc.super) SUPER_EL[s] = sc.element;
 
-export const ALL_PIECES = { ...STRAND, ...VOID, ...SOLAR, ...ARC, ...STASIS, ...PRISMATIC, ...EXOTICS, ...MODS, _voidCore: VOID_CORE, _solarCore: SOLAR_CORE, _arcCore: ARC_CORE, _stasisCore: STASIS_CORE, _prismCore: PRISM_CORE };
+export const ALL_PIECES = { ...STRAND, ...VOID, ...SOLAR, ...ARC, ...STASIS, ...PRISMATIC, ...EXOTICS, ...MODS, ...ARTIFACT, _voidCore: VOID_CORE, _solarCore: SOLAR_CORE, _arcCore: ARC_CORE, _stasisCore: STASIS_CORE, _prismCore: PRISM_CORE };
 
 export function randomBuild(subclass, r) {
   const sc = ROSTER.subclasses[subclass];
@@ -41,19 +42,30 @@ export function randomBuild(subclass, r) {
   const superElement = SUPER_EL[sup] || sc.element;
   const wEl = (slot) => (r() < 0.45 ? superElement : one(slot === 'primary' ? ELEMENTS : ELEMENTS.filter((e) => e !== 'kinetic' || slot !== 'heavy')));
   const grenade = one(sc.grenade);
+  // weapon types (needed by artifact champion perks and a few exotics)
+  const types = { primary: one(['handcannon', 'pulse', 'smg', 'auto', 'scout', 'bow', 'sidearm']), special: r() < 0.15 ? 'fusion' : one(['sniper', 'shotgun', 'glaive', 'trace', 'fusion']), heavy: one(['machinegun', 'rocket', 'linearfusion', 'sword', 'grenadelauncher']) };
+  // artifact: for each champion type, 35% of builds bring a matching anti-champion perk + weapon; other modeled perks 35% each
+  const CP = ARTIFACT_DATA.championPerks;
+  const artifact = [];
+  for (const champ of ['barrier', 'overload', 'unstoppable']) if (r() < 0.35) {
+    const opts = Object.entries(CP).filter(([, c]) => c.champion === champ && !c.anyKinetic);
+    const [name, c] = one(opts); artifact.push(name); types[c.slot] = one(c.weaponTypes);
+  }
+  for (const n of Object.keys(ARTIFACT)) if (!(CP[n] && !CP[n].anyKinetic) && r() < 0.35) artifact.push(n);
   return {
     subclass, superElement, grenade, grenadeElement: GRENADE_EL[grenade] || sc.element,
     melee: one(sc.melee), class: one(sc.class), super: sup,
-    aspects, fragments, exotic,
-    pieces: [...aspects, ...fragments, ...(exotic ? [exotic] : [])],
-    weapons: { primary: { element: wEl('primary') }, special: { element: wEl('special'), type: r() < 0.15 ? 'fusion' : 'other' }, heavy: { element: wEl('heavy') } },
+    aspects, fragments, exotic, artifact,
+    pieces: [...aspects, ...fragments, ...(exotic ? [exotic] : []), ...artifact],
+    weapons: { primary: { element: wEl('primary'), type: types.primary }, special: { element: wEl('special'), type: types.special }, heavy: { element: wEl('heavy'), type: types.heavy } },
     stats: { grenade: 70, melee: 70, class: 70, super: 70 },
   };
 }
 
 // Features used for the tables: every piece plus the chosen abilities and "weapons match Super element"
 export function featuresOf(b) {
-  const f = [...b.pieces, `grenade:${b.grenade}`, `melee:${b.melee}`, `class:${b.class}`, `super:${b.super}`];
+  const CP = ARTIFACT_DATA.championPerks;
+  const f = [...b.aspects, ...b.fragments, ...(b.exotic ? [b.exotic] : []), ...b.artifact.map((n) => (CP[n] && !CP[n].anyKinetic ? `artifactStun:${CP[n].champion}` : `artifact:${n}`)), `grenade:${b.grenade}`, `melee:${b.melee}`, `class:${b.class}`, `super:${b.super}`];
   const match = ['primary', 'special', 'heavy'].filter((s) => b.weapons[s].element === b.superElement).length;
   f.push(`matchingWeapons:${match}`);
   return f;

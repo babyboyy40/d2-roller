@@ -29,11 +29,12 @@ export function addChampions(ctx) {
 }
 
 const champs = (ctx) => ctx.enemies.filter((e) => e.champ && e.downUntil <= ctx.t);
-function stun(ctx, e, type) {
+export function stun(ctx, e, type) {
   if (!e?.champ || e.champ !== type || e.downUntil > ctx.t) return;
   if (e.stunUntil > ctx.t + 1) return; // already open
   e.stunUntil = ctx.t + STUN;
   ctx.stats.champStuns[type] = (ctx.stats.champStuns[type] || 0) + 1;
+  ctx.emit('champStun', { type, enemy: e });
 }
 function hurt(ctx, e, secs) {
   if (e.downUntil > ctx.t) return;

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T03:02:09.447Z",
+ "generated": "2026-12-14T03:26:52.571Z",
  "subclass": "Stormcaller",
  "builds": 4000,
  "runsPerBuild": 3,
@@ -7,1107 +7,1341 @@
  "tables": {
   "dense-adds": {
    "dps": {
-    "mean": 1.046,
-    "sd": 0.051,
+    "mean": 1.051,
+    "sd": 0.046,
     "main": {
-     "Electrostatic Mind": 0.01,
-     "Lightning Surge": -0.006,
+     "Electrostatic Mind": 0.006,
+     "Lightning Surge": -0.002,
      "Spark of Feedback": -0.001,
-     "Spark of Recharge": -0.003,
-     "Spark of Beacons": 0.002,
-     "Spark of Discharge": 0.01,
-     "Verity's Brow": -0.007,
+     "Spark of Recharge": 0,
+     "Spark of Beacons": -0.001,
+     "Spark of Discharge": 0.006,
+     "Verity's Brow": -0.003,
+     "artifactStun:barrier": 0.002,
+     "artifactStun:unstoppable": -0.003,
+     "artifact:Kinetic Rupture": 0.002,
+     "artifact:Power from Pain": 0.001,
+     "artifact:Rapid Remedy": -0.002,
+     "artifact:Dielectric": 0.002,
+     "artifact:Counter Energy": -0.001,
+     "artifact:Precision Equity": 0.052,
+     "artifact:Elemental Orbs: Arc": -0.001,
+     "artifact:Sniper's Meditation": 0.006,
      "grenade:Pulse Grenade": 0.002,
-     "melee:Ball Lightning": -0.004,
-     "class:Empowering Rift": 0.083,
-     "super:Chaos Reach": -0.002,
-     "matchingWeapons:1": -0.002,
-     "Arc Soul": -0.005,
-     "Spark of Haste": -0.001,
-     "Spark of Focus": 0.008,
-     "Spark of Instinct": -0.004,
-     "Claws of Ahamkara": -0.01,
-     "grenade:Flux Grenade": -0.002,
-     "melee:Chain Lightning": 0.004,
-     "class:Healing Rift": -0.083,
-     "super:Stormtrance": 0.002,
+     "melee:Ball Lightning": -0.002,
+     "class:Healing Rift": -0.046,
+     "super:Chaos Reach": 0,
+     "matchingWeapons:2": 0.003,
+     "Arc Soul": -0.004,
+     "Spark of Momentum": 0.001,
+     "Spark of Amplitude": -0.003,
+     "Spark of Volts": 0.002,
+     "Winter's Guile": -0.01,
+     "artifact:Blinding Jolts": 0.002,
+     "artifact:Sticker Shock": 0,
+     "grenade:Lightning Grenade": 0.001,
+     "melee:Chain Lightning": 0.002,
+     "class:Empowering Rift": 0.046,
+     "super:Stormtrance": 0,
      "matchingWeapons:3": 0.004,
-     "Spark of Momentum": -0.005,
-     "Felwinter's Helm": 0.011,
-     "Ionic Sentry": 0.002,
-     "Spark of Magnitude": 0.002,
-     "Spark of Volts": -0.002,
-     "Spark of Brilliance": -0.002,
-     "Fallen Sunstar": 0.009,
-     "grenade:Lightning Grenade": 0,
+     "Spark of Brilliance": -0.001,
+     "Eye of Another World": -0.008,
+     "artifactStun:overload": 0.002,
+     "artifact:Singularity Blade": 0.002,
+     "artifact:Void Infestation": 0,
+     "grenade:Flashbang Grenade": 0,
+     "matchingWeapons:1": -0.005,
+     "Spark of Haste": 0,
+     "artifact:Tazer Tag": 0,
+     "Spark of Focus": 0.003,
+     "Spark of Resistance": 0,
+     "Spark of Shock": -0.001,
+     "Fallen Sunstar": -0.004,
+     "Ionic Sentry": 0,
+     "Chromatic Fire": -0.01,
      "Spark of Frequency": -0.002,
-     "grenade:Skip Grenade": -0.004,
-     "Spark of Ions": 0.002,
-     "Karnstein Armlets": -0.014,
-     "grenade:Arcbolt Grenade": 0,
-     "Spark of Shock": -0.003,
-     "grenade:Flashbang Grenade": 0.002,
-     "matchingWeapons:2": 0,
-     "Sanguine Alchemy": 0.025,
-     "grenade:Storm Grenade": 0.003,
-     "Nezarec's Sin": -0.006,
-     "Spark of Resistance": -0.003,
-     "Spark of Amplitude": 0.002,
-     "Mantle of Battle Harmony": 0.01,
-     "Apotheosis Veil": -0.01,
-     "Crown of Tempests": -0.007,
-     "Winter's Guile": -0.008,
-     "Rain of Fire": 0.016,
-     "matchingWeapons:0": -0.002,
+     "artifact:Elemental Siphon": 0.004,
+     "grenade:Storm Grenade": -0.004,
      "Vesper of Radius": 0.056,
-     "Stormdancer's Brace": -0.015,
-     "Boots of the Assembler": 0.019,
-     "Getaway Artist": -0.011,
-     "Geomag Stabilizers": -0.013,
-     "The Stag": -0.007,
-     "Eye of Another World": 0,
-     "Chromatic Fire": -0.01
+     "grenade:Flux Grenade": 0,
+     "matchingWeapons:0": -0.005,
+     "Sanguine Alchemy": 0.011,
+     "Spark of Magnitude": -0.001,
+     "grenade:Arcbolt Grenade": -0.002,
+     "Spark of Ions": 0.001,
+     "Nezarec's Sin": -0.006,
+     "Stormdancer's Brace": -0.008,
+     "Spark of Instinct": -0.004,
+     "The Stag": -0.014,
+     "Rain of Fire": 0.041,
+     "Geomag Stabilizers": -0.006,
+     "grenade:Skip Grenade": 0.003,
+     "Crown of Tempests": -0.011,
+     "Getaway Artist": -0.007,
+     "Felwinter's Helm": 0.012,
+     "Apotheosis Veil": -0.006,
+     "Claws of Ahamkara": -0.011,
+     "Boots of the Assembler": 0.01,
+     "Karnstein Armlets": -0.009,
+     "Mantle of Battle Harmony": 0.003
     },
     "pairs": {
-     "Electrostatic Mind + Fallen Sunstar": 0.032,
-     "grenade:Pulse Grenade + Vesper of Radius": 0.048,
-     "class:Empowering Rift + Vesper of Radius": 0.121,
-     "class:Empowering Rift + Boots of the Assembler": 0.04,
-     "class:Healing Rift + Vesper of Radius": -0.121,
-     "class:Healing Rift + Boots of the Assembler": -0.04
+     "artifactStun:unstoppable + Rain of Fire": 0.033,
+     "class:Healing Rift + Vesper of Radius": -0.14,
+     "class:Empowering Rift + Vesper of Radius": 0.14,
+     "Spark of Focus + Vesper of Radius": 0.034
     }
    },
    "adclear": {
-    "mean": 78.468,
-    "sd": 11.755,
+    "mean": 82.725,
+    "sd": 14.331,
     "main": {
-     "Electrostatic Mind": -5.314,
-     "Lightning Surge": -3.853,
-     "Spark of Feedback": -1.27,
-     "Spark of Recharge": -0.653,
-     "Spark of Beacons": -0.338,
-     "Spark of Discharge": 3.419,
-     "Verity's Brow": -0.995,
-     "grenade:Pulse Grenade": 0.107,
-     "melee:Ball Lightning": -2.585,
-     "class:Empowering Rift": 3.982,
-     "super:Chaos Reach": -2.226,
-     "matchingWeapons:1": -3.525,
-     "Arc Soul": -6.249,
-     "Spark of Haste": -1.275,
-     "Spark of Focus": 1.021,
-     "Spark of Instinct": -0.765,
-     "Claws of Ahamkara": -2.401,
-     "grenade:Flux Grenade": -2.109,
-     "melee:Chain Lightning": 2.585,
-     "class:Healing Rift": -3.982,
-     "super:Stormtrance": 2.226,
-     "matchingWeapons:3": 5.217,
-     "Spark of Momentum": -0.313,
-     "Felwinter's Helm": -3.658,
-     "Ionic Sentry": 15.415,
-     "Spark of Magnitude": 0.05,
-     "Spark of Volts": -0.945,
-     "Spark of Brilliance": -0.114,
-     "Fallen Sunstar": -0.475,
-     "grenade:Lightning Grenade": -1.125,
-     "Spark of Frequency": -0.001,
-     "grenade:Skip Grenade": -1.69,
-     "Spark of Ions": -0.035,
-     "Karnstein Armlets": -2.267,
-     "grenade:Arcbolt Grenade": 2.169,
-     "Spark of Shock": 0.57,
-     "grenade:Flashbang Grenade": 0.413,
-     "matchingWeapons:2": 2.731,
-     "Sanguine Alchemy": -1.917,
-     "grenade:Storm Grenade": 2.319,
-     "Nezarec's Sin": 0.016,
-     "Spark of Resistance": -0.399,
-     "Spark of Amplitude": 1.073,
-     "Mantle of Battle Harmony": 4.024,
-     "Apotheosis Veil": -2.153,
-     "Crown of Tempests": 19.936,
-     "Winter's Guile": -3.16,
-     "Rain of Fire": -2.659,
-     "matchingWeapons:0": -7.028,
-     "Vesper of Radius": 16.075,
-     "Stormdancer's Brace": -4.058,
-     "Boots of the Assembler": -2.647,
-     "Getaway Artist": 1.396,
-     "Geomag Stabilizers": -2.334,
-     "The Stag": -2.135,
-     "Eye of Another World": -0.243,
-     "Chromatic Fire": -1.109
+     "Electrostatic Mind": -5.196,
+     "Lightning Surge": -4.086,
+     "Spark of Feedback": -0.906,
+     "Spark of Recharge": -0.794,
+     "Spark of Beacons": 0.354,
+     "Spark of Discharge": 3.995,
+     "Verity's Brow": -1.19,
+     "artifactStun:barrier": -0.678,
+     "artifactStun:unstoppable": -0.337,
+     "artifact:Kinetic Rupture": 1.205,
+     "artifact:Power from Pain": -0.019,
+     "artifact:Rapid Remedy": 0.3,
+     "artifact:Dielectric": 5.463,
+     "artifact:Counter Energy": -0.435,
+     "artifact:Precision Equity": 2.572,
+     "artifact:Elemental Orbs: Arc": 3.934,
+     "artifact:Sniper's Meditation": -0.226,
+     "grenade:Pulse Grenade": 0.471,
+     "melee:Ball Lightning": -1.953,
+     "class:Healing Rift": -2.524,
+     "super:Chaos Reach": -1.604,
+     "matchingWeapons:2": 3.465,
+     "Arc Soul": -8.851,
+     "Spark of Momentum": -0.8,
+     "Spark of Amplitude": -0.285,
+     "Spark of Volts": -0.283,
+     "Winter's Guile": -3.589,
+     "artifact:Blinding Jolts": -0.003,
+     "artifact:Sticker Shock": 0.196,
+     "grenade:Lightning Grenade": -2.437,
+     "melee:Chain Lightning": 1.953,
+     "class:Empowering Rift": 2.524,
+     "super:Stormtrance": 1.604,
+     "matchingWeapons:3": 8.184,
+     "Spark of Brilliance": -1.035,
+     "Eye of Another World": -1.429,
+     "artifactStun:overload": 0.104,
+     "artifact:Singularity Blade": 0.992,
+     "artifact:Void Infestation": -0.121,
+     "grenade:Flashbang Grenade": 0.319,
+     "matchingWeapons:1": -5.26,
+     "Spark of Haste": -0.07,
+     "artifact:Tazer Tag": -0.223,
+     "Spark of Focus": -0.827,
+     "Spark of Resistance": -1.038,
+     "Spark of Shock": 1.308,
+     "Fallen Sunstar": -0.697,
+     "Ionic Sentry": 18.124,
+     "Chromatic Fire": -1.736,
+     "Spark of Frequency": 0.865,
+     "artifact:Elemental Siphon": 1.888,
+     "grenade:Storm Grenade": 1.111,
+     "Vesper of Radius": 15.996,
+     "grenade:Flux Grenade": -1.498,
+     "matchingWeapons:0": -9.767,
+     "Sanguine Alchemy": -3.019,
+     "Spark of Magnitude": -0.12,
+     "grenade:Arcbolt Grenade": 3.258,
+     "Spark of Ions": 0.127,
+     "Nezarec's Sin": -0.921,
+     "Stormdancer's Brace": -2.988,
+     "Spark of Instinct": -0.385,
+     "The Stag": -5.28,
+     "Rain of Fire": -3.373,
+     "Geomag Stabilizers": 0.165,
+     "grenade:Skip Grenade": -1.214,
+     "Crown of Tempests": 25.263,
+     "Getaway Artist": 3.6,
+     "Felwinter's Helm": -2.249,
+     "Apotheosis Veil": -3.257,
+     "Claws of Ahamkara": -2.867,
+     "Boots of the Assembler": -3.093,
+     "Karnstein Armlets": -3.093,
+     "Mantle of Battle Harmony": 2.044
     },
     "pairs": {
-     "Spark of Discharge + matchingWeapons:3": 4.901,
-     "class:Empowering Rift + Vesper of Radius": 7.752,
-     "class:Healing Rift + Vesper of Radius": -7.752
+     "Electrostatic Mind + Crown of Tempests": -9.612,
+     "Lightning Surge + Crown of Tempests": 14.867,
+     "Spark of Discharge + matchingWeapons:3": 6.095,
+     "artifact:Dielectric + Ionic Sentry": 5.835,
+     "artifact:Elemental Orbs: Arc + matchingWeapons:3": 5.401,
+     "class:Healing Rift + Vesper of Radius": -11.336,
+     "Arc Soul + Crown of Tempests": -10.259,
+     "class:Empowering Rift + Vesper of Radius": 11.336
     }
    },
    "survival": {
-    "mean": 23.141,
-    "sd": 11.339,
+    "mean": 24.817,
+    "sd": 11.573,
     "main": {
-     "Electrostatic Mind": -2.122,
-     "Lightning Surge": -1.461,
-     "Spark of Feedback": -2.182,
-     "Spark of Recharge": -2.309,
-     "Spark of Beacons": 2.757,
-     "Spark of Discharge": 0.256,
-     "Verity's Brow": -1.221,
-     "grenade:Pulse Grenade": -0.628,
-     "melee:Ball Lightning": -0.762,
-     "class:Empowering Rift": -2.529,
-     "super:Chaos Reach": -0.631,
-     "matchingWeapons:1": -2.831,
-     "Arc Soul": -5.897,
-     "Spark of Haste": -2.561,
-     "Spark of Focus": -1.526,
-     "Spark of Instinct": -1.938,
-     "Claws of Ahamkara": -1.257,
-     "grenade:Flux Grenade": -0.085,
-     "melee:Chain Lightning": 0.762,
-     "class:Healing Rift": 2.529,
-     "super:Stormtrance": 0.631,
-     "matchingWeapons:3": 4.801,
-     "Spark of Momentum": -1.782,
-     "Felwinter's Helm": -2,
-     "Ionic Sentry": 9.479,
-     "Spark of Magnitude": -1.841,
-     "Spark of Volts": -1.364,
-     "Spark of Brilliance": -0.666,
-     "Fallen Sunstar": -0.833,
-     "grenade:Lightning Grenade": -0.47,
-     "Spark of Frequency": -1.595,
-     "grenade:Skip Grenade": -0.192,
-     "Spark of Ions": -1.963,
-     "Karnstein Armlets": 3.345,
-     "grenade:Arcbolt Grenade": -0.333,
-     "Spark of Shock": -1.645,
-     "grenade:Flashbang Grenade": 1.29,
-     "matchingWeapons:2": 2.189,
-     "Sanguine Alchemy": -0.278,
-     "grenade:Storm Grenade": 0.384,
-     "Nezarec's Sin": -1.183,
-     "Spark of Resistance": 20.3,
-     "Spark of Amplitude": -1.8,
-     "Mantle of Battle Harmony": -1.336,
-     "Apotheosis Veil": -2.319,
-     "Crown of Tempests": 2.387,
-     "Winter's Guile": -1.844,
-     "Rain of Fire": 0.344,
-     "matchingWeapons:0": -6.624,
-     "Vesper of Radius": 8.635,
-     "Stormdancer's Brace": -1.605,
-     "Boots of the Assembler": -1.278,
-     "Getaway Artist": 0.539,
-     "Geomag Stabilizers": -1.332,
-     "The Stag": 3.398,
-     "Eye of Another World": 1.022,
-     "Chromatic Fire": -1.004
+     "Electrostatic Mind": -2.622,
+     "Lightning Surge": -1.708,
+     "Spark of Feedback": -2.189,
+     "Spark of Recharge": -1.997,
+     "Spark of Beacons": 2.545,
+     "Spark of Discharge": 0.121,
+     "Verity's Brow": -1.392,
+     "artifactStun:barrier": -0.737,
+     "artifactStun:unstoppable": -0.109,
+     "artifact:Kinetic Rupture": 0.529,
+     "artifact:Power from Pain": -0.143,
+     "artifact:Rapid Remedy": 0.766,
+     "artifact:Dielectric": 3.091,
+     "artifact:Counter Energy": -0.477,
+     "artifact:Precision Equity": 0.286,
+     "artifact:Elemental Orbs: Arc": 0.335,
+     "artifact:Sniper's Meditation": 0.472,
+     "grenade:Pulse Grenade": -0.611,
+     "melee:Ball Lightning": -0.363,
+     "class:Healing Rift": 1.013,
+     "super:Chaos Reach": 0.59,
+     "matchingWeapons:2": 2.401,
+     "Arc Soul": -6.296,
+     "Spark of Momentum": -1.35,
+     "Spark of Amplitude": -2.638,
+     "Spark of Volts": -1.606,
+     "Winter's Guile": -1.594,
+     "artifact:Blinding Jolts": 3.049,
+     "artifact:Sticker Shock": -0.125,
+     "grenade:Lightning Grenade": -0.709,
+     "melee:Chain Lightning": 0.363,
+     "class:Empowering Rift": -1.013,
+     "super:Stormtrance": -0.59,
+     "matchingWeapons:3": 5.094,
+     "Spark of Brilliance": -1.188,
+     "Eye of Another World": 0.202,
+     "artifactStun:overload": 0.36,
+     "artifact:Singularity Blade": -0.182,
+     "artifact:Void Infestation": -0.329,
+     "grenade:Flashbang Grenade": 0.846,
+     "matchingWeapons:1": -3.375,
+     "Spark of Haste": -1.796,
+     "artifact:Tazer Tag": -0.138,
+     "Spark of Focus": -1.714,
+     "Spark of Resistance": 19.535,
+     "Spark of Shock": -0.922,
+     "Fallen Sunstar": -0.407,
+     "Ionic Sentry": 10.62,
+     "Chromatic Fire": -0.482,
+     "Spark of Frequency": -1.338,
+     "artifact:Elemental Siphon": 0.61,
+     "grenade:Storm Grenade": 0.096,
+     "Vesper of Radius": 7.1,
+     "grenade:Flux Grenade": -0.479,
+     "matchingWeapons:0": -6.518,
+     "Sanguine Alchemy": -1.032,
+     "Spark of Magnitude": -1.969,
+     "grenade:Arcbolt Grenade": 0.4,
+     "Spark of Ions": -1.154,
+     "Nezarec's Sin": -0.623,
+     "Stormdancer's Brace": -2.489,
+     "Spark of Instinct": -2.01,
+     "The Stag": 0.923,
+     "Rain of Fire": -1.257,
+     "Geomag Stabilizers": -0.891,
+     "grenade:Skip Grenade": 0.507,
+     "Crown of Tempests": 4.842,
+     "Getaway Artist": 0.462,
+     "Felwinter's Helm": 0.616,
+     "Apotheosis Veil": -1.601,
+     "Claws of Ahamkara": 0.136,
+     "Boots of the Assembler": -0.155,
+     "Karnstein Armlets": 1.664,
+     "Mantle of Battle Harmony": -0.249
     },
     "pairs": {
-     "Lightning Surge + Crown of Tempests": 8.074,
-     "Spark of Beacons + Ionic Sentry": -4.94,
-     "class:Empowering Rift + Vesper of Radius": -13.05,
-     "class:Empowering Rift + The Stag": 7.434,
-     "class:Healing Rift + Vesper of Radius": 13.05,
-     "class:Healing Rift + The Stag": -7.434
+     "Lightning Surge + Crown of Tempests": 9.502,
+     "Spark of Beacons + Ionic Sentry": -3.765,
+     "artifact:Dielectric + Ionic Sentry": 3.712,
+     "class:Healing Rift + Vesper of Radius": 7.637,
+     "class:Empowering Rift + Vesper of Radius": -7.637
     }
    }
   },
   "mixed-room": {
    "dps": {
-    "mean": 1.049,
-    "sd": 0.051,
+    "mean": 1.05,
+    "sd": 0.04,
     "main": {
-     "Electrostatic Mind": 0.008,
-     "Lightning Surge": -0.005,
+     "Electrostatic Mind": 0.004,
+     "Lightning Surge": -0.001,
      "Spark of Feedback": -0.001,
-     "Spark of Recharge": -0.004,
-     "Spark of Beacons": 0.001,
-     "Spark of Discharge": 0.011,
-     "Verity's Brow": -0.004,
-     "grenade:Pulse Grenade": 0,
-     "melee:Ball Lightning": -0.004,
-     "class:Empowering Rift": 0.092,
-     "super:Chaos Reach": -0.002,
-     "matchingWeapons:1": -0.002,
-     "Arc Soul": -0.004,
-     "Spark of Haste": -0.001,
-     "Spark of Focus": 0.011,
-     "Spark of Instinct": -0.004,
-     "Claws of Ahamkara": -0.007,
-     "grenade:Flux Grenade": -0.002,
-     "melee:Chain Lightning": 0.004,
-     "class:Healing Rift": -0.092,
-     "super:Stormtrance": 0.002,
-     "matchingWeapons:3": 0.004,
-     "Spark of Momentum": -0.005,
-     "Felwinter's Helm": 0.01,
-     "Ionic Sentry": 0,
-     "Spark of Magnitude": 0.001,
-     "Spark of Volts": -0.003,
-     "Spark of Brilliance": -0.003,
-     "Fallen Sunstar": 0.01,
+     "Spark of Recharge": -0.001,
+     "Spark of Beacons": -0.001,
+     "Spark of Discharge": 0.007,
+     "Verity's Brow": 0.001,
+     "artifactStun:barrier": 0.003,
+     "artifactStun:unstoppable": -0.002,
+     "artifact:Kinetic Rupture": 0.001,
+     "artifact:Power from Pain": 0.001,
+     "artifact:Rapid Remedy": -0.002,
+     "artifact:Dielectric": 0.003,
+     "artifact:Counter Energy": -0.001,
+     "artifact:Precision Equity": 0.043,
+     "artifact:Elemental Orbs: Arc": 0,
+     "artifact:Sniper's Meditation": 0.008,
+     "grenade:Pulse Grenade": 0.002,
+     "melee:Ball Lightning": -0.002,
+     "class:Healing Rift": -0.051,
+     "super:Chaos Reach": 0.001,
+     "matchingWeapons:2": 0.003,
+     "Arc Soul": -0.002,
+     "Spark of Momentum": 0,
+     "Spark of Amplitude": -0.001,
+     "Spark of Volts": 0.001,
+     "Winter's Guile": -0.006,
+     "artifact:Blinding Jolts": 0.001,
+     "artifact:Sticker Shock": 0,
      "grenade:Lightning Grenade": 0,
-     "Spark of Frequency": -0.002,
-     "grenade:Skip Grenade": -0.006,
-     "Spark of Ions": 0.003,
-     "Karnstein Armlets": -0.011,
-     "grenade:Arcbolt Grenade": 0.001,
-     "Spark of Shock": -0.004,
-     "grenade:Flashbang Grenade": 0.002,
-     "matchingWeapons:2": 0,
-     "Sanguine Alchemy": 0.034,
-     "grenade:Storm Grenade": 0.004,
-     "Nezarec's Sin": -0.003,
-     "Spark of Resistance": -0.003,
-     "Spark of Amplitude": 0.002,
-     "Mantle of Battle Harmony": 0.005,
-     "Apotheosis Veil": -0.007,
-     "Crown of Tempests": -0.006,
-     "Winter's Guile": -0.005,
-     "Rain of Fire": 0.016,
-     "matchingWeapons:0": -0.002,
-     "Vesper of Radius": -0.008,
-     "Stormdancer's Brace": -0.013,
-     "Boots of the Assembler": 0.027,
-     "Getaway Artist": -0.009,
-     "Geomag Stabilizers": -0.011,
-     "The Stag": -0.004,
-     "Eye of Another World": 0.006,
-     "Chromatic Fire": -0.008
+     "melee:Chain Lightning": 0.002,
+     "class:Empowering Rift": 0.051,
+     "super:Stormtrance": -0.001,
+     "matchingWeapons:3": 0.005,
+     "Spark of Brilliance": -0.001,
+     "Eye of Another World": -0.003,
+     "artifactStun:overload": 0.001,
+     "artifact:Singularity Blade": 0.001,
+     "artifact:Void Infestation": 0,
+     "grenade:Flashbang Grenade": 0.001,
+     "matchingWeapons:1": -0.005,
+     "Spark of Haste": -0.001,
+     "artifact:Tazer Tag": 0,
+     "Spark of Focus": 0.004,
+     "Spark of Resistance": 0,
+     "Spark of Shock": -0.001,
+     "Fallen Sunstar": -0.002,
+     "Ionic Sentry": 0,
+     "Chromatic Fire": -0.006,
+     "Spark of Frequency": -0.003,
+     "artifact:Elemental Siphon": 0.003,
+     "grenade:Storm Grenade": -0.003,
+     "Vesper of Radius": -0.006,
+     "grenade:Flux Grenade": -0.001,
+     "matchingWeapons:0": -0.004,
+     "Sanguine Alchemy": 0.018,
+     "Spark of Magnitude": -0.001,
+     "grenade:Arcbolt Grenade": 0,
+     "Spark of Ions": 0.002,
+     "Nezarec's Sin": -0.001,
+     "Stormdancer's Brace": -0.004,
+     "Spark of Instinct": -0.003,
+     "The Stag": -0.01,
+     "Rain of Fire": 0.038,
+     "Geomag Stabilizers": -0.002,
+     "grenade:Skip Grenade": 0.002,
+     "Crown of Tempests": -0.008,
+     "Getaway Artist": -0.004,
+     "Felwinter's Helm": 0.011,
+     "Apotheosis Veil": -0.002,
+     "Claws of Ahamkara": -0.008,
+     "Boots of the Assembler": 0.018,
+     "Karnstein Armlets": -0.006,
+     "Mantle of Battle Harmony": -0.001
     },
-    "pairs": {
-     "class:Empowering Rift + Boots of the Assembler": 0.055,
-     "class:Healing Rift + Boots of the Assembler": -0.055
-    }
+    "pairs": {}
    },
    "adclear": {
-    "mean": 42.434,
-    "sd": 3.984,
+    "mean": 43.318,
+    "sd": 4.321,
     "main": {
-     "Electrostatic Mind": -2.292,
-     "Lightning Surge": -0.96,
-     "Spark of Feedback": -0.4,
-     "Spark of Recharge": -0.348,
-     "Spark of Beacons": -0.204,
-     "Spark of Discharge": 1.091,
-     "Verity's Brow": 0.147,
-     "grenade:Pulse Grenade": 0.047,
-     "melee:Ball Lightning": -0.984,
-     "class:Empowering Rift": 1.962,
-     "super:Chaos Reach": -0.497,
-     "matchingWeapons:1": -1.142,
-     "Arc Soul": -1.704,
-     "Spark of Haste": -0.385,
-     "Spark of Focus": 0.345,
-     "Spark of Instinct": -0.159,
-     "Claws of Ahamkara": -0.644,
-     "grenade:Flux Grenade": -0.845,
-     "melee:Chain Lightning": 0.984,
-     "class:Healing Rift": -1.962,
-     "super:Stormtrance": 0.497,
-     "matchingWeapons:3": 1.672,
-     "Spark of Momentum": -0.248,
-     "Felwinter's Helm": -1.009,
-     "Ionic Sentry": 4.956,
-     "Spark of Magnitude": 0.001,
-     "Spark of Volts": -0.143,
-     "Spark of Brilliance": -0.075,
-     "Fallen Sunstar": 0.253,
-     "grenade:Lightning Grenade": -0.368,
-     "Spark of Frequency": -0.148,
-     "grenade:Skip Grenade": -0.707,
-     "Spark of Ions": 0.026,
-     "Karnstein Armlets": -0.463,
-     "grenade:Arcbolt Grenade": 0.895,
-     "Spark of Shock": 0.651,
-     "grenade:Flashbang Grenade": 0.055,
-     "matchingWeapons:2": 1.028,
-     "Sanguine Alchemy": -0.24,
-     "grenade:Storm Grenade": 0.957,
-     "Nezarec's Sin": 0.021,
-     "Spark of Resistance": -0.207,
-     "Spark of Amplitude": 0.206,
-     "Mantle of Battle Harmony": 1.094,
-     "Apotheosis Veil": -0.393,
-     "Crown of Tempests": 3.862,
-     "Winter's Guile": -0.802,
-     "Rain of Fire": -0.426,
-     "matchingWeapons:0": -2.657,
-     "Vesper of Radius": 0.943,
-     "Stormdancer's Brace": -0.996,
-     "Boots of the Assembler": -0.293,
-     "Getaway Artist": 1.598,
-     "Geomag Stabilizers": -0.647,
-     "The Stag": -0.407,
-     "Eye of Another World": 0.539,
-     "Chromatic Fire": 0.078
+     "Electrostatic Mind": -2.269,
+     "Lightning Surge": -0.868,
+     "Spark of Feedback": -0.411,
+     "Spark of Recharge": -0.232,
+     "Spark of Beacons": -0.021,
+     "Spark of Discharge": 1.124,
+     "Verity's Brow": -0.006,
+     "artifactStun:barrier": -0.071,
+     "artifactStun:unstoppable": 0.034,
+     "artifact:Kinetic Rupture": 0.492,
+     "artifact:Power from Pain": -0.083,
+     "artifact:Rapid Remedy": 0.01,
+     "artifact:Dielectric": 1,
+     "artifact:Counter Energy": -0.172,
+     "artifact:Precision Equity": 0.782,
+     "artifact:Elemental Orbs: Arc": 1.342,
+     "artifact:Sniper's Meditation": -0.097,
+     "grenade:Pulse Grenade": 0.007,
+     "melee:Ball Lightning": -0.842,
+     "class:Healing Rift": -1.198,
+     "super:Chaos Reach": -0.259,
+     "matchingWeapons:2": 1.199,
+     "Arc Soul": -2.126,
+     "Spark of Momentum": -0.269,
+     "Spark of Amplitude": -0.083,
+     "Spark of Volts": -0.048,
+     "Winter's Guile": -0.689,
+     "artifact:Blinding Jolts": -0.006,
+     "artifact:Sticker Shock": 0.096,
+     "grenade:Lightning Grenade": -0.648,
+     "melee:Chain Lightning": 0.842,
+     "class:Empowering Rift": 1.198,
+     "super:Stormtrance": 0.259,
+     "matchingWeapons:3": 2.33,
+     "Spark of Brilliance": -0.274,
+     "Eye of Another World": -0.036,
+     "artifactStun:overload": 0.06,
+     "artifact:Singularity Blade": 0.162,
+     "artifact:Void Infestation": 0.009,
+     "grenade:Flashbang Grenade": 0.221,
+     "matchingWeapons:1": -1.546,
+     "Spark of Haste": 0.022,
+     "artifact:Tazer Tag": -0.071,
+     "Spark of Focus": -0.348,
+     "Spark of Resistance": -0.474,
+     "Spark of Shock": 0.973,
+     "Fallen Sunstar": -0.132,
+     "Ionic Sentry": 5.261,
+     "Chromatic Fire": -0.279,
+     "Spark of Frequency": 0.028,
+     "artifact:Elemental Siphon": 0.67,
+     "grenade:Storm Grenade": 0.456,
+     "Vesper of Radius": 0.435,
+     "grenade:Flux Grenade": -0.671,
+     "matchingWeapons:0": -3.268,
+     "Sanguine Alchemy": -0.875,
+     "Spark of Magnitude": 0.089,
+     "grenade:Arcbolt Grenade": 1.345,
+     "Spark of Ions": -0.007,
+     "Nezarec's Sin": 0.433,
+     "Stormdancer's Brace": -0.293,
+     "Spark of Instinct": -0.039,
+     "The Stag": -0.961,
+     "Rain of Fire": -0.617,
+     "Geomag Stabilizers": 0.286,
+     "grenade:Skip Grenade": -0.713,
+     "Crown of Tempests": 4.576,
+     "Getaway Artist": 2.193,
+     "Felwinter's Helm": -0.271,
+     "Apotheosis Veil": -0.661,
+     "Claws of Ahamkara": -0.457,
+     "Boots of the Assembler": -0.801,
+     "Karnstein Armlets": -0.487,
+     "Mantle of Battle Harmony": 0.364
     },
     "pairs": {
-     "Spark of Discharge + matchingWeapons:3": 1.608,
-     "Arc Soul + Spark of Shock": 1.298,
-     "Ionic Sentry + matchingWeapons:0": -2.928
+     "Electrostatic Mind + Spark of Discharge": 1.34,
+     "Electrostatic Mind + Crown of Tempests": -3.558,
+     "Lightning Surge + Crown of Tempests": 3.75,
+     "Arc Soul + Spark of Shock": 1.487,
+     "Ionic Sentry + matchingWeapons:0": -2.682
     }
    },
    "survival": {
-    "mean": 12.52,
-    "sd": 4.944,
+    "mean": 13.298,
+    "sd": 5.352,
     "main": {
-     "Electrostatic Mind": 0.306,
-     "Lightning Surge": 0.576,
-     "Spark of Feedback": -0.809,
-     "Spark of Recharge": -0.564,
-     "Spark of Beacons": 2.197,
-     "Spark of Discharge": 2.136,
-     "Verity's Brow": -0.04,
-     "grenade:Pulse Grenade": -0.204,
-     "melee:Ball Lightning": -0.852,
-     "class:Empowering Rift": -1.351,
-     "super:Chaos Reach": -0.325,
-     "matchingWeapons:1": -2.514,
-     "Arc Soul": -4.963,
-     "Spark of Haste": -0.865,
-     "Spark of Focus": 0.507,
-     "Spark of Instinct": -0.444,
-     "Claws of Ahamkara": -0.984,
-     "grenade:Flux Grenade": -0.133,
-     "melee:Chain Lightning": 0.852,
-     "class:Healing Rift": 1.351,
-     "super:Stormtrance": 0.325,
-     "matchingWeapons:3": 4.142,
-     "Spark of Momentum": -0.428,
-     "Felwinter's Helm": -1.12,
-     "Ionic Sentry": 4.08,
-     "Spark of Magnitude": -0.273,
-     "Spark of Volts": -0.505,
-     "Spark of Brilliance": 0.205,
-     "Fallen Sunstar": -0.429,
-     "grenade:Lightning Grenade": -0.331,
-     "Spark of Frequency": -0.403,
-     "grenade:Skip Grenade": -0.123,
-     "Spark of Ions": -0.152,
-     "Karnstein Armlets": 1.874,
-     "grenade:Arcbolt Grenade": 0.005,
-     "Spark of Shock": 0.17,
-     "grenade:Flashbang Grenade": 0.793,
-     "matchingWeapons:2": 1.587,
-     "Sanguine Alchemy": -0.821,
-     "grenade:Storm Grenade": -0.01,
-     "Nezarec's Sin": 0.747,
-     "Spark of Resistance": -0.311,
-     "Spark of Amplitude": -0.502,
-     "Mantle of Battle Harmony": -0.434,
-     "Apotheosis Veil": -0.996,
-     "Crown of Tempests": 1.85,
-     "Winter's Guile": -1.161,
-     "Rain of Fire": -1.037,
-     "matchingWeapons:0": -4.671,
-     "Vesper of Radius": -0.205,
-     "Stormdancer's Brace": -1.504,
-     "Boots of the Assembler": -1.362,
-     "Getaway Artist": 1.814,
-     "Geomag Stabilizers": -0.25,
-     "The Stag": 5.685,
-     "Eye of Another World": 1.312,
-     "Chromatic Fire": -0.434
+     "Electrostatic Mind": 0.412,
+     "Lightning Surge": -0.047,
+     "Spark of Feedback": -0.569,
+     "Spark of Recharge": -0.466,
+     "Spark of Beacons": 2.369,
+     "Spark of Discharge": 2.121,
+     "Verity's Brow": -0.558,
+     "artifactStun:barrier": 0.037,
+     "artifactStun:unstoppable": 0.047,
+     "artifact:Kinetic Rupture": 0.167,
+     "artifact:Power from Pain": -0.014,
+     "artifact:Rapid Remedy": 0.356,
+     "artifact:Dielectric": 1.904,
+     "artifact:Counter Energy": -0.309,
+     "artifact:Precision Equity": 0.315,
+     "artifact:Elemental Orbs: Arc": 0.609,
+     "artifact:Sniper's Meditation": -0.094,
+     "grenade:Pulse Grenade": -0.239,
+     "melee:Ball Lightning": -0.764,
+     "class:Healing Rift": 1.194,
+     "super:Chaos Reach": 0.474,
+     "matchingWeapons:2": 1.889,
+     "Arc Soul": -5.392,
+     "Spark of Momentum": -0.521,
+     "Spark of Amplitude": -0.5,
+     "Spark of Volts": -0.286,
+     "Winter's Guile": -1.549,
+     "artifact:Blinding Jolts": 0.98,
+     "artifact:Sticker Shock": 0.196,
+     "grenade:Lightning Grenade": -0.798,
+     "melee:Chain Lightning": 0.764,
+     "class:Empowering Rift": -1.194,
+     "super:Stormtrance": -0.474,
+     "matchingWeapons:3": 4.862,
+     "Spark of Brilliance": -0.111,
+     "Eye of Another World": 0.396,
+     "artifactStun:overload": 0.144,
+     "artifact:Singularity Blade": 0.133,
+     "artifact:Void Infestation": 0.139,
+     "grenade:Flashbang Grenade": 1.007,
+     "matchingWeapons:1": -3.015,
+     "Spark of Haste": -0.401,
+     "artifact:Tazer Tag": 0.044,
+     "Spark of Focus": -0.067,
+     "Spark of Resistance": -0.645,
+     "Spark of Shock": 0.265,
+     "Fallen Sunstar": 0.08,
+     "Ionic Sentry": 5.022,
+     "Chromatic Fire": -0.516,
+     "Spark of Frequency": -0.332,
+     "artifact:Elemental Siphon": 1.086,
+     "grenade:Storm Grenade": -0.005,
+     "Vesper of Radius": -0.456,
+     "grenade:Flux Grenade": -0.461,
+     "matchingWeapons:0": -5.601,
+     "Sanguine Alchemy": -0.528,
+     "Spark of Magnitude": -0.525,
+     "grenade:Arcbolt Grenade": 0.743,
+     "Spark of Ions": -0.06,
+     "Nezarec's Sin": -0.164,
+     "Stormdancer's Brace": -0.985,
+     "Spark of Instinct": -0.223,
+     "The Stag": 2.438,
+     "Rain of Fire": -0.644,
+     "Geomag Stabilizers": -0.26,
+     "grenade:Skip Grenade": -0.218,
+     "Crown of Tempests": 3.662,
+     "Getaway Artist": 2.199,
+     "Felwinter's Helm": 0.352,
+     "Apotheosis Veil": -0.731,
+     "Claws of Ahamkara": -0.198,
+     "Boots of the Assembler": -0.86,
+     "Karnstein Armlets": 0.969,
+     "Mantle of Battle Harmony": -0.313
     },
     "pairs": {
-     "Electrostatic Mind + Lightning Surge": -1.973,
-     "Electrostatic Mind + Spark of Beacons": 1.893,
-     "Electrostatic Mind + Spark of Discharge": 1.691,
-     "Electrostatic Mind + Ionic Sentry": 2.831,
-     "Lightning Surge + melee:Ball Lightning": -1.262,
-     "Lightning Surge + class:Empowering Rift": 2.912,
-     "Lightning Surge + Arc Soul": 2.88,
-     "Lightning Surge + melee:Chain Lightning": 1.262,
-     "Lightning Surge + class:Healing Rift": -2.912,
-     "Lightning Surge + Crown of Tempests": 4.799,
-     "Spark of Beacons + matchingWeapons:1": -1.977,
-     "Spark of Beacons + matchingWeapons:3": 3.082,
-     "Spark of Beacons + Ionic Sentry": -1.442,
-     "Spark of Beacons + matchingWeapons:0": -2.82,
-     "Spark of Discharge + Ionic Sentry": -2.327,
-     "Spark of Discharge + matchingWeapons:0": -2.998,
-     "class:Empowering Rift + Ionic Sentry": -1.685,
-     "class:Empowering Rift + The Stag": 6.222,
-     "matchingWeapons:1 + Ionic Sentry": -1.631,
-     "Arc Soul + Ionic Sentry": -1.858,
-     "class:Healing Rift + Ionic Sentry": 1.685,
-     "class:Healing Rift + The Stag": -6.222,
-     "matchingWeapons:3 + Ionic Sentry": 2.447,
-     "Ionic Sentry + matchingWeapons:2": 1.328,
-     "Ionic Sentry + matchingWeapons:0": -3.257
+     "Electrostatic Mind + Lightning Surge": -1.943,
+     "Electrostatic Mind + Spark of Beacons": 2.28,
+     "Electrostatic Mind + Spark of Discharge": 2.604,
+     "Electrostatic Mind + Ionic Sentry": 2.192,
+     "Electrostatic Mind + Crown of Tempests": -5.239,
+     "Lightning Surge + class:Healing Rift": -1.826,
+     "Lightning Surge + Arc Soul": 2.335,
+     "Lightning Surge + class:Empowering Rift": 1.826,
+     "Lightning Surge + Crown of Tempests": 5.44,
+     "Spark of Beacons + matchingWeapons:3": 2.508,
+     "Spark of Beacons + matchingWeapons:0": -2.742,
+     "Spark of Discharge + Ionic Sentry": -2.082,
+     "artifact:Dielectric + Ionic Sentry": 2.012,
+     "class:Healing Rift + The Stag": -3.528,
+     "Arc Soul + Ionic Sentry": -1.744,
+     "class:Empowering Rift + The Stag": 3.528,
+     "Ionic Sentry + matchingWeapons:0": -4.074
     }
    }
   },
   "boss-dps": {
    "dps": {
-    "mean": 1.444,
-    "sd": 0.148,
+    "mean": 1.405,
+    "sd": 0.12,
     "main": {
-     "Electrostatic Mind": -0.008,
-     "Lightning Surge": 0.006,
-     "Spark of Feedback": 0,
-     "Spark of Recharge": -0.009,
-     "Spark of Beacons": -0.002,
-     "Spark of Discharge": 0,
-     "Verity's Brow": -0.011,
-     "grenade:Pulse Grenade": -0.003,
-     "melee:Ball Lightning": -0.018,
-     "class:Empowering Rift": 0.215,
-     "super:Chaos Reach": 0.171,
-     "matchingWeapons:1": -0.008,
+     "Electrostatic Mind": -0.014,
+     "Lightning Surge": 0.002,
+     "Spark of Feedback": -0.007,
+     "Spark of Recharge": 0.001,
+     "Spark of Beacons": 0.002,
+     "Spark of Discharge": 0.004,
+     "Verity's Brow": -0.001,
+     "artifactStun:barrier": 0.001,
+     "artifactStun:unstoppable": 0.003,
+     "artifact:Kinetic Rupture": -0.001,
+     "artifact:Power from Pain": 0.004,
+     "artifact:Rapid Remedy": 0.001,
+     "artifact:Dielectric": 0.005,
+     "artifact:Counter Energy": -0.005,
+     "artifact:Precision Equity": -0.001,
+     "artifact:Elemental Orbs: Arc": 0.003,
+     "artifact:Sniper's Meditation": 0.007,
+     "grenade:Pulse Grenade": 0.007,
+     "melee:Ball Lightning": -0.015,
+     "class:Healing Rift": -0.133,
+     "super:Chaos Reach": 0.176,
+     "matchingWeapons:2": 0.005,
      "Arc Soul": -0.018,
-     "Spark of Haste": 0.004,
-     "Spark of Focus": -0.002,
-     "Spark of Instinct": -0.005,
-     "Claws of Ahamkara": -0.016,
-     "grenade:Flux Grenade": 0.063,
-     "melee:Chain Lightning": 0.018,
-     "class:Healing Rift": -0.215,
-     "super:Stormtrance": -0.171,
-     "matchingWeapons:3": 0.008,
-     "Spark of Momentum": -0.008,
-     "Felwinter's Helm": 0.046,
-     "Ionic Sentry": 0.02,
-     "Spark of Magnitude": 0.019,
-     "Spark of Volts": -0.005,
-     "Spark of Brilliance": -0.007,
-     "Fallen Sunstar": 0.009,
-     "grenade:Lightning Grenade": -0.002,
-     "Spark of Frequency": 0.001,
-     "grenade:Skip Grenade": -0.038,
-     "Spark of Ions": 0.017,
-     "Karnstein Armlets": -0.035,
-     "grenade:Arcbolt Grenade": -0.015,
-     "Spark of Shock": -0.003,
-     "grenade:Flashbang Grenade": -0.045,
-     "matchingWeapons:2": 0,
-     "Sanguine Alchemy": 0.042,
-     "grenade:Storm Grenade": 0.033,
-     "Nezarec's Sin": -0.034,
-     "Spark of Resistance": -0.008,
-     "Spark of Amplitude": 0.008,
-     "Mantle of Battle Harmony": -0.012,
-     "Apotheosis Veil": 0.028,
-     "Crown of Tempests": 0.063,
-     "Winter's Guile": -0.02,
-     "Rain of Fire": -0.002,
-     "matchingWeapons:0": 0.008,
-     "Vesper of Radius": -0.033,
-     "Stormdancer's Brace": -0.024,
-     "Boots of the Assembler": 0.032,
-     "Getaway Artist": 0.025,
-     "Geomag Stabilizers": -0.027,
-     "The Stag": -0.015,
-     "Eye of Another World": 0.029,
-     "Chromatic Fire": -0.013
-    },
-    "pairs": {}
-   },
-   "adclear": {
-    "mean": 12.874,
-    "sd": 3.686,
-    "main": {
-     "Electrostatic Mind": -2.526,
-     "Lightning Surge": -1.227,
-     "Spark of Feedback": 0.029,
-     "Spark of Recharge": -0.098,
-     "Spark of Beacons": -0.191,
-     "Spark of Discharge": 0.114,
-     "Verity's Brow": -0.852,
-     "grenade:Pulse Grenade": 0.013,
-     "melee:Ball Lightning": -0.768,
-     "class:Empowering Rift": 2.516,
-     "super:Chaos Reach": -1.537,
-     "matchingWeapons:1": -0.174,
-     "Arc Soul": 0.142,
-     "Spark of Haste": -0.097,
-     "Spark of Focus": 0.165,
-     "Spark of Instinct": -0.236,
-     "Claws of Ahamkara": -0.307,
-     "grenade:Flux Grenade": -0.59,
-     "melee:Chain Lightning": 0.768,
-     "class:Healing Rift": -2.516,
-     "super:Stormtrance": 1.537,
-     "matchingWeapons:3": 0.562,
-     "Spark of Momentum": -0.137,
-     "Felwinter's Helm": -0.715,
-     "Ionic Sentry": 3.611,
-     "Spark of Magnitude": 0.001,
-     "Spark of Volts": 0.078,
-     "Spark of Brilliance": 0.272,
-     "Fallen Sunstar": -0.189,
-     "grenade:Lightning Grenade": -0.406,
-     "Spark of Frequency": -0.144,
-     "grenade:Skip Grenade": -0.632,
-     "Spark of Ions": 0.379,
-     "Karnstein Armlets": -0.194,
-     "grenade:Arcbolt Grenade": 0.691,
-     "Spark of Shock": 0.073,
-     "grenade:Flashbang Grenade": 0.35,
-     "matchingWeapons:2": 0.042,
-     "Sanguine Alchemy": -0.323,
-     "grenade:Storm Grenade": 0.594,
-     "Nezarec's Sin": -0.454,
-     "Spark of Resistance": -0.014,
-     "Spark of Amplitude": -0.189,
-     "Mantle of Battle Harmony": -0.785,
-     "Apotheosis Veil": 0.207,
-     "Crown of Tempests": 1.125,
-     "Winter's Guile": -0.733,
-     "Rain of Fire": -0.299,
-     "matchingWeapons:0": -0.579,
-     "Vesper of Radius": 1.233,
-     "Stormdancer's Brace": -0.589,
-     "Boots of the Assembler": -0.776,
-     "Getaway Artist": 5.191,
-     "Geomag Stabilizers": -1.015,
-     "The Stag": 0.042,
-     "Eye of Another World": 0.571,
-     "Chromatic Fire": 0.044
+     "Spark of Momentum": 0.001,
+     "Spark of Amplitude": 0.004,
+     "Spark of Volts": -0.002,
+     "Winter's Guile": -0.019,
+     "artifact:Blinding Jolts": 0.002,
+     "artifact:Sticker Shock": 0.007,
+     "grenade:Lightning Grenade": -0.01,
+     "melee:Chain Lightning": 0.015,
+     "class:Empowering Rift": 0.133,
+     "super:Stormtrance": -0.176,
+     "matchingWeapons:3": 0.015,
+     "Spark of Brilliance": -0.005,
+     "Eye of Another World": 0.025,
+     "artifactStun:overload": 0.011,
+     "artifact:Singularity Blade": -0.002,
+     "artifact:Void Infestation": -0.002,
+     "grenade:Flashbang Grenade": -0.037,
+     "matchingWeapons:1": -0.008,
+     "Spark of Haste": -0.006,
+     "artifact:Tazer Tag": 0.013,
+     "Spark of Focus": -0.003,
+     "Spark of Resistance": 0.002,
+     "Spark of Shock": 0,
+     "Fallen Sunstar": -0.013,
+     "Ionic Sentry": 0.03,
+     "Chromatic Fire": -0.015,
+     "Spark of Frequency": -0.006,
+     "artifact:Elemental Siphon": 0.005,
+     "grenade:Storm Grenade": 0.02,
+     "Vesper of Radius": -0.013,
+     "grenade:Flux Grenade": 0.056,
+     "matchingWeapons:0": -0.016,
+     "Sanguine Alchemy": 0.028,
+     "Spark of Magnitude": 0.005,
+     "grenade:Arcbolt Grenade": -0.013,
+     "Spark of Ions": 0.013,
+     "Nezarec's Sin": -0.015,
+     "Stormdancer's Brace": -0.027,
+     "Spark of Instinct": -0.003,
+     "The Stag": -0.017,
+     "Rain of Fire": -0.006,
+     "Geomag Stabilizers": -0.016,
+     "grenade:Skip Grenade": -0.027,
+     "Crown of Tempests": 0.049,
+     "Getaway Artist": 0.042,
+     "Felwinter's Helm": 0.047,
+     "Apotheosis Veil": 0.029,
+     "Claws of Ahamkara": -0.02,
+     "Boots of the Assembler": -0.007,
+     "Karnstein Armlets": -0.007,
+     "Mantle of Battle Harmony": -0.017
     },
     "pairs": {
-     "Ionic Sentry + Getaway Artist": 2.291
+     "Spark of Magnitude + Crown of Tempests": 0.095
+    }
+   },
+   "adclear": {
+    "mean": 12.424,
+    "sd": 3.484,
+    "main": {
+     "Electrostatic Mind": -2.603,
+     "Lightning Surge": -1.146,
+     "Spark of Feedback": -0.053,
+     "Spark of Recharge": -0.214,
+     "Spark of Beacons": -0.098,
+     "Spark of Discharge": 0.074,
+     "Verity's Brow": -0.409,
+     "artifactStun:barrier": -0.004,
+     "artifactStun:unstoppable": 0.074,
+     "artifact:Kinetic Rupture": 0.181,
+     "artifact:Power from Pain": -0.074,
+     "artifact:Rapid Remedy": -0.122,
+     "artifact:Dielectric": 0.147,
+     "artifact:Counter Energy": -0.118,
+     "artifact:Precision Equity": 0.108,
+     "artifact:Elemental Orbs: Arc": -0.101,
+     "artifact:Sniper's Meditation": -0.059,
+     "grenade:Pulse Grenade": 0.062,
+     "melee:Ball Lightning": -0.328,
+     "class:Healing Rift": -1.685,
+     "super:Chaos Reach": -1.223,
+     "matchingWeapons:2": 0.164,
+     "Arc Soul": 0.023,
+     "Spark of Momentum": -0.042,
+     "Spark of Amplitude": -0.184,
+     "Spark of Volts": 0.016,
+     "Winter's Guile": -0.25,
+     "artifact:Blinding Jolts": -0.164,
+     "artifact:Sticker Shock": -0.089,
+     "grenade:Lightning Grenade": -0.293,
+     "melee:Chain Lightning": 0.328,
+     "class:Empowering Rift": 1.685,
+     "super:Stormtrance": 1.223,
+     "matchingWeapons:3": 0.634,
+     "Spark of Brilliance": -0.13,
+     "Eye of Another World": 0.479,
+     "artifactStun:overload": -0.08,
+     "artifact:Singularity Blade": 0.126,
+     "artifact:Void Infestation": 0.059,
+     "grenade:Flashbang Grenade": 0.167,
+     "matchingWeapons:1": -0.303,
+     "Spark of Haste": 0.212,
+     "artifact:Tazer Tag": -0.086,
+     "Spark of Focus": -0.242,
+     "Spark of Resistance": -0.052,
+     "Spark of Shock": 0.282,
+     "Fallen Sunstar": -0.471,
+     "Ionic Sentry": 3.725,
+     "Chromatic Fire": -0.235,
+     "Spark of Frequency": 0.025,
+     "artifact:Elemental Siphon": 0.049,
+     "grenade:Storm Grenade": 0.299,
+     "Vesper of Radius": 1.172,
+     "grenade:Flux Grenade": -0.361,
+     "matchingWeapons:0": -0.735,
+     "Sanguine Alchemy": -0.759,
+     "Spark of Magnitude": 0.074,
+     "grenade:Arcbolt Grenade": 0.459,
+     "Spark of Ions": 0.185,
+     "Nezarec's Sin": -0.378,
+     "Stormdancer's Brace": -0.289,
+     "Spark of Instinct": 0.154,
+     "The Stag": -0.766,
+     "Rain of Fire": -0.452,
+     "Geomag Stabilizers": -0.377,
+     "grenade:Skip Grenade": -0.345,
+     "Crown of Tempests": 1.049,
+     "Getaway Artist": 4.917,
+     "Felwinter's Helm": -0.429,
+     "Apotheosis Veil": 0.065,
+     "Claws of Ahamkara": -0.184,
+     "Boots of the Assembler": -0.527,
+     "Karnstein Armlets": -0.5,
+     "Mantle of Battle Harmony": -0.768
+    },
+    "pairs": {
+     "Lightning Surge + Crown of Tempests": 2.34
     }
    },
    "survival": {
-    "mean": 9.546,
-    "sd": 3.655,
+    "mean": 8.817,
+    "sd": 2.941,
     "main": {
-     "Electrostatic Mind": 0.368,
-     "Lightning Surge": 3.009,
-     "Spark of Feedback": -0.23,
-     "Spark of Recharge": -0.12,
-     "Spark of Beacons": 0.045,
-     "Spark of Discharge": 0.392,
-     "Verity's Brow": -0.785,
-     "grenade:Pulse Grenade": -0.124,
-     "melee:Ball Lightning": -0.702,
-     "class:Empowering Rift": -0.704,
-     "super:Chaos Reach": -0.856,
-     "matchingWeapons:1": -0.316,
-     "Arc Soul": -2.827,
-     "Spark of Haste": -0.102,
-     "Spark of Focus": -0.06,
-     "Spark of Instinct": 0.009,
-     "Claws of Ahamkara": -0.999,
-     "grenade:Flux Grenade": -0.245,
-     "melee:Chain Lightning": 0.702,
-     "class:Healing Rift": 0.704,
-     "super:Stormtrance": 0.856,
-     "matchingWeapons:3": 0.484,
-     "Spark of Momentum": -0.204,
-     "Felwinter's Helm": -1.121,
-     "Ionic Sentry": -0.552,
-     "Spark of Magnitude": -0.133,
-     "Spark of Volts": -0.142,
-     "Spark of Brilliance": 0.107,
-     "Fallen Sunstar": -0.857,
-     "grenade:Lightning Grenade": -0.235,
-     "Spark of Frequency": -0.143,
-     "grenade:Skip Grenade": -0.217,
-     "Spark of Ions": 0.437,
-     "Karnstein Armlets": 1.391,
-     "grenade:Arcbolt Grenade": 0.167,
-     "Spark of Shock": 0.26,
-     "grenade:Flashbang Grenade": 0.878,
-     "matchingWeapons:2": 0.175,
-     "Sanguine Alchemy": -1.135,
-     "grenade:Storm Grenade": -0.205,
-     "Nezarec's Sin": -0.223,
-     "Spark of Resistance": -0.032,
-     "Spark of Amplitude": -0.084,
-     "Mantle of Battle Harmony": -1.176,
-     "Apotheosis Veil": -0.279,
-     "Crown of Tempests": 1.276,
-     "Winter's Guile": -1.163,
-     "Rain of Fire": -1.477,
-     "matchingWeapons:0": -0.457,
-     "Vesper of Radius": -0.284,
-     "Stormdancer's Brace": -1.141,
-     "Boots of the Assembler": -1.53,
-     "Getaway Artist": 3.144,
-     "Geomag Stabilizers": -0.698,
-     "The Stag": 8.363,
-     "Eye of Another World": 1.692,
-     "Chromatic Fire": -0.864
+     "Electrostatic Mind": 0.276,
+     "Lightning Surge": 2.18,
+     "Spark of Feedback": -0.08,
+     "Spark of Recharge": -0.297,
+     "Spark of Beacons": 0.105,
+     "Spark of Discharge": 0.531,
+     "Verity's Brow": -1.222,
+     "artifactStun:barrier": -0.139,
+     "artifactStun:unstoppable": -0.057,
+     "artifact:Kinetic Rupture": 0.079,
+     "artifact:Power from Pain": -0.003,
+     "artifact:Rapid Remedy": 0.019,
+     "artifact:Dielectric": 0.824,
+     "artifact:Counter Energy": 0.027,
+     "artifact:Precision Equity": 0.095,
+     "artifact:Elemental Orbs: Arc": 0.05,
+     "artifact:Sniper's Meditation": 0.02,
+     "grenade:Pulse Grenade": -0.256,
+     "melee:Ball Lightning": -0.756,
+     "class:Healing Rift": 0.937,
+     "super:Chaos Reach": -0.551,
+     "matchingWeapons:2": 0.19,
+     "Arc Soul": -2.768,
+     "Spark of Momentum": -0.074,
+     "Spark of Amplitude": -0.106,
+     "Spark of Volts": -0.025,
+     "Winter's Guile": -1.216,
+     "artifact:Blinding Jolts": 0.555,
+     "artifact:Sticker Shock": 0.005,
+     "grenade:Lightning Grenade": -0.424,
+     "melee:Chain Lightning": 0.756,
+     "class:Empowering Rift": -0.937,
+     "super:Stormtrance": 0.551,
+     "matchingWeapons:3": 0.711,
+     "Spark of Brilliance": -0.078,
+     "Eye of Another World": 1.287,
+     "artifactStun:overload": -0.098,
+     "artifact:Singularity Blade": 0.044,
+     "artifact:Void Infestation": 0.055,
+     "grenade:Flashbang Grenade": 0.927,
+     "matchingWeapons:1": -0.452,
+     "Spark of Haste": -0.152,
+     "artifact:Tazer Tag": -0.127,
+     "Spark of Focus": -0.113,
+     "Spark of Resistance": -0.107,
+     "Spark of Shock": 0.096,
+     "Fallen Sunstar": -0.359,
+     "Ionic Sentry": 0.31,
+     "Chromatic Fire": -0.705,
+     "Spark of Frequency": -0.044,
+     "artifact:Elemental Siphon": -0.02,
+     "grenade:Storm Grenade": 0.034,
+     "Vesper of Radius": -0.151,
+     "grenade:Flux Grenade": -0.249,
+     "matchingWeapons:0": -0.539,
+     "Sanguine Alchemy": -0.839,
+     "Spark of Magnitude": -0.026,
+     "grenade:Arcbolt Grenade": 0.283,
+     "Spark of Ions": 0.229,
+     "Nezarec's Sin": -0.796,
+     "Stormdancer's Brace": -0.737,
+     "Spark of Instinct": 0.164,
+     "The Stag": 4.456,
+     "Rain of Fire": -0.752,
+     "Geomag Stabilizers": -0.85,
+     "grenade:Skip Grenade": -0.314,
+     "Crown of Tempests": 1.729,
+     "Getaway Artist": 3.271,
+     "Felwinter's Helm": -0.147,
+     "Apotheosis Veil": 0.224,
+     "Claws of Ahamkara": -0.428,
+     "Boots of the Assembler": -0.987,
+     "Karnstein Armlets": 0.947,
+     "Mantle of Battle Harmony": -0.492
     },
     "pairs": {
-     "Electrostatic Mind + Lightning Surge": -2.813,
-     "Electrostatic Mind + class:Empowering Rift": -1.079,
-     "Electrostatic Mind + class:Healing Rift": 1.079,
-     "Electrostatic Mind + Ionic Sentry": 2.282,
-     "Lightning Surge + melee:Ball Lightning": -1.306,
-     "Lightning Surge + class:Empowering Rift": 4.526,
-     "Lightning Surge + Arc Soul": 2.319,
-     "Lightning Surge + melee:Chain Lightning": 1.306,
-     "Lightning Surge + class:Healing Rift": -4.526,
-     "Lightning Surge + Crown of Tempests": 4.435,
-     "class:Empowering Rift + Arc Soul": -1.347,
-     "class:Empowering Rift + Ionic Sentry": -2.099,
-     "class:Empowering Rift + The Stag": 10.084,
-     "Arc Soul + class:Healing Rift": 1.347,
-     "Arc Soul + Ionic Sentry": -2.762,
-     "class:Healing Rift + Ionic Sentry": 2.099,
-     "class:Healing Rift + The Stag": -10.084,
-     "Ionic Sentry + Crown of Tempests": -2.852
+     "Electrostatic Mind + Lightning Surge": -2.373,
+     "Electrostatic Mind + Spark of Discharge": 0.96,
+     "Electrostatic Mind + Ionic Sentry": 1.709,
+     "Electrostatic Mind + Crown of Tempests": -2.416,
+     "Lightning Surge + melee:Ball Lightning": -1.225,
+     "Lightning Surge + class:Healing Rift": -2.829,
+     "Lightning Surge + Arc Soul": 1.811,
+     "Lightning Surge + melee:Chain Lightning": 1.225,
+     "Lightning Surge + class:Empowering Rift": 2.829,
+     "Lightning Surge + Crown of Tempests": 3.628,
+     "artifact:Power from Pain + Felwinter's Helm": 2.195,
+     "melee:Ball Lightning + class:Healing Rift": 0.777,
+     "melee:Ball Lightning + class:Empowering Rift": -0.777,
+     "class:Healing Rift + Arc Soul": 1.147,
+     "class:Healing Rift + melee:Chain Lightning": -0.777,
+     "class:Healing Rift + Ionic Sentry": 1.158,
+     "class:Healing Rift + The Stag": -6.134,
+     "Arc Soul + class:Empowering Rift": -1.147,
+     "Arc Soul + Ionic Sentry": -2.303,
+     "melee:Chain Lightning + class:Empowering Rift": 0.777,
+     "class:Empowering Rift + Ionic Sentry": -1.158,
+     "class:Empowering Rift + The Stag": 6.134,
+     "grenade:Flux Grenade + Crown of Tempests": -2.437
     }
    }
   },
   "gm-champions": {
    "champ_barrier": {
-    "mean": 0.01,
-    "sd": 0.135,
+    "mean": 0.346,
+    "sd": 0.583,
     "main": {
-     "Electrostatic Mind": 0.003,
-     "Lightning Surge": -0.005,
-     "Spark of Feedback": -0.004,
-     "Spark of Recharge": 0.004,
-     "Spark of Beacons": 0.008,
-     "Spark of Discharge": 0.004,
-     "Verity's Brow": -0.01,
-     "grenade:Pulse Grenade": -0.004,
-     "melee:Ball Lightning": 0,
-     "class:Empowering Rift": -0.002,
-     "super:Chaos Reach": -0.003,
-     "matchingWeapons:1": -0.002,
-     "Arc Soul": 0.001,
-     "Spark of Haste": -0.001,
-     "Spark of Focus": 0.001,
-     "Spark of Instinct": -0.008,
-     "Claws of Ahamkara": -0.01,
-     "grenade:Flux Grenade": 0.005,
-     "melee:Chain Lightning": 0,
-     "class:Healing Rift": 0.002,
-     "super:Stormtrance": 0.003,
-     "matchingWeapons:3": 0.008,
-     "Spark of Momentum": -0.003,
-     "Felwinter's Helm": -0.01,
-     "Ionic Sentry": 0.001,
-     "Spark of Magnitude": -0.005,
+     "Electrostatic Mind": 0.009,
+     "Lightning Surge": 0.017,
+     "Spark of Feedback": 0.033,
+     "Spark of Recharge": 0.018,
+     "Spark of Beacons": 0.009,
+     "Spark of Discharge": 0.027,
+     "Verity's Brow": -0.065,
+     "artifactStun:barrier": 0.917,
+     "artifactStun:unstoppable": -0.216,
+     "artifact:Kinetic Rupture": -0.006,
+     "artifact:Power from Pain": 0.007,
+     "artifact:Rapid Remedy": -0.024,
+     "artifact:Dielectric": -0.008,
+     "artifact:Counter Energy": -0.048,
+     "artifact:Precision Equity": 0.014,
+     "artifact:Elemental Orbs: Arc": -0.018,
+     "artifact:Sniper's Meditation": 0.011,
+     "grenade:Pulse Grenade": -0.039,
+     "melee:Ball Lightning": 0.033,
+     "class:Healing Rift": 0.014,
+     "super:Chaos Reach": 0,
+     "matchingWeapons:2": 0.006,
+     "Arc Soul": 0.008,
+     "Spark of Momentum": -0.012,
+     "Spark of Amplitude": -0.021,
      "Spark of Volts": 0.003,
+     "Winter's Guile": -0.036,
+     "artifact:Blinding Jolts": -0.011,
+     "artifact:Sticker Shock": 0.044,
+     "grenade:Lightning Grenade": 0.036,
+     "melee:Chain Lightning": -0.033,
+     "class:Empowering Rift": -0.014,
+     "super:Stormtrance": 0,
+     "matchingWeapons:3": -0.014,
      "Spark of Brilliance": -0.001,
-     "Fallen Sunstar": -0.011,
-     "grenade:Lightning Grenade": -0.001,
-     "Spark of Frequency": -0.002,
-     "grenade:Skip Grenade": -0.008,
-     "Spark of Ions": -0.002,
-     "Karnstein Armlets": -0.01,
-     "grenade:Arcbolt Grenade": 0.008,
-     "Spark of Shock": -0.004,
-     "grenade:Flashbang Grenade": 0,
-     "matchingWeapons:2": -0.001,
-     "Sanguine Alchemy": -0.01,
-     "grenade:Storm Grenade": -0.001,
-     "Nezarec's Sin": -0.01,
-     "Spark of Resistance": 0.005,
-     "Spark of Amplitude": 0.006,
-     "Mantle of Battle Harmony": -0.01,
-     "Apotheosis Veil": -0.01,
-     "Crown of Tempests": -0.01,
-     "Winter's Guile": -0.01,
-     "Rain of Fire": 0.226,
-     "matchingWeapons:0": -0.005,
-     "Vesper of Radius": -0.01,
-     "Stormdancer's Brace": -0.01,
-     "Boots of the Assembler": -0.01,
-     "Getaway Artist": -0.01,
-     "Geomag Stabilizers": -0.01,
-     "The Stag": -0.01,
-     "Eye of Another World": -0.01,
-     "Chromatic Fire": -0.01
+     "Eye of Another World": -0.007,
+     "artifactStun:overload": -0.216,
+     "artifact:Singularity Blade": 0.023,
+     "artifact:Void Infestation": -0.002,
+     "grenade:Flashbang Grenade": -0.034,
+     "matchingWeapons:1": -0.004,
+     "Spark of Haste": 0.004,
+     "artifact:Tazer Tag": 0.029,
+     "Spark of Focus": 0.021,
+     "Spark of Resistance": -0.028,
+     "Spark of Shock": -0.029,
+     "Fallen Sunstar": 0.009,
+     "Ionic Sentry": -0.035,
+     "Chromatic Fire": -0.035,
+     "Spark of Frequency": -0.009,
+     "artifact:Elemental Siphon": -0.017,
+     "grenade:Storm Grenade": 0.006,
+     "Vesper of Radius": -0.028,
+     "grenade:Flux Grenade": 0.051,
+     "matchingWeapons:0": 0.016,
+     "Sanguine Alchemy": 0.094,
+     "Spark of Magnitude": 0.001,
+     "grenade:Arcbolt Grenade": -0.059,
+     "Spark of Ions": -0.032,
+     "Nezarec's Sin": -0.091,
+     "Stormdancer's Brace": 0.024,
+     "Spark of Instinct": 0.014,
+     "The Stag": -0.023,
+     "Rain of Fire": 0.39,
+     "Geomag Stabilizers": 0.009,
+     "grenade:Skip Grenade": 0.037,
+     "Crown of Tempests": -0.05,
+     "Getaway Artist": -0.057,
+     "Felwinter's Helm": -0.041,
+     "Apotheosis Veil": -0.023,
+     "Claws of Ahamkara": 0.036,
+     "Boots of the Assembler": -0.023,
+     "Karnstein Armlets": 0.017,
+     "Mantle of Battle Harmony": -0.03
     },
     "pairs": {
-     "Spark of Beacons + Rain of Fire": 0.128,
-     "class:Empowering Rift + Rain of Fire": -0.088,
-     "super:Chaos Reach + Rain of Fire": -0.091,
-     "Spark of Instinct + Rain of Fire": -0.205,
-     "class:Healing Rift + Rain of Fire": 0.088,
-     "super:Stormtrance + Rain of Fire": 0.091,
-     "Spark of Momentum + Rain of Fire": -0.115,
-     "Spark of Magnitude + Rain of Fire": -0.131,
-     "grenade:Skip Grenade + Rain of Fire": -0.194,
-     "grenade:Arcbolt Grenade + Rain of Fire": 0.116,
-     "Spark of Amplitude + Rain of Fire": 0.204
+     "artifactStun:barrier + artifactStun:unstoppable": -0.661,
+     "artifactStun:barrier + artifactStun:overload": -0.592,
+     "artifactStun:unstoppable + artifactStun:overload": 0.22,
+     "artifact:Elemental Orbs: Arc + Spark of Magnitude": 0.185,
+     "artifactStun:overload + Rain of Fire": -0.399,
+     "grenade:Flux Grenade + Geomag Stabilizers": 0.744
     }
    },
    "champ_overload": {
-    "mean": 1.012,
-    "sd": 0.485,
+    "mean": 1.237,
+    "sd": 0.689,
     "main": {
-     "Electrostatic Mind": -0.163,
-     "Lightning Surge": -0.145,
-     "Spark of Feedback": -0.057,
-     "Spark of Recharge": -0.046,
-     "Spark of Beacons": -0.056,
-     "Spark of Discharge": 0.078,
-     "Verity's Brow": 0.013,
-     "grenade:Pulse Grenade": 0.208,
-     "melee:Ball Lightning": -0.473,
-     "class:Empowering Rift": 0.334,
-     "super:Chaos Reach": -0.012,
-     "matchingWeapons:1": -0.099,
-     "Arc Soul": -0.064,
-     "Spark of Haste": -0.03,
-     "Spark of Focus": 0.078,
-     "Spark of Instinct": -0.045,
-     "Claws of Ahamkara": -0.031,
-     "grenade:Flux Grenade": -0.24,
-     "melee:Chain Lightning": 0.473,
-     "class:Healing Rift": -0.334,
-     "super:Stormtrance": 0.012,
-     "matchingWeapons:3": 0.173,
-     "Spark of Momentum": -0.023,
-     "Felwinter's Helm": -0.057,
-     "Ionic Sentry": 0.372,
-     "Spark of Magnitude": -0.014,
-     "Spark of Volts": 0.002,
-     "Spark of Brilliance": -0.012,
-     "Fallen Sunstar": 0.037,
-     "grenade:Lightning Grenade": 0.16,
-     "Spark of Frequency": -0.017,
-     "grenade:Skip Grenade": -0.225,
-     "Spark of Ions": 0.023,
-     "Karnstein Armlets": 0.019,
-     "grenade:Arcbolt Grenade": 0.282,
-     "Spark of Shock": 0.16,
-     "grenade:Flashbang Grenade": -0.414,
-     "matchingWeapons:2": 0.064,
-     "Sanguine Alchemy": 0.019,
-     "grenade:Storm Grenade": 0.253,
-     "Nezarec's Sin": -0.04,
-     "Spark of Resistance": -0.024,
-     "Spark of Amplitude": -0.018,
-     "Mantle of Battle Harmony": 0.033,
-     "Apotheosis Veil": -0.003,
-     "Crown of Tempests": 0.021,
-     "Winter's Guile": -0.024,
-     "Rain of Fire": 0.011,
-     "matchingWeapons:0": -0.205,
-     "Vesper of Radius": -0.042,
-     "Stormdancer's Brace": -0.112,
-     "Boots of the Assembler": -0.034,
-     "Getaway Artist": 0.078,
-     "Geomag Stabilizers": 0.003,
-     "The Stag": 0.021,
-     "Eye of Another World": 0.177,
-     "Chromatic Fire": 0
+     "Electrostatic Mind": -0.131,
+     "Lightning Surge": -0.087,
+     "Spark of Feedback": -0.026,
+     "Spark of Recharge": -0.019,
+     "Spark of Beacons": -0.028,
+     "Spark of Discharge": 0.083,
+     "Verity's Brow": 0.101,
+     "artifactStun:barrier": 0.003,
+     "artifactStun:unstoppable": -0.614,
+     "artifact:Kinetic Rupture": 0,
+     "artifact:Power from Pain": 0.026,
+     "artifact:Rapid Remedy": -0.021,
+     "artifact:Dielectric": 0.005,
+     "artifact:Counter Energy": 0.135,
+     "artifact:Precision Equity": 0.067,
+     "artifact:Elemental Orbs: Arc": 0.025,
+     "artifact:Sniper's Meditation": -0.023,
+     "grenade:Pulse Grenade": 0.141,
+     "melee:Ball Lightning": -0.246,
+     "class:Healing Rift": -0.196,
+     "super:Chaos Reach": 0.075,
+     "matchingWeapons:2": 0.007,
+     "Arc Soul": -0.072,
+     "Spark of Momentum": -0.002,
+     "Spark of Amplitude": -0.04,
+     "Spark of Volts": 0.02,
+     "Winter's Guile": 0.003,
+     "artifact:Blinding Jolts": 0.004,
+     "artifact:Sticker Shock": -0.008,
+     "grenade:Lightning Grenade": 0.149,
+     "melee:Chain Lightning": 0.246,
+     "class:Empowering Rift": 0.196,
+     "super:Stormtrance": -0.075,
+     "matchingWeapons:3": 0.166,
+     "Spark of Brilliance": -0.024,
+     "Eye of Another World": 0.146,
+     "artifactStun:overload": 0.969,
+     "artifact:Singularity Blade": -0.005,
+     "artifact:Void Infestation": -0.003,
+     "grenade:Flashbang Grenade": -0.361,
+     "matchingWeapons:1": -0.06,
+     "Spark of Haste": 0.005,
+     "artifact:Tazer Tag": 0.005,
+     "Spark of Focus": 0.008,
+     "Spark of Resistance": -0.038,
+     "Spark of Shock": 0.116,
+     "Fallen Sunstar": -0.122,
+     "Ionic Sentry": 0.289,
+     "Chromatic Fire": 0.07,
+     "Spark of Frequency": 0.005,
+     "artifact:Elemental Siphon": 0.046,
+     "grenade:Storm Grenade": 0.12,
+     "Vesper of Radius": 0.026,
+     "grenade:Flux Grenade": -0.18,
+     "matchingWeapons:0": -0.139,
+     "Sanguine Alchemy": -0.007,
+     "Spark of Magnitude": -0.064,
+     "grenade:Arcbolt Grenade": 0.235,
+     "Spark of Ions": 0.029,
+     "Nezarec's Sin": 0.029,
+     "Stormdancer's Brace": -0.065,
+     "Spark of Instinct": -0.025,
+     "The Stag": -0.011,
+     "Rain of Fire": -0.026,
+     "Geomag Stabilizers": 0.006,
+     "grenade:Skip Grenade": -0.107,
+     "Crown of Tempests": 0.052,
+     "Getaway Artist": -0.063,
+     "Felwinter's Helm": -0.098,
+     "Apotheosis Veil": 0.085,
+     "Claws of Ahamkara": -0.061,
+     "Boots of the Assembler": -0.001,
+     "Karnstein Armlets": -0.05,
+     "Mantle of Battle Harmony": 0.044
     },
     "pairs": {
-     "melee:Ball Lightning + class:Empowering Rift": -0.198,
-     "melee:Ball Lightning + grenade:Flux Grenade": -0.202,
-     "melee:Ball Lightning + class:Healing Rift": 0.198,
-     "melee:Ball Lightning + Ionic Sentry": 0.13,
-     "melee:Ball Lightning + grenade:Arcbolt Grenade": 0.264,
-     "class:Empowering Rift + Spark of Focus": 0.145,
-     "class:Empowering Rift + melee:Chain Lightning": 0.198,
-     "class:Empowering Rift + grenade:Flashbang Grenade": -0.187,
-     "matchingWeapons:1 + Ionic Sentry": -0.137,
-     "Arc Soul + Spark of Shock": 0.333,
-     "Spark of Focus + class:Healing Rift": -0.145,
-     "grenade:Flux Grenade + melee:Chain Lightning": 0.202,
-     "melee:Chain Lightning + class:Healing Rift": -0.198,
-     "melee:Chain Lightning + Ionic Sentry": -0.13,
-     "melee:Chain Lightning + grenade:Arcbolt Grenade": -0.264,
-     "class:Healing Rift + grenade:Flashbang Grenade": 0.187,
-     "matchingWeapons:3 + Ionic Sentry": 0.225,
-     "Ionic Sentry + matchingWeapons:2": 0.134,
-     "Ionic Sentry + matchingWeapons:0": -0.379
+     "artifactStun:unstoppable + artifactStun:overload": -0.831,
+     "melee:Ball Lightning + artifactStun:overload": 0.231,
+     "Arc Soul + Spark of Shock": 0.227,
+     "melee:Chain Lightning + artifactStun:overload": -0.231,
+     "matchingWeapons:3 + Nezarec's Sin": -0.605,
+     "artifactStun:overload + grenade:Skip Grenade": 0.274
     }
    },
    "champ_unstoppable": {
-    "mean": 0.275,
-    "sd": 0.379,
+    "mean": 0.971,
+    "sd": 0.944,
     "main": {
-     "Electrostatic Mind": -0.042,
-     "Lightning Surge": -0.059,
-     "Spark of Feedback": 0.007,
-     "Spark of Recharge": -0.024,
-     "Spark of Beacons": 0.146,
-     "Spark of Discharge": 0.033,
-     "Verity's Brow": 0.035,
-     "grenade:Pulse Grenade": -0.16,
-     "melee:Ball Lightning": -0.004,
-     "class:Empowering Rift": 0.081,
-     "super:Chaos Reach": -0.022,
-     "matchingWeapons:1": -0.05,
-     "Arc Soul": -0.069,
-     "Spark of Haste": -0.017,
-     "Spark of Focus": 0.003,
-     "Spark of Instinct": -0.013,
-     "Claws of Ahamkara": -0.009,
-     "grenade:Flux Grenade": -0.16,
-     "melee:Chain Lightning": 0.004,
-     "class:Healing Rift": -0.081,
-     "super:Stormtrance": 0.022,
-     "matchingWeapons:3": 0.099,
-     "Spark of Momentum": -0.025,
-     "Felwinter's Helm": 0.009,
-     "Ionic Sentry": 0.17,
-     "Spark of Magnitude": -0.021,
-     "Spark of Volts": -0.027,
-     "Spark of Brilliance": 0.011,
-     "Fallen Sunstar": 0.008,
-     "grenade:Lightning Grenade": -0.161,
-     "Spark of Frequency": -0.016,
-     "grenade:Skip Grenade": -0.147,
-     "Spark of Ions": -0.041,
-     "Karnstein Armlets": 0.01,
-     "grenade:Arcbolt Grenade": -0.163,
-     "Spark of Shock": 0.001,
-     "grenade:Flashbang Grenade": 0.951,
-     "matchingWeapons:2": 0.033,
-     "Sanguine Alchemy": -0.013,
-     "grenade:Storm Grenade": -0.145,
-     "Nezarec's Sin": 0.021,
-     "Spark of Resistance": 0.004,
-     "Spark of Amplitude": -0.024,
-     "Mantle of Battle Harmony": 0.007,
-     "Apotheosis Veil": -0.032,
-     "Crown of Tempests": -0.044,
-     "Winter's Guile": -0.049,
-     "Rain of Fire": -0.018,
-     "matchingWeapons:0": -0.125,
-     "Vesper of Radius": 0.008,
-     "Stormdancer's Brace": -0.06,
-     "Boots of the Assembler": 0.032,
-     "Getaway Artist": 0.081,
-     "Geomag Stabilizers": 0.002,
-     "The Stag": -0.002,
-     "Eye of Another World": 0.047,
-     "Chromatic Fire": -0.01
+     "Electrostatic Mind": -0.002,
+     "Lightning Surge": -0.063,
+     "Spark of Feedback": 0,
+     "Spark of Recharge": 0.001,
+     "Spark of Beacons": 0.122,
+     "Spark of Discharge": -0.012,
+     "Verity's Brow": -0.065,
+     "artifactStun:barrier": 0.034,
+     "artifactStun:unstoppable": 1.843,
+     "artifact:Kinetic Rupture": 0.074,
+     "artifact:Power from Pain": -0.016,
+     "artifact:Rapid Remedy": -0.006,
+     "artifact:Dielectric": 0.029,
+     "artifact:Counter Energy": 0.036,
+     "artifact:Precision Equity": -0.03,
+     "artifact:Elemental Orbs: Arc": 0.064,
+     "artifact:Sniper's Meditation": 0.006,
+     "grenade:Pulse Grenade": -0.033,
+     "melee:Ball Lightning": -0.006,
+     "class:Healing Rift": -0.045,
+     "super:Chaos Reach": 0.034,
+     "matchingWeapons:2": 0.064,
+     "Arc Soul": -0.027,
+     "Spark of Momentum": 0.074,
+     "Spark of Amplitude": -0.007,
+     "Spark of Volts": 0.005,
+     "Winter's Guile": -0.166,
+     "artifact:Blinding Jolts": 0.111,
+     "artifact:Sticker Shock": 0.043,
+     "grenade:Lightning Grenade": -0.225,
+     "melee:Chain Lightning": 0.006,
+     "class:Empowering Rift": 0.045,
+     "super:Stormtrance": -0.034,
+     "matchingWeapons:3": 0.049,
+     "Spark of Brilliance": 0.008,
+     "Eye of Another World": -0.067,
+     "artifactStun:overload": -0.067,
+     "artifact:Singularity Blade": 0.01,
+     "artifact:Void Infestation": -0.004,
+     "grenade:Flashbang Grenade": 0.684,
+     "matchingWeapons:1": -0.04,
+     "Spark of Haste": -0.042,
+     "artifact:Tazer Tag": 0.008,
+     "Spark of Focus": -0.048,
+     "Spark of Resistance": -0.034,
+     "Spark of Shock": -0.007,
+     "Fallen Sunstar": 0.129,
+     "Ionic Sentry": 0.092,
+     "Chromatic Fire": -0.006,
+     "Spark of Frequency": -0.022,
+     "artifact:Elemental Siphon": -0.053,
+     "grenade:Storm Grenade": -0.044,
+     "Vesper of Radius": -0.118,
+     "grenade:Flux Grenade": -0.091,
+     "matchingWeapons:0": -0.161,
+     "Sanguine Alchemy": -0.01,
+     "Spark of Magnitude": 0.033,
+     "grenade:Arcbolt Grenade": -0.104,
+     "Spark of Ions": -0.067,
+     "Nezarec's Sin": 0.086,
+     "Stormdancer's Brace": 0.025,
+     "Spark of Instinct": -0.006,
+     "The Stag": -0.083,
+     "Rain of Fire": 0.128,
+     "Geomag Stabilizers": 0.062,
+     "grenade:Skip Grenade": -0.192,
+     "Crown of Tempests": -0.071,
+     "Getaway Artist": 0.263,
+     "Felwinter's Helm": 0.092,
+     "Apotheosis Veil": -0.115,
+     "Claws of Ahamkara": 0.053,
+     "Boots of the Assembler": -0.031,
+     "Karnstein Armlets": -0.096,
+     "Mantle of Battle Harmony": 0.052
     },
     "pairs": {
-     "Spark of Discharge + grenade:Flashbang Grenade": 0.18,
-     "class:Empowering Rift + grenade:Flashbang Grenade": 0.435,
-     "class:Healing Rift + grenade:Flashbang Grenade": -0.435,
-     "matchingWeapons:3 + Ionic Sentry": 0.147
+     "artifactStun:unstoppable + grenade:Flashbang Grenade": -0.794
     }
    }
   },
   "gm-adds": {
    "adclear": {
-    "mean": 20.452,
-    "sd": 1.352,
+    "mean": 20.616,
+    "sd": 1.423,
     "main": {
-     "Electrostatic Mind": -0.454,
-     "Lightning Surge": -0.027,
-     "Spark of Feedback": -0.083,
-     "Spark of Recharge": -0.083,
-     "Spark of Beacons": -0.01,
-     "Spark of Discharge": 0.19,
-     "Verity's Brow": 0.074,
-     "grenade:Pulse Grenade": 0.007,
-     "melee:Ball Lightning": -0.151,
-     "class:Empowering Rift": 0.378,
-     "super:Chaos Reach": -0.012,
-     "matchingWeapons:1": -0.332,
-     "Arc Soul": -0.223,
-     "Spark of Haste": -0.09,
-     "Spark of Focus": 0.053,
-     "Spark of Instinct": -0.033,
-     "Claws of Ahamkara": -0.075,
-     "grenade:Flux Grenade": -0.197,
-     "melee:Chain Lightning": 0.151,
-     "class:Healing Rift": -0.378,
-     "super:Stormtrance": 0.012,
-     "matchingWeapons:3": 0.567,
-     "Spark of Momentum": -0.062,
-     "Felwinter's Helm": -0.199,
-     "Ionic Sentry": 0.704,
-     "Spark of Magnitude": 0.056,
-     "Spark of Volts": -0.021,
-     "Spark of Brilliance": -0.054,
-     "Fallen Sunstar": 0.035,
-     "grenade:Lightning Grenade": 0.02,
-     "Spark of Frequency": -0.016,
-     "grenade:Skip Grenade": -0.185,
-     "Spark of Ions": 0.02,
-     "Karnstein Armlets": -0.152,
-     "grenade:Arcbolt Grenade": 0.141,
-     "Spark of Shock": 0.053,
-     "grenade:Flashbang Grenade": 0.014,
-     "matchingWeapons:2": 0.149,
-     "Sanguine Alchemy": -0.015,
-     "grenade:Storm Grenade": 0.212,
-     "Nezarec's Sin": 0.022,
-     "Spark of Resistance": 0.002,
-     "Spark of Amplitude": 0.081,
-     "Mantle of Battle Harmony": 0.168,
-     "Apotheosis Veil": -0.137,
-     "Crown of Tempests": 0.294,
-     "Winter's Guile": -0.122,
-     "Rain of Fire": 0.098,
-     "matchingWeapons:0": -0.477,
-     "Vesper of Radius": 0.322,
-     "Stormdancer's Brace": -0.341,
-     "Boots of the Assembler": -0.043,
-     "Getaway Artist": 0.595,
-     "Geomag Stabilizers": 0.029,
-     "The Stag": -0.067,
-     "Eye of Another World": 0.234,
-     "Chromatic Fire": 0.025
+     "Electrostatic Mind": -0.543,
+     "Lightning Surge": -0.035,
+     "Spark of Feedback": -0.103,
+     "Spark of Recharge": -0.008,
+     "Spark of Beacons": -0.042,
+     "Spark of Discharge": 0.108,
+     "Verity's Brow": -0.008,
+     "artifactStun:barrier": 0.026,
+     "artifactStun:unstoppable": 0.049,
+     "artifact:Kinetic Rupture": 0.144,
+     "artifact:Power from Pain": 0,
+     "artifact:Rapid Remedy": -0.041,
+     "artifact:Dielectric": 0.073,
+     "artifact:Counter Energy": -0.027,
+     "artifact:Precision Equity": 0.189,
+     "artifact:Elemental Orbs: Arc": 0.193,
+     "artifact:Sniper's Meditation": -0.085,
+     "grenade:Pulse Grenade": 0.063,
+     "melee:Ball Lightning": -0.185,
+     "class:Healing Rift": -0.161,
+     "super:Chaos Reach": 0.003,
+     "matchingWeapons:2": 0.157,
+     "Arc Soul": -0.271,
+     "Spark of Momentum": -0.024,
+     "Spark of Amplitude": -0.035,
+     "Spark of Volts": -0.007,
+     "Winter's Guile": -0.172,
+     "artifact:Blinding Jolts": 0.061,
+     "artifact:Sticker Shock": -0.039,
+     "grenade:Lightning Grenade": -0.097,
+     "melee:Chain Lightning": 0.185,
+     "class:Empowering Rift": 0.161,
+     "super:Stormtrance": -0.003,
+     "matchingWeapons:3": 0.725,
+     "Spark of Brilliance": -0.024,
+     "Eye of Another World": 0.119,
+     "artifactStun:overload": 0.05,
+     "artifact:Singularity Blade": 0.06,
+     "artifact:Void Infestation": 0.018,
+     "grenade:Flashbang Grenade": -0.045,
+     "matchingWeapons:1": -0.368,
+     "Spark of Haste": -0.034,
+     "artifact:Tazer Tag": -0.052,
+     "Spark of Focus": -0.017,
+     "Spark of Resistance": -0.052,
+     "Spark of Shock": 0.255,
+     "Fallen Sunstar": 0.017,
+     "Ionic Sentry": 0.848,
+     "Chromatic Fire": -0.162,
+     "Spark of Frequency": 0.038,
+     "artifact:Elemental Siphon": 0.1,
+     "grenade:Storm Grenade": 0.051,
+     "Vesper of Radius": 0.255,
+     "grenade:Flux Grenade": -0.105,
+     "matchingWeapons:0": -0.692,
+     "Sanguine Alchemy": -0.251,
+     "Spark of Magnitude": 0.025,
+     "grenade:Arcbolt Grenade": 0.244,
+     "Spark of Ions": -0.069,
+     "Nezarec's Sin": 0.121,
+     "Stormdancer's Brace": -0.082,
+     "Spark of Instinct": -0.007,
+     "The Stag": 0.005,
+     "Rain of Fire": -0.19,
+     "Geomag Stabilizers": 0.083,
+     "grenade:Skip Grenade": -0.11,
+     "Crown of Tempests": 0.315,
+     "Getaway Artist": 0.687,
+     "Felwinter's Helm": -0.051,
+     "Apotheosis Veil": -0.255,
+     "Claws of Ahamkara": -0.148,
+     "Boots of the Assembler": -0.022,
+     "Karnstein Armlets": -0.076,
+     "Mantle of Battle Harmony": 0.238
     },
     "pairs": {
-     "Ionic Sentry + matchingWeapons:0": -0.798
+     "Ionic Sentry + matchingWeapons:0": -1.005
     }
    },
    "survival": {
-    "mean": 7.543,
-    "sd": 3.329,
+    "mean": 7.487,
+    "sd": 3.374,
     "main": {
-     "Electrostatic Mind": 0.556,
-     "Lightning Surge": 1.923,
-     "Spark of Feedback": -0.547,
-     "Spark of Recharge": -0.366,
-     "Spark of Beacons": 0.792,
-     "Spark of Discharge": 2.006,
-     "Verity's Brow": 0.091,
-     "grenade:Pulse Grenade": -0.236,
-     "melee:Ball Lightning": -0.676,
-     "class:Empowering Rift": -1.206,
-     "super:Chaos Reach": -0.237,
-     "matchingWeapons:1": -1.356,
-     "Arc Soul": -3.762,
-     "Spark of Haste": -0.533,
-     "Spark of Focus": 0.306,
-     "Spark of Instinct": -0.211,
-     "Claws of Ahamkara": -0.501,
-     "grenade:Flux Grenade": -0.122,
-     "melee:Chain Lightning": 0.676,
-     "class:Healing Rift": 1.206,
-     "super:Stormtrance": 0.237,
-     "matchingWeapons:3": 2.409,
-     "Spark of Momentum": -0.388,
-     "Felwinter's Helm": -0.674,
-     "Ionic Sentry": 1.283,
-     "Spark of Magnitude": -0.208,
-     "Spark of Volts": -0.296,
-     "Spark of Brilliance": -0.029,
-     "Fallen Sunstar": -0.468,
-     "grenade:Lightning Grenade": -0.214,
+     "Electrostatic Mind": 0.891,
+     "Lightning Surge": 1.359,
+     "Spark of Feedback": -0.325,
+     "Spark of Recharge": -0.352,
+     "Spark of Beacons": 0.908,
+     "Spark of Discharge": 2.141,
+     "Verity's Brow": -0.297,
+     "artifactStun:barrier": -0.042,
+     "artifactStun:unstoppable": 0.028,
+     "artifact:Kinetic Rupture": 0.057,
+     "artifact:Power from Pain": -0.016,
+     "artifact:Rapid Remedy": 0.189,
+     "artifact:Dielectric": 0.627,
+     "artifact:Counter Energy": -0.181,
+     "artifact:Precision Equity": 0.252,
+     "artifact:Elemental Orbs: Arc": 0.266,
+     "artifact:Sniper's Meditation": -0.096,
+     "grenade:Pulse Grenade": -0.248,
+     "melee:Ball Lightning": -0.638,
+     "class:Healing Rift": 0.911,
+     "super:Chaos Reach": 0.249,
+     "matchingWeapons:2": 0.885,
+     "Arc Soul": -3.886,
+     "Spark of Momentum": -0.302,
+     "Spark of Amplitude": -0.24,
+     "Spark of Volts": -0.199,
+     "Winter's Guile": -0.936,
+     "artifact:Blinding Jolts": 0.456,
+     "artifact:Sticker Shock": 0.194,
+     "grenade:Lightning Grenade": -0.565,
+     "melee:Chain Lightning": 0.638,
+     "class:Empowering Rift": -0.911,
+     "super:Stormtrance": -0.249,
+     "matchingWeapons:3": 3.032,
+     "Spark of Brilliance": -0.293,
+     "Eye of Another World": 0.543,
+     "artifactStun:overload": -0.005,
+     "artifact:Singularity Blade": 0.045,
+     "artifact:Void Infestation": 0.163,
+     "grenade:Flashbang Grenade": 1.04,
+     "matchingWeapons:1": -1.753,
+     "Spark of Haste": -0.328,
+     "artifact:Tazer Tag": 0.033,
+     "Spark of Focus": -0.01,
+     "Spark of Resistance": -0.446,
+     "Spark of Shock": 0.218,
+     "Fallen Sunstar": -0.172,
+     "Ionic Sentry": 1.632,
+     "Chromatic Fire": -0.467,
      "Spark of Frequency": -0.247,
-     "grenade:Skip Grenade": -0.151,
-     "Spark of Ions": -0.112,
-     "Karnstein Armlets": 0.504,
-     "grenade:Arcbolt Grenade": -0.123,
-     "Spark of Shock": 0.19,
-     "grenade:Flashbang Grenade": 0.88,
-     "matchingWeapons:2": 0.713,
-     "Sanguine Alchemy": -0.532,
-     "grenade:Storm Grenade": -0.032,
-     "Nezarec's Sin": 0.595,
-     "Spark of Resistance": -0.172,
-     "Spark of Amplitude": -0.187,
-     "Mantle of Battle Harmony": -0.212,
-     "Apotheosis Veil": -0.773,
-     "Crown of Tempests": 0.097,
-     "Winter's Guile": -0.702,
-     "Rain of Fire": -0.727,
-     "matchingWeapons:0": -2.396,
-     "Vesper of Radius": -0.224,
-     "Stormdancer's Brace": -0.896,
-     "Boots of the Assembler": -0.942,
-     "Getaway Artist": 2.529,
-     "Geomag Stabilizers": -0.01,
-     "The Stag": 3.361,
-     "Eye of Another World": 1.24,
-     "Chromatic Fire": -0.288
+     "artifact:Elemental Siphon": 0.642,
+     "grenade:Storm Grenade": -0.045,
+     "Vesper of Radius": -0.107,
+     "grenade:Flux Grenade": -0.333,
+     "matchingWeapons:0": -2.982,
+     "Sanguine Alchemy": -0.176,
+     "Spark of Magnitude": -0.289,
+     "grenade:Arcbolt Grenade": 0.333,
+     "Spark of Ions": -0.154,
+     "Nezarec's Sin": -0.268,
+     "Stormdancer's Brace": -0.537,
+     "Spark of Instinct": -0.037,
+     "The Stag": 1.338,
+     "Rain of Fire": -0.397,
+     "Geomag Stabilizers": -0.058,
+     "grenade:Skip Grenade": -0.162,
+     "Crown of Tempests": 0.807,
+     "Getaway Artist": 2.802,
+     "Felwinter's Helm": -0.137,
+     "Apotheosis Veil": -0.278,
+     "Claws of Ahamkara": -0.057,
+     "Boots of the Assembler": -0.358,
+     "Karnstein Armlets": 0.155,
+     "Mantle of Battle Harmony": 0.044
     },
     "pairs": {
-     "Electrostatic Mind + Lightning Surge": -1.953,
-     "Electrostatic Mind + Spark of Discharge": 2.641,
-     "Electrostatic Mind + Ionic Sentry": 2.278,
-     "Lightning Surge + melee:Ball Lightning": -0.988,
-     "Lightning Surge + class:Empowering Rift": 1.961,
-     "Lightning Surge + Arc Soul": 2.32,
-     "Lightning Surge + melee:Chain Lightning": 0.988,
-     "Lightning Surge + class:Healing Rift": -1.961,
-     "Lightning Surge + matchingWeapons:3": -1.144,
-     "Spark of Beacons + matchingWeapons:3": 1.317,
-     "Spark of Discharge + matchingWeapons:3": 2.006,
-     "Spark of Discharge + Ionic Sentry": -2.032,
-     "Spark of Discharge + matchingWeapons:0": -2.67,
-     "class:Empowering Rift + Ionic Sentry": -0.977,
-     "class:Empowering Rift + The Stag": 3.085,
-     "matchingWeapons:1 + Ionic Sentry": -1.456,
-     "Arc Soul + matchingWeapons:3": -1.358,
-     "Arc Soul + Ionic Sentry": -1.878,
-     "Arc Soul + matchingWeapons:0": 1.892,
-     "class:Healing Rift + Ionic Sentry": 0.977,
-     "class:Healing Rift + The Stag": -3.085,
-     "matchingWeapons:3 + Ionic Sentry": 2.36,
-     "Ionic Sentry + matchingWeapons:0": -1.915
+     "Electrostatic Mind + Lightning Surge": -1.885,
+     "Electrostatic Mind + Spark of Beacons": 1.213,
+     "Electrostatic Mind + Spark of Discharge": 3.128,
+     "Electrostatic Mind + Ionic Sentry": 2.148,
+     "Electrostatic Mind + artifact:Elemental Siphon": 1.006,
+     "Lightning Surge + melee:Ball Lightning": -1.212,
+     "Lightning Surge + class:Healing Rift": -1.074,
+     "Lightning Surge + Arc Soul": 2.261,
+     "Lightning Surge + melee:Chain Lightning": 1.212,
+     "Lightning Surge + class:Empowering Rift": 1.074,
+     "Lightning Surge + matchingWeapons:3": -1.218,
+     "Lightning Surge + matchingWeapons:0": 1.51,
+     "Spark of Discharge + Arc Soul": -1.117,
+     "Spark of Discharge + matchingWeapons:3": 1.518,
+     "Spark of Discharge + Ionic Sentry": -1.625,
+     "Spark of Discharge + matchingWeapons:0": -2.259,
+     "matchingWeapons:2 + Ionic Sentry": 0.877,
+     "Arc Soul + matchingWeapons:1": 1.022,
+     "Arc Soul + Ionic Sentry": -1.775,
+     "Arc Soul + matchingWeapons:0": 1.821,
+     "matchingWeapons:3 + Ionic Sentry": 1.711,
+     "matchingWeapons:1 + Ionic Sentry": -1.275,
+     "Ionic Sentry + matchingWeapons:0": -2.535
     }
    }
   },
   "gm-boss": {
    "dps": {
-    "mean": 1.39,
-    "sd": 0.12,
+    "mean": 1.371,
+    "sd": 0.109,
     "main": {
-     "Electrostatic Mind": -0.002,
+     "Electrostatic Mind": -0.014,
      "Lightning Surge": 0.019,
-     "Spark of Feedback": 0,
-     "Spark of Recharge": -0.006,
-     "Spark of Beacons": 0,
-     "Spark of Discharge": -0.002,
-     "Verity's Brow": -0.004,
-     "grenade:Pulse Grenade": -0.001,
-     "melee:Ball Lightning": -0.011,
-     "class:Empowering Rift": 0.148,
-     "super:Chaos Reach": 0.173,
-     "matchingWeapons:1": -0.005,
-     "Arc Soul": -0.006,
-     "Spark of Haste": 0.004,
-     "Spark of Focus": -0.002,
-     "Spark of Instinct": -0.003,
-     "Claws of Ahamkara": -0.012,
-     "grenade:Flux Grenade": 0.055,
-     "melee:Chain Lightning": 0.011,
-     "class:Healing Rift": -0.148,
-     "super:Stormtrance": -0.173,
-     "matchingWeapons:3": 0.004,
-     "Spark of Momentum": -0.006,
-     "Felwinter's Helm": 0.027,
-     "Ionic Sentry": -0.011,
-     "Spark of Magnitude": 0.016,
-     "Spark of Volts": -0.003,
-     "Spark of Brilliance": -0.007,
-     "Fallen Sunstar": -0.003,
-     "grenade:Lightning Grenade": 0.003,
-     "Spark of Frequency": 0.001,
-     "grenade:Skip Grenade": -0.031,
-     "Spark of Ions": 0.013,
-     "Karnstein Armlets": -0.027,
-     "grenade:Arcbolt Grenade": -0.015,
+     "Spark of Feedback": -0.007,
+     "Spark of Recharge": 0.002,
+     "Spark of Beacons": 0.002,
+     "Spark of Discharge": 0.003,
+     "Verity's Brow": 0.001,
+     "artifactStun:barrier": 0.003,
+     "artifactStun:unstoppable": 0.002,
+     "artifact:Kinetic Rupture": -0.001,
+     "artifact:Power from Pain": 0.004,
+     "artifact:Rapid Remedy": 0.002,
+     "artifact:Dielectric": 0.003,
+     "artifact:Counter Energy": -0.003,
+     "artifact:Precision Equity": -0.001,
+     "artifact:Elemental Orbs: Arc": 0.003,
+     "artifact:Sniper's Meditation": 0.009,
+     "grenade:Pulse Grenade": 0.006,
+     "melee:Ball Lightning": -0.012,
+     "class:Healing Rift": -0.105,
+     "super:Chaos Reach": 0.176,
+     "matchingWeapons:2": 0.002,
+     "Arc Soul": -0.004,
+     "Spark of Momentum": 0.002,
+     "Spark of Amplitude": 0.006,
+     "Spark of Volts": 0,
+     "Winter's Guile": -0.014,
+     "artifact:Blinding Jolts": 0.004,
+     "artifact:Sticker Shock": 0.007,
+     "grenade:Lightning Grenade": -0.002,
+     "melee:Chain Lightning": 0.012,
+     "class:Empowering Rift": 0.105,
+     "super:Stormtrance": -0.176,
+     "matchingWeapons:3": 0.009,
+     "Spark of Brilliance": -0.003,
+     "Eye of Another World": 0.026,
+     "artifactStun:overload": 0.012,
+     "artifact:Singularity Blade": -0.002,
+     "artifact:Void Infestation": -0.002,
+     "grenade:Flashbang Grenade": -0.036,
+     "matchingWeapons:1": -0.004,
+     "Spark of Haste": -0.006,
+     "artifact:Tazer Tag": 0.013,
+     "Spark of Focus": 0,
+     "Spark of Resistance": 0.003,
      "Spark of Shock": -0.002,
-     "grenade:Flashbang Grenade": -0.04,
-     "matchingWeapons:2": -0.001,
-     "Sanguine Alchemy": 0.032,
-     "grenade:Storm Grenade": 0.024,
-     "Nezarec's Sin": -0.026,
-     "Spark of Resistance": -0.007,
-     "Spark of Amplitude": 0.007,
-     "Mantle of Battle Harmony": -0.004,
-     "Apotheosis Veil": 0.035,
-     "Crown of Tempests": 0.006,
-     "Winter's Guile": -0.012,
-     "Rain of Fire": 0.001,
-     "matchingWeapons:0": 0.009,
-     "Vesper of Radius": -0.028,
-     "Stormdancer's Brace": -0.012,
-     "Boots of the Assembler": 0.025,
-     "Getaway Artist": 0.016,
-     "Geomag Stabilizers": -0.014,
-     "The Stag": -0.014,
-     "Eye of Another World": 0.038,
-     "Chromatic Fire": -0.008
+     "Fallen Sunstar": -0.018,
+     "Ionic Sentry": -0.001,
+     "Chromatic Fire": -0.011,
+     "Spark of Frequency": -0.007,
+     "artifact:Elemental Siphon": 0.004,
+     "grenade:Storm Grenade": 0.017,
+     "Vesper of Radius": -0.011,
+     "grenade:Flux Grenade": 0.053,
+     "matchingWeapons:0": -0.012,
+     "Sanguine Alchemy": 0.028,
+     "Spark of Magnitude": 0.005,
+     "grenade:Arcbolt Grenade": -0.017,
+     "Spark of Ions": 0.006,
+     "Nezarec's Sin": -0.014,
+     "Stormdancer's Brace": -0.02,
+     "Spark of Instinct": -0.003,
+     "The Stag": -0.009,
+     "Rain of Fire": -0.003,
+     "Geomag Stabilizers": -0.009,
+     "grenade:Skip Grenade": -0.024,
+     "Crown of Tempests": -0.004,
+     "Getaway Artist": 0.026,
+     "Felwinter's Helm": 0.03,
+     "Apotheosis Veil": 0.037,
+     "Claws of Ahamkara": -0.015,
+     "Boots of the Assembler": -0.003,
+     "Karnstein Armlets": -0.001,
+     "Mantle of Battle Harmony": -0.006
     },
     "pairs": {}
    }
@@ -1117,103 +1351,109 @@
   "dense-adds": {
    "dps": [
     {
-     "score": 1.234,
+     "score": 1.245,
      "build": {
-      "grenade": "Storm Grenade",
+      "grenade": "Skip Grenade",
       "melee": "Chain Lightning",
       "class": "Empowering Rift",
       "super": "Stormtrance",
       "aspects": [
-       "Electrostatic Mind",
+       "Lightning Surge",
+       "Electrostatic Mind"
+      ],
+      "fragments": [
+       "Spark of Amplitude",
+       "Spark of Brilliance",
+       "Spark of Momentum",
+       "Spark of Volts"
+      ],
+      "exotic": "Vesper of Radius",
+      "weapons": {
+       "primary": {
+        "element": "arc",
+        "type": "smg"
+       },
+       "special": {
+        "element": "stasis",
+        "type": "sniper"
+       },
+       "heavy": {
+        "element": "arc",
+        "type": "linearfusion"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.245,
+     "build": {
+      "grenade": "Skip Grenade",
+      "melee": "Chain Lightning",
+      "class": "Empowering Rift",
+      "super": "Chaos Reach",
+      "aspects": [
+       "Lightning Surge",
        "Ionic Sentry"
       ],
       "fragments": [
+       "Spark of Resistance",
+       "Spark of Amplitude",
        "Spark of Volts",
-       "Spark of Shock",
-       "Spark of Beacons",
-       "Spark of Haste"
+       "Spark of Frequency"
       ],
-      "exotic": "Rain of Fire",
+      "exotic": "Vesper of Radius",
       "weapons": {
        "primary": {
-        "element": "arc"
+        "element": "arc",
+        "type": "pulse"
        },
        "special": {
-        "element": "arc",
-        "type": "fusion"
+        "element": "void",
+        "type": "sniper"
        },
        "heavy": {
-        "element": "strand"
+        "element": "stasis",
+        "type": "grenadelauncher"
        }
       }
      }
     },
     {
-     "score": 1.231,
+     "score": 1.245,
      "build": {
-      "grenade": "Storm Grenade",
+      "grenade": "Pulse Grenade",
       "melee": "Chain Lightning",
       "class": "Empowering Rift",
-      "super": "Stormtrance",
+      "super": "Chaos Reach",
       "aspects": [
        "Ionic Sentry",
-       "Electrostatic Mind"
+       "Arc Soul"
       ],
       "fragments": [
-       "Spark of Feedback",
-       "Spark of Beacons",
        "Spark of Focus",
-       "Spark of Discharge"
+       "Spark of Instinct",
+       "Spark of Recharge",
+       "Spark of Momentum"
       ],
-      "exotic": "Sanguine Alchemy",
+      "exotic": "Vesper of Radius",
       "weapons": {
        "primary": {
-        "element": "arc"
+        "element": "arc",
+        "type": "sidearm"
        },
        "special": {
         "element": "arc",
-        "type": "other"
+        "type": "sniper"
        },
        "heavy": {
-        "element": "arc"
+        "element": "solar",
+        "type": "sword"
        }
       }
      }
     },
     {
-     "score": 1.231,
-     "build": {
-      "grenade": "Storm Grenade",
-      "melee": "Ball Lightning",
-      "class": "Empowering Rift",
-      "super": "Stormtrance",
-      "aspects": [
-       "Ionic Sentry",
-       "Electrostatic Mind"
-      ],
-      "fragments": [
-       "Spark of Shock",
-       "Spark of Volts",
-       "Spark of Focus",
-       "Spark of Ions"
-      ],
-      "exotic": "Rain of Fire",
-      "weapons": {
-       "primary": {
-        "element": "arc"
-       },
-       "special": {
-        "element": "arc",
-        "type": "fusion"
-       },
-       "heavy": {
-        "element": "arc"
-       }
-      }
-     }
-    },
-    {
-     "score": 1.229,
+     "score": 1.245,
      "build": {
       "grenade": "Flux Grenade",
       "melee": "Chain Lightning",
@@ -1221,57 +1461,61 @@
       "super": "Chaos Reach",
       "aspects": [
        "Ionic Sentry",
-       "Electrostatic Mind"
+       "Lightning Surge"
       ],
       "fragments": [
-       "Spark of Beacons",
-       "Spark of Haste",
-       "Spark of Amplitude",
-       "Spark of Frequency"
+       "Spark of Recharge",
+       "Spark of Feedback",
+       "Spark of Focus",
+       "Spark of Shock"
       ],
-      "exotic": "Rain of Fire",
+      "exotic": "Vesper of Radius",
       "weapons": {
        "primary": {
-        "element": "void"
+        "element": "arc",
+        "type": "sidearm"
        },
        "special": {
         "element": "arc",
-        "type": "fusion"
+        "type": "sniper"
        },
        "heavy": {
-        "element": "void"
+        "element": "solar",
+        "type": "sword"
        }
       }
      }
     },
     {
-     "score": 1.229,
+     "score": 1.245,
      "build": {
-      "grenade": "Arcbolt Grenade",
+      "grenade": "Skip Grenade",
       "melee": "Chain Lightning",
       "class": "Empowering Rift",
-      "super": "Stormtrance",
+      "super": "Chaos Reach",
       "aspects": [
-       "Electrostatic Mind",
-       "Arc Soul"
+       "Arc Soul",
+       "Lightning Surge"
       ],
       "fragments": [
-       "Spark of Momentum",
-       "Spark of Beacons",
        "Spark of Volts",
-       "Spark of Frequency"
+       "Spark of Instinct",
+       "Spark of Resistance",
+       "Spark of Haste"
       ],
-      "exotic": "Rain of Fire",
+      "exotic": "Vesper of Radius",
       "weapons": {
        "primary": {
-        "element": "kinetic"
+        "element": "arc",
+        "type": "crossbow"
        },
        "special": {
-        "element": "kinetic",
-        "type": "fusion"
+        "element": "arc",
+        "type": "sniper"
        },
        "heavy": {
-        "element": "arc"
+        "element": "arc",
+        "type": "linearfusion"
        }
       }
      }
@@ -1279,7 +1523,109 @@
    ],
    "adclear": [
     {
-     "score": 128.6,
+     "score": 155.267,
+     "build": {
+      "grenade": "Storm Grenade",
+      "melee": "Chain Lightning",
+      "class": "Empowering Rift",
+      "super": "Stormtrance",
+      "aspects": [
+       "Electrostatic Mind",
+       "Lightning Surge"
+      ],
+      "fragments": [
+       "Spark of Discharge",
+       "Spark of Magnitude",
+       "Spark of Beacons",
+       "Spark of Amplitude"
+      ],
+      "exotic": "Crown of Tempests",
+      "weapons": {
+       "primary": {
+        "element": "arc",
+        "type": "smg"
+       },
+       "special": {
+        "element": "arc",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "arc",
+        "type": "sword"
+       }
+      }
+     }
+    },
+    {
+     "score": 149.733,
+     "build": {
+      "grenade": "Flux Grenade",
+      "melee": "Chain Lightning",
+      "class": "Empowering Rift",
+      "super": "Stormtrance",
+      "aspects": [
+       "Ionic Sentry",
+       "Electrostatic Mind"
+      ],
+      "fragments": [
+       "Spark of Amplitude",
+       "Spark of Haste",
+       "Spark of Brilliance",
+       "Spark of Ions"
+      ],
+      "exotic": "Crown of Tempests",
+      "weapons": {
+       "primary": {
+        "element": "arc",
+        "type": "scout"
+       },
+       "special": {
+        "element": "arc",
+        "type": "sniper"
+       },
+       "heavy": {
+        "element": "strand",
+        "type": "sword"
+       }
+      }
+     }
+    },
+    {
+     "score": 149.267,
+     "build": {
+      "grenade": "Pulse Grenade",
+      "melee": "Chain Lightning",
+      "class": "Empowering Rift",
+      "super": "Stormtrance",
+      "aspects": [
+       "Electrostatic Mind",
+       "Ionic Sentry"
+      ],
+      "fragments": [
+       "Spark of Haste",
+       "Spark of Discharge",
+       "Spark of Volts",
+       "Spark of Frequency"
+      ],
+      "exotic": "Vesper of Radius",
+      "weapons": {
+       "primary": {
+        "element": "arc",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "arc",
+        "type": "shotgun"
+       },
+       "heavy": {
+        "element": "arc",
+        "type": "sword"
+       }
+      }
+     }
+    },
+    {
+     "score": 145.533,
      "build": {
       "grenade": "Storm Grenade",
       "melee": "Chain Lightning",
@@ -1287,98 +1633,36 @@
       "super": "Chaos Reach",
       "aspects": [
        "Ionic Sentry",
-       "Lightning Surge"
-      ],
-      "fragments": [
-       "Spark of Brilliance",
-       "Spark of Ions",
-       "Spark of Shock",
-       "Spark of Discharge"
-      ],
-      "exotic": "Vesper of Radius",
-      "weapons": {
-       "primary": {
-        "element": "arc"
-       },
-       "special": {
-        "element": "arc",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "arc"
-       }
-      }
-     }
-    },
-    {
-     "score": 127.4,
-     "build": {
-      "grenade": "Pulse Grenade",
-      "melee": "Chain Lightning",
-      "class": "Healing Rift",
-      "super": "Stormtrance",
-      "aspects": [
-       "Ionic Sentry",
-       "Lightning Surge"
-      ],
-      "fragments": [
-       "Spark of Volts",
-       "Spark of Focus",
-       "Spark of Shock",
-       "Spark of Discharge"
-      ],
-      "exotic": "Crown of Tempests",
-      "weapons": {
-       "primary": {
-        "element": "arc"
-       },
-       "special": {
-        "element": "arc",
-        "type": "fusion"
-       },
-       "heavy": {
-        "element": "arc"
-       }
-      }
-     }
-    },
-    {
-     "score": 126.067,
-     "build": {
-      "grenade": "Arcbolt Grenade",
-      "melee": "Ball Lightning",
-      "class": "Empowering Rift",
-      "super": "Chaos Reach",
-      "aspects": [
-       "Ionic Sentry",
        "Electrostatic Mind"
       ],
       "fragments": [
-       "Spark of Amplitude",
-       "Spark of Ions",
        "Spark of Shock",
-       "Spark of Instinct"
+       "Spark of Brilliance",
+       "Spark of Recharge",
+       "Spark of Discharge"
       ],
       "exotic": "Crown of Tempests",
       "weapons": {
        "primary": {
-        "element": "arc"
+        "element": "arc",
+        "type": "sidearm"
        },
        "special": {
         "element": "arc",
-        "type": "other"
+        "type": "fusion"
        },
        "heavy": {
-        "element": "arc"
+        "element": "arc",
+        "type": "sword"
        }
       }
      }
     },
     {
-     "score": 125.8,
+     "score": 144.4,
      "build": {
-      "grenade": "Lightning Grenade",
-      "melee": "Chain Lightning",
+      "grenade": "Flashbang Grenade",
+      "melee": "Ball Lightning",
       "class": "Empowering Rift",
       "super": "Stormtrance",
       "aspects": [
@@ -1386,54 +1670,24 @@
        "Lightning Surge"
       ],
       "fragments": [
-       "Spark of Ions",
-       "Spark of Haste",
+       "Spark of Frequency",
        "Spark of Discharge",
-       "Spark of Instinct"
+       "Spark of Volts",
+       "Spark of Brilliance"
       ],
       "exotic": "Crown of Tempests",
       "weapons": {
        "primary": {
-        "element": "arc"
+        "element": "arc",
+        "type": "crossbow"
        },
        "special": {
         "element": "arc",
-        "type": "other"
+        "type": "glaive"
        },
        "heavy": {
-        "element": "stasis"
-       }
-      }
-     }
-    },
-    {
-     "score": 125.467,
-     "build": {
-      "grenade": "Arcbolt Grenade",
-      "melee": "Chain Lightning",
-      "class": "Healing Rift",
-      "super": "Stormtrance",
-      "aspects": [
-       "Lightning Surge",
-       "Ionic Sentry"
-      ],
-      "fragments": [
-       "Spark of Frequency",
-       "Spark of Recharge",
-       "Spark of Amplitude",
-       "Spark of Momentum"
-      ],
-      "exotic": "Crown of Tempests",
-      "weapons": {
-       "primary": {
-        "element": "kinetic"
-       },
-       "special": {
-        "element": "kinetic",
-        "type": "fusion"
-       },
-       "heavy": {
-        "element": "void"
+        "element": "solar",
+        "type": "linearfusion"
        }
       }
      }
@@ -1441,161 +1695,171 @@
    ],
    "survival": [
     {
-     "score": 57.833,
+     "score": 57.067,
      "build": {
-      "grenade": "Flux Grenade",
+      "grenade": "Skip Grenade",
       "melee": "Ball Lightning",
       "class": "Healing Rift",
       "super": "Chaos Reach",
       "aspects": [
-       "Ionic Sentry",
-       "Electrostatic Mind"
+       "Arc Soul",
+       "Ionic Sentry"
       ],
       "fragments": [
        "Spark of Beacons",
-       "Spark of Focus",
        "Spark of Resistance",
-       "Spark of Brilliance"
+       "Spark of Brilliance",
+       "Spark of Volts"
       ],
       "exotic": "Vesper of Radius",
       "weapons": {
        "primary": {
-        "element": "arc"
+        "element": "arc",
+        "type": "bow"
        },
        "special": {
-        "element": "arc",
-        "type": "other"
+        "element": "kinetic",
+        "type": "shotgun"
        },
        "heavy": {
-        "element": "stasis"
+        "element": "arc",
+        "type": "rocket"
        }
       }
      }
     },
     {
-     "score": 54.733,
+     "score": 55,
      "build": {
-      "grenade": "Arcbolt Grenade",
+      "grenade": "Skip Grenade",
       "melee": "Chain Lightning",
       "class": "Healing Rift",
       "super": "Chaos Reach",
-      "aspects": [
-       "Ionic Sentry",
-       "Electrostatic Mind"
-      ],
-      "fragments": [
-       "Spark of Magnitude",
-       "Spark of Amplitude",
-       "Spark of Instinct",
-       "Spark of Resistance"
-      ],
-      "exotic": "Vesper of Radius",
-      "weapons": {
-       "primary": {
-        "element": "arc"
-       },
-       "special": {
-        "element": "arc",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "arc"
-       }
-      }
-     }
-    },
-    {
-     "score": 54.1,
-     "build": {
-      "grenade": "Flashbang Grenade",
-      "melee": "Chain Lightning",
-      "class": "Healing Rift",
-      "super": "Chaos Reach",
-      "aspects": [
-       "Lightning Surge",
-       "Ionic Sentry"
-      ],
-      "fragments": [
-       "Spark of Recharge",
-       "Spark of Resistance",
-       "Spark of Volts",
-       "Spark of Haste"
-      ],
-      "exotic": "Vesper of Radius",
-      "weapons": {
-       "primary": {
-        "element": "arc"
-       },
-       "special": {
-        "element": "arc",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "arc"
-       }
-      }
-     }
-    },
-    {
-     "score": 53.833,
-     "build": {
-      "grenade": "Flashbang Grenade",
-      "melee": "Ball Lightning",
-      "class": "Healing Rift",
-      "super": "Stormtrance",
-      "aspects": [
-       "Electrostatic Mind",
-       "Ionic Sentry"
-      ],
-      "fragments": [
-       "Spark of Momentum",
-       "Spark of Focus",
-       "Spark of Frequency",
-       "Spark of Resistance"
-      ],
-      "exotic": "Vesper of Radius",
-      "weapons": {
-       "primary": {
-        "element": "solar"
-       },
-       "special": {
-        "element": "arc",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "solar"
-       }
-      }
-     }
-    },
-    {
-     "score": 53.8,
-     "build": {
-      "grenade": "Lightning Grenade",
-      "melee": "Ball Lightning",
-      "class": "Healing Rift",
-      "super": "Stormtrance",
       "aspects": [
        "Ionic Sentry",
        "Lightning Surge"
       ],
       "fragments": [
+       "Spark of Resistance",
+       "Spark of Discharge",
+       "Spark of Beacons",
+       "Spark of Brilliance"
+      ],
+      "exotic": "Verity's Brow",
+      "weapons": {
+       "primary": {
+        "element": "arc",
+        "type": "smg"
+       },
+       "special": {
+        "element": "arc",
+        "type": "sniper"
+       },
+       "heavy": {
+        "element": "arc",
+        "type": "rocket"
+       }
+      }
+     }
+    },
+    {
+     "score": 54.6,
+     "build": {
+      "grenade": "Flashbang Grenade",
+      "melee": "Ball Lightning",
+      "class": "Healing Rift",
+      "super": "Stormtrance",
+      "aspects": [
+       "Ionic Sentry",
+       "Electrostatic Mind"
+      ],
+      "fragments": [
+       "Spark of Resistance",
        "Spark of Volts",
-       "Spark of Instinct",
-       "Spark of Amplitude",
-       "Spark of Resistance"
+       "Spark of Brilliance",
+       "Spark of Shock"
       ],
       "exotic": "Vesper of Radius",
       "weapons": {
        "primary": {
-        "element": "arc"
+        "element": "kinetic",
+        "type": "bow"
+       },
+       "special": {
+        "element": "kinetic",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "solar",
+        "type": "grenadelauncher"
+       }
+      }
+     }
+    },
+    {
+     "score": 54.3,
+     "build": {
+      "grenade": "Flux Grenade",
+      "melee": "Chain Lightning",
+      "class": "Healing Rift",
+      "super": "Stormtrance",
+      "aspects": [
+       "Ionic Sentry",
+       "Arc Soul"
+      ],
+      "fragments": [
+       "Spark of Resistance",
+       "Spark of Ions",
+       "Spark of Brilliance",
+       "Spark of Beacons"
+      ],
+      "exotic": "Vesper of Radius",
+      "weapons": {
+       "primary": {
+        "element": "arc",
+        "type": "auto"
        },
        "special": {
         "element": "arc",
-        "type": "other"
+        "type": "trace"
        },
        "heavy": {
-        "element": "arc"
+        "element": "arc",
+        "type": "rocket"
+       }
+      }
+     }
+    },
+    {
+     "score": 54.233,
+     "build": {
+      "grenade": "Flashbang Grenade",
+      "melee": "Chain Lightning",
+      "class": "Empowering Rift",
+      "super": "Stormtrance",
+      "aspects": [
+       "Lightning Surge",
+       "Ionic Sentry"
+      ],
+      "fragments": [
+       "Spark of Resistance",
+       "Spark of Focus",
+       "Spark of Recharge",
+       "Spark of Instinct"
+      ],
+      "exotic": "Felwinter's Helm",
+      "weapons": {
+       "primary": {
+        "element": "arc",
+        "type": "smg"
+       },
+       "special": {
+        "element": "arc",
+        "type": "sniper"
+       },
+       "heavy": {
+        "element": "arc",
+        "type": "grenadelauncher"
        }
       }
      }
@@ -1605,42 +1869,10 @@
   "mixed-room": {
    "dps": [
     {
-     "score": 1.245,
+     "score": 1.215,
      "build": {
-      "grenade": "Storm Grenade",
-      "melee": "Chain Lightning",
-      "class": "Empowering Rift",
-      "super": "Stormtrance",
-      "aspects": [
-       "Ionic Sentry",
-       "Electrostatic Mind"
-      ],
-      "fragments": [
-       "Spark of Feedback",
-       "Spark of Beacons",
-       "Spark of Focus",
-       "Spark of Discharge"
-      ],
-      "exotic": "Sanguine Alchemy",
-      "weapons": {
-       "primary": {
-        "element": "arc"
-       },
-       "special": {
-        "element": "arc",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "arc"
-       }
-      }
-     }
-    },
-    {
-     "score": 1.22,
-     "build": {
-      "grenade": "Storm Grenade",
-      "melee": "Chain Lightning",
+      "grenade": "Skip Grenade",
+      "melee": "Ball Lightning",
       "class": "Empowering Rift",
       "super": "Stormtrance",
       "aspects": [
@@ -1649,117 +1881,159 @@
       ],
       "fragments": [
        "Spark of Beacons",
-       "Spark of Brilliance",
-       "Spark of Discharge",
-       "Spark of Volts"
+       "Spark of Haste",
+       "Spark of Ions",
+       "Spark of Brilliance"
       ],
-      "exotic": "Boots of the Assembler",
+      "exotic": "Rain of Fire",
       "weapons": {
        "primary": {
-        "element": "arc"
+        "element": "arc",
+        "type": "crossbow"
        },
        "special": {
-        "element": "arc",
-        "type": "other"
+        "element": "solar",
+        "type": "fusion"
        },
        "heavy": {
-        "element": "void"
+        "element": "arc",
+        "type": "machinegun"
        }
       }
      }
     },
     {
-     "score": 1.219,
+     "score": 1.212,
      "build": {
-      "grenade": "Arcbolt Grenade",
+      "grenade": "Lightning Grenade",
       "melee": "Ball Lightning",
       "class": "Empowering Rift",
       "super": "Chaos Reach",
       "aspects": [
        "Arc Soul",
-       "Ionic Sentry"
+       "Electrostatic Mind"
       ],
       "fragments": [
        "Spark of Feedback",
-       "Spark of Frequency",
        "Spark of Recharge",
-       "Spark of Focus"
+       "Spark of Brilliance",
+       "Spark of Volts"
       ],
       "exotic": "Rain of Fire",
       "weapons": {
        "primary": {
-        "element": "stasis"
+        "element": "arc",
+        "type": "bow"
        },
        "special": {
-        "element": "arc",
+        "element": "strand",
         "type": "fusion"
        },
        "heavy": {
-        "element": "void"
+        "element": "arc",
+        "type": "sword"
        }
       }
      }
     },
     {
-     "score": 1.214,
+     "score": 1.212,
      "build": {
-      "grenade": "Skip Grenade",
-      "melee": "Ball Lightning",
+      "grenade": "Flashbang Grenade",
+      "melee": "Chain Lightning",
       "class": "Empowering Rift",
       "super": "Chaos Reach",
-      "aspects": [
-       "Electrostatic Mind",
-       "Ionic Sentry"
-      ],
-      "fragments": [
-       "Spark of Amplitude",
-       "Spark of Shock",
-       "Spark of Feedback",
-       "Spark of Discharge"
-      ],
-      "exotic": "Boots of the Assembler",
-      "weapons": {
-       "primary": {
-        "element": "arc"
-       },
-       "special": {
-        "element": "arc",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "strand"
-       }
-      }
-     }
-    },
-    {
-     "score": 1.214,
-     "build": {
-      "grenade": "Storm Grenade",
-      "melee": "Ball Lightning",
-      "class": "Empowering Rift",
-      "super": "Stormtrance",
       "aspects": [
        "Ionic Sentry",
        "Electrostatic Mind"
       ],
       "fragments": [
-       "Spark of Shock",
-       "Spark of Volts",
-       "Spark of Focus",
-       "Spark of Ions"
+       "Spark of Discharge",
+       "Spark of Beacons",
+       "Spark of Momentum",
+       "Spark of Volts"
       ],
       "exotic": "Rain of Fire",
       "weapons": {
        "primary": {
-        "element": "arc"
+        "element": "solar",
+        "type": "handcannon"
        },
        "special": {
         "element": "arc",
         "type": "fusion"
        },
        "heavy": {
-        "element": "arc"
+        "element": "arc",
+        "type": "sword"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.209,
+     "build": {
+      "grenade": "Skip Grenade",
+      "melee": "Chain Lightning",
+      "class": "Empowering Rift",
+      "super": "Stormtrance",
+      "aspects": [
+       "Lightning Surge",
+       "Arc Soul"
+      ],
+      "fragments": [
+       "Spark of Haste",
+       "Spark of Amplitude",
+       "Spark of Instinct",
+       "Spark of Feedback"
+      ],
+      "exotic": "Rain of Fire",
+      "weapons": {
+       "primary": {
+        "element": "arc",
+        "type": "handcannon"
+       },
+       "special": {
+        "element": "kinetic",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "arc",
+        "type": "sword"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.207,
+     "build": {
+      "grenade": "Pulse Grenade",
+      "melee": "Ball Lightning",
+      "class": "Empowering Rift",
+      "super": "Stormtrance",
+      "aspects": [
+       "Electrostatic Mind",
+       "Lightning Surge"
+      ],
+      "fragments": [
+       "Spark of Resistance",
+       "Spark of Shock",
+       "Spark of Brilliance",
+       "Spark of Ions"
+      ],
+      "exotic": "Rain of Fire",
+      "weapons": {
+       "primary": {
+        "element": "strand",
+        "type": "sidearm"
+       },
+       "special": {
+        "element": "arc",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "stasis",
+        "type": "sword"
        }
       }
      }
@@ -1767,41 +2041,77 @@
    ],
    "adclear": [
     {
-     "score": 62.6,
+     "score": 62.8,
      "build": {
-      "grenade": "Flashbang Grenade",
+      "grenade": "Storm Grenade",
       "melee": "Chain Lightning",
       "class": "Empowering Rift",
       "super": "Stormtrance",
       "aspects": [
-       "Arc Soul",
-       "Ionic Sentry"
+       "Electrostatic Mind",
+       "Lightning Surge"
       ],
       "fragments": [
-       "Spark of Shock",
-       "Spark of Feedback",
+       "Spark of Discharge",
+       "Spark of Magnitude",
        "Spark of Beacons",
-       "Spark of Resistance"
+       "Spark of Amplitude"
       ],
       "exotic": "Crown of Tempests",
       "weapons": {
        "primary": {
-        "element": "arc"
+        "element": "arc",
+        "type": "smg"
        },
        "special": {
         "element": "arc",
-        "type": "other"
+        "type": "fusion"
        },
        "heavy": {
-        "element": "arc"
+        "element": "arc",
+        "type": "sword"
        }
       }
      }
     },
     {
-     "score": 60.533,
+     "score": 61,
      "build": {
-      "grenade": "Arcbolt Grenade",
+      "grenade": "Lightning Grenade",
+      "melee": "Chain Lightning",
+      "class": "Healing Rift",
+      "super": "Chaos Reach",
+      "aspects": [
+       "Ionic Sentry",
+       "Lightning Surge"
+      ],
+      "fragments": [
+       "Spark of Recharge",
+       "Spark of Magnitude",
+       "Spark of Focus",
+       "Spark of Amplitude"
+      ],
+      "exotic": "Crown of Tempests",
+      "weapons": {
+       "primary": {
+        "element": "arc",
+        "type": "handcannon"
+       },
+       "special": {
+        "element": "arc",
+        "type": "trace"
+       },
+       "heavy": {
+        "element": "strand",
+        "type": "machinegun"
+       }
+      }
+     }
+    },
+    {
+     "score": 60.6,
+     "build": {
+      "grenade": "Lightning Grenade",
       "melee": "Chain Lightning",
       "class": "Healing Rift",
       "super": "Stormtrance",
@@ -1811,117 +2121,91 @@
       ],
       "fragments": [
        "Spark of Frequency",
-       "Spark of Recharge",
        "Spark of Amplitude",
-       "Spark of Momentum"
+       "Spark of Volts",
+       "Spark of Discharge"
       ],
       "exotic": "Crown of Tempests",
       "weapons": {
        "primary": {
-        "element": "kinetic"
+        "element": "arc",
+        "type": "smg"
        },
        "special": {
-        "element": "kinetic",
-        "type": "fusion"
+        "element": "arc",
+        "type": "shotgun"
        },
        "heavy": {
-        "element": "void"
+        "element": "arc",
+        "type": "linearfusion"
        }
       }
      }
     },
     {
-     "score": 56.133,
+     "score": 59.733,
      "build": {
-      "grenade": "Storm Grenade",
+      "grenade": "Arcbolt Grenade",
       "melee": "Chain Lightning",
       "class": "Empowering Rift",
       "super": "Stormtrance",
       "aspects": [
-       "Arc Soul",
+       "Electrostatic Mind",
        "Ionic Sentry"
       ],
       "fragments": [
-       "Spark of Brilliance",
-       "Spark of Recharge",
-       "Spark of Beacons",
-       "Spark of Instinct"
+       "Spark of Volts",
+       "Spark of Discharge",
+       "Spark of Amplitude",
+       "Spark of Magnitude"
       ],
-      "exotic": "Mantle of Battle Harmony",
+      "exotic": "Apotheosis Veil",
       "weapons": {
        "primary": {
-        "element": "arc"
+        "element": "arc",
+        "type": "crossbow"
        },
        "special": {
         "element": "arc",
-        "type": "other"
+        "type": "sniper"
        },
        "heavy": {
-        "element": "stasis"
+        "element": "arc",
+        "type": "rocket"
        }
       }
      }
     },
     {
-     "score": 56.067,
+     "score": 59.6,
      "build": {
-      "grenade": "Arcbolt Grenade",
+      "grenade": "Storm Grenade",
       "melee": "Chain Lightning",
       "class": "Healing Rift",
-      "super": "Stormtrance",
+      "super": "Chaos Reach",
       "aspects": [
-       "Ionic Sentry",
+       "Lightning Surge",
        "Arc Soul"
       ],
       "fragments": [
-       "Spark of Beacons",
-       "Spark of Focus",
-       "Spark of Haste",
-       "Spark of Instinct"
+       "Spark of Frequency",
+       "Spark of Shock",
+       "Spark of Instinct",
+       "Spark of Magnitude"
       ],
       "exotic": "Crown of Tempests",
       "weapons": {
        "primary": {
-        "element": "arc"
+        "element": "arc",
+        "type": "scout"
        },
        "special": {
-        "element": "arc",
+        "element": "void",
         "type": "fusion"
        },
        "heavy": {
-        "element": "arc"
-       }
-      }
-     }
-    },
-    {
-     "score": 56.067,
-     "build": {
-      "grenade": "Arcbolt Grenade",
-      "melee": "Ball Lightning",
-      "class": "Empowering Rift",
-      "super": "Chaos Reach",
-      "aspects": [
-       "Ionic Sentry",
-       "Electrostatic Mind"
-      ],
-      "fragments": [
-       "Spark of Amplitude",
-       "Spark of Ions",
-       "Spark of Shock",
-       "Spark of Instinct"
-      ],
-      "exotic": "Crown of Tempests",
-      "weapons": {
-       "primary": {
-        "element": "arc"
-       },
-       "special": {
         "element": "arc",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "arc"
+        "type": "grenadelauncher"
        }
       }
      }
@@ -1929,161 +2213,171 @@
    ],
    "survival": [
     {
-     "score": 32.667,
+     "score": 31.033,
      "build": {
       "grenade": "Pulse Grenade",
       "melee": "Chain Lightning",
       "class": "Empowering Rift",
-      "super": "Stormtrance",
-      "aspects": [
-       "Electrostatic Mind",
-       "Ionic Sentry"
-      ],
-      "fragments": [
-       "Spark of Focus",
-       "Spark of Discharge",
-       "Spark of Brilliance",
-       "Spark of Amplitude"
-      ],
-      "exotic": "The Stag",
-      "weapons": {
-       "primary": {
-        "element": "arc"
-       },
-       "special": {
-        "element": "arc",
-        "type": "fusion"
-       },
-       "heavy": {
-        "element": "arc"
-       }
-      }
-     }
-    },
-    {
-     "score": 31.333,
-     "build": {
-      "grenade": "Storm Grenade",
-      "melee": "Chain Lightning",
-      "class": "Healing Rift",
       "super": "Stormtrance",
       "aspects": [
        "Ionic Sentry",
        "Electrostatic Mind"
       ],
       "fragments": [
+       "Spark of Ions",
        "Spark of Beacons",
-       "Spark of Shock",
-       "Spark of Discharge",
-       "Spark of Focus"
+       "Spark of Magnitude",
+       "Spark of Haste"
       ],
       "exotic": "The Stag",
       "weapons": {
        "primary": {
-        "element": "kinetic"
+        "element": "arc",
+        "type": "handcannon"
        },
        "special": {
         "element": "arc",
-        "type": "other"
+        "type": "trace"
        },
        "heavy": {
-        "element": "arc"
+        "element": "arc",
+        "type": "rocket"
        }
       }
      }
     },
     {
-     "score": 31.2,
+     "score": 30.9,
      "build": {
-      "grenade": "Arcbolt Grenade",
+      "grenade": "Flashbang Grenade",
       "melee": "Ball Lightning",
       "class": "Empowering Rift",
       "super": "Stormtrance",
       "aspects": [
-       "Electrostatic Mind",
-       "Ionic Sentry"
+       "Ionic Sentry",
+       "Electrostatic Mind"
       ],
       "fragments": [
-       "Spark of Recharge",
-       "Spark of Frequency",
-       "Spark of Discharge",
-       "Spark of Beacons"
-      ],
-      "exotic": "The Stag",
-      "weapons": {
-       "primary": {
-        "element": "arc"
-       },
-       "special": {
-        "element": "arc",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "strand"
-       }
-      }
-     }
-    },
-    {
-     "score": 31.067,
-     "build": {
-      "grenade": "Flux Grenade",
-      "melee": "Ball Lightning",
-      "class": "Empowering Rift",
-      "super": "Chaos Reach",
-      "aspects": [
-       "Lightning Surge",
-       "Ionic Sentry"
-      ],
-      "fragments": [
-       "Spark of Focus",
-       "Spark of Magnitude",
-       "Spark of Shock",
+       "Spark of Instinct",
+       "Spark of Momentum",
+       "Spark of Volts",
        "Spark of Discharge"
       ],
       "exotic": "The Stag",
       "weapons": {
        "primary": {
-        "element": "arc"
+        "element": "arc",
+        "type": "smg"
        },
        "special": {
         "element": "arc",
-        "type": "other"
+        "type": "trace"
        },
        "heavy": {
-        "element": "arc"
+        "element": "arc",
+        "type": "grenadelauncher"
        }
       }
      }
     },
     {
-     "score": 30.433,
+     "score": 30.4,
      "build": {
-      "grenade": "Pulse Grenade",
+      "grenade": "Skip Grenade",
+      "melee": "Chain Lightning",
+      "class": "Healing Rift",
+      "super": "Chaos Reach",
+      "aspects": [
+       "Ionic Sentry",
+       "Lightning Surge"
+      ],
+      "fragments": [
+       "Spark of Resistance",
+       "Spark of Discharge",
+       "Spark of Beacons",
+       "Spark of Brilliance"
+      ],
+      "exotic": "Verity's Brow",
+      "weapons": {
+       "primary": {
+        "element": "arc",
+        "type": "smg"
+       },
+       "special": {
+        "element": "arc",
+        "type": "sniper"
+       },
+       "heavy": {
+        "element": "arc",
+        "type": "rocket"
+       }
+      }
+     }
+    },
+    {
+     "score": 30.3,
+     "build": {
+      "grenade": "Storm Grenade",
       "melee": "Ball Lightning",
-      "class": "Empowering Rift",
+      "class": "Healing Rift",
+      "super": "Stormtrance",
+      "aspects": [
+       "Lightning Surge",
+       "Electrostatic Mind"
+      ],
+      "fragments": [
+       "Spark of Beacons",
+       "Spark of Haste",
+       "Spark of Discharge",
+       "Spark of Brilliance"
+      ],
+      "exotic": "Fallen Sunstar",
+      "weapons": {
+       "primary": {
+        "element": "arc",
+        "type": "scout"
+       },
+       "special": {
+        "element": "arc",
+        "type": "linearfusion"
+       },
+       "heavy": {
+        "element": "arc",
+        "type": "machinegun"
+       }
+      }
+     }
+    },
+    {
+     "score": 30.2,
+     "build": {
+      "grenade": "Arcbolt Grenade",
+      "melee": "Chain Lightning",
+      "class": "Healing Rift",
       "super": "Stormtrance",
       "aspects": [
        "Electrostatic Mind",
        "Ionic Sentry"
       ],
       "fragments": [
-       "Spark of Ions",
        "Spark of Discharge",
-       "Spark of Magnitude",
-       "Spark of Instinct"
+       "Spark of Amplitude",
+       "Spark of Beacons",
+       "Spark of Recharge"
       ],
-      "exotic": "The Stag",
+      "exotic": "Winter's Guile",
       "weapons": {
        "primary": {
-        "element": "arc"
+        "element": "arc",
+        "type": "sidearm"
        },
        "special": {
         "element": "arc",
-        "type": "other"
+        "type": "glaive"
        },
        "heavy": {
-        "element": "arc"
+        "element": "arc",
+        "type": "linearfusion"
        }
       }
      }
@@ -2093,73 +2387,145 @@
   "boss-dps": {
    "dps": [
     {
-     "score": 2.177,
+     "score": 1.963,
+     "build": {
+      "grenade": "Storm Grenade",
+      "melee": "Chain Lightning",
+      "class": "Empowering Rift",
+      "super": "Chaos Reach",
+      "aspects": [
+       "Ionic Sentry",
+       "Lightning Surge"
+      ],
+      "fragments": [
+       "Spark of Feedback",
+       "Spark of Magnitude",
+       "Spark of Recharge",
+       "Spark of Resistance"
+      ],
+      "exotic": "Crown of Tempests",
+      "weapons": {
+       "primary": {
+        "element": "arc",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "arc",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "arc",
+        "type": "machinegun"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.853,
+     "build": {
+      "grenade": "Lightning Grenade",
+      "melee": "Chain Lightning",
+      "class": "Empowering Rift",
+      "super": "Chaos Reach",
+      "aspects": [
+       "Lightning Surge",
+       "Electrostatic Mind"
+      ],
+      "fragments": [
+       "Spark of Frequency",
+       "Spark of Shock",
+       "Spark of Amplitude",
+       "Spark of Magnitude"
+      ],
+      "exotic": "Crown of Tempests",
+      "weapons": {
+       "primary": {
+        "element": "solar",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "arc",
+        "type": "sniper"
+       },
+       "heavy": {
+        "element": "arc",
+        "type": "sword"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.799,
      "build": {
       "grenade": "Flux Grenade",
       "melee": "Ball Lightning",
       "class": "Empowering Rift",
       "super": "Chaos Reach",
       "aspects": [
-       "Arc Soul",
-       "Lightning Surge"
+       "Ionic Sentry",
+       "Arc Soul"
       ],
       "fragments": [
        "Spark of Discharge",
+       "Spark of Recharge",
        "Spark of Ions",
-       "Spark of Frequency",
-       "Spark of Feedback"
+       "Spark of Amplitude"
       ],
       "exotic": "Crown of Tempests",
       "weapons": {
        "primary": {
-        "element": "arc"
+        "element": "arc",
+        "type": "bow"
        },
        "special": {
-        "element": "strand",
+        "element": "arc",
         "type": "fusion"
        },
        "heavy": {
-        "element": "strand"
+        "element": "arc",
+        "type": "grenadelauncher"
        }
       }
      }
     },
     {
-     "score": 2.126,
+     "score": 1.782,
      "build": {
-      "grenade": "Flux Grenade",
+      "grenade": "Storm Grenade",
       "melee": "Chain Lightning",
       "class": "Empowering Rift",
       "super": "Chaos Reach",
       "aspects": [
-       "Electrostatic Mind",
-       "Lightning Surge"
+       "Lightning Surge",
+       "Ionic Sentry"
       ],
       "fragments": [
-       "Spark of Amplitude",
-       "Spark of Haste",
-       "Spark of Shock",
-       "Spark of Discharge"
+       "Spark of Frequency",
+       "Spark of Magnitude",
+       "Spark of Ions",
+       "Spark of Haste"
       ],
       "exotic": "Crown of Tempests",
       "weapons": {
        "primary": {
-        "element": "arc"
+        "element": "arc",
+        "type": "bow"
        },
        "special": {
-        "element": "arc",
-        "type": "other"
+        "element": "strand",
+        "type": "glaive"
        },
        "heavy": {
-        "element": "void"
+        "element": "arc",
+        "type": "machinegun"
        }
       }
      }
     },
     {
-     "score": 2.003,
+     "score": 1.757,
      "build": {
-      "grenade": "Storm Grenade",
+      "grenade": "Flux Grenade",
       "melee": "Chain Lightning",
       "class": "Empowering Rift",
       "super": "Chaos Reach",
@@ -2168,86 +2534,24 @@
        "Arc Soul"
       ],
       "fragments": [
-       "Spark of Brilliance",
-       "Spark of Volts",
-       "Spark of Magnitude",
-       "Spark of Recharge"
-      ],
-      "exotic": "Crown of Tempests",
-      "weapons": {
-       "primary": {
-        "element": "arc"
-       },
-       "special": {
-        "element": "kinetic",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "stasis"
-       }
-      }
-     }
-    },
-    {
-     "score": 1.884,
-     "build": {
-      "grenade": "Storm Grenade",
-      "melee": "Chain Lightning",
-      "class": "Empowering Rift",
-      "super": "Chaos Reach",
-      "aspects": [
-       "Electrostatic Mind",
-       "Ionic Sentry"
-      ],
-      "fragments": [
-       "Spark of Ions",
-       "Spark of Magnitude",
        "Spark of Shock",
-       "Spark of Volts"
+       "Spark of Recharge",
+       "Spark of Amplitude",
+       "Spark of Frequency"
       ],
       "exotic": "Felwinter's Helm",
       "weapons": {
        "primary": {
-        "element": "stasis"
+        "element": "strand",
+        "type": "scout"
        },
        "special": {
-        "element": "solar",
+        "element": "arc",
         "type": "fusion"
        },
        "heavy": {
-        "element": "strand"
-       }
-      }
-     }
-    },
-    {
-     "score": 1.876,
-     "build": {
-      "grenade": "Flux Grenade",
-      "melee": "Chain Lightning",
-      "class": "Empowering Rift",
-      "super": "Chaos Reach",
-      "aspects": [
-       "Arc Soul",
-       "Lightning Surge"
-      ],
-      "fragments": [
-       "Spark of Feedback",
-       "Spark of Shock",
-       "Spark of Haste",
-       "Spark of Magnitude"
-      ],
-      "exotic": "Crown of Tempests",
-      "weapons": {
-       "primary": {
-        "element": "void"
-       },
-       "special": {
-        "element": "solar",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "void"
+        "element": "arc",
+        "type": "linearfusion"
        }
       }
      }
@@ -2255,105 +2559,77 @@
    ],
    "adclear": [
     {
-     "score": 32,
+     "score": 29.11,
      "build": {
-      "grenade": "Lightning Grenade",
+      "grenade": "Flashbang Grenade",
       "melee": "Chain Lightning",
-      "class": "Empowering Rift",
+      "class": "Healing Rift",
       "super": "Chaos Reach",
       "aspects": [
-       "Ionic Sentry",
-       "Electrostatic Mind"
+       "Electrostatic Mind",
+       "Ionic Sentry"
       ],
       "fragments": [
-       "Spark of Ions",
        "Spark of Discharge",
+       "Spark of Instinct",
        "Spark of Amplitude",
-       "Spark of Focus"
+       "Spark of Momentum"
       ],
       "exotic": "Getaway Artist",
       "weapons": {
        "primary": {
-        "element": "void"
+        "element": "arc",
+        "type": "smg"
        },
        "special": {
-        "element": "strand",
-        "type": "other"
+        "element": "arc",
+        "type": "sniper"
        },
        "heavy": {
-        "element": "stasis"
+        "element": "arc",
+        "type": "sword"
        }
       }
      }
     },
     {
-     "score": 29.777,
+     "score": 27.777,
      "build": {
       "grenade": "Storm Grenade",
       "melee": "Chain Lightning",
       "class": "Empowering Rift",
-      "super": "Stormtrance",
+      "super": "Chaos Reach",
       "aspects": [
-       "Lightning Surge",
-       "Ionic Sentry"
+       "Ionic Sentry",
+       "Lightning Surge"
       ],
       "fragments": [
-       "Spark of Shock",
-       "Spark of Ions",
-       "Spark of Resistance",
-       "Spark of Instinct"
+       "Spark of Feedback",
+       "Spark of Magnitude",
+       "Spark of Recharge",
+       "Spark of Resistance"
       ],
-      "exotic": "Getaway Artist",
+      "exotic": "Crown of Tempests",
       "weapons": {
        "primary": {
-        "element": "arc"
+        "element": "arc",
+        "type": "pulse"
        },
        "special": {
         "element": "arc",
         "type": "fusion"
        },
        "heavy": {
-        "element": "void"
+        "element": "arc",
+        "type": "machinegun"
        }
       }
      }
     },
     {
-     "score": 29.33,
+     "score": 27.777,
      "build": {
-      "grenade": "Pulse Grenade",
-      "melee": "Chain Lightning",
-      "class": "Empowering Rift",
-      "super": "Stormtrance",
-      "aspects": [
-       "Ionic Sentry",
-       "Arc Soul"
-      ],
-      "fragments": [
-       "Spark of Resistance",
-       "Spark of Focus",
-       "Spark of Momentum",
-       "Spark of Instinct"
-      ],
-      "exotic": "Getaway Artist",
-      "weapons": {
-       "primary": {
-        "element": "arc"
-       },
-       "special": {
-        "element": "void",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "void"
-       }
-      }
-     }
-    },
-    {
-     "score": 29.11,
-     "build": {
-      "grenade": "Pulse Grenade",
+      "grenade": "Skip Grenade",
       "melee": "Ball Lightning",
       "class": "Empowering Rift",
       "super": "Stormtrance",
@@ -2362,54 +2638,92 @@
        "Ionic Sentry"
       ],
       "fragments": [
-       "Spark of Shock",
-       "Spark of Feedback",
-       "Spark of Frequency",
-       "Spark of Instinct"
+       "Spark of Momentum",
+       "Spark of Recharge",
+       "Spark of Haste",
+       "Spark of Magnitude"
       ],
       "exotic": "Getaway Artist",
       "weapons": {
        "primary": {
-        "element": "solar"
+        "element": "arc",
+        "type": "handcannon"
        },
        "special": {
-        "element": "stasis",
-        "type": "other"
+        "element": "kinetic",
+        "type": "fusion"
        },
        "heavy": {
-        "element": "solar"
+        "element": "arc",
+        "type": "rocket"
        }
       }
      }
     },
     {
-     "score": 28.89,
+     "score": 27.333,
      "build": {
-      "grenade": "Storm Grenade",
+      "grenade": "Flashbang Grenade",
       "melee": "Chain Lightning",
       "class": "Healing Rift",
-      "super": "Stormtrance",
+      "super": "Chaos Reach",
       "aspects": [
-       "Arc Soul",
+       "Electrostatic Mind",
        "Ionic Sentry"
       ],
       "fragments": [
+       "Spark of Momentum",
+       "Spark of Brilliance",
        "Spark of Feedback",
-       "Spark of Volts",
-       "Spark of Ions",
-       "Spark of Shock"
+       "Spark of Ions"
       ],
       "exotic": "Getaway Artist",
       "weapons": {
        "primary": {
-        "element": "arc"
+        "element": "arc",
+        "type": "pulse"
        },
        "special": {
-        "element": "kinetic",
-        "type": "other"
+        "element": "stasis",
+        "type": "glaive"
        },
        "heavy": {
-        "element": "arc"
+        "element": "arc",
+        "type": "linearfusion"
+       }
+      }
+     }
+    },
+    {
+     "score": 26.887,
+     "build": {
+      "grenade": "Arcbolt Grenade",
+      "melee": "Chain Lightning",
+      "class": "Empowering Rift",
+      "super": "Stormtrance",
+      "aspects": [
+       "Ionic Sentry",
+       "Arc Soul"
+      ],
+      "fragments": [
+       "Spark of Volts",
+       "Spark of Ions",
+       "Spark of Shock",
+       "Spark of Instinct"
+      ],
+      "exotic": "Winter's Guile",
+      "weapons": {
+       "primary": {
+        "element": "arc",
+        "type": "handcannon"
+       },
+       "special": {
+        "element": "solar",
+        "type": "sniper"
+       },
+       "heavy": {
+        "element": "arc",
+        "type": "machinegun"
        }
       }
      }
@@ -2417,161 +2731,171 @@
    ],
    "survival": [
     {
-     "score": 30.667,
+     "score": 23.167,
      "build": {
-      "grenade": "Arcbolt Grenade",
+      "grenade": "Flashbang Grenade",
       "melee": "Chain Lightning",
-      "class": "Empowering Rift",
+      "class": "Healing Rift",
       "super": "Chaos Reach",
       "aspects": [
-       "Lightning Surge",
-       "Electrostatic Mind"
+       "Electrostatic Mind",
+       "Ionic Sentry"
       ],
       "fragments": [
        "Spark of Momentum",
        "Spark of Brilliance",
-       "Spark of Discharge",
+       "Spark of Feedback",
        "Spark of Ions"
       ],
-      "exotic": "The Stag",
+      "exotic": "Getaway Artist",
       "weapons": {
        "primary": {
-        "element": "strand"
+        "element": "arc",
+        "type": "pulse"
        },
        "special": {
-        "element": "arc",
-        "type": "other"
+        "element": "stasis",
+        "type": "glaive"
        },
        "heavy": {
-        "element": "arc"
+        "element": "arc",
+        "type": "linearfusion"
        }
       }
      }
     },
     {
-     "score": 29.7,
+     "score": 21.133,
+     "build": {
+      "grenade": "Pulse Grenade",
+      "melee": "Ball Lightning",
+      "class": "Empowering Rift",
+      "super": "Stormtrance",
+      "aspects": [
+       "Ionic Sentry",
+       "Electrostatic Mind"
+      ],
+      "fragments": [
+       "Spark of Momentum",
+       "Spark of Beacons",
+       "Spark of Frequency",
+       "Spark of Volts"
+      ],
+      "exotic": "The Stag",
+      "weapons": {
+       "primary": {
+        "element": "arc",
+        "type": "bow"
+       },
+       "special": {
+        "element": "arc",
+        "type": "glaive"
+       },
+       "heavy": {
+        "element": "arc",
+        "type": "machinegun"
+       }
+      }
+     }
+    },
+    {
+     "score": 20.8,
+     "build": {
+      "grenade": "Flashbang Grenade",
+      "melee": "Ball Lightning",
+      "class": "Empowering Rift",
+      "super": "Stormtrance",
+      "aspects": [
+       "Ionic Sentry",
+       "Electrostatic Mind"
+      ],
+      "fragments": [
+       "Spark of Instinct",
+       "Spark of Momentum",
+       "Spark of Volts",
+       "Spark of Discharge"
+      ],
+      "exotic": "The Stag",
+      "weapons": {
+       "primary": {
+        "element": "arc",
+        "type": "smg"
+       },
+       "special": {
+        "element": "arc",
+        "type": "trace"
+       },
+       "heavy": {
+        "element": "arc",
+        "type": "grenadelauncher"
+       }
+      }
+     }
+    },
+    {
+     "score": 20.733,
      "build": {
       "grenade": "Pulse Grenade",
       "melee": "Chain Lightning",
       "class": "Empowering Rift",
-      "super": "Chaos Reach",
+      "super": "Stormtrance",
       "aspects": [
        "Ionic Sentry",
        "Electrostatic Mind"
       ],
       "fragments": [
        "Spark of Ions",
-       "Spark of Shock",
+       "Spark of Beacons",
        "Spark of Magnitude",
-       "Spark of Discharge"
-      ],
-      "exotic": "The Stag",
-      "weapons": {
-       "primary": {
-        "element": "arc"
-       },
-       "special": {
-        "element": "arc",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "strand"
-       }
-      }
-     }
-    },
-    {
-     "score": 27.4,
-     "build": {
-      "grenade": "Flashbang Grenade",
-      "melee": "Chain Lightning",
-      "class": "Empowering Rift",
-      "super": "Chaos Reach",
-      "aspects": [
-       "Lightning Surge",
-       "Electrostatic Mind"
-      ],
-      "fragments": [
-       "Spark of Shock",
-       "Spark of Ions",
-       "Spark of Momentum",
        "Spark of Haste"
       ],
       "exotic": "The Stag",
       "weapons": {
        "primary": {
-        "element": "solar"
+        "element": "arc",
+        "type": "handcannon"
        },
        "special": {
         "element": "arc",
-        "type": "other"
+        "type": "trace"
        },
        "heavy": {
-        "element": "arc"
+        "element": "arc",
+        "type": "rocket"
        }
       }
      }
     },
     {
-     "score": 26.633,
+     "score": 20.7,
      "build": {
-      "grenade": "Flashbang Grenade",
+      "grenade": "Skip Grenade",
       "melee": "Chain Lightning",
       "class": "Empowering Rift",
       "super": "Stormtrance",
       "aspects": [
-       "Electrostatic Mind",
-       "Arc Soul"
-      ],
-      "fragments": [
-       "Spark of Ions",
-       "Spark of Shock",
-       "Spark of Amplitude",
-       "Spark of Magnitude"
-      ],
-      "exotic": "The Stag",
-      "weapons": {
-       "primary": {
-        "element": "void"
-       },
-       "special": {
-        "element": "stasis",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "arc"
-       }
-      }
-     }
-    },
-    {
-     "score": 26.233,
-     "build": {
-      "grenade": "Pulse Grenade",
-      "melee": "Chain Lightning",
-      "class": "Empowering Rift",
-      "super": "Stormtrance",
-      "aspects": [
-       "Electrostatic Mind",
+       "Lightning Surge",
        "Ionic Sentry"
       ],
       "fragments": [
-       "Spark of Resistance",
-       "Spark of Ions",
-       "Spark of Brilliance",
-       "Spark of Beacons"
+       "Spark of Momentum",
+       "Spark of Frequency",
+       "Spark of Amplitude",
+       "Spark of Resistance"
       ],
       "exotic": "The Stag",
       "weapons": {
        "primary": {
-        "element": "void"
+        "element": "arc",
+        "type": "bow"
        },
        "special": {
-        "element": "arc",
-        "type": "other"
+        "element": "kinetic",
+        "type": "glaive"
        },
        "heavy": {
-        "element": "arc"
+        "element": "arc",
+        "type": "linearfusion"
        }
       }
      }
@@ -2581,9 +2905,9 @@
   "gm-champions": {
    "champ_barrier": [
     {
-     "score": 2.083,
+     "score": 2.333,
      "build": {
-      "grenade": "Arcbolt Grenade",
+      "grenade": "Skip Grenade",
       "melee": "Chain Lightning",
       "class": "Empowering Rift",
       "super": "Stormtrance",
@@ -2592,150 +2916,160 @@
        "Arc Soul"
       ],
       "fragments": [
-       "Spark of Discharge",
-       "Spark of Resistance",
-       "Spark of Magnitude",
-       "Spark of Beacons"
+       "Spark of Haste",
+       "Spark of Amplitude",
+       "Spark of Instinct",
+       "Spark of Feedback"
       ],
       "exotic": "Rain of Fire",
       "weapons": {
        "primary": {
-        "element": "arc"
-       },
-       "special": {
-        "element": "stasis",
-        "type": "fusion"
-       },
-       "heavy": {
-        "element": "arc"
-       }
-      }
-     }
-    },
-    {
-     "score": 2.083,
-     "build": {
-      "grenade": "Arcbolt Grenade",
-      "melee": "Chain Lightning",
-      "class": "Healing Rift",
-      "super": "Stormtrance",
-      "aspects": [
-       "Electrostatic Mind",
-       "Lightning Surge"
-      ],
-      "fragments": [
-       "Spark of Discharge",
-       "Spark of Resistance",
-       "Spark of Focus",
-       "Spark of Amplitude"
-      ],
-      "exotic": "Rain of Fire",
-      "weapons": {
-       "primary": {
-        "element": "kinetic"
-       },
-       "special": {
-        "element": "void",
-        "type": "fusion"
-       },
-       "heavy": {
-        "element": "arc"
-       }
-      }
-     }
-    },
-    {
-     "score": 2,
-     "build": {
-      "grenade": "Arcbolt Grenade",
-      "melee": "Chain Lightning",
-      "class": "Empowering Rift",
-      "super": "Stormtrance",
-      "aspects": [
-       "Electrostatic Mind",
-       "Arc Soul"
-      ],
-      "fragments": [
-       "Spark of Momentum",
-       "Spark of Beacons",
-       "Spark of Volts",
-       "Spark of Frequency"
-      ],
-      "exotic": "Rain of Fire",
-      "weapons": {
-       "primary": {
-        "element": "kinetic"
+        "element": "arc",
+        "type": "handcannon"
        },
        "special": {
         "element": "kinetic",
         "type": "fusion"
        },
        "heavy": {
-        "element": "arc"
+        "element": "arc",
+        "type": "sword"
        }
       }
      }
     },
     {
-     "score": 2,
+     "score": 2.333,
      "build": {
-      "grenade": "Flux Grenade",
+      "grenade": "Flashbang Grenade",
       "melee": "Ball Lightning",
       "class": "Healing Rift",
       "super": "Chaos Reach",
       "aspects": [
        "Electrostatic Mind",
-       "Arc Soul"
+       "Lightning Surge"
       ],
       "fragments": [
-       "Spark of Momentum",
-       "Spark of Haste",
-       "Spark of Ions",
-       "Spark of Recharge"
+       "Spark of Feedback",
+       "Spark of Beacons",
+       "Spark of Recharge",
+       "Spark of Brilliance"
       ],
       "exotic": "Rain of Fire",
       "weapons": {
        "primary": {
-        "element": "arc"
+        "element": "arc",
+        "type": "handcannon"
        },
        "special": {
         "element": "arc",
         "type": "fusion"
        },
        "heavy": {
-        "element": "arc"
+        "element": "solar",
+        "type": "rocket"
        }
       }
      }
     },
     {
-     "score": 2,
+     "score": 2.167,
      "build": {
-      "grenade": "Flashbang Grenade",
-      "melee": "Chain Lightning",
+      "grenade": "Storm Grenade",
+      "melee": "Ball Lightning",
       "class": "Healing Rift",
       "super": "Stormtrance",
       "aspects": [
        "Ionic Sentry",
-       "Lightning Surge"
+       "Electrostatic Mind"
       ],
       "fragments": [
+       "Spark of Volts",
        "Spark of Focus",
-       "Spark of Brilliance",
-       "Spark of Amplitude",
+       "Spark of Beacons",
        "Spark of Haste"
       ],
       "exotic": "Rain of Fire",
       "weapons": {
        "primary": {
-        "element": "solar"
+        "element": "solar",
+        "type": "smg"
        },
        "special": {
-        "element": "solar",
+        "element": "void",
         "type": "fusion"
        },
        "heavy": {
-        "element": "void"
+        "element": "solar",
+        "type": "rocket"
+       }
+      }
+     }
+    },
+    {
+     "score": 2.167,
+     "build": {
+      "grenade": "Flux Grenade",
+      "melee": "Ball Lightning",
+      "class": "Healing Rift",
+      "super": "Chaos Reach",
+      "aspects": [
+       "Arc Soul",
+       "Lightning Surge"
+      ],
+      "fragments": [
+       "Spark of Momentum",
+       "Spark of Recharge",
+       "Spark of Brilliance",
+       "Spark of Volts"
+      ],
+      "exotic": "Rain of Fire",
+      "weapons": {
+       "primary": {
+        "element": "arc",
+        "type": "scout"
+       },
+       "special": {
+        "element": "strand",
+        "type": "sniper"
+       },
+       "heavy": {
+        "element": "strand",
+        "type": "sword"
+       }
+      }
+     }
+    },
+    {
+     "score": 2.167,
+     "build": {
+      "grenade": "Flux Grenade",
+      "melee": "Ball Lightning",
+      "class": "Healing Rift",
+      "super": "Stormtrance",
+      "aspects": [
+       "Electrostatic Mind",
+       "Arc Soul"
+      ],
+      "fragments": [
+       "Spark of Recharge",
+       "Spark of Brilliance",
+       "Spark of Beacons",
+       "Spark of Resistance"
+      ],
+      "exotic": "Claws of Ahamkara",
+      "weapons": {
+       "primary": {
+        "element": "solar",
+        "type": "handcannon"
+       },
+       "special": {
+        "element": "arc",
+        "type": "sniper"
+       },
+       "heavy": {
+        "element": "arc",
+        "type": "machinegun"
        }
       }
      }
@@ -2743,71 +3077,41 @@
    ],
    "champ_overload": [
     {
-     "score": 2.333,
+     "score": 2.75,
      "build": {
-      "grenade": "Pulse Grenade",
-      "melee": "Chain Lightning",
-      "class": "Empowering Rift",
-      "super": "Stormtrance",
-      "aspects": [
-       "Ionic Sentry",
-       "Arc Soul"
-      ],
-      "fragments": [
-       "Spark of Shock",
-       "Spark of Volts",
-       "Spark of Discharge",
-       "Spark of Feedback"
-      ],
-      "exotic": "The Stag",
-      "weapons": {
-       "primary": {
-        "element": "arc"
-       },
-       "special": {
-        "element": "arc",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "stasis"
-       }
-      }
-     }
-    },
-    {
-     "score": 2.333,
-     "build": {
-      "grenade": "Arcbolt Grenade",
+      "grenade": "Storm Grenade",
       "melee": "Chain Lightning",
       "class": "Empowering Rift",
       "super": "Stormtrance",
       "aspects": [
        "Electrostatic Mind",
-       "Lightning Surge"
+       "Ionic Sentry"
       ],
       "fragments": [
-       "Spark of Magnitude",
        "Spark of Momentum",
-       "Spark of Focus",
-       "Spark of Beacons"
+       "Spark of Frequency",
+       "Spark of Resistance",
+       "Spark of Haste"
       ],
-      "exotic": "Nezarec's Sin",
+      "exotic": "Mantle of Battle Harmony",
       "weapons": {
        "primary": {
-        "element": "solar"
+        "element": "arc",
+        "type": "pulse"
        },
        "special": {
-        "element": "void",
-        "type": "other"
+        "element": "arc",
+        "type": "shotgun"
        },
        "heavy": {
-        "element": "stasis"
+        "element": "arc",
+        "type": "rocket"
        }
       }
      }
     },
     {
-     "score": 2.333,
+     "score": 2.75,
      "build": {
       "grenade": "Arcbolt Grenade",
       "melee": "Chain Lightning",
@@ -2815,65 +3119,69 @@
       "super": "Stormtrance",
       "aspects": [
        "Arc Soul",
-       "Electrostatic Mind"
+       "Ionic Sentry"
       ],
       "fragments": [
        "Spark of Discharge",
-       "Spark of Frequency",
-       "Spark of Shock",
-       "Spark of Amplitude"
+       "Spark of Brilliance",
+       "Spark of Haste",
+       "Spark of Beacons"
       ],
-      "exotic": "Fallen Sunstar",
+      "exotic": "Sanguine Alchemy",
       "weapons": {
        "primary": {
-        "element": "arc"
+        "element": "void",
+        "type": "pulse"
        },
        "special": {
-        "element": "strand",
-        "type": "other"
+        "element": "arc",
+        "type": "sniper"
        },
        "heavy": {
-        "element": "arc"
+        "element": "arc",
+        "type": "grenadelauncher"
        }
       }
      }
     },
     {
-     "score": 2.25,
+     "score": 2.75,
      "build": {
-      "grenade": "Arcbolt Grenade",
+      "grenade": "Pulse Grenade",
       "melee": "Chain Lightning",
       "class": "Empowering Rift",
-      "super": "Stormtrance",
+      "super": "Chaos Reach",
       "aspects": [
-       "Ionic Sentry",
+       "Electrostatic Mind",
        "Arc Soul"
       ],
       "fragments": [
-       "Spark of Focus",
-       "Spark of Recharge",
-       "Spark of Shock",
-       "Spark of Magnitude"
+       "Spark of Frequency",
+       "Spark of Resistance",
+       "Spark of Volts",
+       "Spark of Instinct"
       ],
-      "exotic": "Getaway Artist",
+      "exotic": "Karnstein Armlets",
       "weapons": {
        "primary": {
-        "element": "arc"
+        "element": "arc",
+        "type": "smg"
        },
        "special": {
-        "element": "strand",
-        "type": "other"
+        "element": "arc",
+        "type": "sniper"
        },
        "heavy": {
-        "element": "stasis"
+        "element": "arc",
+        "type": "rocket"
        }
       }
      }
     },
     {
-     "score": 2.25,
+     "score": 2.75,
      "build": {
-      "grenade": "Storm Grenade",
+      "grenade": "Pulse Grenade",
       "melee": "Chain Lightning",
       "class": "Empowering Rift",
       "super": "Chaos Reach",
@@ -2882,22 +3190,58 @@
        "Ionic Sentry"
       ],
       "fragments": [
-       "Spark of Frequency",
-       "Spark of Shock",
-       "Spark of Brilliance",
-       "Spark of Momentum"
+       "Spark of Momentum",
+       "Spark of Instinct",
+       "Spark of Volts",
+       "Spark of Feedback"
       ],
-      "exotic": "Nezarec's Sin",
+      "exotic": "Verity's Brow",
       "weapons": {
        "primary": {
-        "element": "arc"
+        "element": "arc",
+        "type": "pulse"
        },
        "special": {
-        "element": "void",
-        "type": "fusion"
+        "element": "arc",
+        "type": "glaive"
        },
        "heavy": {
-        "element": "void"
+        "element": "arc",
+        "type": "rocket"
+       }
+      }
+     }
+    },
+    {
+     "score": 2.75,
+     "build": {
+      "grenade": "Lightning Grenade",
+      "melee": "Chain Lightning",
+      "class": "Empowering Rift",
+      "super": "Stormtrance",
+      "aspects": [
+       "Arc Soul",
+       "Ionic Sentry"
+      ],
+      "fragments": [
+       "Spark of Volts",
+       "Spark of Instinct",
+       "Spark of Frequency",
+       "Spark of Shock"
+      ],
+      "exotic": "Crown of Tempests",
+      "weapons": {
+       "primary": {
+        "element": "arc",
+        "type": "smg"
+       },
+       "special": {
+        "element": "arc",
+        "type": "sniper"
+       },
+       "heavy": {
+        "element": "arc",
+        "type": "linearfusion"
        }
       }
      }
@@ -2905,39 +3249,7 @@
    ],
    "champ_unstoppable": [
     {
-     "score": 2,
-     "build": {
-      "grenade": "Flashbang Grenade",
-      "melee": "Ball Lightning",
-      "class": "Empowering Rift",
-      "super": "Stormtrance",
-      "aspects": [
-       "Electrostatic Mind",
-       "Lightning Surge"
-      ],
-      "fragments": [
-       "Spark of Focus",
-       "Spark of Instinct",
-       "Spark of Beacons",
-       "Spark of Discharge"
-      ],
-      "exotic": "Verity's Brow",
-      "weapons": {
-       "primary": {
-        "element": "arc"
-       },
-       "special": {
-        "element": "arc",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "stasis"
-       }
-      }
-     }
-    },
-    {
-     "score": 2,
+     "score": 2.667,
      "build": {
       "grenade": "Flashbang Grenade",
       "melee": "Chain Lightning",
@@ -2945,95 +3257,33 @@
       "super": "Stormtrance",
       "aspects": [
        "Lightning Surge",
-       "Electrostatic Mind"
-      ],
-      "fragments": [
-       "Spark of Brilliance",
-       "Spark of Amplitude",
-       "Spark of Discharge",
-       "Spark of Focus"
-      ],
-      "exotic": "Fallen Sunstar",
-      "weapons": {
-       "primary": {
-        "element": "arc"
-       },
-       "special": {
-        "element": "stasis",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "arc"
-       }
-      }
-     }
-    },
-    {
-     "score": 2,
-     "build": {
-      "grenade": "Flashbang Grenade",
-      "melee": "Chain Lightning",
-      "class": "Empowering Rift",
-      "super": "Stormtrance",
-      "aspects": [
-       "Ionic Sentry",
-       "Arc Soul"
-      ],
-      "fragments": [
-       "Spark of Discharge",
-       "Spark of Haste",
-       "Spark of Resistance",
-       "Spark of Volts"
-      ],
-      "exotic": "Fallen Sunstar",
-      "weapons": {
-       "primary": {
-        "element": "arc"
-       },
-       "special": {
-        "element": "arc",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "arc"
-       }
-      }
-     }
-    },
-    {
-     "score": 2,
-     "build": {
-      "grenade": "Flashbang Grenade",
-      "melee": "Chain Lightning",
-      "class": "Empowering Rift",
-      "super": "Chaos Reach",
-      "aspects": [
-       "Electrostatic Mind",
        "Ionic Sentry"
       ],
       "fragments": [
-       "Spark of Instinct",
+       "Spark of Haste",
        "Spark of Volts",
-       "Spark of Ions",
-       "Spark of Discharge"
+       "Spark of Magnitude",
+       "Spark of Focus"
       ],
-      "exotic": "Getaway Artist",
+      "exotic": null,
       "weapons": {
        "primary": {
-        "element": "arc"
+        "element": "kinetic",
+        "type": "crossbow"
        },
        "special": {
         "element": "arc",
-        "type": "other"
+        "type": "sniper"
        },
        "heavy": {
-        "element": "arc"
+        "element": "arc",
+        "type": "rocket"
        }
       }
      }
     },
     {
-     "score": 2,
+     "score": 2.667,
      "build": {
       "grenade": "Flashbang Grenade",
       "melee": "Ball Lightning",
@@ -3045,21 +3295,125 @@
       ],
       "fragments": [
        "Spark of Discharge",
-       "Spark of Beacons",
-       "Spark of Frequency",
-       "Spark of Magnitude"
+       "Spark of Volts",
+       "Spark of Haste",
+       "Spark of Instinct"
       ],
-      "exotic": "Eye of Another World",
+      "exotic": "Getaway Artist",
       "weapons": {
        "primary": {
-        "element": "strand"
+        "element": "arc",
+        "type": "smg"
+       },
+       "special": {
+        "element": "kinetic",
+        "type": "linearfusion"
+       },
+       "heavy": {
+        "element": "arc",
+        "type": "machinegun"
+       }
+      }
+     }
+    },
+    {
+     "score": 2.667,
+     "build": {
+      "grenade": "Flashbang Grenade",
+      "melee": "Ball Lightning",
+      "class": "Empowering Rift",
+      "super": "Chaos Reach",
+      "aspects": [
+       "Electrostatic Mind",
+       "Ionic Sentry"
+      ],
+      "fragments": [
+       "Spark of Momentum",
+       "Spark of Instinct",
+       "Spark of Discharge",
+       "Spark of Feedback"
+      ],
+      "exotic": "Karnstein Armlets",
+      "weapons": {
+       "primary": {
+        "element": "kinetic",
+        "type": "crossbow"
        },
        "special": {
         "element": "arc",
-        "type": "other"
+        "type": "sniper"
        },
        "heavy": {
-        "element": "arc"
+        "element": "arc",
+        "type": "linearfusion"
+       }
+      }
+     }
+    },
+    {
+     "score": 2.583,
+     "build": {
+      "grenade": "Flashbang Grenade",
+      "melee": "Chain Lightning",
+      "class": "Empowering Rift",
+      "super": "Stormtrance",
+      "aspects": [
+       "Electrostatic Mind",
+       "Arc Soul"
+      ],
+      "fragments": [
+       "Spark of Feedback",
+       "Spark of Recharge",
+       "Spark of Magnitude",
+       "Spark of Brilliance"
+      ],
+      "exotic": "Sanguine Alchemy",
+      "weapons": {
+       "primary": {
+        "element": "kinetic",
+        "type": "bow"
+       },
+       "special": {
+        "element": "arc",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "strand",
+        "type": "grenadelauncher"
+       }
+      }
+     }
+    },
+    {
+     "score": 2.583,
+     "build": {
+      "grenade": "Flashbang Grenade",
+      "melee": "Ball Lightning",
+      "class": "Empowering Rift",
+      "super": "Chaos Reach",
+      "aspects": [
+       "Ionic Sentry",
+       "Arc Soul"
+      ],
+      "fragments": [
+       "Spark of Focus",
+       "Spark of Ions",
+       "Spark of Shock",
+       "Spark of Amplitude"
+      ],
+      "exotic": "Getaway Artist",
+      "weapons": {
+       "primary": {
+        "element": "strand",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "arc",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "arc",
+        "type": "sword"
        }
       }
      }
@@ -3069,41 +3423,77 @@
   "gm-adds": {
    "adclear": [
     {
-     "score": 25.733,
+     "score": 26.067,
      "build": {
-      "grenade": "Pulse Grenade",
+      "grenade": "Storm Grenade",
       "melee": "Chain Lightning",
       "class": "Empowering Rift",
       "super": "Stormtrance",
       "aspects": [
-       "Ionic Sentry",
-       "Lightning Surge"
+       "Lightning Surge",
+       "Ionic Sentry"
       ],
       "fragments": [
-       "Spark of Instinct",
+       "Spark of Magnitude",
        "Spark of Amplitude",
-       "Spark of Recharge",
+       "Spark of Frequency",
        "Spark of Focus"
       ],
-      "exotic": "Eye of Another World",
+      "exotic": "Stormdancer's Brace",
       "weapons": {
        "primary": {
-        "element": "arc"
+        "element": "arc",
+        "type": "scout"
        },
        "special": {
         "element": "arc",
         "type": "fusion"
        },
        "heavy": {
-        "element": "strand"
+        "element": "arc",
+        "type": "grenadelauncher"
        }
       }
      }
     },
     {
-     "score": 24.867,
+     "score": 25.467,
      "build": {
-      "grenade": "Flashbang Grenade",
+      "grenade": "Lightning Grenade",
+      "melee": "Ball Lightning",
+      "class": "Empowering Rift",
+      "super": "Stormtrance",
+      "aspects": [
+       "Arc Soul",
+       "Ionic Sentry"
+      ],
+      "fragments": [
+       "Spark of Volts",
+       "Spark of Haste",
+       "Spark of Feedback",
+       "Spark of Resistance"
+      ],
+      "exotic": "Getaway Artist",
+      "weapons": {
+       "primary": {
+        "element": "arc",
+        "type": "bow"
+       },
+       "special": {
+        "element": "arc",
+        "type": "trace"
+       },
+       "heavy": {
+        "element": "arc",
+        "type": "grenadelauncher"
+       }
+      }
+     }
+    },
+    {
+     "score": 25.467,
+     "build": {
+      "grenade": "Arcbolt Grenade",
       "melee": "Ball Lightning",
       "class": "Empowering Rift",
       "super": "Stormtrance",
@@ -3112,118 +3502,92 @@
        "Ionic Sentry"
       ],
       "fragments": [
-       "Spark of Feedback",
-       "Spark of Resistance",
-       "Spark of Recharge",
-       "Spark of Frequency"
+       "Spark of Amplitude",
+       "Spark of Ions",
+       "Spark of Frequency",
+       "Spark of Shock"
       ],
-      "exotic": "Chromatic Fire",
+      "exotic": "Rain of Fire",
       "weapons": {
        "primary": {
-        "element": "arc"
+        "element": "arc",
+        "type": "crossbow"
+       },
+       "special": {
+        "element": "kinetic",
+        "type": "sniper"
+       },
+       "heavy": {
+        "element": "stasis",
+        "type": "machinegun"
+       }
+      }
+     }
+    },
+    {
+     "score": 25.4,
+     "build": {
+      "grenade": "Flux Grenade",
+      "melee": "Chain Lightning",
+      "class": "Healing Rift",
+      "super": "Stormtrance",
+      "aspects": [
+       "Lightning Surge",
+       "Arc Soul"
+      ],
+      "fragments": [
+       "Spark of Discharge",
+       "Spark of Recharge",
+       "Spark of Resistance",
+       "Spark of Frequency"
+      ],
+      "exotic": "Eye of Another World",
+      "weapons": {
+       "primary": {
+        "element": "arc",
+        "type": "handcannon"
        },
        "special": {
         "element": "arc",
         "type": "fusion"
        },
        "heavy": {
-        "element": "solar"
-       }
-      }
-     }
-    },
-    {
-     "score": 24.8,
-     "build": {
-      "grenade": "Lightning Grenade",
-      "melee": "Chain Lightning",
-      "class": "Empowering Rift",
-      "super": "Stormtrance",
-      "aspects": [
-       "Ionic Sentry",
-       "Lightning Surge"
-      ],
-      "fragments": [
-       "Spark of Brilliance",
-       "Spark of Discharge",
-       "Spark of Haste",
-       "Spark of Magnitude"
-      ],
-      "exotic": "Karnstein Armlets",
-      "weapons": {
-       "primary": {
-        "element": "arc"
-       },
-       "special": {
         "element": "arc",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "arc"
+        "type": "sword"
        }
       }
      }
     },
     {
-     "score": 24.733,
+     "score": 25.333,
      "build": {
-      "grenade": "Pulse Grenade",
-      "melee": "Chain Lightning",
+      "grenade": "Flux Grenade",
+      "melee": "Ball Lightning",
       "class": "Empowering Rift",
-      "super": "Stormtrance",
+      "super": "Chaos Reach",
       "aspects": [
        "Ionic Sentry",
        "Arc Soul"
       ],
       "fragments": [
+       "Spark of Frequency",
+       "Spark of Momentum",
        "Spark of Shock",
-       "Spark of Volts",
-       "Spark of Discharge",
-       "Spark of Feedback"
+       "Spark of Volts"
       ],
-      "exotic": "The Stag",
+      "exotic": "Claws of Ahamkara",
       "weapons": {
        "primary": {
-        "element": "arc"
+        "element": "arc",
+        "type": "bow"
        },
        "special": {
         "element": "arc",
-        "type": "other"
+        "type": "glaive"
        },
        "heavy": {
-        "element": "stasis"
-       }
-      }
-     }
-    },
-    {
-     "score": 24.667,
-     "build": {
-      "grenade": "Skip Grenade",
-      "melee": "Chain Lightning",
-      "class": "Empowering Rift",
-      "super": "Chaos Reach",
-      "aspects": [
-       "Ionic Sentry",
-       "Lightning Surge"
-      ],
-      "fragments": [
-       "Spark of Shock",
-       "Spark of Ions",
-       "Spark of Discharge",
-       "Spark of Haste"
-      ],
-      "exotic": "Verity's Brow",
-      "weapons": {
-       "primary": {
-        "element": "arc"
-       },
-       "special": {
         "element": "arc",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "strand"
+        "type": "linearfusion"
        }
       }
      }
@@ -3231,138 +3595,10 @@
    ],
    "survival": [
     {
-     "score": 21.5,
+     "score": 21.933,
      "build": {
-      "grenade": "Storm Grenade",
-      "melee": "Chain Lightning",
-      "class": "Healing Rift",
-      "super": "Stormtrance",
-      "aspects": [
-       "Ionic Sentry",
-       "Electrostatic Mind"
-      ],
-      "fragments": [
-       "Spark of Beacons",
-       "Spark of Shock",
-       "Spark of Discharge",
-       "Spark of Focus"
-      ],
-      "exotic": "The Stag",
-      "weapons": {
-       "primary": {
-        "element": "kinetic"
-       },
-       "special": {
-        "element": "arc",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "arc"
-       }
-      }
-     }
-    },
-    {
-     "score": 21.4,
-     "build": {
-      "grenade": "Pulse Grenade",
-      "melee": "Chain Lightning",
-      "class": "Empowering Rift",
-      "super": "Stormtrance",
-      "aspects": [
-       "Electrostatic Mind",
-       "Ionic Sentry"
-      ],
-      "fragments": [
-       "Spark of Focus",
-       "Spark of Discharge",
-       "Spark of Brilliance",
-       "Spark of Amplitude"
-      ],
-      "exotic": "The Stag",
-      "weapons": {
-       "primary": {
-        "element": "arc"
-       },
-       "special": {
-        "element": "arc",
-        "type": "fusion"
-       },
-       "heavy": {
-        "element": "arc"
-       }
-      }
-     }
-    },
-    {
-     "score": 19.7,
-     "build": {
-      "grenade": "Arcbolt Grenade",
+      "grenade": "Flashbang Grenade",
       "melee": "Ball Lightning",
-      "class": "Empowering Rift",
-      "super": "Stormtrance",
-      "aspects": [
-       "Electrostatic Mind",
-       "Ionic Sentry"
-      ],
-      "fragments": [
-       "Spark of Recharge",
-       "Spark of Frequency",
-       "Spark of Discharge",
-       "Spark of Beacons"
-      ],
-      "exotic": "The Stag",
-      "weapons": {
-       "primary": {
-        "element": "arc"
-       },
-       "special": {
-        "element": "arc",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "strand"
-       }
-      }
-     }
-    },
-    {
-     "score": 19.133,
-     "build": {
-      "grenade": "Flux Grenade",
-      "melee": "Ball Lightning",
-      "class": "Healing Rift",
-      "super": "Stormtrance",
-      "aspects": [
-       "Ionic Sentry",
-       "Electrostatic Mind"
-      ],
-      "fragments": [
-       "Spark of Ions",
-       "Spark of Beacons",
-       "Spark of Discharge",
-       "Spark of Frequency"
-      ],
-      "exotic": null,
-      "weapons": {
-       "primary": {
-        "element": "arc"
-       },
-       "special": {
-        "element": "arc",
-        "type": "fusion"
-       },
-       "heavy": {
-        "element": "arc"
-       }
-      }
-     }
-    },
-    {
-     "score": 18.9,
-     "build": {
-      "grenade": "Skip Grenade",
-      "melee": "Chain Lightning",
       "class": "Healing Rift",
       "super": "Chaos Reach",
       "aspects": [
@@ -3370,22 +3606,160 @@
        "Electrostatic Mind"
       ],
       "fragments": [
-       "Spark of Momentum",
-       "Spark of Beacons",
        "Spark of Discharge",
-       "Spark of Haste"
+       "Spark of Focus",
+       "Spark of Beacons",
+       "Spark of Recharge"
       ],
       "exotic": "Geomag Stabilizers",
       "weapons": {
        "primary": {
-        "element": "arc"
+        "element": "arc",
+        "type": "handcannon"
        },
        "special": {
         "element": "arc",
-        "type": "fusion"
+        "type": "linearfusion"
        },
        "heavy": {
-        "element": "arc"
+        "element": "arc",
+        "type": "rocket"
+       }
+      }
+     }
+    },
+    {
+     "score": 21.5,
+     "build": {
+      "grenade": "Arcbolt Grenade",
+      "melee": "Chain Lightning",
+      "class": "Healing Rift",
+      "super": "Stormtrance",
+      "aspects": [
+       "Electrostatic Mind",
+       "Ionic Sentry"
+      ],
+      "fragments": [
+       "Spark of Discharge",
+       "Spark of Amplitude",
+       "Spark of Beacons",
+       "Spark of Recharge"
+      ],
+      "exotic": "Winter's Guile",
+      "weapons": {
+       "primary": {
+        "element": "arc",
+        "type": "sidearm"
+       },
+       "special": {
+        "element": "arc",
+        "type": "glaive"
+       },
+       "heavy": {
+        "element": "arc",
+        "type": "linearfusion"
+       }
+      }
+     }
+    },
+    {
+     "score": 20.933,
+     "build": {
+      "grenade": "Flashbang Grenade",
+      "melee": "Chain Lightning",
+      "class": "Healing Rift",
+      "super": "Chaos Reach",
+      "aspects": [
+       "Electrostatic Mind",
+       "Ionic Sentry"
+      ],
+      "fragments": [
+       "Spark of Volts",
+       "Spark of Resistance",
+       "Spark of Discharge",
+       "Spark of Beacons"
+      ],
+      "exotic": "Eye of Another World",
+      "weapons": {
+       "primary": {
+        "element": "arc",
+        "type": "smg"
+       },
+       "special": {
+        "element": "arc",
+        "type": "glaive"
+       },
+       "heavy": {
+        "element": "arc",
+        "type": "linearfusion"
+       }
+      }
+     }
+    },
+    {
+     "score": 20.367,
+     "build": {
+      "grenade": "Arcbolt Grenade",
+      "melee": "Chain Lightning",
+      "class": "Healing Rift",
+      "super": "Chaos Reach",
+      "aspects": [
+       "Lightning Surge",
+       "Electrostatic Mind"
+      ],
+      "fragments": [
+       "Spark of Discharge",
+       "Spark of Momentum",
+       "Spark of Beacons",
+       "Spark of Feedback"
+      ],
+      "exotic": "Getaway Artist",
+      "weapons": {
+       "primary": {
+        "element": "arc",
+        "type": "bow"
+       },
+       "special": {
+        "element": "arc",
+        "type": "shotgun"
+       },
+       "heavy": {
+        "element": "arc",
+        "type": "machinegun"
+       }
+      }
+     }
+    },
+    {
+     "score": 19.9,
+     "build": {
+      "grenade": "Storm Grenade",
+      "melee": "Ball Lightning",
+      "class": "Healing Rift",
+      "super": "Stormtrance",
+      "aspects": [
+       "Lightning Surge",
+       "Electrostatic Mind"
+      ],
+      "fragments": [
+       "Spark of Beacons",
+       "Spark of Haste",
+       "Spark of Discharge",
+       "Spark of Brilliance"
+      ],
+      "exotic": "Fallen Sunstar",
+      "weapons": {
+       "primary": {
+        "element": "arc",
+        "type": "scout"
+       },
+       "special": {
+        "element": "arc",
+        "type": "linearfusion"
+       },
+       "heavy": {
+        "element": "arc",
+        "type": "machinegun"
        }
       }
      }
@@ -3395,71 +3769,41 @@
   "gm-boss": {
    "dps": [
     {
-     "score": 1.738,
+     "score": 1.688,
      "build": {
       "grenade": "Flux Grenade",
       "melee": "Chain Lightning",
       "class": "Empowering Rift",
       "super": "Chaos Reach",
       "aspects": [
-       "Ionic Sentry",
-       "Lightning Surge"
+       "Lightning Surge",
+       "Arc Soul"
       ],
       "fragments": [
+       "Spark of Shock",
        "Spark of Recharge",
-       "Spark of Feedback",
-       "Spark of Volts",
-       "Spark of Ions"
-      ],
-      "exotic": "Eye of Another World",
-      "weapons": {
-       "primary": {
-        "element": "solar"
-       },
-       "special": {
-        "element": "solar",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "stasis"
-       }
-      }
-     }
-    },
-    {
-     "score": 1.726,
-     "build": {
-      "grenade": "Flux Grenade",
-      "melee": "Ball Lightning",
-      "class": "Empowering Rift",
-      "super": "Chaos Reach",
-      "aspects": [
-       "Ionic Sentry",
-       "Lightning Surge"
-      ],
-      "fragments": [
        "Spark of Amplitude",
-       "Spark of Beacons",
-       "Spark of Focus",
-       "Spark of Ions"
+       "Spark of Frequency"
       ],
-      "exotic": "Eye of Another World",
+      "exotic": "Felwinter's Helm",
       "weapons": {
        "primary": {
-        "element": "arc"
+        "element": "strand",
+        "type": "scout"
        },
        "special": {
         "element": "arc",
-        "type": "other"
+        "type": "fusion"
        },
        "heavy": {
-        "element": "solar"
+        "element": "arc",
+        "type": "linearfusion"
        }
       }
      }
     },
     {
-     "score": 1.719,
+     "score": 1.678,
      "build": {
       "grenade": "Flux Grenade",
       "melee": "Ball Lightning",
@@ -3470,62 +3814,32 @@
        "Arc Soul"
       ],
       "fragments": [
-       "Spark of Instinct",
+       "Spark of Haste",
        "Spark of Discharge",
-       "Spark of Shock",
-       "Spark of Focus"
+       "Spark of Magnitude",
+       "Spark of Feedback"
       ],
-      "exotic": "Eye of Another World",
+      "exotic": "Apotheosis Veil",
       "weapons": {
        "primary": {
-        "element": "strand"
+        "element": "arc",
+        "type": "auto"
        },
        "special": {
         "element": "arc",
-        "type": "other"
+        "type": "sniper"
        },
        "heavy": {
-        "element": "strand"
+        "element": "arc",
+        "type": "machinegun"
        }
       }
      }
     },
     {
-     "score": 1.714,
+     "score": 1.651,
      "build": {
-      "grenade": "Storm Grenade",
-      "melee": "Chain Lightning",
-      "class": "Empowering Rift",
-      "super": "Chaos Reach",
-      "aspects": [
-       "Electrostatic Mind",
-       "Lightning Surge"
-      ],
-      "fragments": [
-       "Spark of Magnitude",
-       "Spark of Volts",
-       "Spark of Momentum",
-       "Spark of Shock"
-      ],
-      "exotic": "Felwinter's Helm",
-      "weapons": {
-       "primary": {
-        "element": "solar"
-       },
-       "special": {
-        "element": "solar",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "void"
-       }
-      }
-     }
-    },
-    {
-     "score": 1.703,
-     "build": {
-      "grenade": "Storm Grenade",
+      "grenade": "Flux Grenade",
       "melee": "Chain Lightning",
       "class": "Empowering Rift",
       "super": "Chaos Reach",
@@ -3534,22 +3848,92 @@
        "Lightning Surge"
       ],
       "fragments": [
+       "Spark of Momentum",
        "Spark of Brilliance",
        "Spark of Frequency",
-       "Spark of Resistance",
-       "Spark of Magnitude"
+       "Spark of Discharge"
       ],
-      "exotic": "Eye of Another World",
+      "exotic": "Sanguine Alchemy",
       "weapons": {
        "primary": {
-        "element": "strand"
+        "element": "kinetic",
+        "type": "smg"
+       },
+       "special": {
+        "element": "stasis",
+        "type": "linearfusion"
+       },
+       "heavy": {
+        "element": "arc",
+        "type": "grenadelauncher"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.65,
+     "build": {
+      "grenade": "Flux Grenade",
+      "melee": "Chain Lightning",
+      "class": "Empowering Rift",
+      "super": "Chaos Reach",
+      "aspects": [
+       "Lightning Surge",
+       "Ionic Sentry"
+      ],
+      "fragments": [
+       "Spark of Volts",
+       "Spark of Frequency",
+       "Spark of Shock",
+       "Spark of Resistance"
+      ],
+      "exotic": "Sanguine Alchemy",
+      "weapons": {
+       "primary": {
+        "element": "arc",
+        "type": "sidearm"
        },
        "special": {
         "element": "arc",
-        "type": "other"
+        "type": "shotgun"
        },
        "heavy": {
-        "element": "arc"
+        "element": "strand",
+        "type": "machinegun"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.642,
+     "build": {
+      "grenade": "Flux Grenade",
+      "melee": "Chain Lightning",
+      "class": "Empowering Rift",
+      "super": "Chaos Reach",
+      "aspects": [
+       "Lightning Surge",
+       "Ionic Sentry"
+      ],
+      "fragments": [
+       "Spark of Brilliance",
+       "Spark of Magnitude",
+       "Spark of Discharge",
+       "Spark of Focus"
+      ],
+      "exotic": "Apotheosis Veil",
+      "weapons": {
+       "primary": {
+        "element": "arc",
+        "type": "bow"
+       },
+       "special": {
+        "element": "strand",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "arc",
+        "type": "rocket"
        }
       }
      }

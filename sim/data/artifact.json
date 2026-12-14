@@ -1,0 +1,24 @@
+{
+ "_source": "Bungie manifest (DestinyArtifactDefinition + DestinySandboxPerkDefinition), read 2026-12-14. Perk text is Bungie's; no numbers are published.",
+ "name": "Implement of Curiosity",
+ "hash": 2894222926,
+ "tierUnlockPoints": [0, 3, 5, 7, 10],
+ "tiers": [
+  ["Anti-Barrier Hand Cannon", "Anti-Barrier Sniper Rifle", "Overload Pulse Rifle", "Overload Submachine Gun", "Unstoppable Bow", "Stunning Fusion", "Shield-Shattering Rounds"],
+  ["Impact, Shock, Gravity", "Gravitic-Voltaic Charge", "Expert Handling", "Fastest Draw", "Elemental Siphon", "Concentrated Forward Firepower", "Vanguard Surplus Discounts"],
+  ["Press The Advantage", "Kinetic Synthesis", "Reload at Range", "Riposte", "Power from Pain", "Fierce Proxemics", "Rapid Remedy"],
+  ["Dielectric", "Armorsmith", "Counter Energy", "Combination Argent Blade", "Singularity Blade", "Blinding Jolts", "Precision Equity"],
+  ["Elemental Orbs: Arc", "Kinetic Rupture", "Sniper's Meditation", "Sword Storm Combo", "Void Infestation", "Tazer Tag", "Sticker Shock"]
+ ],
+ "championPerks": {
+  "Anti-Barrier Hand Cannon": { "champion": "barrier", "slot": "primary", "weaponTypes": ["handcannon"] },
+  "Anti-Barrier Sniper Rifle": { "champion": "barrier", "slot": "special", "weaponTypes": ["sniper"] },
+  "Shield-Shattering Rounds": { "champion": "barrier", "slot": "heavy", "weaponTypes": ["machinegun"] },
+  "Overload Pulse Rifle": { "champion": "overload", "slot": "primary", "weaponTypes": ["pulse"] },
+  "Overload Submachine Gun": { "champion": "overload", "slot": "primary", "weaponTypes": ["smg"] },
+  "Unstoppable Bow": { "champion": "unstoppable", "slot": "primary", "weaponTypes": ["bow", "crossbow"] },
+  "Stunning Fusion": { "champion": "unstoppable", "slot": "special", "weaponTypes": ["fusion", "linearfusion"] },
+  "Kinetic Rupture": { "champion": "unstoppable", "anyKinetic": true }
+ },
+ "notModeled": ["Impact, Shock, Gravity", "Gravitic-Voltaic Charge", "Expert Handling", "Fastest Draw", "Concentrated Forward Firepower", "Vanguard Surplus Discounts", "Press The Advantage", "Kinetic Synthesis", "Reload at Range", "Riposte", "Fierce Proxemics", "Armorsmith", "Combination Argent Blade", "Sword Storm Combo"]
+}

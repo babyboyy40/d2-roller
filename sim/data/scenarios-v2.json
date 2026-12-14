@@ -1,5 +1,5 @@
 {
- "_about": "Preset fights for the rules engine. ALL numbers are GUESSES to tune after in-game checks. density scales how many enemies an AoE ability catches (1 = dense). gm-* = Grandmaster Conquest style fights (solo model): tough = ability kills land 1/tough as often; champions = one of each type (see gm.mjs).",
+ "_about": "Preset fights for the rules engine. ALL numbers are GUESSES to tune after in-game checks. density scales how many enemies an AoE ability catches (1 = dense). gm-* = Grandmaster Conquest style fights (solo model): tough = ability kills land 1/tough as often; champions = one of each type (see gm.mjs). riftStand lowered 2026-12-14 after Colin said players stand in rifts less than assumed (GUESS, pending his in-game check).",
  "dense-adds": {
   "label": "Dense adds",
   "duration": 300,
@@ -24,7 +24,7 @@
    "special": 0.25,
    "heavy": 0.1
   },
-  "riftStand": 0.6,
+  "riftStand": 0.4,
   "metrics": [
    "dps",
    "adclear",
@@ -55,7 +55,7 @@
    "special": 0.3,
    "heavy": 0.2
   },
-  "riftStand": 0.7,
+  "riftStand": 0.5,
   "metrics": [
    "dps",
    "adclear",
@@ -84,7 +84,7 @@
    "special": 0.2,
    "heavy": 0.5
   },
-  "riftStand": 0.9,
+  "riftStand": 0.7,
   "startSuper": 1,
   "metrics": [
    "dps",
@@ -122,7 +122,7 @@
    "special": 0.4,
    "heavy": 0.2
   },
-  "riftStand": 0.6,
+  "riftStand": 0.4,
   "metrics": [
    "champ_barrier",
    "champ_overload",
@@ -154,7 +154,7 @@
    "special": 0.35,
    "heavy": 0.2
   },
-  "riftStand": 0.5,
+  "riftStand": 0.3,
   "metrics": [
    "adclear",
    "survival"
@@ -183,7 +183,7 @@
    "special": 0.25,
    "heavy": 0.5
   },
-  "riftStand": 0.8,
+  "riftStand": 0.6,
   "startSuper": 1,
   "metrics": [
    "dps"
