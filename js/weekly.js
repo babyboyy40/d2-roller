@@ -1,8 +1,8 @@
 // This week's champion and surge modifiers, read live from Bungie
 // (CharacterActivities component 204, availableActivities[].modifierHashes).
 // Lists the high-tier activities that have champions so you can pick the one you're running.
-import { api, getMembership } from './bungie.js?v=1797218491';
-import { getLocal, setLocal } from './store.js?v=1797218491';
+import { api, getMembership } from './bungie.js?v=1797218583';
+import { getLocal, setLocal } from './store.js?v=1797218583';
 
 const CODE = { B: 'barrier', O: 'overload', U: 'unstoppable' };
 const CHAMPS = {

@@ -1,9 +1,9 @@
 // Seasonal artifact: reads which artifact is live (profile component 104), its
 // 5 columns and unlock thresholds (DestinyArtifactDefinition), and picks the
 // perks that fit a rolled build. Perk names, text and icons come from the manifest.
-import { api, getMembership } from './bungie.js?v=1797218491';
-import { getLocal, setLocal } from './store.js?v=1797218491';
-import { fullText } from './manifest.js?v=1797218491';
+import { api, getMembership } from './bungie.js?v=1797218583';
+import { getLocal, setLocal } from './store.js?v=1797218583';
+import { fullText } from './manifest.js?v=1797218583';
 
 export const ARTIFACT_POINTS = 12; // long-standing cap; not confirmed for every artifact
 
@@ -57,8 +57,8 @@ export function pickArtifactPerks(art, manifest, ctx, points = ARTIFACT_POINTS) 
       if (!new RegExp(`\\b${el}\\b`).test(text)) continue;
       if (buildEls.has(el)) { s += 2; why.push(`${el} fits the build`); } else s -= 1.5;
     }
-    const kw = ['jolt', 'volatile', 'scorch', 'ignit', 'unravel', 'sever', 'suspend', 'slow', 'freeze', 'shatter', 'weaken', 'blind', 'orb', 'grenade', 'melee', 'class ability', 'super', 'woven mail', 'devour', 'radiant', 'amplified', 'restoration', 'overshield', 'heal'];
-    for (const w of kw) if (text.includes(w) && kit.includes(w)) { s += 1.2; if (why.length < 3) why.push(`feeds ${w}`); }
+    const kw = ['jolt', 'volatile', 'scorch', 'ignition', 'ignite', 'unravel', 'sever', 'suspend', 'slow', 'freeze', 'shatter', 'weaken', 'blind', 'orb', 'grenade', 'melee', 'class ability', 'super', 'woven mail', 'devour', 'radiant', 'amplified', 'restoration', 'overshield', 'heal'];
+    for (const w of kw) if (new RegExp(`\\b${w}(s|d|ed|es)?\\b`).test(text) && kit.includes(w)) { s += 1.2; if (why.length < 3) why.push(`feeds ${w}`); }
     return { s, why };
   };
   const all = art.tiers.flatMap((t, ti) => t.items.map((h) => ({ h, ti, ...score(h) })));

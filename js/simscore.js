@@ -28,7 +28,7 @@ const TABLES = {};
 
 export async function loadSimTables(base = './data/sim/') {
   await Promise.all(Object.entries(FILES).map(async ([name, file]) => {
-    try { const r = await fetch(`${base}warlock-${file}.json?v=1797218491`); if (r.ok) TABLES[name] = await r.json(); } catch (e) { /* table missing: that subclass scores 0 */ }
+    try { const r = await fetch(`${base}warlock-${file}.json?v=1797218583`); if (r.ok) TABLES[name] = await r.json(); } catch (e) { /* table missing: that subclass scores 0 */ }
   }));
   return Object.keys(TABLES);
 }
