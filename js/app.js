@@ -4,23 +4,24 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797203631';
-import { loadManifest } from './manifest.js?v=1797203631';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797203631';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797203631';
-import { GOALS, goalProfile } from './goals.js?v=1797203631';
-import { loadSimTables, simScore } from './simscore.js?v=1797203631';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797203631';
-import { applyBuild } from './equip.js?v=1797203631';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797203631';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797203631';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797203631';
-import { fullText } from './manifest.js?v=1797203631';
-import { buildName, buildTagline } from './naming.js?v=1797203631';
-import { makeHighlighter } from './highlight.js?v=1797203631';
-import { nodeLabel } from './loop.js?v=1797203631';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797203631';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797203631';
+} from './bungie.js?v=1797208904';
+import { loadManifest } from './manifest.js?v=1797208904';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797208904';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797208904';
+import { GOALS, goalProfile } from './goals.js?v=1797208904';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797208904';
+import { weeklyGMActivities } from './weekly.js?v=1797208904';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797208904';
+import { applyBuild } from './equip.js?v=1797208904';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797208904';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797208904';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797208904';
+import { fullText } from './manifest.js?v=1797208904';
+import { buildName, buildTagline } from './naming.js?v=1797208904';
+import { makeHighlighter } from './highlight.js?v=1797208904';
+import { nodeLabel } from './loop.js?v=1797208904';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797208904';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797208904';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -184,6 +185,25 @@ function rollIfNeeded(isOpen) {
   if (isOpen || !stillValid) reroll();
 }
 
+// Grandmaster mode: score candidates against the GM fights, this week's champions and surges.
+function gmState() { return { on: false, champions: [], surges: [], activity: null, ...(state.filters.gm || {}) }; }
+function gmArgs() { const g = gmState(); return g.on ? { champions: g.champions, surges: g.surges } : null; }
+function setGM(patch, rerollNow = true) {
+  state.filters.gm = { ...gmState(), ...patch };
+  setLocal('filters', state.filters);
+  if (rerollNow) { reroll(); renderBuild(); renderFashion(); }
+}
+let gmWeekly = null;
+let gmLoading = false;
+async function loadGMWeekly(force = false) {
+  if (gmLoading) return;
+  gmLoading = true;
+  try { gmWeekly = await weeklyGMActivities(state.charId, { force }); }
+  catch (e) { console.warn('weekly GM', e); gmWeekly = []; status('Could not read this week\'s modifiers from Bungie. Use the toggles.', 'err'); }
+  gmLoading = false;
+  renderBuild();
+}
+
 function currentEncounter() {
   return state.encounter ? encounterProfile(state.encounter.act, state.encounter.enc) : null;
 }
@@ -205,7 +225,7 @@ function reroll() {
       // Offline simulator score for the chosen goal (Warlock tables so far; others score 0)
       const byIdW = (id) => state.inv.items.find((x) => x.id === id);
       const weaponElements = ['kinetic', 'energy', 'power'].map((k) => DAMAGE[byIdW(cand.weapons?.[k])?.damage]).filter(Boolean);
-      try { cand.sim = simScore(cand, state.filters.goal || 'all', { weaponElements }); } catch (e) { cand.sim = null; }
+      try { cand.sim = simScore(cand, state.filters.goal || 'all', { weaponElements, gm: gmArgs() }); } catch (e) { cand.sim = null; }
       const sc = (cand.loopCheck ? cand.loopCheck.score : 0) + (cand.sim && !cand.sim.missing ? 5 * cand.sim.score : 0);
       if (!best || sc > best.sc) best = { b: cand, sc };
       if (performance.now() - t0 > 900) break; // keep rerolls snappy
@@ -593,11 +613,16 @@ function renderBuild() {
         const sim = b.sim && !b.sim.missing ? b.sim : null;
         if (sim) {
           const fmt = (v) => (v > 0 ? '+' : '') + Number(v).toFixed(1);
-          const JL = { dps: 'boss DPS', adclear: 'add clear', survival: 'survival' };
-          const parts = Object.entries(sim.parts).map(([k, v]) => `${JL[k]} ${fmt(v)}`).join(' · ');
+          const JL = { dps: 'boss DPS', adclear: 'add clear', survival: 'survival', champions: 'champions', surge: 'surge' };
+          const parts = Object.entries(sim.parts).filter(([k, v]) => JL[k] && typeof v === 'number').map(([k, v]) => `${JL[k]} ${fmt(v)}`).join(' · ');
           const why = sim.why.map((w) => `${fmt(w.value)} ${JL[w.job]}: ${String(w.what).replace(/\b(grenade|melee|class|super):/g, '')}`).join('\n');
-          const goalLabel = GOALS.find((g) => g.id === (state.filters.goal || 'all'))?.label || 'All-around';
-          items.push(`<li class="${sim.score >= 0 ? 'ok' : 'warn'}" data-tip-name="Simulator: ${esc(goalLabel)}" data-tip-kind="0 = average build for this subclass" data-tip-text="${esc(why)}">Simulator (${esc(goalLabel)}): ${esc(fmt(sim.score))} vs an average ${esc(b.subclass?.name || '')} build. ${esc(parts)}</li>`);
+          const goalLabel = (GOALS.find((g) => g.id === (state.filters.goal || 'all'))?.label || 'All-around') + (sim.gm ? ' · GM' : '');
+          items.push(`<li class="${sim.score >= 0 ? 'ok' : 'warn'}" data-tip-name="Simulator: ${esc(goalLabel)}" data-tip-kind="0 = average build for this subclass" data-tip-text="${esc(why)}">Simulator (${esc(goalLabel)}): ${esc(fmt(sim.score))} vs an average ${esc(b.subclass?.name || '')} build. ${esc(parts)}${sim.gm ? ' <span class="muted">(solo model; artifact anti-champion mods not counted)</span>' : ''}</li>`);
+          if (sim.gm && sim.parts.championKillsPerMin) {
+            const k = Object.entries(sim.parts.championKillsPerMin).map(([t, v]) => `${t} ${Number(v).toFixed(1)}/min`).join(' · ');
+            if (k) items.push(`<li class="ok">Champion kills (sim): ${esc(k)}</li>`);
+          }
+          for (const w of sim.why.filter((x) => /can't stun/.test(x.what))) items.push(`<li class="warn">Kit ${esc(w.what.replace(/^kit /, ''))}. Bring a weapon or mod that handles them.</li>`);
         }
         return `<div class="label">Loop check</div><ul class="loopcheck">${items.join('')}</ul>`;
       })() : ''}
@@ -646,6 +671,7 @@ function renderBuild() {
         <div class="goaltabs" role="tablist" aria-label="Build goal">
           ${GOALS.map((g) => `<button class="${(state.filters.goal || 'all') === g.id ? 'on' : ''}" data-goal="${g.id}" data-tip-name="${esc(g.label)}" data-tip-kind="Build goal" data-tip-text="${esc(g.tip)}">${esc(g.label)}</button>`).join('')}
         </div>
+        <button class="gm-toggle ${gmState().on ? 'on' : ''}" id="gm-toggle" data-tip-name="Grandmaster mode" data-tip-kind="Build goal add-on" data-tip-text="Scores rolls against GM fights: tanky adds, champions and this week's surges. Pick the activity or set the toggles.">GM</button>
         <div class="bb-meta">${esc(state.inv.characters.find((c) => c.id === b.charId)?.className || '')} · ${esc(b.elementLabel)}
           <span class="bb-ex" data-tip-name="${esc(b.exoticName)}" data-tip-kind="${esc(b.exoticSlot)} exotic" data-tip-text="${esc(b.exoticBlurb)}" data-tip-el="${esc(b.element)}">◆ ${esc(b.exoticName)}</span>${lockBtn('exotic')}
           ${b.encounter ? `<span class="enc-chip" title="Tuned for this encounter">⚔ ${esc(b.encounter)} <button id="enc-clear" title="Stop tuning for this encounter">✕</button></span>` : ''}</div>
@@ -654,6 +680,23 @@ function renderBuild() {
           <button class="ghost" id="reset-layout" title="Put the cards and panels back where they started">Reset layout</button>
         </div>
       </div>
+      ${gmState().on ? (() => {
+        const g = gmState();
+        const CL = { barrier: 'Barrier', overload: 'Overload', unstoppable: 'Unstoppable' };
+        const acts = gmWeekly || [];
+        return `<div class="gm-row">
+          <select id="gm-act" title="This week's activities with champions (live from Bungie)">
+            <option value="">${gmWeekly && !gmLoading ? (acts.length ? 'This week: pick an activity' : 'No champion activities found') : 'Loading this week...'}</option>
+            ${acts.map((a) => `<option value="${a.hash}" ${String(g.activity) === String(a.hash) ? 'selected' : ''}>${esc(a.name)} · ${esc(a.champions.map((c) => CL[c]).join('/'))}${a.surges.length ? ' · ' + esc(a.surges.join('/')) : ''}</option>`).join('')}
+          </select>
+          <span class="gm-lbl">Champions</span>
+          ${CHAMPION_TYPES.map((c) => `<button class="gm-chip ${g.champions.includes(c) ? 'on' : ''}" data-gm-champ="${c}">${CL[c]}</button>`).join('')}
+          <span class="gm-lbl">Surges</span>
+          ${SURGE_ELEMENTS.map((e) => `<button class="gm-chip el-${e} ${g.surges.includes(e) ? 'on' : ''}" data-gm-surge="${e}">${e[0].toUpperCase() + e.slice(1)}</button>`).join('')}
+          <button class="ghost gm-refresh" id="gm-refresh" title="Read this week's modifiers from Bungie again">⟳</button>
+          <span class="gm-note">No champions picked = all three. Solo model; artifact anti-champion mods not counted.</span>
+        </div>`;
+      })() : ''}
       <div class="bb-main">
         <div class="bb-name">
           <div class="build-name">${esc(buildName(b))}</div>
@@ -688,6 +731,24 @@ function renderBuild() {
   };
   const encClear = $('#enc-clear');
   if (encClear) encClear.onclick = () => { state.encounter = null; setLocal('encounter', null); reroll(); renderBuild(); renderFashion(); renderActivities(); };
+  const gmT = $('#gm-toggle');
+  if (gmT) gmT.onclick = () => { const on = !gmState().on; setGM({ on }); };
+  if (gmState().on && !gmWeekly && !gmLoading) loadGMWeekly();
+  const gmAct = $('#gm-act');
+  if (gmAct) gmAct.onchange = () => {
+    const a = (gmWeekly || []).find((x) => String(x.hash) === gmAct.value);
+    setGM(a ? { activity: a.hash, champions: a.champions, surges: a.surges } : { activity: null });
+  };
+  for (const t of el.querySelectorAll('[data-gm-champ]')) t.onclick = () => {
+    const g = gmState(); const c = t.dataset.gmChamp;
+    setGM({ activity: null, champions: g.champions.includes(c) ? g.champions.filter((x) => x !== c) : [...g.champions, c] });
+  };
+  for (const t of el.querySelectorAll('[data-gm-surge]')) t.onclick = () => {
+    const g = gmState(); const e = t.dataset.gmSurge;
+    setGM({ activity: null, surges: g.surges.includes(e) ? g.surges.filter((x) => x !== e) : [...g.surges, e] });
+  };
+  const gmR = $('#gm-refresh');
+  if (gmR) gmR.onclick = () => { loadGMWeekly(true); renderBuild(); };
   for (const t of el.querySelectorAll('[data-goal]')) {
     t.onclick = () => {
       if ((state.filters.goal || 'all') === t.dataset.goal) return;

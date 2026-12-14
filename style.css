@@ -706,3 +706,18 @@ body[data-el="stasis"] { --page-el: var(--stasis); } body[data-el="strand"] { --
 /* Legs (zoomed out): size the box to the render's own 16:9 shape so the picture fills it
    edge to edge and the feathered mask hides every edge (no lighter rectangle). */
 .build-bar.has-shot.slot-legs::after { width: auto; aspect-ratio: 16 / 9; right: 30%; background-size: cover, 100% 100%; background-position: center, center; }
+
+/* Grandmaster mode */
+.gm-toggle { flex: none; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 800; letter-spacing: 1.5px; }
+.gm-toggle:hover { color: #e9edf2; }
+.gm-toggle.on { color: #ffcf6b; border-color: #ffcf6b; box-shadow: inset 0 0 10px -4px #ffcf6b; }
+.gm-row { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; padding: 6px 8px; border: 1px solid rgba(255,207,107,.25); border-radius: 10px; background: rgba(0,0,0,.25); }
+.gm-row select { max-width: 360px; padding: 5px 8px; font-size: 12px; background: #11151a; color: #e9edf2; border: 1px solid var(--line); border-radius: 8px; }
+.gm-lbl { margin-left: 8px; font-size: 10px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); }
+.gm-chip { padding: 4px 9px; font-size: 11.5px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); }
+.gm-chip.on { color: #0d1014; background: #ffcf6b; border-color: #ffcf6b; }
+.gm-chip.el-arc.on { background: var(--arc); border-color: var(--arc); } .gm-chip.el-solar.on { background: var(--solar); border-color: var(--solar); }
+.gm-chip.el-void.on { background: var(--void); border-color: var(--void); } .gm-chip.el-stasis.on { background: var(--stasis); border-color: var(--stasis); }
+.gm-chip.el-strand.on { background: var(--strand); border-color: var(--strand); }
+.gm-refresh { padding: 3px 8px; }
+.gm-note { margin-left: auto; font-size: 11px; color: var(--muted); }

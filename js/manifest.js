@@ -2,8 +2,8 @@
 // needs, and caches it on the device. First load is slow (big download),
 // after that it loads from the device until Bungie ships a new version.
 
-import { api } from './bungie.js?v=1797203631';
-import { getBig, setBig } from './store.js?v=1797203631';
+import { api } from './bungie.js?v=1797208904';
+import { getBig, setBig } from './store.js?v=1797208904';
 
 const BASE = 'https://www.bungie.net';
 const KEEP_TYPES = new Set([2, 3, 16, 19]); // armor, weapon, subclass, mod/plug
