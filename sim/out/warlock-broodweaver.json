@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T00:34:26.016Z",
+ "generated": "2026-12-14T03:02:17.727Z",
  "subclass": "Broodweaver",
  "builds": 4000,
  "runsPerBuild": 3,
@@ -608,232 +608,193 @@
   },
   "gm-champions": {
    "champ_barrier": {
-    "mean": 0.068,
-    "sd": 0.29,
+    "mean": 0.061,
+    "sd": 0.286,
     "main": {
-     "The Wanderer": -0.007,
-     "Mindspun Invocation": 0.006,
-     "Thread of Binding": 0.003,
-     "Thread of Propagation": 0.022,
-     "Thread of Ascent": -0.011,
+     "The Wanderer": 0.002,
+     "Mindspun Invocation": 0.012,
+     "Thread of Binding": 0.005,
+     "Thread of Propagation": 0.021,
+     "Thread of Ascent": -0.015,
      "Thread of Rebirth": 0.003,
-     "Deimosuffusion": -0.06,
-     "grenade:Shackle Grenade": -0.036,
-     "class:Empowering Rift": 0.049,
-     "matchingWeapons:1": -0.01,
-     "Weaver's Call": 0.052,
+     "Deimosuffusion": -0.055,
+     "grenade:Shackle Grenade": -0.03,
+     "class:Empowering Rift": 0.037,
+     "matchingWeapons:1": -0.008,
+     "Weaver's Call": 0.038,
      "Thread of Mind": 0.003,
-     "Thread of Fury": -0.013,
-     "Claws of Ahamkara": -0.063,
-     "grenade:Grapple": 0.052,
-     "class:Healing Rift": -0.049,
-     "matchingWeapons:2": 0.001,
+     "Thread of Fury": -0.012,
+     "Claws of Ahamkara": -0.058,
+     "grenade:Grapple": 0.056,
+     "class:Healing Rift": -0.037,
+     "matchingWeapons:2": -0.001,
      "Thread of Evolution": -0.007,
-     "Thread of Finality": -0.009,
-     "Boots of the Assembler": -0.018,
-     "grenade:Threadling Grenade": -0.01,
-     "matchingWeapons:3": 0.01,
-     "Weavewalk": -0.051,
-     "Thread of Continuity": -0.01,
-     "Thread of Generation": 0.005,
-     "Vesper of Radius": -0.058,
-     "grenade:Slicewire Grenade": -0.009,
+     "Thread of Finality": -0.007,
+     "Boots of the Assembler": -0.053,
+     "grenade:Threadling Grenade": -0.016,
+     "matchingWeapons:3": 0.008,
+     "Weavewalk": -0.052,
+     "Thread of Continuity": -0.009,
+     "Thread of Generation": 0.007,
+     "Vesper of Radius": -0.055,
+     "grenade:Slicewire Grenade": -0.013,
      "matchingWeapons:0": 0.009,
      "Thread of Transmutation": 0.012,
-     "Winter's Guile": -0.053,
-     "Thread of Warding": 0.014,
-     "Swarmers": -0.06,
-     "Thread of Wisdom": -0.012,
-     "Nezarec's Sin": -0.059,
-     "Thread of Isolation": 0.002,
-     "Verity's Brow": -0.059,
-     "Apotheosis Veil": -0.058,
-     "Karnstein Armlets": -0.06,
-     "Eye of Another World": -0.053,
-     "Felwinter's Helm": -0.056,
-     "Mataiodoxía": 0.766,
-     "Chromatic Fire": -0.062,
-     "Sanguine Alchemy": -0.034,
-     "The Stag": -0.06,
-     "Rain of Fire": 0.257,
+     "Winter's Guile": -0.051,
+     "Thread of Warding": 0.016,
+     "Swarmers": -0.058,
+     "Thread of Wisdom": -0.015,
+     "Nezarec's Sin": -0.056,
+     "Thread of Isolation": -0.002,
+     "Verity's Brow": -0.053,
+     "Apotheosis Veil": -0.059,
+     "Karnstein Armlets": -0.055,
+     "Eye of Another World": -0.052,
+     "Felwinter's Helm": -0.055,
+     "Mataiodoxía": 0.789,
+     "Chromatic Fire": -0.058,
+     "Sanguine Alchemy": -0.056,
+     "The Stag": -0.056,
+     "Rain of Fire": 0.239,
      "Mantle of Battle Harmony": -0.053
     },
     "pairs": {
-     "grenade:Shackle Grenade + Mataiodoxía": -0.439,
-     "class:Empowering Rift + Weaver's Call": 0.075,
-     "class:Empowering Rift + Mataiodoxía": 0.668,
-     "matchingWeapons:1 + Rain of Fire": -0.264,
-     "Weaver's Call + class:Healing Rift": -0.075,
-     "Weaver's Call + Mataiodoxía": 0.403,
-     "grenade:Grapple + Mataiodoxía": 0.802,
-     "class:Healing Rift + Mataiodoxía": -0.668,
-     "grenade:Threadling Grenade + Mataiodoxía": -0.224,
-     "matchingWeapons:3 + Rain of Fire": 0.332,
-     "Weavewalk + Mataiodoxía": -0.61,
-     "grenade:Slicewire Grenade + Mataiodoxía": -0.231,
-     "Thread of Transmutation + Mataiodoxía": 0.272,
-     "Thread of Wisdom + Mataiodoxía": -0.236,
-     "Thread of Isolation + Mataiodoxía": 0.281
+     "Thread of Ascent + Mataiodoxía": -0.199,
+     "grenade:Shackle Grenade + Mataiodoxía": -0.47,
+     "class:Empowering Rift + Mataiodoxía": 0.685,
+     "matchingWeapons:1 + Rain of Fire": -0.232,
+     "Weaver's Call + Mataiodoxía": 0.394,
+     "grenade:Grapple + Mataiodoxía": 0.852,
+     "class:Healing Rift + Mataiodoxía": -0.685,
+     "grenade:Threadling Grenade + Mataiodoxía": -0.242,
+     "matchingWeapons:3 + Rain of Fire": 0.3,
+     "Weavewalk + Mataiodoxía": -0.618,
+     "grenade:Slicewire Grenade + Mataiodoxía": -0.238,
+     "Thread of Transmutation + Mataiodoxía": 0.289,
+     "Thread of Wisdom + Mataiodoxía": -0.248,
+     "Thread of Isolation + Mataiodoxía": 0.258
     }
    },
    "champ_overload": {
-    "mean": 0.006,
-    "sd": 0.032,
+    "mean": 0,
+    "sd": 0,
     "main": {
-     "The Wanderer": -0.007,
-     "Mindspun Invocation": -0.005,
-     "Thread of Binding": -0.001,
-     "Thread of Propagation": 0.001,
-     "Thread of Ascent": 0.002,
-     "Thread of Rebirth": 0.002,
-     "Deimosuffusion": -0.006,
-     "grenade:Shackle Grenade": -0.007,
-     "class:Empowering Rift": 0.013,
+     "The Wanderer": 0,
+     "Mindspun Invocation": 0,
+     "Thread of Binding": 0,
+     "Thread of Propagation": 0,
+     "Thread of Ascent": 0,
+     "Thread of Rebirth": 0,
+     "Deimosuffusion": 0,
+     "grenade:Shackle Grenade": 0,
+     "class:Empowering Rift": 0,
      "matchingWeapons:1": 0,
-     "Weaver's Call": 0.013,
-     "Thread of Mind": -0.001,
-     "Thread of Fury": -0.002,
-     "Claws of Ahamkara": -0.002,
-     "grenade:Grapple": -0.001,
-     "class:Healing Rift": -0.013,
+     "Weaver's Call": 0,
+     "Thread of Mind": 0,
+     "Thread of Fury": 0,
+     "Claws of Ahamkara": 0,
+     "grenade:Grapple": 0,
+     "class:Healing Rift": 0,
      "matchingWeapons:2": 0,
-     "Thread of Evolution": 0.002,
-     "Thread of Finality": 0.001,
-     "Boots of the Assembler": 0.04,
-     "grenade:Threadling Grenade": 0.006,
-     "matchingWeapons:3": 0.001,
+     "Thread of Evolution": 0,
+     "Thread of Finality": 0,
+     "Boots of the Assembler": 0,
+     "grenade:Threadling Grenade": 0,
+     "matchingWeapons:3": 0,
      "Weavewalk": 0,
-     "Thread of Continuity": -0.001,
-     "Thread of Generation": -0.001,
-     "Vesper of Radius": -0.004,
-     "grenade:Slicewire Grenade": 0.003,
-     "matchingWeapons:0": -0.001,
+     "Thread of Continuity": 0,
+     "Thread of Generation": 0,
+     "Vesper of Radius": 0,
+     "grenade:Slicewire Grenade": 0,
+     "matchingWeapons:0": 0,
      "Thread of Transmutation": 0,
-     "Winter's Guile": -0.004,
-     "Thread of Warding": -0.001,
-     "Swarmers": -0.004,
-     "Thread of Wisdom": -0.002,
-     "Nezarec's Sin": -0.004,
-     "Thread of Isolation": 0.001,
-     "Verity's Brow": -0.005,
-     "Apotheosis Veil": -0.002,
-     "Karnstein Armlets": -0.004,
-     "Eye of Another World": 0.001,
-     "Felwinter's Helm": -0.004,
-     "Mataiodoxía": -0.006,
-     "Chromatic Fire": -0.004,
-     "Sanguine Alchemy": 0.021,
-     "The Stag": -0.003,
+     "Winter's Guile": 0,
+     "Thread of Warding": 0,
+     "Swarmers": 0,
+     "Thread of Wisdom": 0,
+     "Nezarec's Sin": 0,
+     "Thread of Isolation": 0,
+     "Verity's Brow": 0,
+     "Apotheosis Veil": 0,
+     "Karnstein Armlets": 0,
+     "Eye of Another World": 0,
+     "Felwinter's Helm": 0,
+     "Mataiodoxía": 0,
+     "Chromatic Fire": 0,
+     "Sanguine Alchemy": 0,
+     "The Stag": 0,
      "Rain of Fire": 0,
-     "Mantle of Battle Harmony": 0.002
+     "Mantle of Battle Harmony": 0
     },
-    "pairs": {
-     "The Wanderer + Mindspun Invocation": 0.01,
-     "The Wanderer + class:Empowering Rift": -0.015,
-     "The Wanderer + class:Healing Rift": 0.015,
-     "The Wanderer + Boots of the Assembler": -0.039,
-     "Mindspun Invocation + class:Empowering Rift": -0.01,
-     "Mindspun Invocation + class:Healing Rift": 0.01,
-     "Mindspun Invocation + Boots of the Assembler": -0.023,
-     "Thread of Ascent + Boots of the Assembler": 0.047,
-     "Thread of Ascent + Sanguine Alchemy": -0.021,
-     "grenade:Shackle Grenade + class:Empowering Rift": -0.015,
-     "grenade:Shackle Grenade + Weaver's Call": -0.015,
-     "grenade:Shackle Grenade + class:Healing Rift": 0.015,
-     "grenade:Shackle Grenade + Boots of the Assembler": -0.034,
-     "grenade:Shackle Grenade + Sanguine Alchemy": -0.026,
-     "class:Empowering Rift + Weaver's Call": 0.025,
-     "class:Empowering Rift + Boots of the Assembler": 0.086,
-     "class:Empowering Rift + grenade:Threadling Grenade": 0.012,
-     "class:Empowering Rift + Sanguine Alchemy": 0.046,
-     "Weaver's Call + class:Healing Rift": -0.025,
-     "Weaver's Call + Boots of the Assembler": 0.074,
-     "Weaver's Call + grenade:Threadling Grenade": 0.012,
-     "Weaver's Call + Weavewalk": 0.009,
-     "Weaver's Call + Sanguine Alchemy": 0.045,
-     "Thread of Mind + Boots of the Assembler": -0.023,
-     "class:Healing Rift + Boots of the Assembler": -0.086,
-     "class:Healing Rift + grenade:Threadling Grenade": -0.012,
-     "class:Healing Rift + Sanguine Alchemy": -0.046,
-     "Thread of Evolution + Boots of the Assembler": 0.034,
-     "Thread of Finality + Boots of the Assembler": 0.022,
-     "Boots of the Assembler + grenade:Threadling Grenade": 0.024,
-     "Boots of the Assembler + Thread of Continuity": -0.023,
-     "Boots of the Assembler + grenade:Slicewire Grenade": 0.024,
-     "Boots of the Assembler + Thread of Wisdom": -0.022,
-     "grenade:Threadling Grenade + Sanguine Alchemy": 0.037,
-     "Weavewalk + Sanguine Alchemy": -0.022,
-     "Thread of Isolation + Sanguine Alchemy": 0.024
-    }
+    "pairs": {}
    },
    "champ_unstoppable": {
-    "mean": 0.274,
-    "sd": 0.445,
+    "mean": 0.273,
+    "sd": 0.456,
     "main": {
-     "The Wanderer": -0.04,
-     "Mindspun Invocation": 0.042,
-     "Thread of Binding": 0.009,
-     "Thread of Propagation": -0.025,
-     "Thread of Ascent": 0.011,
-     "Thread of Rebirth": 0.017,
-     "Deimosuffusion": 0.21,
-     "grenade:Shackle Grenade": 0.918,
-     "class:Empowering Rift": 0.184,
-     "matchingWeapons:1": 0.032,
-     "Weaver's Call": 0.05,
-     "Thread of Mind": 0.022,
-     "Thread of Fury": -0.002,
-     "Claws of Ahamkara": -0.059,
-     "grenade:Grapple": -0.307,
-     "class:Healing Rift": -0.184,
-     "matchingWeapons:2": -0.014,
-     "Thread of Evolution": -0.026,
-     "Thread of Finality": -0.032,
-     "Boots of the Assembler": 0.025,
-     "grenade:Threadling Grenade": -0.292,
-     "matchingWeapons:3": -0.007,
-     "Weavewalk": -0.052,
-     "Thread of Continuity": -0.007,
-     "Thread of Generation": 0.034,
-     "Vesper of Radius": -0.064,
-     "grenade:Slicewire Grenade": -0.267,
-     "matchingWeapons:0": -0.033,
-     "Thread of Transmutation": 0.01,
-     "Winter's Guile": -0.01,
+     "The Wanderer": -0.035,
+     "Mindspun Invocation": 0.054,
+     "Thread of Binding": 0.01,
+     "Thread of Propagation": -0.022,
+     "Thread of Ascent": 0.012,
+     "Thread of Rebirth": 0.015,
+     "Deimosuffusion": 0.224,
+     "grenade:Shackle Grenade": 0.945,
+     "class:Empowering Rift": 0.171,
+     "matchingWeapons:1": 0.036,
+     "Weaver's Call": 0.034,
+     "Thread of Mind": 0.023,
+     "Thread of Fury": -0.004,
+     "Claws of Ahamkara": -0.058,
+     "grenade:Grapple": -0.309,
+     "class:Healing Rift": -0.171,
+     "matchingWeapons:2": -0.015,
+     "Thread of Evolution": -0.027,
+     "Thread of Finality": -0.034,
+     "Boots of the Assembler": -0.022,
+     "grenade:Threadling Grenade": -0.305,
+     "matchingWeapons:3": -0.012,
+     "Weavewalk": -0.053,
+     "Thread of Continuity": -0.009,
+     "Thread of Generation": 0.042,
+     "Vesper of Radius": -0.07,
+     "grenade:Slicewire Grenade": -0.277,
+     "matchingWeapons:0": -0.032,
+     "Thread of Transmutation": 0.012,
+     "Winter's Guile": -0.007,
      "Thread of Warding": 0.011,
-     "Swarmers": -0.055,
-     "Thread of Wisdom": -0.016,
-     "Nezarec's Sin": -0.037,
-     "Thread of Isolation": -0.007,
-     "Verity's Brow": 0.042,
+     "Swarmers": -0.051,
+     "Thread of Wisdom": -0.018,
+     "Nezarec's Sin": -0.03,
+     "Thread of Isolation": -0.011,
+     "Verity's Brow": 0.053,
      "Apotheosis Veil": -0.029,
-     "Karnstein Armlets": -0.004,
-     "Eye of Another World": 0.034,
-     "Felwinter's Helm": 0.015,
-     "Mataiodoxía": 0.038,
-     "Chromatic Fire": 0.008,
-     "Sanguine Alchemy": -0.027,
-     "The Stag": 0.006,
-     "Rain of Fire": -0.024,
-     "Mantle of Battle Harmony": 0.04
+     "Karnstein Armlets": -0.002,
+     "Eye of Another World": 0.042,
+     "Felwinter's Helm": 0.012,
+     "Mataiodoxía": 0.067,
+     "Chromatic Fire": 0.015,
+     "Sanguine Alchemy": -0.057,
+     "The Stag": 0.001,
+     "Rain of Fire": -0.028,
+     "Mantle of Battle Harmony": 0.038
     },
     "pairs": {
-     "The Wanderer + grenade:Shackle Grenade": -0.313,
-     "The Wanderer + class:Empowering Rift": -0.123,
-     "The Wanderer + class:Healing Rift": 0.123,
-     "The Wanderer + grenade:Slicewire Grenade": 0.158,
-     "Mindspun Invocation + grenade:Shackle Grenade": 0.285,
-     "grenade:Shackle Grenade + class:Empowering Rift": 0.573,
-     "grenade:Shackle Grenade + Weaver's Call": 0.151,
-     "grenade:Shackle Grenade + class:Healing Rift": -0.573,
-     "class:Empowering Rift + Weaver's Call": 0.17,
-     "class:Empowering Rift + grenade:Grapple": -0.212,
-     "class:Empowering Rift + grenade:Threadling Grenade": -0.181,
-     "class:Empowering Rift + grenade:Slicewire Grenade": -0.201,
-     "Weaver's Call + class:Healing Rift": -0.17,
-     "grenade:Grapple + class:Healing Rift": 0.212,
-     "class:Healing Rift + grenade:Threadling Grenade": 0.181,
-     "class:Healing Rift + grenade:Slicewire Grenade": 0.201
+     "The Wanderer + grenade:Shackle Grenade": -0.335,
+     "The Wanderer + grenade:Slicewire Grenade": 0.162,
+     "Mindspun Invocation + grenade:Shackle Grenade": 0.311,
+     "Deimosuffusion + Weaver's Call": 0.285,
+     "grenade:Shackle Grenade + class:Empowering Rift": 0.586,
+     "grenade:Shackle Grenade + Weaver's Call": 0.155,
+     "grenade:Shackle Grenade + class:Healing Rift": -0.586,
+     "class:Empowering Rift + Weaver's Call": 0.13,
+     "class:Empowering Rift + grenade:Grapple": -0.206,
+     "class:Empowering Rift + grenade:Threadling Grenade": -0.198,
+     "class:Empowering Rift + grenade:Slicewire Grenade": -0.205,
+     "Weaver's Call + class:Healing Rift": -0.13,
+     "grenade:Grapple + class:Healing Rift": 0.206,
+     "class:Healing Rift + grenade:Threadling Grenade": 0.198,
+     "class:Healing Rift + grenade:Slicewire Grenade": 0.205
     }
    }
   },
@@ -2538,38 +2499,6 @@
      }
     },
     {
-     "score": 2.75,
-     "build": {
-      "grenade": "Grapple",
-      "melee": "Arcane Needle",
-      "class": "Empowering Rift",
-      "super": "Needlestorm",
-      "aspects": [
-       "Weavewalk",
-       "Weaver's Call"
-      ],
-      "fragments": [
-       "Thread of Warding",
-       "Thread of Transmutation",
-       "Thread of Continuity",
-       "Thread of Generation"
-      ],
-      "exotic": "Mataiodoxía",
-      "weapons": {
-       "primary": {
-        "element": "kinetic"
-       },
-       "special": {
-        "element": "solar",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "strand"
-       }
-      }
-     }
-    },
-    {
      "score": 2.667,
      "build": {
       "grenade": "Grapple",
@@ -2602,30 +2531,30 @@
      }
     },
     {
-     "score": 2.583,
+     "score": 2.667,
      "build": {
       "grenade": "Grapple",
       "melee": "Arcane Needle",
-      "class": "Healing Rift",
+      "class": "Empowering Rift",
       "super": "Needlestorm",
       "aspects": [
-       "The Wanderer",
-       "Mindspun Invocation"
+       "Weavewalk",
+       "Weaver's Call"
       ],
       "fragments": [
+       "Thread of Warding",
        "Thread of Transmutation",
-       "Thread of Wisdom",
-       "Thread of Rebirth",
-       "Thread of Isolation"
+       "Thread of Continuity",
+       "Thread of Generation"
       ],
-      "exotic": "Rain of Fire",
+      "exotic": "Mataiodoxía",
       "weapons": {
        "primary": {
-        "element": "strand"
+        "element": "kinetic"
        },
        "special": {
-        "element": "kinetic",
-        "type": "fusion"
+        "element": "solar",
+        "type": "other"
        },
        "heavy": {
         "element": "strand"
@@ -2634,7 +2563,7 @@
      }
     },
     {
-     "score": 2.583,
+     "score": 2.5,
      "build": {
       "grenade": "Grapple",
       "melee": "Arcane Needle",
@@ -2642,13 +2571,45 @@
       "super": "Needlestorm",
       "aspects": [
        "Weaver's Call",
-       "Mindspun Invocation"
+       "Weavewalk"
       ],
       "fragments": [
-       "Thread of Transmutation",
+       "Thread of Continuity",
        "Thread of Isolation",
        "Thread of Rebirth",
-       "Thread of Generation"
+       "Thread of Propagation"
+      ],
+      "exotic": "Mataiodoxía",
+      "weapons": {
+       "primary": {
+        "element": "kinetic"
+       },
+       "special": {
+        "element": "stasis",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "strand"
+       }
+      }
+     }
+    },
+    {
+     "score": 2.5,
+     "build": {
+      "grenade": "Grapple",
+      "melee": "Arcane Needle",
+      "class": "Empowering Rift",
+      "super": "Needlestorm",
+      "aspects": [
+       "Weaver's Call",
+       "The Wanderer"
+      ],
+      "fragments": [
+       "Thread of Generation",
+       "Thread of Transmutation",
+       "Thread of Isolation",
+       "Thread of Rebirth"
       ],
       "exotic": "Mataiodoxía",
       "weapons": {
@@ -2656,7 +2617,7 @@
         "element": "strand"
        },
        "special": {
-        "element": "strand",
+        "element": "arc",
         "type": "other"
        },
        "heavy": {
@@ -2668,7 +2629,71 @@
    ],
    "champ_overload": [
     {
-     "score": 0.25,
+     "score": 0,
+     "build": {
+      "grenade": "Shackle Grenade",
+      "melee": "Arcane Needle",
+      "class": "Empowering Rift",
+      "super": "Needlestorm",
+      "aspects": [
+       "The Wanderer",
+       "Mindspun Invocation"
+      ],
+      "fragments": [
+       "Thread of Binding",
+       "Thread of Propagation",
+       "Thread of Ascent",
+       "Thread of Rebirth"
+      ],
+      "exotic": "Deimosuffusion",
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "strand",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "stasis"
+       }
+      }
+     }
+    },
+    {
+     "score": 0,
+     "build": {
+      "grenade": "Grapple",
+      "melee": "Arcane Needle",
+      "class": "Healing Rift",
+      "super": "Needlestorm",
+      "aspects": [
+       "Weaver's Call",
+       "The Wanderer"
+      ],
+      "fragments": [
+       "Thread of Binding",
+       "Thread of Mind",
+       "Thread of Propagation",
+       "Thread of Fury"
+      ],
+      "exotic": "Claws of Ahamkara",
+      "weapons": {
+       "primary": {
+        "element": "strand"
+       },
+       "special": {
+        "element": "arc",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "strand"
+       }
+      }
+     }
+    },
+    {
+     "score": 0,
      "build": {
       "grenade": "Threadling Grenade",
       "melee": "Arcane Needle",
@@ -2700,151 +2725,53 @@
      }
     },
     {
-     "score": 0.25,
+     "score": 0,
      "build": {
-      "grenade": "Threadling Grenade",
+      "grenade": "Slicewire Grenade",
       "melee": "Arcane Needle",
-      "class": "Empowering Rift",
+      "class": "Healing Rift",
       "super": "Needlestorm",
       "aspects": [
-       "Weaver's Call",
-       "Mindspun Invocation"
-      ],
-      "fragments": [
-       "Thread of Warding",
-       "Thread of Generation",
-       "Thread of Binding",
-       "Thread of Continuity"
-      ],
-      "exotic": "Boots of the Assembler",
-      "weapons": {
-       "primary": {
-        "element": "strand"
-       },
-       "special": {
-        "element": "strand",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "void"
-       }
-      }
-     }
-    },
-    {
-     "score": 0.25,
-     "build": {
-      "grenade": "Threadling Grenade",
-      "melee": "Arcane Needle",
-      "class": "Empowering Rift",
-      "super": "Needlestorm",
-      "aspects": [
-       "Mindspun Invocation",
-       "Weaver's Call"
+       "The Wanderer",
+       "Weavewalk"
       ],
       "fragments": [
        "Thread of Evolution",
-       "Thread of Rebirth",
-       "Thread of Ascent",
-       "Thread of Transmutation"
-      ],
-      "exotic": "Boots of the Assembler",
-      "weapons": {
-       "primary": {
-        "element": "strand"
-       },
-       "special": {
-        "element": "stasis",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "strand"
-       }
-      }
-     }
-    },
-    {
-     "score": 0.25,
-     "build": {
-      "grenade": "Threadling Grenade",
-      "melee": "Arcane Needle",
-      "class": "Empowering Rift",
-      "super": "Needlestorm",
-      "aspects": [
-       "Weaver's Call",
-       "Mindspun Invocation"
-      ],
-      "fragments": [
-       "Thread of Warding",
-       "Thread of Mind",
-       "Thread of Ascent",
-       "Thread of Evolution"
-      ],
-      "exotic": "Boots of the Assembler",
-      "weapons": {
-       "primary": {
-        "element": "arc"
-       },
-       "special": {
-        "element": "solar",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "void"
-       }
-      }
-     }
-    },
-    {
-     "score": 0.25,
-     "build": {
-      "grenade": "Grapple",
-      "melee": "Arcane Needle",
-      "class": "Empowering Rift",
-      "super": "Needlestorm",
-      "aspects": [
-       "Weavewalk",
-       "Weaver's Call"
-      ],
-      "fragments": [
-       "Thread of Finality",
+       "Thread of Continuity",
        "Thread of Fury",
-       "Thread of Isolation",
        "Thread of Generation"
       ],
-      "exotic": "Boots of the Assembler",
+      "exotic": "Vesper of Radius",
       "weapons": {
        "primary": {
-        "element": "strand"
+        "element": "void"
        },
        "special": {
-        "element": "strand",
+        "element": "kinetic",
         "type": "other"
        },
        "heavy": {
-        "element": "strand"
+        "element": "arc"
        }
       }
      }
-    }
-   ],
-   "champ_unstoppable": [
+    },
     {
-     "score": 2.25,
+     "score": 0,
      "build": {
-      "grenade": "Shackle Grenade",
+      "grenade": "Threadling Grenade",
       "melee": "Arcane Needle",
       "class": "Empowering Rift",
       "super": "Needlestorm",
       "aspects": [
-       "Weaver's Call",
-       "Mindspun Invocation"
+       "The Wanderer",
+       "Weaver's Call"
       ],
       "fragments": [
-       "Thread of Evolution",
-       "Thread of Generation",
-       "Thread of Isolation",
-       "Thread of Fury"
+       "Thread of Transmutation",
+       "Thread of Binding",
+       "Thread of Fury",
+       "Thread of Continuity"
       ],
       "exotic": "Vesper of Radius",
       "weapons": {
@@ -2852,7 +2779,7 @@
         "element": "strand"
        },
        "special": {
-        "element": "strand",
+        "element": "solar",
         "type": "other"
        },
        "heavy": {
@@ -2860,7 +2787,9 @@
        }
       }
      }
-    },
+    }
+   ],
+   "champ_unstoppable": [
     {
      "score": 2.167,
      "build": {
@@ -2873,22 +2802,22 @@
        "Weaver's Call"
       ],
       "fragments": [
-       "Thread of Rebirth",
+       "Thread of Binding",
        "Thread of Wisdom",
-       "Thread of Finality",
+       "Thread of Isolation",
        "Thread of Mind"
       ],
-      "exotic": "Eye of Another World",
+      "exotic": "Deimosuffusion",
       "weapons": {
        "primary": {
-        "element": "kinetic"
+        "element": "arc"
        },
        "special": {
         "element": "strand",
         "type": "other"
        },
        "heavy": {
-        "element": "strand"
+        "element": "solar"
        }
       }
      }
@@ -2937,15 +2866,15 @@
        "Mindspun Invocation"
       ],
       "fragments": [
-       "Thread of Fury",
-       "Thread of Binding",
-       "Thread of Propagation",
-       "Thread of Mind"
+       "Thread of Mind",
+       "Thread of Finality",
+       "Thread of Ascent",
+       "Thread of Fury"
       ],
-      "exotic": "Eye of Another World",
+      "exotic": "Felwinter's Helm",
       "weapons": {
        "primary": {
-        "element": "strand"
+        "element": "solar"
        },
        "special": {
         "element": "strand",
@@ -2965,26 +2894,58 @@
       "class": "Empowering Rift",
       "super": "Needlestorm",
       "aspects": [
-       "Weaver's Call",
-       "Mindspun Invocation"
+       "Mindspun Invocation",
+       "Weaver's Call"
       ],
       "fragments": [
-       "Thread of Isolation",
-       "Thread of Finality",
+       "Thread of Evolution",
+       "Thread of Binding",
        "Thread of Generation",
        "Thread of Warding"
       ],
-      "exotic": "Swarmers",
+      "exotic": "Karnstein Armlets",
       "weapons": {
        "primary": {
         "element": "strand"
        },
        "special": {
-        "element": "arc",
-        "type": "other"
+        "element": "strand",
+        "type": "fusion"
        },
        "heavy": {
         "element": "strand"
+       }
+      }
+     }
+    },
+    {
+     "score": 2.083,
+     "build": {
+      "grenade": "Shackle Grenade",
+      "melee": "Arcane Needle",
+      "class": "Empowering Rift",
+      "super": "Needlestorm",
+      "aspects": [
+       "Weaver's Call",
+       "Mindspun Invocation"
+      ],
+      "fragments": [
+       "Thread of Binding",
+       "Thread of Propagation",
+       "Thread of Transmutation",
+       "Thread of Rebirth"
+      ],
+      "exotic": "Mantle of Battle Harmony",
+      "weapons": {
+       "primary": {
+        "element": "strand"
+       },
+       "special": {
+        "element": "strand",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
        }
       }
      }

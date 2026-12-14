@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T00:34:21.879Z",
+ "generated": "2026-12-14T03:06:34.510Z",
  "subclass": "Shadebinder",
  "builds": 4000,
  "runsPerBuild": 3,
@@ -628,137 +628,134 @@
   "gm-champions": {
    "champ_barrier": {
     "mean": 0.013,
-    "sd": 0.162,
+    "sd": 0.154,
     "main": {
      "Bleak Watcher": -0.002,
-     "Frostpulse": -0.006,
-     "Whisper of Rime": -0.01,
+     "Frostpulse": -0.005,
+     "Whisper of Rime": -0.009,
      "Whisper of Conduction": 0.001,
-     "Whisper of Refraction": 0.011,
+     "Whisper of Refraction": 0.01,
      "Whisper of Torment": 0.003,
-     "Ballidorse Wrathweavers": -0.014,
+     "Ballidorse Wrathweavers": -0.013,
      "grenade:Duskfield Grenade": -0.001,
      "class:Empowering Rift": -0.001,
      "matchingWeapons:2": 0,
      "Iceflare Bolts": 0.002,
-     "Whisper of Hedrons": 0.006,
+     "Whisper of Hedrons": 0.005,
      "Whisper of Impetus": 0,
      "Whisper of Fissures": -0.012,
-     "Claws of Ahamkara": -0.014,
-     "grenade:Shatter Grenade": 0.008,
+     "Claws of Ahamkara": -0.013,
+     "grenade:Shatter Grenade": 0.007,
      "class:Healing Rift": 0.001,
-     "Whisper of Bonds": -0.004,
-     "Boots of the Assembler": -0.014,
+     "Whisper of Bonds": -0.003,
+     "Boots of the Assembler": -0.013,
      "grenade:Coldsnap Grenade": -0.007,
-     "matchingWeapons:3": 0.013,
+     "matchingWeapons:3": 0.012,
      "Glacial Harvest": 0.005,
      "Whisper of Rending": -0.001,
-     "Whisper of Reversal": 0.008,
-     "Whisper of Chill": -0.005,
-     "Vesper of Radius": -0.014,
-     "grenade:Glacier Grenade": 0,
-     "matchingWeapons:0": -0.004,
+     "Whisper of Reversal": 0.007,
+     "Whisper of Chill": -0.004,
+     "Vesper of Radius": -0.013,
+     "grenade:Glacier Grenade": 0.001,
+     "matchingWeapons:0": -0.003,
      "Whisper of Fractures": -0.002,
      "Whisper of Chains": 0.001,
-     "Rime-coat Raiment": -0.014,
+     "Rime-coat Raiment": -0.013,
      "Whisper of Shards": 0,
-     "Verity's Brow": -0.014,
-     "Karnstein Armlets": -0.014,
-     "matchingWeapons:1": -0.007,
+     "Verity's Brow": -0.013,
+     "Karnstein Armlets": -0.013,
+     "matchingWeapons:1": -0.006,
      "Whisper of Durance": 0.001,
      "Whisper of Hunger": 0.003,
-     "Osmiomancy Gloves": -0.014,
-     "Apotheosis Veil": -0.014,
-     "Winter's Guile": -0.014,
-     "Nezarec's Sin": -0.014,
-     "Felwinter's Helm": -0.014,
-     "The Stag": -0.014,
-     "Chromatic Fire": -0.014,
-     "Sanguine Alchemy": -0.014,
-     "Eye of Another World": -0.014,
-     "Rain of Fire": 0.287,
-     "Mantle of Battle Harmony": -0.014
+     "Osmiomancy Gloves": -0.013,
+     "Apotheosis Veil": -0.013,
+     "Winter's Guile": -0.013,
+     "Nezarec's Sin": -0.013,
+     "Felwinter's Helm": -0.013,
+     "The Stag": -0.013,
+     "Chromatic Fire": -0.013,
+     "Sanguine Alchemy": -0.013,
+     "Eye of Another World": -0.013,
+     "Rain of Fire": 0.273,
+     "Mantle of Battle Harmony": -0.013
     },
     "pairs": {
-     "Frostpulse + Rain of Fire": -0.139,
-     "Whisper of Rime + Rain of Fire": -0.194,
-     "Whisper of Refraction + Rain of Fire": 0.165,
-     "Whisper of Fissures + Rain of Fire": -0.249,
-     "grenade:Shatter Grenade + Rain of Fire": 0.186,
-     "grenade:Coldsnap Grenade + Rain of Fire": -0.183,
-     "matchingWeapons:3 + Rain of Fire": 0.219,
-     "Whisper of Reversal + Rain of Fire": 0.184,
-     "matchingWeapons:1 + Rain of Fire": -0.14
+     "Frostpulse + Rain of Fire": -0.123,
+     "Whisper of Rime + Rain of Fire": -0.173,
+     "Whisper of Refraction + Rain of Fire": 0.136,
+     "Whisper of Fissures + Rain of Fire": -0.236,
+     "grenade:Shatter Grenade + Rain of Fire": 0.176,
+     "grenade:Coldsnap Grenade + Rain of Fire": -0.171,
+     "matchingWeapons:3 + Rain of Fire": 0.195,
+     "Whisper of Reversal + Rain of Fire": 0.168,
+     "matchingWeapons:1 + Rain of Fire": -0.132
     }
    },
    "champ_overload": {
-    "mean": 1.493,
-    "sd": 0.525,
+    "mean": 1.581,
+    "sd": 0.516,
     "main": {
-     "Bleak Watcher": 0.549,
-     "Frostpulse": -0.006,
-     "Whisper of Rime": -0.04,
+     "Bleak Watcher": 0.625,
+     "Frostpulse": -0.065,
+     "Whisper of Rime": -0.039,
      "Whisper of Conduction": -0.044,
-     "Whisper of Refraction": 0.03,
-     "Whisper of Torment": 0.223,
-     "Ballidorse Wrathweavers": -0.058,
-     "grenade:Duskfield Grenade": 0.122,
-     "class:Empowering Rift": 0.668,
-     "matchingWeapons:2": 0.017,
-     "Iceflare Bolts": -0.351,
-     "Whisper of Hedrons": -0.019,
-     "Whisper of Impetus": -0.019,
-     "Whisper of Fissures": -0.058,
-     "Claws of Ahamkara": -0.025,
-     "grenade:Shatter Grenade": -0.302,
-     "class:Healing Rift": -0.668,
-     "Whisper of Bonds": -0.076,
-     "Boots of the Assembler": -0.025,
-     "grenade:Coldsnap Grenade": 0.1,
-     "matchingWeapons:3": 0.001,
-     "Glacial Harvest": -0.192,
-     "Whisper of Rending": 0.073,
-     "Whisper of Reversal": -0.071,
-     "Whisper of Chill": -0.031,
-     "Vesper of Radius": -0.029,
-     "grenade:Glacier Grenade": 0.096,
-     "matchingWeapons:0": 0,
-     "Whisper of Fractures": -0.034,
-     "Whisper of Chains": 0.001,
-     "Rime-coat Raiment": -0.045,
-     "Whisper of Shards": 0.094,
-     "Verity's Brow": 0.105,
-     "Karnstein Armlets": -0.03,
-     "matchingWeapons:1": -0.018,
-     "Whisper of Durance": -0.056,
-     "Whisper of Hunger": 0.029,
-     "Osmiomancy Gloves": 0.069,
-     "Apotheosis Veil": -0.085,
-     "Winter's Guile": -0.006,
-     "Nezarec's Sin": -0.011,
-     "Felwinter's Helm": -0.006,
-     "The Stag": -0.04,
-     "Chromatic Fire": -0.035,
-     "Sanguine Alchemy": 0.032,
-     "Eye of Another World": 0.284,
-     "Rain of Fire": -0.019,
-     "Mantle of Battle Harmony": 0.02
+     "Whisper of Refraction": 0.024,
+     "Whisper of Torment": 0.256,
+     "Ballidorse Wrathweavers": -0.049,
+     "grenade:Duskfield Grenade": 0.15,
+     "class:Empowering Rift": 0.565,
+     "matchingWeapons:2": 0.019,
+     "Iceflare Bolts": -0.371,
+     "Whisper of Hedrons": -0.033,
+     "Whisper of Impetus": -0.02,
+     "Whisper of Fissures": -0.056,
+     "Claws of Ahamkara": -0.029,
+     "grenade:Shatter Grenade": -0.313,
+     "class:Healing Rift": -0.565,
+     "Whisper of Bonds": -0.073,
+     "Boots of the Assembler": -0.035,
+     "grenade:Coldsnap Grenade": 0.085,
+     "matchingWeapons:3": -0.002,
+     "Glacial Harvest": -0.189,
+     "Whisper of Rending": 0.012,
+     "Whisper of Reversal": -0.066,
+     "Whisper of Chill": -0.024,
+     "Vesper of Radius": -0.035,
+     "grenade:Glacier Grenade": 0.094,
+     "matchingWeapons:0": -0.011,
+     "Whisper of Fractures": -0.039,
+     "Whisper of Chains": 0.01,
+     "Rime-coat Raiment": -0.062,
+     "Whisper of Shards": 0.089,
+     "Verity's Brow": 0.121,
+     "Karnstein Armlets": -0.037,
+     "matchingWeapons:1": -0.015,
+     "Whisper of Durance": -0.038,
+     "Whisper of Hunger": 0.043,
+     "Osmiomancy Gloves": 0.064,
+     "Apotheosis Veil": -0.067,
+     "Winter's Guile": -0.001,
+     "Nezarec's Sin": 0.017,
+     "Felwinter's Helm": -0.012,
+     "The Stag": -0.059,
+     "Chromatic Fire": -0.016,
+     "Sanguine Alchemy": -0.025,
+     "Eye of Another World": 0.315,
+     "Rain of Fire": -0.034,
+     "Mantle of Battle Harmony": 0.013
     },
     "pairs": {
-     "Bleak Watcher + Whisper of Torment": 0.169,
-     "Bleak Watcher + grenade:Duskfield Grenade": -0.188,
-     "Bleak Watcher + class:Empowering Rift": 0.149,
-     "Bleak Watcher + Iceflare Bolts": -0.198,
-     "Bleak Watcher + class:Healing Rift": -0.149,
-     "Frostpulse + class:Empowering Rift": 0.258,
-     "Frostpulse + class:Healing Rift": -0.258,
-     "Frostpulse + Glacial Harvest": -0.213,
-     "Whisper of Torment + grenade:Shatter Grenade": -0.196,
-     "class:Empowering Rift + Iceflare Bolts": -0.233,
-     "class:Empowering Rift + Glacial Harvest": -0.174,
-     "Iceflare Bolts + class:Healing Rift": 0.233,
-     "class:Healing Rift + Glacial Harvest": 0.174,
-     "grenade:Coldsnap Grenade + Osmiomancy Gloves": 0.403
+     "Bleak Watcher + grenade:Duskfield Grenade": -0.229,
+     "Bleak Watcher + grenade:Shatter Grenade": 0.172,
+     "Frostpulse + class:Empowering Rift": 0.173,
+     "Frostpulse + class:Healing Rift": -0.173,
+     "Frostpulse + Glacial Harvest": -0.151,
+     "Whisper of Torment + grenade:Shatter Grenade": -0.21,
+     "grenade:Duskfield Grenade + Iceflare Bolts": 0.165,
+     "class:Empowering Rift + Iceflare Bolts": -0.19,
+     "Iceflare Bolts + grenade:Shatter Grenade": -0.151,
+     "Iceflare Bolts + class:Healing Rift": 0.19,
+     "grenade:Coldsnap Grenade + Osmiomancy Gloves": 0.387
     }
    },
    "champ_unstoppable": {
@@ -2488,19 +2485,83 @@
     {
      "score": 2.25,
      "build": {
+      "grenade": "Shatter Grenade",
+      "melee": "Penumbral Blast",
+      "class": "Healing Rift",
+      "super": "Winter's Wrath",
+      "aspects": [
+       "Bleak Watcher",
+       "Iceflare Bolts"
+      ],
+      "fragments": [
+       "Whisper of Bonds",
+       "Whisper of Hedrons",
+       "Whisper of Chains",
+       "Whisper of Conduction"
+      ],
+      "exotic": "Rain of Fire",
+      "weapons": {
+       "primary": {
+        "element": "stasis"
+       },
+       "special": {
+        "element": "stasis",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "stasis"
+       }
+      }
+     }
+    },
+    {
+     "score": 2.083,
+     "build": {
+      "grenade": "Duskfield Grenade",
+      "melee": "Penumbral Blast",
+      "class": "Healing Rift",
+      "super": "Winter's Wrath",
+      "aspects": [
+       "Glacial Harvest",
+       "Frostpulse"
+      ],
+      "fragments": [
+       "Whisper of Impetus",
+       "Whisper of Chill",
+       "Whisper of Hunger",
+       "Whisper of Hedrons"
+      ],
+      "exotic": "Rain of Fire",
+      "weapons": {
+       "primary": {
+        "element": "solar"
+       },
+       "special": {
+        "element": "solar",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 2.083,
+     "build": {
       "grenade": "Glacier Grenade",
       "melee": "Penumbral Blast",
       "class": "Empowering Rift",
       "super": "Winter's Wrath",
       "aspects": [
-       "Iceflare Bolts",
-       "Glacial Harvest"
+       "Glacial Harvest",
+       "Iceflare Bolts"
       ],
       "fragments": [
-       "Whisper of Impetus",
-       "Whisper of Refraction",
-       "Whisper of Rending",
-       "Whisper of Durance"
+       "Whisper of Shards",
+       "Whisper of Chains",
+       "Whisper of Rime",
+       "Whisper of Reversal"
       ],
       "exotic": "Rain of Fire",
       "weapons": {
@@ -2518,7 +2579,7 @@
      }
     },
     {
-     "score": 2.167,
+     "score": 2,
      "build": {
       "grenade": "Glacier Grenade",
       "melee": "Penumbral Blast",
@@ -2550,71 +2611,7 @@
      }
     },
     {
-     "score": 2.167,
-     "build": {
-      "grenade": "Shatter Grenade",
-      "melee": "Penumbral Blast",
-      "class": "Empowering Rift",
-      "super": "Winter's Wrath",
-      "aspects": [
-       "Bleak Watcher",
-       "Iceflare Bolts"
-      ],
-      "fragments": [
-       "Whisper of Bonds",
-       "Whisper of Refraction",
-       "Whisper of Reversal",
-       "Whisper of Fractures"
-      ],
-      "exotic": "Rain of Fire",
-      "weapons": {
-       "primary": {
-        "element": "kinetic"
-       },
-       "special": {
-        "element": "kinetic",
-        "type": "fusion"
-       },
-       "heavy": {
-        "element": "stasis"
-       }
-      }
-     }
-    },
-    {
-     "score": 2.167,
-     "build": {
-      "grenade": "Shatter Grenade",
-      "melee": "Penumbral Blast",
-      "class": "Healing Rift",
-      "super": "Winter's Wrath",
-      "aspects": [
-       "Iceflare Bolts",
-       "Frostpulse"
-      ],
-      "fragments": [
-       "Whisper of Refraction",
-       "Whisper of Fractures",
-       "Whisper of Hunger",
-       "Whisper of Conduction"
-      ],
-      "exotic": "Rain of Fire",
-      "weapons": {
-       "primary": {
-        "element": "stasis"
-       },
-       "special": {
-        "element": "stasis",
-        "type": "fusion"
-       },
-       "heavy": {
-        "element": "stasis"
-       }
-      }
-     }
-    },
-    {
-     "score": 2.167,
+     "score": 2,
      "build": {
       "grenade": "Shatter Grenade",
       "melee": "Penumbral Blast",
@@ -2649,70 +2646,6 @@
    "champ_overload": [
     {
      "score": 3.167,
-     "build": {
-      "grenade": "Coldsnap Grenade",
-      "melee": "Penumbral Blast",
-      "class": "Empowering Rift",
-      "super": "Winter's Wrath",
-      "aspects": [
-       "Bleak Watcher",
-       "Frostpulse"
-      ],
-      "fragments": [
-       "Whisper of Bonds",
-       "Whisper of Rending",
-       "Whisper of Reversal",
-       "Whisper of Fissures"
-      ],
-      "exotic": "Osmiomancy Gloves",
-      "weapons": {
-       "primary": {
-        "element": "kinetic"
-       },
-       "special": {
-        "element": "stasis",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "void"
-       }
-      }
-     }
-    },
-    {
-     "score": 3.083,
-     "build": {
-      "grenade": "Coldsnap Grenade",
-      "melee": "Penumbral Blast",
-      "class": "Empowering Rift",
-      "super": "Winter's Wrath",
-      "aspects": [
-       "Bleak Watcher",
-       "Frostpulse"
-      ],
-      "fragments": [
-       "Whisper of Rending",
-       "Whisper of Fractures",
-       "Whisper of Rime",
-       "Whisper of Shards"
-      ],
-      "exotic": "Osmiomancy Gloves",
-      "weapons": {
-       "primary": {
-        "element": "stasis"
-       },
-       "special": {
-        "element": "stasis",
-        "type": "other"
-       },
-       "heavy": {
-        "element": "stasis"
-       }
-      }
-     }
-    },
-    {
-     "score": 3,
      "build": {
       "grenade": "Coldsnap Grenade",
       "melee": "Penumbral Blast",
@@ -2755,18 +2688,82 @@
        "Frostpulse"
       ],
       "fragments": [
-       "Whisper of Refraction",
-       "Whisper of Chill",
-       "Whisper of Hedrons",
-       "Whisper of Shards"
+       "Whisper of Bonds",
+       "Whisper of Rending",
+       "Whisper of Reversal",
+       "Whisper of Fissures"
       ],
-      "exotic": "Boots of the Assembler",
+      "exotic": "Osmiomancy Gloves",
       "weapons": {
        "primary": {
-        "element": "void"
+        "element": "kinetic"
        },
        "special": {
-        "element": "void",
+        "element": "stasis",
+        "type": "other"
+       },
+       "heavy": {
+        "element": "void"
+       }
+      }
+     }
+    },
+    {
+     "score": 3,
+     "build": {
+      "grenade": "Coldsnap Grenade",
+      "melee": "Penumbral Blast",
+      "class": "Empowering Rift",
+      "super": "Winter's Wrath",
+      "aspects": [
+       "Bleak Watcher",
+       "Frostpulse"
+      ],
+      "fragments": [
+       "Whisper of Reversal",
+       "Whisper of Impetus",
+       "Whisper of Fractures",
+       "Whisper of Hedrons"
+      ],
+      "exotic": "Osmiomancy Gloves",
+      "weapons": {
+       "primary": {
+        "element": "stasis"
+       },
+       "special": {
+        "element": "stasis",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "stasis"
+       }
+      }
+     }
+    },
+    {
+     "score": 2.917,
+     "build": {
+      "grenade": "Coldsnap Grenade",
+      "melee": "Penumbral Blast",
+      "class": "Empowering Rift",
+      "super": "Winter's Wrath",
+      "aspects": [
+       "Bleak Watcher",
+       "Frostpulse"
+      ],
+      "fragments": [
+       "Whisper of Rending",
+       "Whisper of Fractures",
+       "Whisper of Rime",
+       "Whisper of Shards"
+      ],
+      "exotic": "Osmiomancy Gloves",
+      "weapons": {
+       "primary": {
+        "element": "stasis"
+       },
+       "special": {
+        "element": "stasis",
         "type": "other"
        },
        "heavy": {
@@ -2776,7 +2773,7 @@
      }
     },
     {
-     "score": 3,
+     "score": 2.917,
      "build": {
       "grenade": "Glacier Grenade",
       "melee": "Penumbral Blast",
@@ -2788,21 +2785,21 @@
       ],
       "fragments": [
        "Whisper of Torment",
-       "Whisper of Rending",
-       "Whisper of Reversal",
-       "Whisper of Conduction"
+       "Whisper of Chill",
+       "Whisper of Durance",
+       "Whisper of Reversal"
       ],
-      "exotic": "The Stag",
+      "exotic": "Eye of Another World",
       "weapons": {
        "primary": {
-        "element": "solar"
+        "element": "stasis"
        },
        "special": {
-        "element": "kinetic",
+        "element": "stasis",
         "type": "other"
        },
        "heavy": {
-        "element": "stasis"
+        "element": "void"
        }
       }
      }

@@ -9,10 +9,12 @@
 // so this measures what your subclass kit covers on its own.
 
 export const CHAMP_TYPES = ['barrier', 'overload', 'unstoppable'];
-const HP = 10;            // GUESS: a GM champion takes 10 s of your full weapon DPS (at multiplier 1)
-const STUN = 4;           // GUESS: seconds a stun leaves it open
+const HP = 12;            // Colin's range tests 2026-12-14: Overload Minotaur ~16 s, Barrier Hobgoblin ~14 s of stunned PRIMARY damage;
+                          // the sim's DPS unit mixes primary/special/heavy, so 12 (was a 10 GUESS)
+const STUN = 6;           // measured ~6-7 s from "stunned" to "no longer vulnerable" (Colin's range clips; was a 4 s GUESS)
 const OPEN_DMG = 1.0;     // share of your weapon DPS that lands while it's stunned (you focus it)
-const CLOSED_DMG = 0.1;   // GUESS: barrier/regen/unstoppable shrug off most damage when not stunned
+const CLOSED_DMG = 0.1;   // Barrier with shield up measured ~3% (13/s vs 400/s); unstunned Overload takes hits but regenerates
+                          // (11 s of unstunned fire barely moved its kill time). 10% kept as a middle value
 const RESPAWN = 6;        // seconds before the next champion of that type is in the fight
 const NEARBY = 0.4;       // GUESS: chance a champion is close enough to catch an ignition or shatter
 
