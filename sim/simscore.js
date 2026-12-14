@@ -13,7 +13,7 @@
 //   simScore(build, goalId, { weaponElements, artifact: ['Dielectric', 'Overload Submachine Gun'], weaponTypes: { primary: 'smg', special: 'sniper', heavy: 'rocket' } })
 //   champions = this week's champion types (empty = all three); surges = this week's surge elements.
 //   s.parts.champions -> how well the kit stuns AND kills those champion types solo (no artifact mods counted)
-import { goalProfile } from './goals.js';
+import { goalProfile } from './goals.js?v=dev';
 
 const FILES = { Broodweaver: 'broodweaver', Voidwalker: 'voidwalker', Dawnblade: 'dawnblade', Stormcaller: 'stormcaller', Shadebinder: 'shadebinder', 'Prismatic Warlock': 'prismatic-warlock' };
 // Which simulated fight answers which objective
