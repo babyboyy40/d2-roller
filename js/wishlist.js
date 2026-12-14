@@ -1,8 +1,8 @@
 // Community god roll wishlist (the same "voltron" list DIM uses by default).
 // Downloaded once a week and cached on the device.
 
-import { getBig, setBig } from './store.js?v=1797217618';
-import { plugHashesOf } from './profile.js?v=1797217618';
+import { getBig, setBig } from './store.js?v=1797218398';
+import { plugHashesOf } from './profile.js?v=1797218398';
 
 export const DEFAULT_WISHLIST =
   'https://raw.githubusercontent.com/48klocs/dim-wish-list-sources/master/voltron.txt';

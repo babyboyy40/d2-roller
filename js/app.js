@@ -4,24 +4,25 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797217618';
-import { loadManifest } from './manifest.js?v=1797217618';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797217618';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797217618';
-import { GOALS, goalProfile } from './goals.js?v=1797217618';
-import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797217618';
-import { weeklyGMActivities } from './weekly.js?v=1797217618';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797217618';
-import { applyBuild } from './equip.js?v=1797217618';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797217618';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797217618';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797217618';
-import { fullText } from './manifest.js?v=1797217618';
-import { buildName, buildTagline } from './naming.js?v=1797217618';
-import { makeHighlighter } from './highlight.js?v=1797217618';
-import { nodeLabel } from './loop.js?v=1797217618';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797217618';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797217618';
+} from './bungie.js?v=1797218398';
+import { loadManifest } from './manifest.js?v=1797218398';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797218398';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797218398';
+import { GOALS, goalProfile } from './goals.js?v=1797218398';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797218398';
+import { weeklyGMActivities } from './weekly.js?v=1797218398';
+import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797218398';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797218398';
+import { applyBuild } from './equip.js?v=1797218398';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797218398';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797218398';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797218398';
+import { fullText } from './manifest.js?v=1797218398';
+import { buildName, buildTagline } from './naming.js?v=1797218398';
+import { makeHighlighter } from './highlight.js?v=1797218398';
+import { nodeLabel } from './loop.js?v=1797218398';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797218398';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797218398';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -128,6 +129,7 @@ async function loadEverything() {
     const manifestBefore = state.manifest?.version;
     state.manifest = await loadManifest((m) => status(m));
     try { await loadSimTables(); } catch (e) { console.warn('sim tables', e); }
+    loadArtifact().then((a) => { state.artifactDef = a; if (state.build && !state.build.artifact) { addArtifact(state.build); renderBuild(); } }).catch((e) => console.warn('artifact', e));
     status('Loading your inventory...');
     const profile = await getProfile();
     await setBig('profile', profile);
@@ -204,6 +206,16 @@ async function loadGMWeekly(force = false) {
   renderBuild();
 }
 
+// Artifact perks that fit the build (weapon types for champion mods, elements, keywords)
+function addArtifact(b) {
+  if (!state.artifactDef || !b) return;
+  const byIdW = (id) => state.inv.items.find((x) => x.id === id);
+  const weapons = ['kinetic', 'energy', 'power'].map((k) => byIdW(b.weapons?.[k])).filter(Boolean)
+    .map((w) => ({ typeName: w.def.typeName, element: DAMAGE[w.damage] }));
+  try { b.artifact = pickArtifactPerks(state.artifactDef, state.manifest, { weapons, kitText: b.kitText || '', element: b.element, gm: gmArgs() }); }
+  catch (e) { console.warn('artifact pick', e); }
+}
+
 function currentEncounter() {
   return state.encounter ? encounterProfile(state.encounter.act, state.encounter.enc) : null;
 }
@@ -231,6 +243,7 @@ function reroll() {
       if (performance.now() - t0 > 900) break; // keep rerolls snappy
     }
     state.build = best.b;
+    addArtifact(state.build);
     setLocal('build', state.build);
   } catch (e) {
     console.error(e);
@@ -648,6 +661,17 @@ function renderBuild() {
       ${weaponRow('kinetic')}${weaponRow('energy')}${weaponRow('power')}
     </div>`,
     links: `<div class="card"><div class="lk-top"><div class="kicker">How it links</div>${b.links?.some((l) => l.items) ? `<button id="lk-makers" class="mini-switch ${getLocal('showMakers', false) ? 'on' : ''}" title="Highlight the core pieces: the ones in chains that loop back" aria-pressed="${getLocal('showMakers', false)}"><i></i>Core</button>` : ''}</div>${linksHtml || '<p class="muted small">No shared keywords this roll.</p>'}</div>`,
+    artifact: b.artifact ? `
+    <div class="card artifact-card">
+      <div class="kicker">Artifact · ${esc(b.artifact.name)}</div>
+      <div class="art-cols">${b.artifact.tiers.map((min, ti) => `
+        <div class="art-col"><div class="art-min">${ti === 0 ? 'Start' : `${min} pts`}</div>
+          ${b.artifact.perks.filter((p) => p.tier === ti).map((p) => `
+          <div class="art-perk" data-tip-name="${esc(p.name)}" data-tip-kind="Artifact perk · column ${ti + 1}" data-tip-best="${esc(p.why.join(', '))}" data-tip-text="${esc(p.text)}" data-tip-el="${esc(b.element)}">${icon(p.icon, 'art-img')}<span>${esc(p.name)}</span></div>`).join('') || '<div class="muted small">nothing fits</div>'}
+        </div>`).join('')}
+      </div>
+      <p class="muted small">${b.artifact.perks.length} picks, assuming ${b.artifact.points} points. Columns unlock by points spent. Hover a perk for why.</p>
+    </div>` : '',
     armor: `
     <details class="card" ${setsHtml ? 'open' : ''}>
       <summary>Armor, set bonuses & mods (${b.mods.length} mod changes)</summary>

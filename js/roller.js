@@ -11,10 +11,10 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797217618';
-import { mergeProfiles } from './goals.js?v=1797217618';
-import { buildChains, analyzeLoop } from './loop.js?v=1797217618';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797217618';
+import { fullText } from './manifest.js?v=1797218398';
+import { mergeProfiles } from './goals.js?v=1797218398';
+import { buildChains, analyzeLoop } from './loop.js?v=1797218398';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797218398';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -747,6 +747,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     exoticSlot: SLOT_NAMES[exotic.bucket],
     art: sub.item.def.shot || exotic.def.shot || '',
     weaponDemand,
+    kitText: kitText.slice(0, 6000),
     exoticBlurb: exoticPerks(exotic, manifest) || (exoticText.split(/(?<=\.)\s/)[0] || '').slice(0, 220),
     subclass: subclassPlan,
     weapons: Object.fromEntries(Object.entries(weapons).map(([k, w]) => [k, w.id])),
