@@ -1,7 +1,7 @@
 // Layout helpers: mouse-following tooltips, resizable side panels,
 // and drag-to-rearrange build cards. Everything is remembered in localStorage.
 
-import { getLocal, setLocal } from './store.js?v=1797208904';
+import { getLocal, setLocal } from './store.js?v=1797209051';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 

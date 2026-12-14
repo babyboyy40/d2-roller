@@ -721,3 +721,4 @@ body[data-el="stasis"] { --page-el: var(--stasis); } body[data-el="strand"] { --
 .gm-chip.el-strand.on { background: var(--strand); border-color: var(--strand); }
 .gm-refresh { padding: 3px 8px; }
 .gm-note { margin-left: auto; font-size: 11px; color: var(--muted); }
+.modetabs button.gm.on { color: #ffcf6b; box-shadow: inset 0 -2px 0 #ffcf6b; background: rgba(255,207,107,.1); }

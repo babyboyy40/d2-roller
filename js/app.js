@@ -4,24 +4,24 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797208904';
-import { loadManifest } from './manifest.js?v=1797208904';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797208904';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797208904';
-import { GOALS, goalProfile } from './goals.js?v=1797208904';
-import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797208904';
-import { weeklyGMActivities } from './weekly.js?v=1797208904';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797208904';
-import { applyBuild } from './equip.js?v=1797208904';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797208904';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797208904';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797208904';
-import { fullText } from './manifest.js?v=1797208904';
-import { buildName, buildTagline } from './naming.js?v=1797208904';
-import { makeHighlighter } from './highlight.js?v=1797208904';
-import { nodeLabel } from './loop.js?v=1797208904';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797208904';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797208904';
+} from './bungie.js?v=1797209051';
+import { loadManifest } from './manifest.js?v=1797209051';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797209051';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797209051';
+import { GOALS, goalProfile } from './goals.js?v=1797209051';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797209051';
+import { weeklyGMActivities } from './weekly.js?v=1797209051';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797209051';
+import { applyBuild } from './equip.js?v=1797209051';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797209051';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797209051';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797209051';
+import { fullText } from './manifest.js?v=1797209051';
+import { buildName, buildTagline } from './naming.js?v=1797209051';
+import { makeHighlighter } from './highlight.js?v=1797209051';
+import { nodeLabel } from './loop.js?v=1797209051';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797209051';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797209051';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -187,7 +187,7 @@ function rollIfNeeded(isOpen) {
 
 // Grandmaster mode: score candidates against the GM fights, this week's champions and surges.
 function gmState() { return { on: false, champions: [], surges: [], activity: null, ...(state.filters.gm || {}) }; }
-function gmArgs() { const g = gmState(); return g.on ? { champions: g.champions, surges: g.surges } : null; }
+function gmArgs() { const g = gmState(); return g.on && state.filters.mode !== 'pvp' ? { champions: g.champions, surges: g.surges } : null; }
 function setGM(patch, rerollNow = true) {
   state.filters.gm = { ...gmState(), ...patch };
   setLocal('filters', state.filters);
@@ -665,13 +665,13 @@ function renderBuild() {
     <div class="build-bar ${esc(b.element)} ${exotic?.def.shot ? 'has-shot' : ''} slot-${esc(String(b.exoticSlot || '').toLowerCase())}" style="${exotic?.def.shot ? `--ex-shot:url('https://www.bungie.net${esc(exotic.def.shot)}')` : ''}">
       <div class="bb-top">
         <div class="modetabs" role="tablist">
-          <button class="${state.filters.mode === 'pvp' ? '' : 'on'}" data-mode="pve">PvE</button>
+          <button class="${state.filters.mode !== 'pvp' && !gmState().on ? 'on' : ''}" data-mode="pve">PvE</button>
+          <button class="gm ${state.filters.mode !== 'pvp' && gmState().on ? 'on' : ''}" data-mode="gm" data-tip-name="Grandmaster" data-tip-kind="PvE, GM difficulty" data-tip-text="Scores rolls against GM fights: tanky adds, champions and this week's surges. Pick the activity or set the toggles.">GM</button>
           <button class="${state.filters.mode === 'pvp' ? 'on' : ''}" data-mode="pvp">PvP</button>
         </div>
         <div class="goaltabs" role="tablist" aria-label="Build goal">
           ${GOALS.map((g) => `<button class="${(state.filters.goal || 'all') === g.id ? 'on' : ''}" data-goal="${g.id}" data-tip-name="${esc(g.label)}" data-tip-kind="Build goal" data-tip-text="${esc(g.tip)}">${esc(g.label)}</button>`).join('')}
         </div>
-        <button class="gm-toggle ${gmState().on ? 'on' : ''}" id="gm-toggle" data-tip-name="Grandmaster mode" data-tip-kind="Build goal add-on" data-tip-text="Scores rolls against GM fights: tanky adds, champions and this week's surges. Pick the activity or set the toggles.">GM</button>
         <div class="bb-meta">${esc(state.inv.characters.find((c) => c.id === b.charId)?.className || '')} · ${esc(b.elementLabel)}
           <span class="bb-ex" data-tip-name="${esc(b.exoticName)}" data-tip-kind="${esc(b.exoticSlot)} exotic" data-tip-text="${esc(b.exoticBlurb)}" data-tip-el="${esc(b.element)}">◆ ${esc(b.exoticName)}</span>${lockBtn('exotic')}
           ${b.encounter ? `<span class="enc-chip" title="Tuned for this encounter">⚔ ${esc(b.encounter)} <button id="enc-clear" title="Stop tuning for this encounter">✕</button></span>` : ''}</div>
@@ -680,7 +680,7 @@ function renderBuild() {
           <button class="ghost" id="reset-layout" title="Put the cards and panels back where they started">Reset layout</button>
         </div>
       </div>
-      ${gmState().on ? (() => {
+      ${gmState().on && state.filters.mode !== 'pvp' ? (() => {
         const g = gmState();
         const CL = { barrier: 'Barrier', overload: 'Overload', unstoppable: 'Unstoppable' };
         const acts = gmWeekly || [];
@@ -731,9 +731,7 @@ function renderBuild() {
   };
   const encClear = $('#enc-clear');
   if (encClear) encClear.onclick = () => { state.encounter = null; setLocal('encounter', null); reroll(); renderBuild(); renderFashion(); renderActivities(); };
-  const gmT = $('#gm-toggle');
-  if (gmT) gmT.onclick = () => { const on = !gmState().on; setGM({ on }); };
-  if (gmState().on && !gmWeekly && !gmLoading) loadGMWeekly();
+  if (gmState().on && state.filters.mode !== 'pvp' && !gmWeekly && !gmLoading) loadGMWeekly();
   const gmAct = $('#gm-act');
   if (gmAct) gmAct.onchange = () => {
     const a = (gmWeekly || []).find((x) => String(x.hash) === gmAct.value);
@@ -761,8 +759,11 @@ function renderBuild() {
   }
   for (const t of el.querySelectorAll('[data-mode]')) {
     t.onclick = () => {
-      if ((state.filters.mode || 'pve') === t.dataset.mode) return;
-      state.filters.mode = t.dataset.mode;
+      const want = t.dataset.mode;
+      const cur = state.filters.mode === 'pvp' ? 'pvp' : (gmState().on ? 'gm' : 'pve');
+      if (cur === want) return;
+      state.filters.mode = want === 'pvp' ? 'pvp' : 'pve';
+      state.filters.gm = { ...gmState(), on: want === 'gm' };
       setLocal('filters', state.filters);
       reroll(); renderBuild(); renderFashion();
     };
