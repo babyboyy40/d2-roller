@@ -2,12 +2,12 @@
 // needs, and caches it on the device. First load is slow (big download),
 // after that it loads from the device until Bungie ships a new version.
 
-import { api } from './bungie.js?v=1797306605';
-import { getBig, setBig } from './store.js?v=1797306605';
+import { api } from './bungie.js?v=1797306975';
+import { getBig, setBig } from './store.js?v=1797306975';
 
 const BASE = 'https://www.bungie.net';
 const KEEP_TYPES = new Set([2, 3, 16, 19]); // armor, weapon, subclass, mod/plug
-const SCHEMA = 4; // bump when the trimmed format changes
+const SCHEMA = 5; // bump when the trimmed format changes
 
 function trimItem(d) {
   const out = {
@@ -33,6 +33,13 @@ function trimItem(d) {
     out.pc = d.plug.plugCategoryIdentifier || '';
     out.cost = d.plug.energyCost?.energyCost || 0;
     out.cap = d.plug.energyCapacity?.capacityValue || 0;
+  }
+  // Stat changes on plugs (fragments like Ember of Empyrean: -10 Health), by armor stat name
+  if (d.itemType === 19 && d.investmentStats?.length) {
+    const SN = { 144602215: 'Super', 392767087: 'Health', 1735777505: 'Grenade', 1943323491: 'Class', 2996146975: 'Weapons', 4244567218: 'Melee' };
+    const st = {};
+    for (const x of d.investmentStats) if (SN[x.statTypeHash] && x.value) st[SN[x.statTypeHash]] = x.value;
+    if (Object.keys(st).length) out.stats = st;
   }
   if (d.perks?.length) out.perks = d.perks.map((p) => p.perkHash);
   if (d.sockets?.socketEntries) {

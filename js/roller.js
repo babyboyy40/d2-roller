@@ -11,10 +11,10 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797306605';
-import { mergeProfiles } from './goals.js?v=1797306605';
-import { buildChains, analyzeLoop } from './loop.js?v=1797306605';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797306605';
+import { fullText } from './manifest.js?v=1797306975';
+import { mergeProfiles } from './goals.js?v=1797306975';
+import { buildChains, analyzeLoop } from './loop.js?v=1797306975';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797306975';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -545,6 +545,8 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   const forcedPlan = keepSets && previous?.charId === charId && previous.exoticName === exotic.name ? previous.setPlan : null;
   const { armor, setInfo, plan: setPlan } = chooseArmor({ inv, manifest, charId, char, exotic, filters, kitScore, weights, forcedPlan });
   const statTotals = Object.fromEntries(ARMOR_STATS.map((st) => [st, Object.values(armor).reduce((a, p) => a + (p.stats?.[st] || 0), 0)]));
+  // Fragments can cost stats (Ember of Empyrean -10 Health), so count them like the game does
+  for (const f of subclassPlan.fragments || []) for (const [st, v] of Object.entries(manifest.items[f.hash]?.stats || {})) if (st in statTotals) statTotals[st] += v;
   const setText = setInfo.flatMap((s) => s.perks.filter((p) => p.active).map((p) => p.name + ' ' + p.desc)).join(' ');
   const fullKitLc = lc(kitText + ' ' + setText);
   const kitNamesType = (typeName) => plural(typeName).some((t) => fullKitLc.includes(' ' + t + ' ') || fullKitLc.includes(' ' + t + ','));
