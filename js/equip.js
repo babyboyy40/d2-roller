@@ -2,8 +2,8 @@
 // sets subclass aspects/fragments/abilities, then armor mods.
 // Works only while you're in orbit or a social space (Bungie rule).
 
-import { transferItem, equipItems, insertPlugFree } from './bungie.js?v=1797307991';
-import { BUCKETS } from './profile.js?v=1797307991';
+import { transferItem, equipItems, insertPlugFree } from './bungie.js?v=1797308259';
+import { BUCKETS } from './profile.js?v=1797308259';
 
 const MAX_UNEQUIPPED_PER_BUCKET = 9;
 
@@ -89,7 +89,51 @@ export async function applyBuild(build, inv, log) {
   }
   for (const m of pending) problems.push(`Mod ${m.name} on ${m.piece}: ${m.err}`);
 
+  // 5. Check. Profile reads lag behind for up to a minute, so instead of reading, ask Bungie to
+  // insert every planned plug again: "socket already has plug" is Bungie confirming it's on.
+  // Anything that was somehow missing gets put on right here.
+  const expected = [
+    ...(subclass ? subclassTargets(subclass, build.subclass) : []),
+    ...(build.mods || []).map((m) => ({ itemId: m.itemId, index: m.index, hash: m.hash, label: `${m.name} on ${m.piece}` })),
+    ...(build.weaponMods || []).map((m) => ({ itemId: m.itemId, index: m.index, hash: m.hash, label: `${m.name} on ${m.piece}` })),
+  ];
+  if (expected.length) {
+    log(`Checking ${expected.length} plugs with Bungie...`);
+    let confirmed = 0, fixed = 0;
+    const missing = [];
+    for (const x of expected) {
+      if (x.reportOnly) { missing.push(x.label); continue; }
+      try {
+        await insertPlugFree(x.itemId, charId, x.index, x.hash);
+        fixed++; // it wasn't on; it is now
+      } catch (e) {
+        if (/AlreadyHasPlug/i.test(e.message)) confirmed++;
+        else missing.push(`${x.label}: ${e.message}`);
+      }
+    }
+    log(`Check: ${confirmed + fixed}/${expected.length} confirmed on your character${fixed ? ` (${fixed} put on during the check)` : ''}.`);
+    for (const m of missing) problems.push(`Not on after check: ${m}`);
+  }
+
   return problems;
+}
+
+// Every subclass plug the plan wants, with the socket it ended up in.
+function subclassTargets(subclass, plan) {
+  const out = [];
+  for (const a of plan.abilities || []) out.push({ itemId: subclass.id, index: a.index, hash: a.hash, label: a.name });
+  const groups = plan.groups || {};
+  for (const [key, list] of [['aspects', plan.aspects || []], ['fragments', plan.fragments || []]]) {
+    const idx = groups[key] || [];
+    const want = list.map((x) => x.hash);
+    const names = new Map(list.map((x) => [x.hash, x.name]));
+    for (const i of idx) {
+      const h = subclass.sockets[i]?.plug;
+      if (want.includes(h)) { out.push({ itemId: subclass.id, index: i, hash: h, label: names.get(h) }); want.splice(want.indexOf(h), 1); }
+    }
+    for (const h of want) out.push({ reportOnly: true, label: `${names.get(h)} isn't slotted` });
+  }
+  return out;
 }
 
 async function plug(subclass, charId, index, hash, label, log, problems) {
