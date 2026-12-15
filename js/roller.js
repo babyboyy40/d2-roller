@@ -11,10 +11,10 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797307324';
-import { mergeProfiles } from './goals.js?v=1797307324';
-import { buildChains, analyzeLoop } from './loop.js?v=1797307324';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797307324';
+import { fullText } from './manifest.js?v=1797307762';
+import { mergeProfiles } from './goals.js?v=1797307762';
+import { buildChains, analyzeLoop } from './loop.js?v=1797307762';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797307762';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -147,16 +147,23 @@ export function subclassSockets(subclass, manifest, inv, charId) {
   return groups;
 }
 
-function armorModSockets(item, manifest) {
+function armorModSockets(item, manifest, inv = null, charId = null) {
   const out = [];
+  const isMod = (d) => d && d.type === 19 && (d.pc || '').startsWith('enhancements.v2_') && d.name && !/^empty/i.test(d.name);
   (item.def.sockets || []).forEach((s, idx) => {
     if (!s.plugSet) return;
-    const mods = (manifest.plugSets[s.plugSet] || []).map((h) => manifest.items[h])
-      .filter((d) => d && d.type === 19 && (d.pc || '').startsWith('enhancements.v2_') && d.name && !/^empty/i.test(d.name));
-    // Bungie lists some mods twice (e.g. Harmonic Scavenger at 1 and 2 energy); the pricier copy
-    // can't be inserted for free ("cannot afford material requirements"), so keep the cheapest one per name.
-    const byName = new Map();
-    for (const d of mods) { const p = byName.get(d.name); if (!p || (d.cost || 0) < (p.cost || 0)) byName.set(d.name, d); }
+    // Bungie's set lists some mods twice (e.g. Super Mod at 3 and at 1 energy) and only one copy
+    // can be inserted. The character/profile plug lists name the real, insertable copy, so use those.
+    const unlocked = inv ? (availablePlugs(inv, charId, s.plugSet) || []).map((h) => manifest.items[h]).filter(isMod) : [];
+    const listedNames = new Set(unlocked.map((d) => d.name));
+    const byName = new Map(unlocked.map((d) => [d.name, d]));
+    // Fall back to the full set only for names the lists don't mention (keep the most common cost there)
+    for (const h of manifest.plugSets[s.plugSet] || []) {
+      const d = manifest.items[h];
+      if (!isMod(d) || listedNames.has(d.name)) continue;
+      const p = byName.get(d.name);
+      if (!p || (d.cost || 0) > (p.cost || 0)) byName.set(d.name, d);
+    }
     if (byName.size) out.push({ index: idx, mods: [...byName.values()] });
   });
   return out;
@@ -668,7 +675,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   };
   const mods = [];
   for (const piece of Object.values(armor)) {
-    const slots = armorModSockets(piece, manifest);
+    const slots = armorModSockets(piece, manifest, inv, charId);
     if (!slots.length) continue;
     const targetCost = slots.reduce((a, s) => a + (manifest.items[piece.sockets[s.index]?.plug]?.cost || 0), 0);
     const cap = piece.energy?.energyCapacity;
@@ -699,7 +706,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   const armorMods = {};
   for (const piece of Object.values(armor)) {
     const list = [];
-    for (const slot of armorModSockets(piece, manifest)) {
+    for (const slot of armorModSockets(piece, manifest, inv, charId)) {
       const change = mods.find((m) => m.itemId === piece.id && m.index === slot.index);
       const hash = change ? change.hash : piece.sockets[slot.index]?.plug;
       const d = manifest.items[hash];
