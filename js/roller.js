@@ -11,10 +11,10 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797307762';
-import { mergeProfiles } from './goals.js?v=1797307762';
-import { buildChains, analyzeLoop } from './loop.js?v=1797307762';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797307762';
+import { fullText } from './manifest.js?v=1797307957';
+import { mergeProfiles } from './goals.js?v=1797307957';
+import { buildChains, analyzeLoop } from './loop.js?v=1797307957';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797307957';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -772,6 +772,15 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     loop = buildChains([...linkPieces, ...keywordPieces], { superElement });
     loopCheck = analyzeLoop([...linkPieces, ...keywordPieces], { superElement });
   } catch (e) { console.error(e); }
+
+  // Stat mods this build swaps in (e.g. Weapons Mod -> Super Mod) change the totals too
+  for (const m of mods) {
+    const piece = byId.get(m.itemId);
+    const oldStats = manifest.items[piece?.sockets?.[m.index]?.plug]?.stats || {};
+    const newStats = manifest.items[m.hash]?.stats || {};
+    for (const [st, v] of Object.entries(oldStats)) if (st in statTotals) statTotals[st] -= v;
+    for (const [st, v] of Object.entries(newStats)) if (st in statTotals) statTotals[st] += v;
+  }
 
   return {
     mode,
