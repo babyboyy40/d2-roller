@@ -11,10 +11,10 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797306209';
-import { mergeProfiles } from './goals.js?v=1797306209';
-import { buildChains, analyzeLoop } from './loop.js?v=1797306209';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797306209';
+import { fullText } from './manifest.js?v=1797306605';
+import { mergeProfiles } from './goals.js?v=1797306605';
+import { buildChains, analyzeLoop } from './loop.js?v=1797306605';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797306605';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -356,6 +356,23 @@ function buildSummary({ exotic, element, subclassPlan, links, linkPieces, weapon
  * previous: last build (used for locked slots)
  * score: wishlist scorer   filters: see DEFAULT_FILTERS
  */
+// Map a weapon to the sim's type ids and look up its fit (0..1) for this boss.
+const SIM_IDS = { 'rocket launcher': 'rocket', 'linear fusion rifle': 'linearfusion', 'machine gun': 'machinegun', 'sword': 'sword',
+  'grenade launcher': 'grenadelauncher', 'sniper rifle': 'sniper', 'shotgun': 'shotgun', 'fusion rifle': 'fusion', 'trace rifle': 'trace',
+  'glaive': 'glaive', 'combat bow': 'bow' };
+export function weaponFitFor(w, weaponFit) {
+  if (!weaponFit) return null;
+  const ammo = w.def.ammo;
+  let id = SIM_IDS[(w.def.typeName || '').toLowerCase()];
+  if (!id) return null;
+  if (ammo === 3) {
+    if (['bow', 'fusion', 'sniper', 'trace'].includes(id)) id = 'heavy' + id;
+    return weaponFit.heavy?.[id] ?? 0.3;
+  }
+  if (ammo === 2) return weaponFit.special?.[id] ?? 0.3;
+  return null;
+}
+
 export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, score, filters = DEFAULT_FILTERS, statPriority = null, keepSets = false, statFocus = true, encounter = null, goal = null }) {
   filters = { ...DEFAULT_FILTERS, ...filters };
   const mode = filters.mode === 'pvp' ? 'pvp' : 'pve';
@@ -388,6 +405,9 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     if (enc.prefer.includes(t)) v += 3;
     if (enc.avoid.includes(t)) v -= 6;
     if (w.exotic && enc.exotics.some((n) => deburr(w.name) === deburr(n))) v += 5;
+    // Boss-specific damage fit (sim thread's encounter-weapons table), heavy and special
+    const fit = weaponFitFor(w, enc.weaponFit);
+    if (fit != null) v += (w.def.ammo === 3 ? 9 : 5) * fit - (fit < 0.5 ? 2 : 0);
     return v;
   };
   const char = inv.characters.find((c) => c.id === charId);
@@ -608,6 +628,8 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     else if (wel === element) bits.push(`${ELEMENT_LABEL[element]} damage`);
     if (kitNamesType(w.def.typeName)) bits.push(`kit buffs ${w.def.typeName}s`);
     if (matched.length) bits.push(matched.join(', '));
+    const bf = enc?.weaponFit ? weaponFitFor(w, enc.weaponFit) : null;
+    if (bf != null) bits.push(`${bf >= 0.9 ? 'top pick' : bf >= 0.7 ? 'good fit' : 'weak fit'} for ${enc.weaponFit.boss} (${Math.round(bf * 100)}%)`);
     if (wl?.score >= 0.75) bits.push(mode === 'pvp' ? 'PvP god roll' : 'god roll');
     reasons[key] = bits.join(' · ');
   }

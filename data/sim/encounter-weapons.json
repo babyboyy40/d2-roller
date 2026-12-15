@@ -1,0 +1,5713 @@
+{
+ "_about": "Per boss: heavy and special weapon types ranked by expected damage over one damage phase, adjusted for range and boss quirks. fit 1 = best. Built from theaegisrelic's Boss Damage sheet (MoT, Dec 2026); range fit and fallback DPS are GUESSES.",
+ "encounters": [
+  {
+   "activity": "Last Wish",
+   "boss": "Kalli",
+   "range": "Close",
+   "adds": "Few Close",
+   "phaseSeconds": 72,
+   "heavy": [
+    {
+     "type": "sword",
+     "fit": 1,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.76,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.73,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.7,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.67,
+     "example": "Microcosm"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.63,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.62,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.62,
+     "example": "Adaptive machine gun"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.61,
+     "example": "Compressed wave grenade launcher"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.94,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.83,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.72,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.7,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.7,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.61,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "Last Wish",
+   "boss": "Shuro Chi",
+   "range": "Close to medium",
+   "adds": "No",
+   "phaseSeconds": 12.883,
+   "heavy": [
+    {
+     "type": "heavybow",
+     "fit": 1,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.81,
+     "example": "Truth"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.58,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "sword",
+     "fit": 0.56,
+     "example": "The Lament"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.55,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.5,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.49,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.45,
+     "example": "Microcosm"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.27,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.91,
+     "example": "Euphony"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.6,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.59,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.52,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "trace",
+     "fit": 0.5,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.38,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "Last Wish",
+   "boss": "Morgeth",
+   "range": "Close",
+   "adds": "Many Medium",
+   "phaseSeconds": 30,
+   "heavy": [
+    {
+     "type": "sword",
+     "fit": 1,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.77,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.71,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.67,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.6,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.59,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.57,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.45,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.41,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "linearfusion",
+     "fit": 1,
+     "example": "Euphony"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.62,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.61,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "sniper",
+     "fit": 0.6,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "trace",
+     "fit": 0.58,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.47,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.29,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "Last Wish",
+   "boss": "Riven",
+   "range": "Close",
+   "adds": "Many Close",
+   "phaseSeconds": 14.95,
+   "heavy": [
+    {
+     "type": "heavybow",
+     "fit": 1,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.89,
+     "example": "Truth"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.65,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "sword",
+     "fit": 0.63,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.61,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.56,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.54,
+     "example": "Microcosm"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.36,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.32,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "linearfusion",
+     "fit": 1,
+     "example": "Euphony"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.72,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.7,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "sniper",
+     "fit": 0.6,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "trace",
+     "fit": 0.58,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.49,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.39,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "Garden of Salvation",
+   "boss": "Consecrated",
+   "range": "Close to medium",
+   "adds": "No",
+   "phaseSeconds": 20.733,
+   "heavy": [
+    {
+     "type": "heavybow",
+     "fit": 1,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.85,
+     "example": "Truth"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.83,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "sword",
+     "fit": 0.81,
+     "example": "The Lament"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.71,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.66,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.66,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.65,
+     "example": "Microcosm"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.39,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.91,
+     "example": "Euphony"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.6,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.58,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "trace",
+     "fit": 0.5,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.46,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.38,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "Garden of Salvation",
+   "boss": "Sanctified",
+   "range": "Far",
+   "adds": "Few Close",
+   "phaseSeconds": 17.417,
+   "heavy": [
+    {
+     "type": "heavybow",
+     "fit": 1,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.73,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.72,
+     "example": "Truth"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.63,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.51,
+     "example": "Microcosm"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.36,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.33,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.31,
+     "example": "Adaptive machine gun"
+    },
+    {
+     "type": "sword",
+     "fit": 0,
+     "example": "The Lament"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.91,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.45,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.33,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.31,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.13,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "Deep Stone Crypt",
+   "boss": "Crypt Security",
+   "range": "Close",
+   "adds": "Many Close",
+   "phaseSeconds": null,
+   "heavy": [
+    {
+     "type": "heavysniper",
+     "fit": 1,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "sword",
+     "fit": 0.97,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.94,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.86,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.81,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.73,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.72,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.69,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.5,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.91,
+     "example": "Euphony"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.59,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.56,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.55,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "trace",
+     "fit": 0.53,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.43,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "Deep Stone Crypt",
+   "boss": "Atraks",
+   "range": "Close",
+   "adds": "Few Close",
+   "phaseSeconds": 2.3,
+   "heavy": [
+    {
+     "type": "rocket",
+     "fit": 1,
+     "example": "Truth"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.91,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "sword",
+     "fit": 0.81,
+     "example": "The Lament"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.67,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.64,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.55,
+     "example": "Microcosm"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.4,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.35,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.33,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "shotgun",
+     "fit": 1,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.84,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.81,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "sniper",
+     "fit": 0.77,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.7,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.68,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.57,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "Deep Stone Crypt",
+   "boss": "Taniks",
+   "range": "Medium",
+   "adds": "No",
+   "phaseSeconds": 42,
+   "heavy": [
+    {
+     "type": "heavysniper",
+     "fit": 1,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.95,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.84,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.8,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.76,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "sword",
+     "fit": 0.66,
+     "example": "The Lament"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.63,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.61,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.59,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.92,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.6,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.51,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.48,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.32,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.18,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "Vault of Glass",
+   "boss": "Templar",
+   "range": "Close to medium",
+   "adds": "No",
+   "phaseSeconds": 15,
+   "heavy": [
+    {
+     "type": "heavybow",
+     "fit": 1,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.65,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "sword",
+     "fit": 0.63,
+     "example": "The Lament"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.56,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.56,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.51,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.51,
+     "example": "Microcosm"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.37,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.31,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.91,
+     "example": "Euphony"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.59,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.52,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "trace",
+     "fit": 0.5,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.38,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.36,
+     "example": "Ex Diris"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "Vault of Glass",
+   "boss": "Atheon",
+   "range": "Close",
+   "adds": "Many Varies",
+   "phaseSeconds": 30,
+   "heavy": [
+    {
+     "type": "sword",
+     "fit": 1,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.82,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.77,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.71,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.67,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.6,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.59,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.57,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.41,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.91,
+     "example": "Euphony"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.59,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.56,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.55,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "trace",
+     "fit": 0.53,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.43,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "Vow of the Disciple",
+   "boss": "Caretaker",
+   "range": "Close",
+   "adds": "Many Close",
+   "phaseSeconds": 7.5,
+   "heavy": [
+    {
+     "type": "heavybow",
+     "fit": 1,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.66,
+     "example": "Truth"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.44,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.44,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "sword",
+     "fit": 0.43,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.42,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.38,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.36,
+     "example": "Microcosm"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.22,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.91,
+     "example": "Euphony"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.78,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.66,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.64,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "trace",
+     "fit": 0.53,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.45,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "Vow of the Disciple",
+   "boss": "Rhulk",
+   "range": "Medium",
+   "adds": "Many Far",
+   "phaseSeconds": 36,
+   "heavy": [
+    {
+     "type": "heavysniper",
+     "fit": 1,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.94,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.83,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.78,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.75,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "sword",
+     "fit": 0.65,
+     "example": "The Lament"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.61,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.6,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.53,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.91,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.55,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.49,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.46,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.3,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.17,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "King's Fall",
+   "boss": "Warpriest",
+   "range": "Close",
+   "adds": "No",
+   "phaseSeconds": 45,
+   "heavy": [
+    {
+     "type": "sword",
+     "fit": 1,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.72,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.68,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.64,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.61,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.56,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.55,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.54,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.46,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.92,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.66,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.64,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.61,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.61,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.5,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "King's Fall",
+   "boss": "Golgoroth",
+   "range": "Close to medium",
+   "adds": "Many Varies",
+   "phaseSeconds": 114,
+   "heavy": [
+    {
+     "type": "sword",
+     "fit": 1,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.99,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.96,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.92,
+     "example": "Adaptive machine gun"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.89,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.87,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.85,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.81,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.78,
+     "example": "One Thousand Voices"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.95,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.84,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.75,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.7,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.61,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.53,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "King's Fall",
+   "boss": "Daughters",
+   "range": "Medium",
+   "adds": "Many Medium",
+   "phaseSeconds": null,
+   "heavy": [
+    {
+     "type": "heavysniper",
+     "fit": 1,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.94,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.82,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.77,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.73,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.59,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "sword",
+     "fit": 0.58,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.58,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.48,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.91,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.5,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.48,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.45,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.28,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.17,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "King's Fall",
+   "boss": "Oryx",
+   "range": "Far",
+   "adds": "Many Varies",
+   "phaseSeconds": 24.783,
+   "heavy": [
+    {
+     "type": "heavybow",
+     "fit": 1,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.94,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.76,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.66,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.66,
+     "example": "Microcosm"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.4,
+     "example": "Adaptive machine gun"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.37,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.35,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "sword",
+     "fit": 0,
+     "example": "The Lament"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.91,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.45,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.32,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.28,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.13,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "Root of Nightmares",
+   "boss": "Explicator",
+   "range": "Close to medium",
+   "adds": "No",
+   "phaseSeconds": 10,
+   "heavy": [
+    {
+     "type": "heavybow",
+     "fit": 1,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.66,
+     "example": "Truth"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.47,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "sword",
+     "fit": 0.46,
+     "example": "The Lament"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.45,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.4,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.4,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.37,
+     "example": "Microcosm"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.22,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.91,
+     "example": "Euphony"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.6,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.59,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.52,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "trace",
+     "fit": 0.5,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.38,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "Root of Nightmares",
+   "boss": "Nezarec",
+   "range": "Close",
+   "adds": "No",
+   "phaseSeconds": 30,
+   "heavy": [
+    {
+     "type": "sword",
+     "fit": 1,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.82,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.77,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.71,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.67,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.6,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.59,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.57,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.41,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.91,
+     "example": "Euphony"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.59,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.56,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.55,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "trace",
+     "fit": 0.53,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.43,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "Crota's End",
+   "boss": "Ir Yût",
+   "range": "Close to medium",
+   "adds": "Many Varies",
+   "phaseSeconds": 45,
+   "heavy": [
+    {
+     "type": "sword",
+     "fit": 1,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.89,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.85,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.75,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.72,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.69,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.63,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.62,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.55,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.92,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.63,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.58,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.55,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.43,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.42,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "Crota's End",
+   "boss": "Crota",
+   "range": "Close to medium",
+   "adds": "Many Varies",
+   "phaseSeconds": 30,
+   "heavy": [
+    {
+     "type": "sword",
+     "fit": 1,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.76,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.71,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.62,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.58,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.55,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.5,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.49,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.36,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.91,
+     "example": "Euphony"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.53,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.5,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "trace",
+     "fit": 0.5,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.39,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.37,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "Salvation's Edge",
+   "boss": "Herald",
+   "range": "Close to medium",
+   "adds": "Many Far",
+   "phaseSeconds": 30,
+   "heavy": [
+    {
+     "type": "heavysniper",
+     "fit": 1,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "sword",
+     "fit": 0.98,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.94,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.82,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.77,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.73,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.66,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.65,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.48,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.91,
+     "example": "Euphony"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.53,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.5,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "trace",
+     "fit": 0.5,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.39,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.37,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "Salvation's Edge",
+   "boss": "Witness",
+   "range": "Far",
+   "adds": "Many Far",
+   "phaseSeconds": 45,
+   "heavy": [
+    {
+     "type": "heavysniper",
+     "fit": 1,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.95,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.77,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.72,
+     "example": "Microcosm"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.64,
+     "example": "Truth"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.55,
+     "example": "Adaptive machine gun"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.39,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.36,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "sword",
+     "fit": 0,
+     "example": "The Lament"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.92,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.57,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.32,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.29,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.14,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "Desert Perpetual",
+   "boss": "Agraios",
+   "range": "Varies",
+   "adds": "Many Varies",
+   "phaseSeconds": 91.5,
+   "heavy": [
+    {
+     "type": "heavysniper",
+     "fit": 1,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.96,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.91,
+     "example": "Adaptive machine gun"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.91,
+     "example": "Microcosm"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.89,
+     "example": "Truth"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.84,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.67,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.64,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "sword",
+     "fit": 0.51,
+     "example": "The Lament"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.94,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.86,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.6,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.56,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.4,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.23,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "Desert Perpetual",
+   "boss": "Epoptes",
+   "range": "Close to medium",
+   "adds": "Many Medium",
+   "phaseSeconds": 90.9,
+   "heavy": [
+    {
+     "type": "sword",
+     "fit": 1,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.96,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.93,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.86,
+     "example": "Truth"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.83,
+     "example": "Adaptive machine gun"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.83,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.81,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.77,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.74,
+     "example": "One Thousand Voices"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.94,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.82,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.71,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.67,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.57,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.51,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "Desert Perpetual",
+   "boss": "Iatros",
+   "range": "Close to medium",
+   "adds": "Many Varies",
+   "phaseSeconds": 45.65,
+   "heavy": [
+    {
+     "type": "sword",
+     "fit": 1,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.89,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.85,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.76,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.72,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.69,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.63,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.62,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.55,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.92,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.63,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.58,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.55,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.43,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.42,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "Desert Perpetual",
+   "boss": "Koregos",
+   "range": "Close",
+   "adds": "Few Medium",
+   "phaseSeconds": 80,
+   "heavy": [
+    {
+     "type": "sword",
+     "fit": 1,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.77,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.74,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.71,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.69,
+     "example": "Microcosm"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.66,
+     "example": "Adaptive machine gun"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.64,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.64,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.63,
+     "example": "Compressed wave grenade launcher"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.94,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.84,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.74,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.72,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.72,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.64,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "Desert Perpetual - Epic",
+   "boss": "Agraios",
+   "range": "Close to far",
+   "adds": "Many Varies",
+   "phaseSeconds": 90.15,
+   "heavy": [
+    {
+     "type": "heavysniper",
+     "fit": 1,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.96,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.84,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.82,
+     "example": "Microcosm"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.81,
+     "example": "Adaptive machine gun"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.8,
+     "example": "Truth"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.61,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.6,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "sword",
+     "fit": 0.49,
+     "example": "The Lament"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.94,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.77,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.53,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.53,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.38,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.22,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "Desert Perpetual - Epic",
+   "boss": "Epoptes",
+   "range": "Medium",
+   "adds": "Many Close",
+   "phaseSeconds": 145.9,
+   "heavy": [
+    {
+     "type": "heavysniper",
+     "fit": 1,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.97,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.94,
+     "example": "Adaptive machine gun"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.92,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.9,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.88,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.76,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.73,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "sword",
+     "fit": 0.46,
+     "example": "The Lament"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.96,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.86,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.71,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.66,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.51,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.24,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "Desert Perpetual - Epic",
+   "boss": "Iatros",
+   "range": "Close",
+   "adds": "Few Varies",
+   "phaseSeconds": 45.083,
+   "heavy": [
+    {
+     "type": "sword",
+     "fit": 1,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.72,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.68,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.64,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.61,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.56,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.55,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.54,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.46,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.92,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.66,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.64,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.61,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.61,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.5,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "Desert Perpetual - Epic",
+   "boss": "Koregos",
+   "range": "Close",
+   "adds": "No",
+   "phaseSeconds": 41.683,
+   "heavy": [
+    {
+     "type": "sword",
+     "fit": 1,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.72,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.68,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.63,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.6,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.55,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.54,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.52,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.44,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.92,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.63,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.62,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.6,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.59,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.49,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "Pantheon",
+   "boss": "Argos",
+   "range": "Medium to far",
+   "adds": "Few Medium",
+   "phaseSeconds": 38.6,
+   "heavy": [
+    {
+     "type": "heavysniper",
+     "fit": 1,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.94,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.79,
+     "example": "Truth"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.76,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.75,
+     "example": "Microcosm"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.53,
+     "example": "Adaptive machine gun"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.48,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.46,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "sword",
+     "fit": 0.27,
+     "example": "The Lament"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.92,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.54,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.39,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.36,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.18,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.06,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "Pantheon",
+   "boss": "Warpriest",
+   "range": "Medium",
+   "adds": "Many Medium",
+   "phaseSeconds": 76.6,
+   "heavy": [
+    {
+     "type": "heavysniper",
+     "fit": 1,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.96,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.88,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.85,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.82,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.8,
+     "example": "Adaptive machine gun"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.7,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.67,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "sword",
+     "fit": 0.62,
+     "example": "The Lament"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.94,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.8,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.61,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.57,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.42,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.21,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "Pantheon",
+   "boss": "Gahlran",
+   "range": "Medium",
+   "adds": "Few Close",
+   "phaseSeconds": 29.183,
+   "heavy": [
+    {
+     "type": "heavysniper",
+     "fit": 1,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.95,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.82,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.78,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.74,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.59,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.58,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "sword",
+     "fit": 0.57,
+     "example": "The Lament"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.47,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.91,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.5,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.48,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.45,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.29,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.17,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "Pantheon",
+   "boss": "Consecrated",
+   "range": "Medium to far",
+   "adds": "No",
+   "phaseSeconds": 23.883,
+   "heavy": [
+    {
+     "type": "heavybow",
+     "fit": 1,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.92,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.82,
+     "example": "Truth"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.76,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.68,
+     "example": "Microcosm"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.47,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.46,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.41,
+     "example": "Adaptive machine gun"
+    },
+    {
+     "type": "sword",
+     "fit": 0.21,
+     "example": "The Lament"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.91,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.48,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.41,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.37,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.17,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.06,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "Pantheon",
+   "boss": "Calus",
+   "range": "Medium",
+   "adds": "Few Close",
+   "phaseSeconds": 69.133,
+   "heavy": [
+    {
+     "type": "heavysniper",
+     "fit": 1,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.96,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.87,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.84,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.81,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.76,
+     "example": "Adaptive machine gun"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.68,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.66,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "sword",
+     "fit": 0.63,
+     "example": "The Lament"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.94,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.79,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.59,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.56,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.4,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.2,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "Pantheon",
+   "boss": "Morgeth",
+   "range": "Close to medium",
+   "adds": "Many Close",
+   "phaseSeconds": 42.2,
+   "heavy": [
+    {
+     "type": "heavysniper",
+     "fit": 1,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.95,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "sword",
+     "fit": 0.9,
+     "example": "The Lament"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.84,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.8,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.76,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.7,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.68,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.59,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.92,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.6,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.57,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.54,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.42,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.42,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "Pantheon",
+   "boss": "Insurrection Prime",
+   "range": "Medium to far",
+   "adds": "Few Medium",
+   "phaseSeconds": 38.8,
+   "heavy": [
+    {
+     "type": "heavysniper",
+     "fit": 1,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.94,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.79,
+     "example": "Truth"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.76,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.75,
+     "example": "Microcosm"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.53,
+     "example": "Adaptive machine gun"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.48,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.46,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "sword",
+     "fit": 0.27,
+     "example": "The Lament"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.92,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.55,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.39,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.36,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.18,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.06,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "The Shattered Throne",
+   "boss": "Vorgeth",
+   "range": "Close",
+   "adds": "Few Far",
+   "phaseSeconds": 30,
+   "heavy": [
+    {
+     "type": "sword",
+     "fit": 1,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.82,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.77,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.71,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.67,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.6,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.59,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.57,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.41,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.91,
+     "example": "Euphony"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.59,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.56,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.55,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "trace",
+     "fit": 0.53,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.43,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "The Shattered Throne",
+   "boss": "Dûl Incaru",
+   "range": "Close",
+   "adds": "Many Medium",
+   "phaseSeconds": 45,
+   "heavy": [
+    {
+     "type": "sword",
+     "fit": 1,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.72,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.68,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.64,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.61,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.56,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.55,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.54,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.46,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.92,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.66,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.64,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.61,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.61,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.5,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "Pit of Heresy",
+   "boss": "Zulmak",
+   "range": "Close",
+   "adds": "Many Close",
+   "phaseSeconds": 50,
+   "heavy": [
+    {
+     "type": "sword",
+     "fit": 1,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.91,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.87,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.82,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.78,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.71,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.71,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.69,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.62,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.92,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.7,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.65,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.63,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.63,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.53,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "Prophecy",
+   "boss": "Phalanx Echo",
+   "range": "Close",
+   "adds": "Many Close",
+   "phaseSeconds": 50,
+   "heavy": [
+    {
+     "type": "sword",
+     "fit": 1,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.91,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.87,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.82,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.78,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.71,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.71,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.69,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.62,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.92,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.7,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.65,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.63,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.63,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.53,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "Prophecy",
+   "boss": "Kell Echo",
+   "range": "Far",
+   "adds": "Few Far",
+   "phaseSeconds": 105,
+   "heavy": [
+    {
+     "type": "heavysniper",
+     "fit": 1,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.97,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.85,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.82,
+     "example": "Adaptive machine gun"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.79,
+     "example": "Microcosm"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.77,
+     "example": "Truth"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.45,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.41,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "sword",
+     "fit": 0,
+     "example": "The Lament"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.95,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.75,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.4,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.36,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.2,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "Grasp of Avarice",
+   "boss": "Phry'zhia",
+   "range": "Close to medium",
+   "adds": "Many Close",
+   "phaseSeconds": 30,
+   "heavy": [
+    {
+     "type": "heavysniper",
+     "fit": 1,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.94,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.82,
+     "example": "Truth"
+    },
+    {
+     "type": "sword",
+     "fit": 0.78,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.77,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.73,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.66,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.65,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.48,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.91,
+     "example": "Euphony"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.53,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.5,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "trace",
+     "fit": 0.5,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.39,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.37,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "Grasp of Avarice",
+   "boss": "Avarokk",
+   "range": "Medium",
+   "adds": "Many Medium",
+   "phaseSeconds": 28,
+   "heavy": [
+    {
+     "type": "heavysniper",
+     "fit": 1,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.97,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.84,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.78,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.75,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.61,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.6,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "sword",
+     "fit": 0.57,
+     "example": "The Lament"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.47,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.91,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.5,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.49,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.46,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.29,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.17,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "Duality",
+   "boss": "Gahlran",
+   "range": "Close",
+   "adds": "Few Close",
+   "phaseSeconds": 60,
+   "heavy": [
+    {
+     "type": "sword",
+     "fit": 1,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.74,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.71,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.68,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.65,
+     "example": "Microcosm"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.6,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.59,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.58,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.56,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.93,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.77,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.69,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.67,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.66,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.57,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "Duality",
+   "boss": "Ka'hok Emonut Uroa",
+   "range": "Close",
+   "adds": "Many Close",
+   "phaseSeconds": null,
+   "heavy": [
+    {
+     "type": "heavysniper",
+     "fit": 1,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "sword",
+     "fit": 0.97,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.94,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.86,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.81,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.73,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.72,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.69,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.5,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.91,
+     "example": "Euphony"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.59,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.56,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.55,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "trace",
+     "fit": 0.53,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.43,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "Duality",
+   "boss": "Caiatl",
+   "range": "Close",
+   "adds": "Few Varies",
+   "phaseSeconds": 36,
+   "heavy": [
+    {
+     "type": "sword",
+     "fit": 1,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.73,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.69,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.64,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.6,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.55,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.54,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.52,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.41,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.91,
+     "example": "Euphony"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.6,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "trace",
+     "fit": 0.58,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.57,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.57,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.45,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "Spire of the Watcher",
+   "boss": "Akelous",
+   "range": "Close to medium",
+   "adds": "Few Varies",
+   "phaseSeconds": 27.817,
+   "heavy": [
+    {
+     "type": "heavysniper",
+     "fit": 1,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.98,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "sword",
+     "fit": 0.97,
+     "example": "The Lament"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.85,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.78,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.76,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.68,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.67,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.47,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.91,
+     "example": "Euphony"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.55,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.51,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "trace",
+     "fit": 0.5,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.4,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.37,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "Spire of the Watcher",
+   "boss": "Persys",
+   "range": "Close to medium",
+   "adds": "Few Close",
+   "phaseSeconds": 22.967,
+   "heavy": [
+    {
+     "type": "heavybow",
+     "fit": 1,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.9,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "sword",
+     "fit": 0.87,
+     "example": "The Lament"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.86,
+     "example": "Truth"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.76,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.7,
+     "example": "Microcosm"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.67,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.67,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.42,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.91,
+     "example": "Euphony"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.59,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.55,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "trace",
+     "fit": 0.5,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.44,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.38,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "Ghosts of the Deep",
+   "boss": "Ecthar",
+   "range": "Close to medium",
+   "adds": "Few Medium",
+   "phaseSeconds": 40,
+   "heavy": [
+    {
+     "type": "sword",
+     "fit": 1,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.88,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.83,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.74,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.7,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.67,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.61,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.6,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.5,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.92,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.59,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.56,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.53,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.41,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.41,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "Ghosts of the Deep",
+   "boss": "Simmumah",
+   "range": "Far",
+   "adds": "Many Varies",
+   "phaseSeconds": 45,
+   "heavy": [
+    {
+     "type": "heavysniper",
+     "fit": 1,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.95,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.77,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.72,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.72,
+     "example": "Microcosm"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.55,
+     "example": "Adaptive machine gun"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.39,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.36,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "sword",
+     "fit": 0,
+     "example": "The Lament"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.92,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.57,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.32,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.29,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.14,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "Warlord's Ruin",
+   "boss": "Rathil",
+   "range": "Close",
+   "adds": "Few Close",
+   "phaseSeconds": 20,
+   "heavy": [
+    {
+     "type": "heavybow",
+     "fit": 1,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "sword",
+     "fit": 0.98,
+     "example": "The Lament"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.9,
+     "example": "Truth"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.81,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.73,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.7,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.69,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.67,
+     "example": "Microcosm"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.4,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.91,
+     "example": "Euphony"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.71,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.65,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.64,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "trace",
+     "fit": 0.53,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.45,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "Warlord's Ruin",
+   "boss": "Locus",
+   "range": "Close to medium",
+   "adds": "Many Close",
+   "phaseSeconds": 60,
+   "heavy": [
+    {
+     "type": "heavysniper",
+     "fit": 1,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.95,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "sword",
+     "fit": 0.87,
+     "example": "The Lament"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.86,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.83,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.8,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.74,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.72,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.71,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.93,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.74,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.63,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.6,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.49,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.46,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "Warlord's Ruin",
+   "boss": "Hefnd",
+   "range": "Medium",
+   "adds": "Many Close",
+   "phaseSeconds": 20,
+   "heavy": [
+    {
+     "type": "heavybow",
+     "fit": 1,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.85,
+     "example": "Truth"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.81,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.7,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.63,
+     "example": "Microcosm"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.59,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.59,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.38,
+     "example": "Adaptive machine gun"
+    },
+    {
+     "type": "sword",
+     "fit": 0.37,
+     "example": "The Lament"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.91,
+     "example": "Euphony"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.54,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.53,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "trace",
+     "fit": 0.5,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.3,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.2,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "Vesper's Host",
+   "boss": "Raneiks",
+   "range": "Close",
+   "adds": "Many Close",
+   "phaseSeconds": 15,
+   "heavy": [
+    {
+     "type": "heavybow",
+     "fit": 1,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.89,
+     "example": "Truth"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.65,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.65,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "sword",
+     "fit": 0.63,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.62,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.56,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.54,
+     "example": "Microcosm"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.32,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.91,
+     "example": "Euphony"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.78,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.66,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.64,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "trace",
+     "fit": 0.53,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.45,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "Vesper's Host",
+   "boss": "Puppeteer",
+   "range": "Medium to far",
+   "adds": "Few Close",
+   "phaseSeconds": 95,
+   "heavy": [
+    {
+     "type": "heavysniper",
+     "fit": 1,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.96,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.85,
+     "example": "Truth"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.84,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.83,
+     "example": "Adaptive machine gun"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.82,
+     "example": "Microcosm"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.56,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.53,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "sword",
+     "fit": 0.24,
+     "example": "The Lament"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.95,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.78,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.5,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.46,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.26,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.07,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "Sundered Doctrine",
+   "boss": "Zoetic Lockset",
+   "range": "Far",
+   "adds": "Varies Medium",
+   "phaseSeconds": 81.567,
+   "heavy": [
+    {
+     "type": "heavytrace",
+     "fit": 1,
+     "example": "Microcosm"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.98,
+     "example": "Truth"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.96,
+     "example": "Adaptive machine gun"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.78,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.75,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.65,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.56,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.52,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "sword",
+     "fit": 0,
+     "example": "The Lament"
+    }
+   ],
+   "special": [
+    {
+     "type": "trace",
+     "fit": 1,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "sniper",
+     "fit": 0.83,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.78,
+     "example": "Euphony"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.52,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.47,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.25,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "Sundered Doctrine",
+   "boss": "Kerrev",
+   "range": "Close to medium",
+   "adds": "Few Medium",
+   "phaseSeconds": 45.2,
+   "heavy": [
+    {
+     "type": "sword",
+     "fit": 1,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.89,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.85,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.75,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.72,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.69,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.63,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.62,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.55,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.92,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.63,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.58,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.55,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.43,
+     "example": "Vexcalibur"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.42,
+     "example": "Precision shotgun"
+    }
+   ],
+   "addClear": []
+  },
+  {
+   "activity": "Equilibrium",
+   "boss": "Harrow",
+   "range": "Close",
+   "adds": "Many Close",
+   "phaseSeconds": 33.167,
+   "heavy": [
+    {
+     "type": "sword",
+     "fit": 1,
+     "example": "The Lament"
+    },
+    {
+     "type": "heavysniper",
+     "fit": 0.96,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.91,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.84,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.79,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.71,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.7,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.68,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.52,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.91,
+     "example": "Euphony"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.59,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.56,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.55,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "trace",
+     "fit": 0.55,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.43,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  },
+  {
+   "activity": "Equilibrium",
+   "boss": "Sere",
+   "range": "Close to medium",
+   "adds": "Many Close",
+   "phaseSeconds": 37.45,
+   "heavy": [
+    {
+     "type": "heavysniper",
+     "fit": 1,
+     "example": "Whisper of the Worm"
+    },
+    {
+     "type": "heavybow",
+     "fit": 0.94,
+     "example": "High-impact bow"
+    },
+    {
+     "type": "sword",
+     "fit": 0.9,
+     "example": "The Lament"
+    },
+    {
+     "type": "rocket",
+     "fit": 0.83,
+     "example": "Truth"
+    },
+    {
+     "type": "heavytrace",
+     "fit": 0.79,
+     "example": "Microcosm"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.75,
+     "example": "Sleeper Simulant"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.68,
+     "example": "Compressed wave grenade launcher"
+    },
+    {
+     "type": "heavyfusion",
+     "fit": 0.67,
+     "example": "One Thousand Voices"
+    },
+    {
+     "type": "machinegun",
+     "fit": 0.55,
+     "example": "Adaptive machine gun"
+    }
+   ],
+   "special": [
+    {
+     "type": "sniper",
+     "fit": 1,
+     "example": "Adaptive sniper"
+    },
+    {
+     "type": "linearfusion",
+     "fit": 0.91,
+     "example": "Euphony"
+    },
+    {
+     "type": "trace",
+     "fit": 0.56,
+     "example": "Trace rifle"
+    },
+    {
+     "type": "grenadelauncher",
+     "fit": 0.55,
+     "example": "Ex Diris"
+    },
+    {
+     "type": "fusion",
+     "fit": 0.52,
+     "example": "Aggressive fusion rifle"
+    },
+    {
+     "type": "shotgun",
+     "fit": 0.4,
+     "example": "Precision shotgun"
+    },
+    {
+     "type": "glaive",
+     "fit": 0.39,
+     "example": "Vexcalibur"
+    }
+   ],
+   "addClear": [
+    "machinegun",
+    "grenadelauncher"
+   ]
+  }
+ ]
+}
