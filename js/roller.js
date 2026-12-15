@@ -11,10 +11,10 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797306975';
-import { mergeProfiles } from './goals.js?v=1797306975';
-import { buildChains, analyzeLoop } from './loop.js?v=1797306975';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797306975';
+import { fullText } from './manifest.js?v=1797307324';
+import { mergeProfiles } from './goals.js?v=1797307324';
+import { buildChains, analyzeLoop } from './loop.js?v=1797307324';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797307324';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -153,7 +153,11 @@ function armorModSockets(item, manifest) {
     if (!s.plugSet) return;
     const mods = (manifest.plugSets[s.plugSet] || []).map((h) => manifest.items[h])
       .filter((d) => d && d.type === 19 && (d.pc || '').startsWith('enhancements.v2_') && d.name && !/^empty/i.test(d.name));
-    if (mods.length) out.push({ index: idx, mods });
+    // Bungie lists some mods twice (e.g. Harmonic Scavenger at 1 and 2 energy); the pricier copy
+    // can't be inserted for free ("cannot afford material requirements"), so keep the cheapest one per name.
+    const byName = new Map();
+    for (const d of mods) { const p = byName.get(d.name); if (!p || (d.cost || 0) < (p.cost || 0)) byName.set(d.name, d); }
+    if (byName.size) out.push({ index: idx, mods: [...byName.values()] });
   });
   return out;
 }

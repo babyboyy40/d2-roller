@@ -731,3 +731,5 @@ body[data-el="stasis"] { --page-el: var(--stasis); } body[data-el="strand"] { --
 .art-perk:hover { border-color: color-mix(in srgb, var(--el, var(--gold)) 60%, var(--line)); }
 .art-perk .art-img { width: calc(30px * var(--tile-scale, 1)); height: calc(30px * var(--tile-scale, 1)); border-radius: 6px; flex: none; }
 .art-perk span { font-size: 11.5px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.statrow.top .rank { background: var(--gold); color: #0d1014; }
+.statrow.top .sname { color: #fff; font-weight: 700; }

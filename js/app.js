@@ -4,25 +4,25 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797306975';
-import { loadManifest } from './manifest.js?v=1797306975';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797306975';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797306975';
-import { GOALS, goalProfile } from './goals.js?v=1797306975';
-import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797306975';
-import { weeklyGMActivities } from './weekly.js?v=1797306975';
-import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797306975';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797306975';
-import { applyBuild } from './equip.js?v=1797306975';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797306975';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797306975';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797306975';
-import { fullText } from './manifest.js?v=1797306975';
-import { buildName, buildTagline } from './naming.js?v=1797306975';
-import { makeHighlighter } from './highlight.js?v=1797306975';
-import { nodeLabel } from './loop.js?v=1797306975';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797306975';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797306975';
+} from './bungie.js?v=1797307324';
+import { loadManifest } from './manifest.js?v=1797307324';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797307324';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797307324';
+import { GOALS, goalProfile } from './goals.js?v=1797307324';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797307324';
+import { weeklyGMActivities } from './weekly.js?v=1797307324';
+import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797307324';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797307324';
+import { applyBuild } from './equip.js?v=1797307324';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797307324';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797307324';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797307324';
+import { fullText } from './manifest.js?v=1797307324';
+import { buildName, buildTagline } from './naming.js?v=1797307324';
+import { makeHighlighter } from './highlight.js?v=1797307324';
+import { nodeLabel } from './loop.js?v=1797307324';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797307324';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797307324';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -218,7 +218,7 @@ function addArtifact(b) {
 
 // Boss weapon-fit table from the simulator thread (data/sim/encounter-weapons.json)
 let encWeapons = null;
-fetch('./data/sim/encounter-weapons.json?v=1797306975').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
+fetch('./data/sim/encounter-weapons.json?v=1797307324').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
 const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function bossFit(actName, encName) {
   if (!encWeapons) return null;
@@ -932,15 +932,17 @@ function renderFashion() {
   const order = b?.statOrder || ARMOR_STATS;
   const totals = b?.statTotals || {};
   const maxTotal = Math.max(200, ...Object.values(totals));
-  const statRows = order.map((st, i) => `
-    <div class="statrow">
-      <span class="rank">${i + 1}</span><span class="sname">${esc(st)}</span>
+  // Listed in Destiny's own order; the badge is this build's priority rank, arrows move the rank.
+  const GAME_ORDER = ['Health', 'Melee', 'Grenade', 'Super', 'Class', 'Weapons'];
+  const statRows = GAME_ORDER.filter((st) => order.includes(st)).map((st) => [st, order.indexOf(st)]).map(([st, i]) => `
+    <div class="statrow ${i === 0 ? 'top' : ''}">
+      <span class="rank" title="Priority ${i + 1} of ${order.length}">${i + 1}</span><span class="sname">${esc(st)}</span>
       <span class="bar"><i style="width:${Math.round(((totals[st] || 0) / maxTotal) * 100)}%"></i></span>
       <span class="sval">${totals[st] ?? 0}</span>
-      <button class="mini-btn" data-up="${i}" ${i === 0 ? 'disabled' : ''}>▲</button>
-      <button class="mini-btn" data-down="${i}" ${i === order.length - 1 ? 'disabled' : ''}>▼</button>
+      <button class="mini-btn" data-up="${i}" ${i === 0 ? 'disabled' : ''} title="Raise priority">▲</button>
+      <button class="mini-btn" data-down="${i}" ${i === order.length - 1 ? 'disabled' : ''} title="Lower priority">▼</button>
     </div>`).join('');
-  const statLine = (item) => (item?.stats ? order.map((st) => `${st[0]}${st.slice(1, 3).toLowerCase()} ${item.stats[st] ?? 0}`).join(' · ') : '');
+  const statLine = (item) => (item?.stats ? GAME_ORDER.map((st) => `${st[0]}${st.slice(1, 3).toLowerCase()} ${item.stats[st] ?? 0}`).join(' · ') : '');
   const rows = ARMOR_BUCKETS.map((bk) => {
     const p = f.pieces[bk];
     if (!p) return '';
