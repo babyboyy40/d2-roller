@@ -11,10 +11,10 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797219527';
-import { mergeProfiles } from './goals.js?v=1797219527';
-import { buildChains, analyzeLoop } from './loop.js?v=1797219527';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797219527';
+import { fullText } from './manifest.js?v=1797306209';
+import { mergeProfiles } from './goals.js?v=1797306209';
+import { buildChains, analyzeLoop } from './loop.js?v=1797306209';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797306209';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -118,18 +118,26 @@ export function subclassElement(def) {
 // Options come from the socket's plug set, filtered to what you've unlocked.
 export function subclassSockets(subclass, manifest, inv, charId) {
   const groups = {};
+  // Stasis names its aspects "totems" and fragments "trinkets", so map those too.
+  const kindOf = (d) => {
+    const k = (d?.pc || '').match(/\.(aspects|fragments|supers|grenades|melee|class_abilities|movement|totems|trinkets)$/)?.[1];
+    return k === 'totems' ? 'aspects' : k === 'trinkets' ? 'fragments' : k;
+  };
   (subclass.def.sockets || []).forEach((sock, idx) => {
-    if (!sock.plugSet) return;
-    const unlocked = availablePlugs(inv, charId, sock.plugSet) || manifest.plugSets[sock.plugSet] || [];
-    const usable = unlocked.map((h) => manifest.items[h]).filter(Boolean);
     const current = manifest.items[subclass.sockets[idx]?.plug];
-    const kindOf = (d) => (d?.pc || '').match(/\.(aspects|fragments|supers|grenades|melee|class_abilities|movement)$/)?.[1];
-    const kind = kindOf(current) || kindOf(usable.find((d) => kindOf(d)));
+    const initial = manifest.items[sock.initial];
+    // Some sockets (Shadebinder's Super) have no plug set: the equipped plug is the only option.
+    const unlocked = sock.plugSet ? (availablePlugs(inv, charId, sock.plugSet) || manifest.plugSets[sock.plugSet] || []) : [];
+    const usable = unlocked.map((h) => manifest.items[h]).filter(Boolean);
+    if (!usable.length && current) usable.push(current);
+    const kind = kindOf(current) || kindOf(initial) || kindOf(usable.find((d) => kindOf(d)));
     if (!kind) return;
     if (!groups[kind]) groups[kind] = { indexes: [], options: new Map() };
     groups[kind].indexes.push(idx);
     for (const d of usable) {
-      if (d.name && !/^empty/i.test(d.name) && kindOf(d) === kind) groups[kind].options.set(d.hash, d);
+      // Everything in this socket's own plug set belongs to this socket, whatever its category is called
+      const dk = kindOf(d);
+      if (d.name && !/^empty/i.test(d.name) && (!dk || dk === kind)) groups[kind].options.set(d.hash, d);
     }
   });
   for (const g of Object.values(groups)) {
