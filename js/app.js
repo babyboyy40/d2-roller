@@ -4,25 +4,25 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797308259';
-import { loadManifest } from './manifest.js?v=1797308259';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797308259';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797308259';
-import { GOALS, goalProfile } from './goals.js?v=1797308259';
-import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797308259';
-import { weeklyGMActivities } from './weekly.js?v=1797308259';
-import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797308259';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797308259';
-import { applyBuild } from './equip.js?v=1797308259';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797308259';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797308259';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797308259';
-import { fullText } from './manifest.js?v=1797308259';
-import { buildName, buildTagline } from './naming.js?v=1797308259';
-import { makeHighlighter } from './highlight.js?v=1797308259';
-import { nodeLabel } from './loop.js?v=1797308259';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797308259';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797308259';
+} from './bungie.js?v=1797308515';
+import { loadManifest } from './manifest.js?v=1797308515';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797308515';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797308515';
+import { GOALS, goalProfile } from './goals.js?v=1797308515';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797308515';
+import { weeklyGMActivities } from './weekly.js?v=1797308515';
+import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797308515';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797308515';
+import { applyBuild } from './equip.js?v=1797308515';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797308515';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797308515';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797308515';
+import { fullText } from './manifest.js?v=1797308515';
+import { buildName, buildTagline } from './naming.js?v=1797308515';
+import { makeHighlighter } from './highlight.js?v=1797308515';
+import { nodeLabel } from './loop.js?v=1797308515';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797308515';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797308515';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -218,7 +218,7 @@ function addArtifact(b) {
 
 // Boss weapon-fit table from the simulator thread (data/sim/encounter-weapons.json)
 let encWeapons = null;
-fetch('./data/sim/encounter-weapons.json?v=1797308259').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
+fetch('./data/sim/encounter-weapons.json?v=1797308515').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
 const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function bossFit(actName, encName) {
   if (!encWeapons) return null;

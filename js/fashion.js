@@ -1,8 +1,8 @@
 // Fashion randomizer: one shader across all armor + a random unlocked
 // ornament per piece. Lock the shader or any piece to keep it on reroll.
 
-import { availablePlugs, ARMOR_BUCKETS, SLOT_NAMES } from './profile.js?v=1797308259';
-import { insertPlugFree } from './bungie.js?v=1797308259';
+import { availablePlugs, ARMOR_BUCKETS, SLOT_NAMES } from './profile.js?v=1797308515';
+import { insertPlugFree } from './bungie.js?v=1797308515';
 
 function cosmeticSockets(item, manifest) {
   let shader = null;
@@ -128,5 +128,20 @@ export async function applyFashion(fashion, inv, log, problems = []) {
       catch (e) { problems.push(`Ornament on ${piece.slot}: ${e.message}`); }
     }
   }
+  // Check: ask Bungie again for each shader/ornament; "already has plug" confirms it's on.
+  const targets = [];
+  for (const piece of Object.values(fashion.pieces)) {
+    const item = byId.get(piece.itemId);
+    if (!item) continue;
+    const owner = item.owner === 'vault' ? fashion.charId : item.owner;
+    if (fashion.shader && piece.shaderIndex !== null) targets.push([item.id, owner, piece.shaderIndex, fashion.shader.hash, `${fashion.shader.name} on ${piece.slot}`]);
+    if (piece.ornament && piece.ornamentIndex !== null) targets.push([item.id, owner, piece.ornamentIndex, piece.ornament.hash, `${piece.ornament.name} on ${piece.slot}`]);
+  }
+  let ok = 0;
+  for (const [id, owner, idx, hash, label] of targets) {
+    try { await insertPlugFree(id, owner, idx, hash); ok++; }
+    catch (e) { if (/AlreadyHasPlug/i.test(e.message)) ok++; else problems.push(`Fashion not on after check: ${label}: ${e.message}`); }
+  }
+  if (targets.length) log(`Fashion check: ${ok}/${targets.length} confirmed.`);
   return problems;
 }
