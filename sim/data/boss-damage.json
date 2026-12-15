@@ -1,0 +1,1693 @@
+{
+"_source": "Destiny 2: Boss Damage spreadsheet by theaegisrelic (linked from the Destiny Data Compendium), Sustained + Bosses tabs, read 2026-12-15 (sheet changelog last entry 2026-12-03, Monument of Triumph). Every power/special row per weapon family: [dps, seconds, total damage, name]. Values include that sheet's standard buffs.",
+"sustained": {
+"power/bow": [
+[
+17960,
+9.3,
+167925,
+"High-impact bow"
+],
+[
+12904,
+17.3,
+223610,
+"Leviathan's Breath"
+],
+[
+11196,
+9.3,
+104681,
+"High-impact bow"
+],
+[
+10263,
+9.3,
+95957,
+"High-impact bow"
+],
+[
+6398,
+9.3,
+59818,
+"High-impact bow"
+],
+[
+4129,
+17.3,
+71555,
+"Leviathan's Breath"
+]
+],
+"power/rocket": [
+[
+16231,
+9.5,
+153611,
+"Adaptive rocket launcher"
+],
+[
+13514,
+8.8,
+118926,
+"Aggressive rocket launcher"
+],
+[
+11384,
+8.8,
+100178,
+"Aggressive rocket launcher"
+],
+[
+10590,
+11.6,
+122840,
+"Aggressive rocket launcher"
+],
+[
+9909,
+8.8,
+87195,
+"Aggressive rocket launcher"
+],
+[
+8973,
+13.3,
+119636,
+"Truth"
+],
+[
+8226,
+10.2,
+83902,
+"Aggressive rocket launcher"
+],
+[
+7888,
+12.7,
+100178,
+"Aggressive rocket launcher"
+],
+[
+7233,
+11.6,
+83902,
+"Aggressive rocket launcher"
+],
+[
+6409,
+13.3,
+85454,
+"Truth"
+],
+[
+5052,
+23,
+116197,
+"Deathbringer"
+],
+[
+4776,
+20,
+95292,
+"Two-Tailed Fox"
+],
+[
+3907,
+20,
+77957,
+"Two-Tailed Fox"
+],
+[
+3268,
+17.3,
+56374,
+"Gjallarhorn"
+],
+[
+3006,
+51,
+153290,
+"Dragon's Breath"
+],
+[
+2671,
+41.9,
+111905,
+"Whirling Ovation"
+],
+[
+2387,
+21.8,
+52072,
+"The Wardcliff Coil"
+],
+[
+2176,
+51,
+110995,
+"Dragon's Breath"
+]
+],
+"special/shotgun": [
+[
+12059,
+29.7,
+358145,
+"Duality"
+],
+[
+6691,
+11.7,
+78028,
+"Pinpoint slug shotgun"
+],
+[
+5398,
+20.1,
+108395,
+"Aggressive shotgun"
+],
+[
+4978,
+9.6,
+47544,
+"The Fourth Horseman"
+],
+[
+4892,
+15,
+73569,
+"Duality"
+],
+[
+4314,
+12.2,
+52680,
+"Lightweight shotgun"
+],
+[
+4238,
+20.4,
+86586,
+"Lord of Wolves"
+],
+[
+3524,
+23.6,
+83139,
+"Slayer's Fang"
+],
+[
+3328,
+16.6,
+55236,
+"Precision shotgun"
+],
+[
+3316,
+15,
+49713,
+"Precision shotgun"
+],
+[
+3256,
+18.7,
+60979,
+"Heavy burst shotgun"
+],
+[
+3241,
+18.1,
+58534,
+"Lightweight shotgun"
+],
+[
+3217,
+27.5,
+88432,
+"Pinpoint slug shotgun"
+],
+[
+3175,
+17.5,
+55573,
+"Rapid-fire slug shotgun"
+],
+[
+3081,
+20.1,
+61897,
+"Conditional Finality"
+],
+[
+2894,
+36.2,
+104727,
+"Heavy burst shotgun"
+],
+[
+2852,
+17.4,
+49627,
+"Rapid-fire shotgun"
+]
+],
+"power/sword": [
+[
+8687,
+16.9,
+146952,
+"Aggressive sword"
+],
+[
+7309,
+16.9,
+123642,
+"Aggressive sword"
+],
+[
+6686,
+47.9,
+320471,
+"Wolfsbane"
+],
+[
+6331,
+24.2,
+152997,
+"Aggressive sword"
+],
+[
+6309,
+26.5,
+167438,
+"Lightweight sword"
+],
+[
+6190,
+47.9,
+296708,
+"Wolfsbane"
+],
+[
+5971,
+23.8,
+142101,
+"Bequest"
+],
+[
+5936,
+31.4,
+186093,
+"Wave frame sword"
+],
+[
+5692,
+23.8,
+135481,
+"Bequest"
+],
+[
+5651,
+31.4,
+177169,
+"Wave frame sword"
+],
+[
+5474,
+26.5,
+145269,
+"Lightweight sword"
+],
+[
+5419,
+40.1,
+217268,
+"The Lament"
+],
+[
+5362,
+47.9,
+257006,
+"Wolfsbane"
+],
+[
+5281,
+26.4,
+139428,
+"Caster sword"
+],
+[
+5200,
+37.9,
+197074,
+"The Lament"
+],
+[
+5154,
+30.6,
+157840,
+"Lightweight sword"
+],
+[
+5078,
+24.9,
+126198,
+"Adaptive sword"
+],
+[
+5028,
+26.4,
+132742,
+"Caster sword"
+],
+[
+4944,
+40.1,
+198217,
+"The Lament"
+],
+[
+4800,
+47.9,
+230085,
+"Wolfsbane"
+],
+[
+4718,
+28,
+132100,
+"Vortex sword"
+],
+[
+4646,
+37.9,
+176080,
+"The Lament"
+],
+[
+4492,
+28,
+125765,
+"Vortex sword"
+],
+[
+4414,
+40.5,
+178796,
+"The Lament"
+],
+[
+4409,
+37.5,
+165335,
+"The Lament"
+],
+[
+3964,
+40.5,
+160593,
+"The Lament"
+],
+[
+3433,
+30.2,
+103813,
+"Heartshadow"
+],
+[
+3175,
+25.1,
+79745,
+"Black Talon"
+]
+],
+"special/sniper": [
+[
+7567,
+17.7,
+133562,
+"Still Hunt"
+],
+[
+7364,
+11.7,
+85884,
+"Aggressive sniper"
+],
+[
+7358,
+17.7,
+129880,
+"Still Hunt"
+],
+[
+6623,
+8.6,
+56856,
+"Izanagi's Burden"
+],
+[
+6520,
+11.4,
+74552,
+"Adaptive sniper"
+],
+[
+6482,
+13.7,
+88910,
+"Dynamic sniper"
+],
+[
+6417,
+7.4,
+47348,
+"Rapid-fire sniper"
+],
+[
+6140,
+21.2,
+129880,
+"Still Hunt"
+],
+[
+5593,
+13.7,
+76712,
+"Dynamic sniper"
+],
+[
+4487,
+31.6,
+141720,
+"Adaptive sniper"
+],
+[
+4217,
+54.8,
+231130,
+"High-impact sniper"
+],
+[
+4027,
+31.7,
+127650,
+"Rapid-fire sniper"
+],
+[
+3953,
+53.9,
+212985,
+"New Land Beyond"
+],
+[
+3706,
+31.7,
+117486,
+"Rapid-fire sniper"
+],
+[
+3690,
+22,
+81119,
+"Still Hunt"
+],
+[
+3562,
+55.7,
+198345,
+"New Land Beyond"
+],
+[
+3458,
+25,
+86535,
+"Cloudstrike"
+],
+[
+3122,
+11.1,
+34643,
+"Ice Breaker"
+],
+[
+2727,
+93.2,
+254164,
+"Aggressive sniper"
+]
+],
+"power/fusion": [
+[
+6580,
+18.3,
+120613,
+"One Thousand Voices"
+],
+[
+5321,
+18.3,
+97543,
+"One Thousand Voices"
+],
+[
+4766,
+18.3,
+87367,
+"One Thousand Voices"
+],
+[
+4078,
+18.3,
+74750,
+"One Thousand Voices"
+],
+[
+4063,
+18.3,
+74472,
+"One Thousand Voices"
+],
+[
+3475,
+18.3,
+63705,
+"One Thousand Voices"
+]
+],
+"power/sniper": [
+[
+6503,
+26,
+168909,
+"Disruption sniper"
+],
+[
+5730,
+26,
+148819,
+"Disruption sniper"
+],
+[
+4544,
+29.6,
+134672,
+"Whisper of the Worm"
+],
+[
+4344,
+29.6,
+128747,
+"Whisper of the Worm"
+],
+[
+3566,
+20.6,
+73429,
+"D.A.R.C.I."
+]
+],
+"special/fusion": [
+[
+6013,
+11.7,
+70355,
+"Merciless"
+],
+[
+4341,
+12.6,
+54552,
+"Merciless"
+],
+[
+4008,
+29.8,
+119327,
+"Bastion"
+],
+[
+2989,
+27.7,
+82701,
+"Adaptive fusion rifle"
+],
+[
+2987,
+19.4,
+57855,
+"Rapid-fire fusion rifle"
+],
+[
+2979,
+28.6,
+85266,
+"High-impact fusion rifle"
+],
+[
+2799,
+19.7,
+55244,
+"Aggressive fusion rifle"
+],
+[
+2720,
+27,
+73522,
+"Precision fusion rifle"
+],
+[
+2576,
+22.4,
+57638,
+"Adaptive fusion rifle"
+],
+[
+2373,
+27.3,
+64753,
+"Cull's Shadow"
+],
+[
+2181,
+70.8,
+154322,
+"Tessellation"
+],
+[
+1956,
+31.7,
+61950,
+"Jötunn"
+],
+[
+1912,
+26.8,
+51208,
+"Telesto"
+]
+],
+"power/linear": [
+[
+5372,
+24.6,
+132366,
+"Precision linear fusion rifle"
+],
+[
+4835,
+24.6,
+119130,
+"Precision linear fusion rifle"
+],
+[
+4246,
+42.1,
+178694,
+"Precision linear fusion rifle"
+],
+[
+3977,
+26.4,
+105143,
+"Adaptive burst linear fusion rifle"
+],
+[
+3900,
+22.5,
+87747,
+"Sleeper Simulant"
+],
+[
+3704,
+26.3,
+97261,
+"The Queenbreaker"
+],
+[
+3591,
+16.3,
+58657,
+"Fafnir"
+],
+[
+3490,
+23.5,
+82158,
+"Finality's Auger"
+],
+[
+3056,
+24.4,
+74475,
+"The Queenbreaker"
+]
+],
+"power/HGL": [
+[
+5244,
+15.5,
+81413,
+"Compressed wave grenade launcher"
+],
+[
+4833,
+15.4,
+74503,
+"Adaptive grenade launcher"
+],
+[
+4736,
+17.9,
+84807,
+"The Prospector"
+],
+[
+4540,
+14.4,
+65487,
+"Rapid-fire grenade launcher"
+],
+[
+4446,
+15.4,
+68541,
+"Adaptive grenade launcher"
+],
+[
+4322,
+15.5,
+67103,
+"Compressed wave grenade launcher"
+],
+[
+3883,
+24.6,
+95708,
+"Parasite"
+],
+[
+3221,
+15.2,
+49096,
+"The Colony"
+],
+[
+2424,
+19.3,
+46806,
+"Salvation's Grip"
+],
+[
+2361,
+35.5,
+83906,
+"Salvation's Grip"
+]
+],
+"special/BGL": [
+[
+4531,
+12.7,
+57426,
+"Micro-missile grenade launcher"
+],
+[
+3422,
+12.7,
+43373,
+"Lightweight grenade launcher"
+],
+[
+3008,
+29.4,
+88586,
+"Dead Messenger"
+],
+[
+2710,
+22.1,
+59890,
+"Ex Diris"
+],
+[
+2076,
+27.7,
+57426,
+"Micro-missile grenade launcher"
+],
+[
+1959,
+28.5,
+55819,
+"Double fire grenade launcher"
+],
+[
+1771,
+28.5,
+50483,
+"Wave grenade launcher"
+]
+],
+"special/linear": [
+[
+4528,
+31.5,
+142542,
+"Euphony"
+],
+[
+4088,
+31.5,
+128701,
+"Euphony"
+],
+[
+2389,
+24.6,
+58835,
+"Arbalest"
+]
+],
+"special/trace": [
+[
+3841,
+31.5,
+120982,
+"Ager's Scepter"
+],
+[
+2728,
+32.5,
+88666,
+"Wavesplitter"
+],
+[
+2258,
+68.5,
+154783,
+"Trace rifle"
+],
+[
+2256,
+33.5,
+75483,
+"Divinity"
+]
+],
+"power/trace": [
+[
+3552,
+28.9,
+102579,
+"Microcosm"
+]
+],
+"power/LMG": [
+[
+2979,
+34.1,
+101659,
+"Thunderlord"
+],
+[
+2946,
+49.1,
+144658,
+"Grand Overture"
+],
+[
+2862,
+23.6,
+67645,
+"Xenophage"
+],
+[
+2533,
+96,
+243302,
+"Aggressive machine gun"
+],
+[
+2358,
+90.9,
+214272,
+"Rapid-fire machine gun"
+],
+[
+2143,
+112.3,
+240671,
+"Adaptive machine gun"
+],
+[
+2017,
+141.7,
+285810,
+"High-impact machine gun"
+],
+[
+1704,
+80.9,
+137936,
+"Deterministic Chaos"
+],
+[
+1686,
+65.7,
+110752,
+"Service of Luzaku"
+],
+[
+1538,
+37.8,
+58096,
+"Heir Apparent"
+]
+],
+"special/glaive": [
+[
+2611,
+24.7,
+64564,
+"Rapid-fire glaive"
+],
+[
+2451,
+24,
+58815,
+"Winterbite"
+],
+[
+1960,
+34.1,
+66817,
+"Aggressive glaive"
+],
+[
+1913,
+23.6,
+45160,
+"Vexcalibur"
+],
+[
+1774,
+28.3,
+50199,
+"Edge of Concurrence"
+],
+[
+1736,
+30.5,
+52919,
+"Adaptive glaive"
+]
+]
+},
+"bossColumns": [
+"activity",
+"boss",
+"effectiveHealth",
+"range",
+"adds",
+"setupTime",
+"phaseSeconds",
+"notes",
+"species"
+],
+"bosses": [
+[
+"Last Wish",
+"Kalli",
+149720,
+"Close",
+"Few Close",
+"Medium",
+72,
+"2x impact damage to head hitbox",
+"Taken"
+],
+[
+"Last Wish",
+"Shuro Chi",
+126756,
+"Close to medium",
+"No",
+"Short",
+12.883,
+"2x impact damage to head hitbox",
+"Taken"
+],
+[
+"Last Wish",
+"Morgeth",
+125126,
+"Close",
+"Many Medium",
+"Long",
+30,
+"40% DR to Sleeper, 45% DR to snipers, 55% DR to shotguns",
+"Taken"
+],
+[
+"Last Wish",
+"Riven",
+170255,
+"Close",
+"Many Close",
+"Medium",
+14.95,
+"40% DR to Sleeper, 45% DR to snipers, 55% DR to shotguns Face hitbox visually ta",
+"Taken"
+],
+[
+"Garden of Salvation",
+"Consecrated",
+153455,
+"Close to medium",
+"No",
+"Medium",
+20.733,
+"",
+"Vex"
+],
+[
+"Garden of Salvation",
+"Sanctified",
+196586,
+"Far",
+"Few Close",
+"Long",
+17.417,
+"shoot bottom half of crit for consistency Divinity bubble appears under feet",
+"Vex"
+],
+[
+"Deep Stone Crypt",
+"Crypt Security",
+12117,
+"Close",
+"Many Close",
+"Long",
+0,
+"takes base value damage (no scalars) proxy boss",
+"Fallen"
+],
+[
+"Deep Stone Crypt",
+"Atraks",
+76035,
+"Close",
+"Few Close",
+"None",
+2.3,
+"proxy boss (crits, surges, most debuffs, some perks, and some buffs don't work)",
+"Fallen"
+],
+[
+"Deep Stone Crypt",
+"Taniks",
+277639,
+"Medium",
+"No",
+"None",
+42,
+"",
+"Fallen"
+],
+[
+"Vault of Glass",
+"Templar",
+182640,
+"Close to medium",
+"No",
+"None",
+15,
+"takes reduced explosive damage outside of raised state (Ritual of Negation)",
+"Vex"
+],
+[
+"Vault of Glass",
+"Atheon",
+49430,
+"Close",
+"Many Varies",
+"Long",
+30,
+"currently takes 5x weapon damage formerly took 3x grenade damage",
+"Vex"
+],
+[
+"Vow of the Disciple",
+"Caretaker",
+331893,
+"Close",
+"Many Close",
+"Medium",
+7.5,
+"2x damage on plate",
+"Scorn"
+],
+[
+"Vow of the Disciple",
+"Rhulk",
+397638,
+"Medium",
+"Many Far",
+"Long",
+36,
+"exploding crits are purely visual",
+"Lubraean"
+],
+[
+"King's Fall",
+"Warpriest",
+480831,
+"Close",
+"No",
+"Long",
+45,
+"",
+"Hive"
+],
+[
+"King's Fall",
+"Golgoroth",
+409156,
+"Close to medium",
+"Many Varies",
+"Long",
+114,
+"Unstable Light does 13501 (+0)",
+"Hive"
+],
+[
+"King's Fall",
+"Daughters",
+167594,
+"Medium",
+"Many Medium",
+"Long",
+0,
+"",
+"Hive"
+],
+[
+"King's Fall",
+"Oryx",
+423189,
+"Far",
+"Many Varies",
+"Long",
+24.783,
+"setpiece boss (projectile tracking and tethering don't work)",
+"Hive"
+],
+[
+"Root of Nightmares",
+"Explicator",
+295535,
+"Close to medium",
+"No",
+"Long",
+10,
+"",
+"Cabal"
+],
+[
+"Root of Nightmares",
+"Nezarec",
+262082,
+"Close",
+"No",
+"Short",
+30,
+"",
+"N/A"
+],
+[
+"Crota's End",
+"Ir Yût",
+288027,
+"Close to medium",
+"Many Varies",
+"Long",
+45,
+"",
+"Hive"
+],
+[
+"Crota's End",
+"Crota",
+480445,
+"Close to medium",
+"Many Varies",
+"Long",
+30,
+"takes 35% more damage from swords",
+"Hive"
+],
+[
+"Salvation's Edge",
+"Herald",
+391079,
+"Close to medium",
+"Many Far",
+"Short",
+30,
+"",
+"Taken"
+],
+[
+"Salvation's Edge",
+"Witness",
+543552,
+"Far",
+"Many Far",
+"Long",
+45,
+"setpiece boss (projectile tracking and tethering don't work)",
+"N/A"
+],
+[
+"Desert Perpetual",
+"Agraios",
+530451,
+"Varies",
+"Many Varies",
+"Long",
+91.5,
+"",
+"Vex"
+],
+[
+"Desert Perpetual",
+"Epoptes",
+537446,
+"Close to medium",
+"Many Medium",
+"Medium",
+90.9,
+"",
+"Vex"
+],
+[
+"Desert Perpetual",
+"Iatros",
+250154,
+"Close to medium",
+"Many Varies",
+"Long",
+45.65,
+"has 35% DR against non-super damage",
+"Vex"
+],
+[
+"Desert Perpetual",
+"Koregos",
+756068,
+"Close",
+"Few Medium",
+"Medium",
+80,
+"not a construct",
+"Vex"
+],
+[
+"Desert Perpetual - Epic",
+"Agraios",
+339461,
+"Close to far",
+"Many Varies",
+"Long",
+90.15,
+"",
+"Vex"
+],
+[
+"Desert Perpetual - Epic",
+"Epoptes",
+554669,
+"Medium",
+"Many Close",
+"Medium",
+145.9,
+"",
+"Vex"
+],
+[
+"Desert Perpetual - Epic",
+"Iatros",
+272822,
+"Close",
+"Few Varies",
+"Medium",
+45.083,
+"has 35% DR against non-super damage",
+"Vex"
+],
+[
+"Desert Perpetual - Epic",
+"Koregos",
+761063,
+"Close",
+"No",
+"Long",
+41.683,
+"",
+"Vex"
+],
+[
+"Pantheon",
+"Argos",
+546424,
+"Medium to far",
+"Few Medium",
+"Medium",
+38.6,
+"",
+"Vex"
+],
+[
+"Pantheon",
+"Warpriest",
+868185,
+"Medium",
+"Many Medium",
+"Short",
+76.6,
+"",
+"Hive"
+],
+[
+"Pantheon",
+"Gahlran",
+494519,
+"Medium",
+"Few Close",
+"Short",
+29.183,
+"",
+"Cabal"
+],
+[
+"Pantheon",
+"Consecrated",
+387082,
+"Medium to far",
+"No",
+"Short",
+23.883,
+"",
+"Vex"
+],
+[
+"Pantheon",
+"Calus",
+656106,
+"Medium",
+"Few Close",
+"Short",
+69.133,
+"2x impact damage to head hitbox, 20x damage buff at 101 stacks",
+"Cabal"
+],
+[
+"Pantheon",
+"Morgeth",
+794380,
+"Close to medium",
+"Many Close",
+"Long",
+42.2,
+"",
+"Taken"
+],
+[
+"Pantheon",
+"Insurrection Prime",
+515675,
+"Medium to far",
+"Few Medium",
+"Long",
+38.8,
+"does not have splash immunity, just has hitbox issues",
+"Fallen"
+],
+[
+"The Shattered Throne",
+"Vorgeth",
+23163,
+"Close",
+"Few Far",
+"Short",
+30,
+"",
+"Taken"
+],
+[
+"The Shattered Throne",
+"Dûl Incaru",
+10354,
+"Close",
+"Many Medium",
+"None",
+45,
+"takes elite scaling, Finite Thought buff",
+"Taken"
+],
+[
+"Pit of Heresy",
+"Zulmak",
+61752,
+"Close",
+"Many Close",
+"Short",
+50,
+"",
+"Hive"
+],
+[
+"Prophecy",
+"Phalanx Echo",
+49678,
+"Close",
+"Many Close",
+"Short",
+50,
+"",
+"Taken"
+],
+[
+"Prophecy",
+"Kell Echo",
+105803,
+"Far",
+"Few Far",
+"Short",
+105,
+"wipe screen reports 2x more damage",
+"Taken"
+],
+[
+"Grasp of Avarice",
+"Phry'zhia",
+101053,
+"Close to medium",
+"Many Close",
+"Long",
+30,
+"",
+"Hive"
+],
+[
+"Grasp of Avarice",
+"Avarokk",
+111700,
+"Medium",
+"Many Medium",
+"Long",
+28,
+"",
+"Fallen"
+],
+[
+"Duality",
+"Gahlran",
+133133,
+"Close",
+"Few Close",
+"None",
+60,
+"Unstable Essence: +50% damage",
+"Cabal"
+],
+[
+"Duality",
+"Ka'hok Emonut Uroa",
+21905,
+"Close",
+"Many Close",
+"None",
+0,
+"excludes elemental shield",
+"Cabal"
+],
+[
+"Duality",
+"Caiatl",
+117486,
+"Close",
+"Few Varies",
+"Short",
+36,
+"90% DR without Waking Resonance",
+"Cabal"
+],
+[
+"Spire of the Watcher",
+"Akelous",
+112294,
+"Close to medium",
+"Few Varies",
+"Medium",
+27.817,
+"",
+"Vex"
+],
+[
+"Spire of the Watcher",
+"Persys",
+148907,
+"Close to medium",
+"Few Close",
+"Long",
+22.967,
+"",
+"Vex"
+],
+[
+"Ghosts of the Deep",
+"Ecthar",
+180621,
+"Close to medium",
+"Few Medium",
+"Short",
+40,
+"excludes shield",
+"Lucent Hive"
+],
+[
+"Ghosts of the Deep",
+"Simmumah",
+144404,
+"Far",
+"Many Varies",
+"Short",
+45,
+"excludes shield",
+"Lucent Hive"
+],
+[
+"Warlord's Ruin",
+"Rathil",
+112393,
+"Close",
+"Few Close",
+"Medium",
+20,
+"",
+"Scorn"
+],
+[
+"Warlord's Ruin",
+"Locus",
+239073,
+"Close to medium",
+"Many Close",
+"Medium",
+60,
+"",
+"Taken"
+],
+[
+"Warlord's Ruin",
+"Hefnd",
+254999,
+"Medium",
+"Many Close",
+"Medium",
+20,
+"",
+"Taken"
+],
+[
+"Vesper's Host",
+"Raneiks",
+106795,
+"Close",
+"Many Close",
+"Long",
+15,
+"~65% global DR",
+"Fallen"
+],
+[
+"Vesper's Host",
+"Puppeteer",
+325278,
+"Medium to far",
+"Few Close",
+"Long",
+95,
+"",
+"Fallen"
+],
+[
+"Sundered Doctrine",
+"Zoetic Lockset",
+205547,
+"Far",
+"Varies Medium",
+"Long",
+81.567,
+"proxy boss (crits, surges, most debuffs, some perks, and some buffs don't work)",
+"Dread"
+],
+[
+"Sundered Doctrine",
+"Kerrev",
+296370,
+"Close to medium",
+"Few Medium",
+"Long",
+45.2,
+"",
+"Dread"
+],
+[
+"Equilibrium",
+"Harrow",
+206963,
+"Close",
+"Many Close",
+"Long",
+33.167,
+"",
+"Cabal"
+],
+[
+"Equilibrium",
+"Sere",
+143884,
+"Close to medium",
+"Many Close",
+"Long",
+37.45,
+"",
+"Human"
+]
+]
+}

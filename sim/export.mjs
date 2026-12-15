@@ -13,4 +13,5 @@ for (const f of readdirSync(join(here, 'out')).filter((x) => x.startsWith('warlo
   console.log(f, JSON.stringify(slim).length, 'bytes');
 }
 copyFileSync(join(here, 'simscore.js'), join(app, 'js', 'simscore.js'));
+try { copyFileSync(join(here, 'out', 'encounter-weapons.json'), join(app, 'data', 'sim', 'encounter-weapons.json')); console.log('copied encounter-weapons.json'); } catch (e) { /* run sim/weapons.mjs first */ }
 console.log('copied simscore.js');
