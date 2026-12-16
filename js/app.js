@@ -4,25 +4,25 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797385351';
-import { loadManifest } from './manifest.js?v=1797385351';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797385351';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797385351';
-import { GOALS, goalProfile } from './goals.js?v=1797385351';
-import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797385351';
-import { weeklyGMActivities } from './weekly.js?v=1797385351';
-import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797385351';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797385351';
-import { applyBuild } from './equip.js?v=1797385351';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797385351';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797385351';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797385351';
-import { fullText } from './manifest.js?v=1797385351';
-import { buildName, buildTagline } from './naming.js?v=1797385351';
-import { makeHighlighter } from './highlight.js?v=1797385351';
-import { nodeLabel } from './loop.js?v=1797385351';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797385351';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797385351';
+} from './bungie.js?v=1797385497';
+import { loadManifest } from './manifest.js?v=1797385497';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797385497';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797385497';
+import { GOALS, goalProfile } from './goals.js?v=1797385497';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797385497';
+import { weeklyGMActivities } from './weekly.js?v=1797385497';
+import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797385497';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797385497';
+import { applyBuild } from './equip.js?v=1797385497';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797385497';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797385497';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797385497';
+import { fullText } from './manifest.js?v=1797385497';
+import { buildName, buildTagline } from './naming.js?v=1797385497';
+import { makeHighlighter } from './highlight.js?v=1797385497';
+import { nodeLabel } from './loop.js?v=1797385497';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797385497';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797385497';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -218,7 +218,7 @@ function addArtifact(b) {
 
 // Boss weapon-fit table from the simulator thread (data/sim/encounter-weapons.json)
 let encWeapons = null;
-fetch('./data/sim/encounter-weapons.json?v=1797385351').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
+fetch('./data/sim/encounter-weapons.json?v=1797385497').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
 const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function bossFit(actName, encName) {
   if (!encWeapons) return null;
@@ -1197,65 +1197,151 @@ function renderActivities() {
   if (clr) clr.onclick = () => { state.encounter = null; setLocal('encounter', null); if (state.inv) { reroll(); renderBuild(); renderFashion(); } renderActivities(); };
 }
 
+// Vault: one sortable, filterable table of every weapon with its perks, mod and masterwork,
+// perk chips to filter by, and your own tags (Keep / Junk / Dismantle) kept on this device.
+const vaultUI = { q: '', perks: [], type: '', show: 'all', sort: 'name' };
+const PERK_PC = /^(barrels|tubes|scopes|magazines|magazines_gl|frames|blades|guards|arrows|strings|batteries|hafts|stocks|grips|intrinsics)$/;
+function weaponParts(w) {
+  const M = state.manifest.items;
+  const perks = [], traits = [];
+  let mod = null, mw = null, frame = null;
+  w.sockets.forEach((sk) => {
+    const d = M[sk.plug];
+    if (!d || !d.name || /^empty|^default|kill tracker/i.test(d.name)) return;
+    const pc = d.pc || '';
+    if (pc.startsWith('v400.weapon.mod_')) { mod = d; return; }
+    if (pc.startsWith('v400.plugs.weapons.masterworks.stat')) { mw = d; return; }
+    if (pc === 'intrinsics') { frame = d; return; }
+    if (pc === 'frames') traits.push(d);
+    else if (PERK_PC.test(pc)) perks.push(d);
+  });
+  return { perks, traits, mod, mw, frame };
+}
 function renderVault() {
   const el = $('#vault');
-  if (!state.inv) return;
+  if (!state.inv || !state.manifest) return;
   const v = analyzeVault(state.inv, state.score);
-  const wlNote = state.score ? '' : '<p class="muted small">God roll list still loading; scores will fill in.</p>';
-
+  const tags = getLocal('vaultTags', {});
+  const auto = new Map();
+  for (const x of v.junk) auto.set(x.w.id, ['junk', x.why]);
+  for (const x of v.review) auto.set(x.w.id, ['review', x.why]);
+  const dupeCount = new Map();
+  for (const g of v.dupeGroups) for (const { w } of g.items) dupeCount.set(w.id, g.items.length);
   const loc = (w) => (w.owner === 'vault' ? 'Vault' : (state.inv.characters.find((c) => c.id === w.owner)?.className || 'Char'));
-  const row = (x) => `<div class="row">
-      ${icon(x.w.def.icon)}
-      <div class="grow"><div class="name">${esc(x.w.name)} ${x.w.locked ? '<span class="tag">locked</span>' : ''}</div>
-      <div class="sub">${esc(SLOT_NAMES[x.w.bucket])} · ${esc(loc(x.w))}${x.w.gearTier ? ' · tier ' + x.w.gearTier : ''}</div>
-      <div class="why">${esc(x.why)}</div></div></div>`;
+  const rows = v.weapons.map((w) => ({ w, ...weaponParts(w), tag: tags[w.id] || '', auto: auto.get(w.id)?.[0] || 'keep', why: auto.get(w.id)?.[1] || '' }));
 
-  const groupHtml = v.dupeGroups.map((g) => `
-    <details class="group"><summary>${esc(g.name)} <span class="muted">×${g.items.length}</span></summary>
-    ${g.items.map(({ w, verdict }) => `<div class="mini v-${verdict}">
-      <b>${verdict.toUpperCase()}</b> ${pct(w.wl)} god roll${w.protect.length ? ' · ' + esc(w.protect.join(', ')) : ''}${w.gearTier ? ' · tier ' + w.gearTier : ''} · ${esc(loc(w))}
-      ${w.wl.best && verdict === 'keep' ? `<div class="muted small">Closest roll: ${esc(w.wl.best.join(', '))}</div>` : ''}
-    </div>`).join('')}
-    </details>`).join('');
-
-  const lockedJunk = v.junk.filter((x) => x.w.locked).length;
-
+  // Filters (everything but the perk chips), then the perk chip counts from what's left
+  const q = vaultUI.q.toLowerCase();
+  const base = rows.filter((r) => {
+    if (vaultUI.type && r.w.def.typeName !== vaultUI.type) return false;
+    if (vaultUI.show === 'junk' && r.auto !== 'junk') return false;
+    if (vaultUI.show === 'review' && r.auto !== 'review') return false;
+    if (vaultUI.show === 'dupes' && !dupeCount.has(r.w.id)) return false;
+    if (vaultUI.show.startsWith('tag:') && r.tag !== vaultUI.show.slice(4)) return false;
+    if (vaultUI.show === 'untagged' && r.tag) return false;
+    if (q && !(r.w.name.toLowerCase().includes(q) || [...r.perks, ...r.traits, r.mod].some((d) => d && d.name.toLowerCase().includes(q)))) return false;
+    return true;
+  });
+  const has = (r, name) => [...r.perks, ...r.traits, r.mod].some((d) => d && d.name === name);
+  const shown = base.filter((r) => vaultUI.perks.every((p) => has(r, p)));
+  const chipCount = new Map();
+  for (const r of shown) for (const d of [...r.traits, ...r.perks, r.mod].filter(Boolean)) {
+    const c = chipCount.get(d.name) || { d, n: 0, kind: r.mod === d ? 'Mod' : r.traits.includes(d) ? 'Trait' : 'Perk' };
+    c.n++; chipCount.set(d.name, c);
+  }
+  const chips = [...chipCount.values()].filter((c) => c.kind !== 'Perk' || c.n > 1).sort((a, b) => (a.kind === 'Mod') - (b.kind === 'Mod') || b.n - a.n).slice(0, 80);
+  const sorters = {
+    name: (a, b) => a.w.name.localeCompare(b.w.name) || (b.w.wl.score || 0) - (a.w.wl.score || 0),
+    type: (a, b) => a.w.def.typeName.localeCompare(b.w.def.typeName) || a.w.name.localeCompare(b.w.name),
+    roll: (a, b) => (b.w.wl.score || 0) - (a.w.wl.score || 0),
+    tier: (a, b) => (b.w.gearTier || 0) - (a.w.gearTier || 0),
+  };
+  shown.sort(sorters[vaultUI.sort] || sorters.name);
+  const types = [...new Set(rows.map((r) => r.w.def.typeName))].filter(Boolean).sort();
+  const nTag = (t) => Object.values(tags).filter((x) => x === t).length;
+  const perkIc = (d, cls = '') => `<span class="vp ${cls} ${vaultUI.perks.includes(d.name) ? 'on' : ''}" data-vperk="${esc(d.name)}" data-tip-name="${esc(d.name)}" data-tip-kind="${esc(cls === 'trait' ? 'Trait' : cls === 'mod' ? 'Weapon mod' : 'Perk')}" data-tip-text="${esc(fullText(state.manifest, d.hash))}">${icon(d.icon, 'vp-img')}</span>`;
+  const best = (r) => (r.w.wl.best ? new Set(r.w.wl.best) : null);
+  const rowHtml = (r) => {
+    const bs = best(r);
+    const traitHtml = r.traits.map((d) => `<span class="vt ${bs && bs.has(d.name) ? 'gr' : ''}" data-vperk="${esc(d.name)}" data-tip-name="${esc(d.name)}" data-tip-kind="Trait${bs && bs.has(d.name) ? ' · on the god roll' : ''}" data-tip-text="${esc(fullText(state.manifest, d.hash))}">${icon(d.icon, 'vp-img')}<span>${esc(d.name)}</span></span>`).join('');
+    const mwName = r.mw?.name ? r.mw.name.replace(/^Masterworked:\s*/i, '').replace(/^Tier (\d+):\s*(.+)$/, '$2 T$1') : (r.w.crafted ? 'crafted' : '');
+    return `<div class="vrow v-${r.auto} ${r.tag ? 'tag-' + r.tag : ''}">
+      <span class="vr-ic" ${weaponTipAttrs(r.w)}>${icon(r.w.def.icon, 'vr-img')}</span>
+      <div class="vr-name"><b>${esc(r.w.name)}</b>${r.w.locked ? ' <span class="tag">locked</span>' : ''}${dupeCount.has(r.w.id) ? ` <span class="tag">×${dupeCount.get(r.w.id)}</span>` : ''}
+        <div class="sub"><span class="dmg ${esc(DAMAGE[r.w.damage] || '')}">${esc(DAMAGE[r.w.damage] || '')}</span> ${esc(r.w.def.typeName)} · ${esc(loc(r.w))}${r.w.gearTier ? ' · T' + r.w.gearTier : ''}</div></div>
+      <div class="vr-perks">${r.perks.map((d) => perkIc(d, bs && bs.has(d.name) ? 'gr' : '')).join('')}</div>
+      <div class="vr-traits">${traitHtml}</div>
+      <div class="vr-mod">${r.mod ? perkIc(r.mod, 'mod') : '<span class="muted small">no mod</span>'}<span class="muted small">${esc(mwName)}</span></div>
+      <div class="vr-roll"><b>${pct(r.w.wl)}</b><span class="small ${r.auto}" title="${esc(r.why)}">${r.auto === 'keep' ? (r.w.protect.length ? esc(r.w.protect[0]) : 'keep') : r.auto}</span></div>
+      <div class="vr-tags">${['keep', 'junk', 'dismantle'].map((t) => `<button class="vtag ${t} ${r.tag === t ? 'on' : ''}" data-vtag="${t}" data-vid="${esc(r.w.id)}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div>
+    </div>`;
+  };
   el.innerHTML = `
-    <div class="card">
+    <div class="card vault-head">
       <div class="stats">
         <div><b>${v.weapons.length}</b><span>weapons</span></div>
         <div><b>${v.dupeGroups.length}</b><span>dupe sets</span></div>
-        <div><b class="bad">${v.junk.length}</b><span>junk</span></div>
+        <div><b class="bad">${v.junk.length}</b><span>auto junk</span></div>
         <div><b>${v.review.length}</b><span>review</span></div>
+        <div><b>${nTag('keep')}</b><span>tagged keep</span></div>
+        <div><b class="bad">${nTag('junk') + nTag('dismantle')}</b><span>tagged junk / dismantle</span></div>
       </div>
-      ${wlNote}
-      <p class="muted small">Always kept: crafted/enhanced, adept, holofoil, and anything with 1,000+ kills.</p>
+      ${state.score ? '' : '<p class="muted small">God roll list still loading; scores will fill in.</p>'}
+      <p class="muted small">Auto verdicts never touch crafted/enhanced, adept, holofoil, or 1,000+ kill weapons. Gold-ringed perks are on the closest god roll. Your tags are saved on this device.</p>
       <div class="actions">
         <button id="lock-keepers">Lock keepers</button>
-        ${lockedJunk ? `<button id="unlock-junk">Unlock junk (${lockedJunk})</button>` : ''}
-        <button id="copy-dim">Copy DIM search</button>
+        <button id="lock-tagkeep">Lock tagged Keep (${nTag('keep')})</button>
+        <button id="copy-dim">Copy DIM search: auto junk</button>
+        <button id="copy-dim-tag">Copy DIM search: tagged Junk + Dismantle</button>
       </div>
       <div id="vault-log" class="log" hidden></div>
     </div>
+    <div class="card vault-tools">
+      <div class="vt-row">
+        <input id="vq" placeholder="Search name or perk" value="${esc(vaultUI.q)}">
+        <select id="vtype"><option value="">All types</option>${types.map((t) => `<option ${vaultUI.type === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>
+        <div class="seg">${[['all', 'All'], ['dupes', 'Dupes'], ['junk', 'Auto junk'], ['review', 'Review'], ['untagged', 'Untagged'], ['tag:keep', 'Keep'], ['tag:junk', 'Junk'], ['tag:dismantle', 'Dismantle']].map(([k, l]) => `<button class="${vaultUI.show === k ? 'on' : ''}" data-vshow="${k}">${l}</button>`).join('')}</div>
+        <span class="muted small">Sort</span>
+        <div class="seg">${[['name', 'Name'], ['type', 'Type'], ['roll', 'God roll'], ['tier', 'Tier']].map(([k, l]) => `<button class="${vaultUI.sort === k ? 'on' : ''}" data-vsort="${k}">${l}</button>`).join('')}</div>
+      </div>
+      <div class="vchips">${vaultUI.perks.length ? `<button class="vchip clear" id="vclear">✕ Clear perks (${vaultUI.perks.length})</button>` : ''}${chips.map((c) => `<button class="vchip ${c.kind.toLowerCase()} ${vaultUI.perks.includes(c.d.name) ? 'on' : ''}" data-vperk="${esc(c.d.name)}" data-tip-name="${esc(c.d.name)}" data-tip-kind="${esc(c.kind)} · on ${c.n} shown" data-tip-text="${esc(fullText(state.manifest, c.d.hash))}">${icon(c.d.icon, 'vc-img')}<span>${esc(c.d.name)}</span><em>${c.n}</em></button>`).join('')}</div>
+    </div>
+    <div class="card vtable">
+      <div class="vrow vhead"><span></span><span>Weapon</span><span>Barrel / mag / perks</span><span>Traits</span><span>Mod · MW</span><span>Roll</span><span>Tag</span></div>
+      ${shown.length ? shown.slice(0, 400).map(rowHtml).join('') : '<p class="muted">Nothing matches these filters.</p>'}
+      ${shown.length > 400 ? `<p class="muted small">Showing 400 of ${shown.length}. Narrow the filters to see the rest.</p>` : ''}
+    </div>`;
 
-    <div class="card"><div class="kicker">Junk (dismantle these)</div>
-      ${v.junk.length ? v.junk.map(row).join('') : '<p class="muted">No junk dupes. Nice.</p>'}</div>
-
-    <details class="card"><summary>Review: weak single copies (${v.review.length})</summary>
-      <p class="muted small">Not dupes, but the roll is far from any god roll. Your call.</p>
-      ${v.review.map(row).join('')}</details>
-
-    <details class="card"><summary>All duplicate sets (${v.dupeGroups.length})</summary>${groupHtml}</details>
-  `;
-
-  $('#lock-keepers').onclick = () => bulkLock(v.keepers.filter((w) => !w.locked), true, 'Locking keepers');
-  const uj = $('#unlock-junk');
-  if (uj) uj.onclick = () => bulkLock(v.junk.map((x) => x.w).filter((w) => w.locked), false, 'Unlocking junk');
-  $('#copy-dim').onclick = async () => {
-    const text = dimSearch(v.junk.map((x) => x.w));
-    try { await navigator.clipboard.writeText(text); status('DIM search copied. Paste it in DIM to see the junk.', 'ok'); }
-    catch { window.prompt('Copy this into DIM search:', text); }
+  const rerender = () => renderVault();
+  const vq = $('#vq');
+  vq.oninput = () => { vaultUI.q = vq.value; clearTimeout(renderVault.t); renderVault.t = setTimeout(() => { rerender(); const n = $('#vq'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); };
+  $('#vtype').onchange = (e) => { vaultUI.type = e.target.value; rerender(); };
+  for (const b of el.querySelectorAll('[data-vshow]')) b.onclick = () => { vaultUI.show = b.dataset.vshow; rerender(); };
+  for (const b of el.querySelectorAll('[data-vsort]')) b.onclick = () => { vaultUI.sort = b.dataset.vsort; rerender(); };
+  for (const b of el.querySelectorAll('[data-vperk]')) b.onclick = () => {
+    const n = b.dataset.vperk;
+    vaultUI.perks = vaultUI.perks.includes(n) ? vaultUI.perks.filter((x) => x !== n) : [...vaultUI.perks, n];
+    rerender();
   };
+  const vc = $('#vclear'); if (vc) vc.onclick = () => { vaultUI.perks = []; rerender(); };
+  for (const b of el.querySelectorAll('[data-vtag]')) b.onclick = () => {
+    const t = getLocal('vaultTags', {});
+    const id = b.dataset.vid;
+    if (t[id] === b.dataset.vtag) delete t[id]; else t[id] = b.dataset.vtag;
+    setLocal('vaultTags', t);
+    rerender();
+  };
+  const tagged = (list) => v.weapons.filter((w) => list.includes(tags[w.id]));
+  $('#lock-keepers').onclick = () => bulkLock(v.keepers.filter((w) => !w.locked), true, 'Locking keepers');
+  $('#lock-tagkeep').onclick = () => bulkLock(tagged(['keep']).filter((w) => !w.locked), true, 'Locking tagged Keep');
+  const copy = async (items, what) => {
+    if (!items.length) { status('Nothing to copy.', 'ok'); return; }
+    const text = dimSearch(items);
+    try { await navigator.clipboard.writeText(text); status(`DIM search for ${items.length} ${what} copied. Paste it in DIM.`, 'ok'); }
+    catch { status('Could not copy to the clipboard.', 'err'); }
+  };
+  $('#copy-dim').onclick = () => copy(v.junk.map((x) => x.w), 'auto-junk weapons');
+  $('#copy-dim-tag').onclick = () => copy(tagged(['junk', 'dismantle']), 'tagged weapons');
 }
 
 async function bulkLock(items, lock, label) {
