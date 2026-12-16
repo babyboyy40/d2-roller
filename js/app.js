@@ -4,25 +4,25 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797308515';
-import { loadManifest } from './manifest.js?v=1797308515';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797308515';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797308515';
-import { GOALS, goalProfile } from './goals.js?v=1797308515';
-import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797308515';
-import { weeklyGMActivities } from './weekly.js?v=1797308515';
-import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797308515';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797308515';
-import { applyBuild } from './equip.js?v=1797308515';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797308515';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797308515';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797308515';
-import { fullText } from './manifest.js?v=1797308515';
-import { buildName, buildTagline } from './naming.js?v=1797308515';
-import { makeHighlighter } from './highlight.js?v=1797308515';
-import { nodeLabel } from './loop.js?v=1797308515';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797308515';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797308515';
+} from './bungie.js?v=1797385351';
+import { loadManifest } from './manifest.js?v=1797385351';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797385351';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797385351';
+import { GOALS, goalProfile } from './goals.js?v=1797385351';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797385351';
+import { weeklyGMActivities } from './weekly.js?v=1797385351';
+import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797385351';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797385351';
+import { applyBuild } from './equip.js?v=1797385351';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797385351';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797385351';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797385351';
+import { fullText } from './manifest.js?v=1797385351';
+import { buildName, buildTagline } from './naming.js?v=1797385351';
+import { makeHighlighter } from './highlight.js?v=1797385351';
+import { nodeLabel } from './loop.js?v=1797385351';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797385351';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797385351';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -218,7 +218,7 @@ function addArtifact(b) {
 
 // Boss weapon-fit table from the simulator thread (data/sim/encounter-weapons.json)
 let encWeapons = null;
-fetch('./data/sim/encounter-weapons.json?v=1797308515').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
+fetch('./data/sim/encounter-weapons.json?v=1797385351').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
 const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function bossFit(actName, encName) {
   if (!encWeapons) return null;
@@ -320,6 +320,7 @@ function renderAll() {
   renderFashion();
   renderVault();
   renderActivities();
+  renderSaved();
 }
 
 // ---------- character picker ----------
@@ -758,6 +759,7 @@ function renderBuild() {
           <div class="build-tag">${esc(buildTagline(b))}</div>
         </div>
         <div class="bar-actions">
+          <button class="act act-save" id="save-top" title="Save this build to the Saved tab">Save</button>
           <button class="act act-equip" id="equip-top">Equip</button>
           <button class="act act-reroll" id="reroll-top">Reroll</button>
         </div>
@@ -851,6 +853,13 @@ function renderBuild() {
   $('#reroll-top').onclick = () => { reroll(); renderBuild(); renderFashion(); };
   $('#equip').onclick = doEquip;
   $('#equip-top').onclick = doEquip;
+  const saveBtn = $('#save-top');
+  if (saveBtn) saveBtn.onclick = () => {
+    const entry = saveCurrentBuild();
+    saveBtn.textContent = 'Saved ✓';
+    setTimeout(() => { if (saveBtn.isConnected) saveBtn.textContent = 'Save'; }, 1500);
+    renderSaved(entry?.id);
+  };
   $('#apply-mods').onclick = doApplyMods;
 
   // Subclass / exotic art layered behind the build
@@ -1045,6 +1054,100 @@ function renderFashion() {
 
 // ---------- Vault tab ----------
 // ---------- Activities: pick an encounter, get a build tuned for it ----------
+// ---------- Saved builds ----------
+// Kept on this device (localStorage), like everything else the app remembers.
+const clone = (x) => JSON.parse(JSON.stringify(x ?? null));
+function savedList() { return getLocal('savedBuilds', []); }
+function saveCurrentBuild() {
+  const b = state.build;
+  if (!b) return null;
+  const list = savedList();
+  const cls = state.inv?.characters.find((c) => c.id === b.charId)?.className || '';
+  const entry = {
+    id: 's' + Date.now().toString(36),
+    name: buildName(b),
+    note: '',
+    savedAt: Date.now(),
+    className: cls,
+    build: clone(b),
+    fashion: clone(state.fashion),
+    goal: state.filters.goal || 'all',
+    mode: state.filters.mode || 'pve',
+  };
+  list.unshift(entry);
+  setLocal('savedBuilds', list);
+  return entry;
+}
+function loadSaved(id) {
+  const e = savedList().find((x) => x.id === id);
+  if (!e) return false;
+  if (state.inv && !state.inv.characters.some((c) => c.id === e.build.charId)) { status('That character is no longer on your account.', 'err'); return false; }
+  state.charId = e.build.charId;
+  setLocal('charId', state.charId);
+  state.build = clone(e.build);
+  setLocal('build', state.build);
+  if (e.fashion) { state.fashion = clone(e.fashion); setLocal('fashion', state.fashion); }
+  showTab('build');
+  renderAll();
+  renderSaved();
+  return true;
+}
+function renderSaved(flashId = null) {
+  const el = $('#saved');
+  if (!el) return;
+  const list = savedList();
+  const M = state.manifest?.items || {};
+  const have = new Set((state.inv?.items || []).map((i) => i.id));
+  const ic = (h, tip) => (M[h]?.icon ? `<span class="sv-ic" data-tip-name="${esc(M[h].name)}" data-tip-kind="${esc(tip)}" data-tip-text="${esc(state.manifest ? fullText(state.manifest, h) : '')}">${icon(M[h].icon, 'sv-img')}</span>` : '');
+  const card = (e) => {
+    const b = e.build;
+    const sc = b.subclass || {};
+    const sup = (sc.abilities || []).find((a) => a.kind === 'supers');
+    const items = [...Object.values(b.weapons || {}), ...Object.values(b.armor || {})];
+    const gone = state.inv ? items.filter((id) => !have.has(id)).length : 0;
+    const byId = new Map((state.inv?.items || []).map((i) => [i.id, i]));
+    const wIcons = Object.values(b.weapons || {}).map((id) => byId.get(id)).filter(Boolean).map((w) => `<span class="sv-ic" ${weaponTipAttrs(w)}>${icon(w.def.icon, 'sv-img')}</span>`).join('');
+    const exo = byId.get(b.exoticId);
+    const st = b.statTotals || {};
+    return `<div class="card saved-card ${esc(b.element)} ${flashId === e.id ? 'flash' : ''}" data-sid="${esc(e.id)}">
+      <div class="sv-top">
+        <input class="sv-name" value="${esc(e.name)}" data-rename="${esc(e.id)}" title="Click to rename">
+        <span class="muted small">${esc(e.className)} · ${esc(b.elementLabel || '')} · ${esc((GOALS.find((g) => g.id === e.goal)?.label) || 'All-around')}${e.mode === 'pvp' ? ' · PvP' : ''} · ${new Date(e.savedAt).toLocaleDateString()}</span>
+      </div>
+      <div class="sv-body">
+        ${exo ? `<span class="sv-ic big" ${'data-tip-name="' + esc(exo.name) + '" data-tip-kind="Exotic armor" data-tip-text="' + esc(b.exoticBlurb || '') + '"'}>${icon(exo.def.icon, 'sv-img')}</span>` : ''}
+        <div class="sv-kit">
+          <div class="sv-row">${sup ? ic(sup.hash, 'Super') : ''}${(sc.aspects || []).map((a) => ic(a.hash, 'Aspect')).join('')}<span class="sv-sep"></span>${(sc.abilities || []).filter((a) => a.kind !== 'supers').map((a) => ic(a.hash, 'Ability')).join('')}</div>
+          <div class="sv-row">${(sc.fragments || []).map((f) => ic(f.hash, 'Fragment')).join('')}<span class="sv-sep"></span>${wIcons}</div>
+        </div>
+        <div class="sv-stats">${['Health', 'Melee', 'Grenade', 'Super', 'Class', 'Weapons'].map((k) => `<span><b>${st[k] ?? '-'}</b>${k}</span>`).join('')}</div>
+      </div>
+      ${gone ? `<p class="warn small">${gone} item${gone > 1 ? 's are' : ' is'} no longer in your inventory (deleted or dismantled). Equip will skip ${gone > 1 ? 'them' : 'it'}.</p>` : ''}
+      <textarea class="sv-note" data-note="${esc(e.id)}" placeholder="Notes (where you run it, what to watch)">${esc(e.note || '')}</textarea>
+      <div class="sv-actions">
+        <button class="act act-equip" data-sv-equip="${esc(e.id)}">Equip</button>
+        <button class="act act-reroll" data-sv-load="${esc(e.id)}">Open</button>
+        <button class="ghost sv-del" data-sv-del="${esc(e.id)}">Delete</button>
+      </div>
+    </div>`;
+  };
+  el.innerHTML = `
+    <div class="card act-head"><div class="kicker">Saved builds</div>
+      <div class="title sm">${list.length ? `${list.length} saved` : 'Nothing saved yet'}</div>
+      <p class="muted small">Hit <b>Save</b> on any roll to keep it here. Open puts it back on the Build tab, Equip puts it on your character. Saved on this device.</p></div>
+    <div class="saved-grid">${list.map(card).join('')}</div>`;
+  const upd = (id, patch) => { const l = savedList(); const i = l.findIndex((x) => x.id === id); if (i >= 0) { l[i] = { ...l[i], ...patch }; setLocal('savedBuilds', l); } };
+  for (const inp of el.querySelectorAll('[data-rename]')) inp.onchange = () => upd(inp.dataset.rename, { name: inp.value.trim() || 'Untitled build' });
+  for (const t of el.querySelectorAll('[data-note]')) t.onchange = () => upd(t.dataset.note, { note: t.value });
+  for (const b of el.querySelectorAll('[data-sv-load]')) b.onclick = () => loadSaved(b.dataset.svLoad);
+  for (const b of el.querySelectorAll('[data-sv-equip]')) b.onclick = () => { if (loadSaved(b.dataset.svEquip)) doEquip(); };
+  for (const b of el.querySelectorAll('[data-sv-del]')) b.onclick = () => {
+    if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Click again to delete'; setTimeout(() => { if (b.isConnected) { b.dataset.armed = ''; b.textContent = 'Delete'; } }, 3000); return; }
+    setLocal('savedBuilds', savedList().filter((x) => x.id !== b.dataset.svDel));
+    renderSaved();
+  };
+}
+
 function renderActivities() {
   const el = $('#activities');
   if (!el) return;
