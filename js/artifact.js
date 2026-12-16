@@ -1,9 +1,9 @@
 // Seasonal artifact: reads which artifact is live (profile component 104), its
 // 5 columns and unlock thresholds (DestinyArtifactDefinition), and picks the
 // perks that fit a rolled build. Perk names, text and icons come from the manifest.
-import { api, getMembership } from './bungie.js?v=1797385840';
-import { getLocal, setLocal } from './store.js?v=1797385840';
-import { fullText } from './manifest.js?v=1797385840';
+import { api, getMembership } from './bungie.js?v=1797385978';
+import { getLocal, setLocal } from './store.js?v=1797385978';
+import { fullText } from './manifest.js?v=1797385978';
 
 export const ARTIFACT_POINTS = 12; // long-standing cap; not confirmed for every artifact
 
@@ -82,7 +82,7 @@ export function pickArtifactPerks(art, manifest, ctx, points = ARTIFACT_POINTS) 
     perks: picked.map((p) => {
       const d = manifest.items[p.h] || {};
       const filler = p.s <= 0.5 && !p.why.length;
-      return { hash: p.h, name: d.name, icon: d.icon, tier: p.ti, text: fullText(manifest, p.h), why: filler ? ['filler, only here to unlock the next column'] : p.why.slice(0, 3), filler, score: +p.s.toFixed(1) };
+      return { hash: p.h, name: d.name, icon: d.icon, tier: p.ti, text: fullText(manifest, p.h), why: filler ? [p.champ ? `filler, only here to unlock the next column (${p.skip || (ctx.gm ? 'no matching weapon equipped' : 'no champions outside GM mode')})` : 'filler, only here to unlock the next column'] : p.why.slice(0, 3), filler, score: +p.s.toFixed(1) };
     }),
     tiers: art.tiers.map((t) => t.min),
   };
