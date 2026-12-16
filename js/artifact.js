@@ -2,10 +2,10 @@
 // mod sockets grouped in tiers (e.g. 2 + 3 + 2 + 1); each socket's plug set is the perks it can take.
 // This picks perks that fit a rolled build, and Equip inserts them like weapon mods (DIM does the same).
 // Perk names, text and icons come from the manifest.
-import { api } from './bungie.js?v=1797396443';
-import { getBig, getLocal, setLocal } from './store.js?v=1797396443';
-import { fullText } from './manifest.js?v=1797396443';
-import { availablePlugs } from './profile.js?v=1797396443';
+import { api } from './bungie.js?v=1797396539';
+import { getBig, getLocal, setLocal } from './store.js?v=1797396539';
+import { fullText } from './manifest.js?v=1797396539';
+import { availablePlugs } from './profile.js?v=1797396539';
 
 export const ARTIFACT_BUCKET = 1506418338;
 
@@ -84,7 +84,13 @@ export function pickArtifactPerks(art, manifest, ctx) {
   const used = new Set();
   const perks = [];
   art.groups.forEach((group, ti) => {
-    const pool = [...new Set(group.flatMap((sk) => sk.options))].map((h) => ({ h, ...score(h) })).sort((a, b) => b.s - a.s);
+    // Never "Reset Artifact" (it refunds every point). Perks already on get a small tiebreak so
+    // a filler slot keeps what you have instead of swapping one filler for another.
+    const cur = new Set(group.map((sk) => sk.current));
+    const pool = [...new Set(group.flatMap((sk) => sk.options))]
+      .filter((h) => !/reset/i.test(manifest.items[h]?.name || ''))
+      .map((h) => { const r = score(h); return { h, ...r, s: r.s + (cur.has(h) ? 0.3 : 0) }; })
+      .sort((a, b) => b.s - a.s);
     const picks = [];
     for (const p of pool) { if (picks.length >= group.length) break; if (!used.has(p.h)) { picks.push(p); used.add(p.h); } }
     const free = [...group];
