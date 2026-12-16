@@ -11,11 +11,11 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1797448539';
-import { fullText } from './manifest.js?v=1797448539';
-import { mergeProfiles } from './goals.js?v=1797448539';
-import { buildChains, analyzeLoop } from './loop.js?v=1797448539';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797448539';
+import { exoticModeWeight } from './exoticmode.js?v=1797448661';
+import { fullText } from './manifest.js?v=1797448661';
+import { mergeProfiles } from './goals.js?v=1797448661';
+import { buildChains, analyzeLoop } from './loop.js?v=1797448661';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797448661';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -584,14 +584,16 @@ export function makeExoticFit(inv, manifest, charId) {
   const abilityEl = new Map(); // ability name -> element (from the elemental subclasses)
   const prismaticOpts = []; // [{ name, kind }]
   let prismaticText = '';
+  const shared = new Set(); // in several elements (Empowering Rift, glides): says nothing
   for (const x of inv.items.filter((i) => i.def.type === 16 && i.owner === charId)) {
     const el = subclassElement(x.def);
     let g = {};
     try { g = subclassSockets(x, manifest, inv, charId); } catch { g = {}; }
     for (const kind of ABILITY_KINDS) for (const d of g[kind]?.options || []) {
       if (el === 'prismatic') { prismaticOpts.push({ name: lc(d.name).trim(), kind }); prismaticText += ' ' + lc(fullText(manifest, d.hash)); }
-      else if (el && d.name) abilityEl.set(lc(d.name).trim(), el);
+      else if (el && d.name) { const k = lc(d.name).trim(); if (shared.has(k) || (abilityEl.has(k) && abilityEl.get(k) !== el)) { shared.add(k); abilityEl.delete(k); } else abilityEl.set(k, el); }
     }
+    if (el === 'prismatic') for (const d of g.fragments?.options || []) prismaticText += ' ' + lc(fullText(manifest, d.hash));
   }
   const KIND_WORD = { grenade: 'grenades', melee: 'melee', super: 'supers', 'class abilit': 'class_abilities', aspect: 'aspects' };
   const exoticNeeds = new Map();
