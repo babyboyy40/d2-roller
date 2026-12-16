@@ -11,10 +11,10 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797386471';
-import { mergeProfiles } from './goals.js?v=1797386471';
-import { buildChains, analyzeLoop } from './loop.js?v=1797386471';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797386471';
+import { fullText } from './manifest.js?v=1797386561';
+import { mergeProfiles } from './goals.js?v=1797386561';
+import { buildChains, analyzeLoop } from './loop.js?v=1797386561';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797386561';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -640,9 +640,21 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
       exoticWeaponTaken = true;
     }
   }
+  // Ammo rule (Colin): never two primaries. Primary + special is the norm; double special is rare.
+  const doubleSpecial = Math.random() < 0.12;
+  const ammoOk = (key, i) => {
+    if (key === 'power') return true;
+    const other = weapons[key === 'kinetic' ? 'energy' : 'kinetic'];
+    if (!other) return true;
+    if (other.def.ammo === 1) return i.def.ammo !== 1;          // other is primary: this one is special
+    if (other.def.ammo === 2) return doubleSpecial ? i.def.ammo === 2 : i.def.ammo === 1;
+    return true;
+  };
   for (const key of [...slotKeys].sort(() => Math.random() - 0.5)) {
     if (weapons[key]) continue;
-    const pool = inv.items.filter((i) => i.def.type === 3 && i.bucket === BUCKETS[key] && canUse(i, charId) && allowed(i) && !(exoticWeaponTaken && i.exotic));
+    const base = inv.items.filter((i) => i.def.type === 3 && i.bucket === BUCKETS[key] && canUse(i, charId) && allowed(i) && !(exoticWeaponTaken && i.exotic));
+    const ruled = base.filter((i) => ammoOk(key, i));
+    const pool = ruled.length ? ruled : base;
     const takenTypes = new Set(Object.values(weapons).map((x) => x.def.typeName));
     const w = pickWeighted(pool, (x) => weaponScore(x) - (takenTypes.has(x.def.typeName) ? 4 : 0), 5);
     if (w) { weapons[key] = w; if (w.exotic) exoticWeaponTaken = true; }
