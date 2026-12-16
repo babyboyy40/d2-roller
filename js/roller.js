@@ -11,11 +11,11 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1797389170';
-import { fullText } from './manifest.js?v=1797389170';
-import { mergeProfiles } from './goals.js?v=1797389170';
-import { buildChains, analyzeLoop } from './loop.js?v=1797389170';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797389170';
+import { exoticModeWeight } from './exoticmode.js?v=1797389271';
+import { fullText } from './manifest.js?v=1797389271';
+import { mergeProfiles } from './goals.js?v=1797389271';
+import { buildChains, analyzeLoop } from './loop.js?v=1797389271';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797389271';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -377,7 +377,7 @@ function chooseArmorBase({ inv, manifest, charId, char, exotic, filters, kitScor
   }
   if (refine) { const top = Math.max(...plans.map((p) => p.statU)); for (const p of plans) p.value += (p.statU - top) / 5; }
   const forcedOk = forcedPlan && forcedPlan.every((part) => part.slots.every((b) => bySet.get(part.h)?.has(b)));
-  const plan = forcedOk ? { parts: forcedPlan } : pickWeighted(plans, (p) => p.value, 6);
+  const plan = forcedOk ? { parts: forcedPlan } : pickWeighted(plans, (p) => p.value, refine ? 2 : 6);
 
   const armor = { [exotic.bucket]: exotic };
   const setInfo = [];
