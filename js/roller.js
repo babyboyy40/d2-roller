@@ -11,11 +11,11 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1797430938';
-import { fullText } from './manifest.js?v=1797430938';
-import { mergeProfiles } from './goals.js?v=1797430938';
-import { buildChains, analyzeLoop } from './loop.js?v=1797430938';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797430938';
+import { exoticModeWeight } from './exoticmode.js?v=1797431073';
+import { fullText } from './manifest.js?v=1797431073';
+import { mergeProfiles } from './goals.js?v=1797431073';
+import { buildChains, analyzeLoop } from './loop.js?v=1797431073';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797431073';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -243,11 +243,12 @@ export function themeEngine(pieces, theme) {
   const KIND_STAT = { Grenade: 'Grenade', Melee: 'Melee', 'Class ability': 'Class', Super: 'Super' };
   for (const p of pieces) {
     const own = KIND_STAT[p.kind];
-    if (own) { const r = themeRole(p.text, theme); eng[own] += r.make * 3 + r.use; }
+    // A Super is cast every few minutes, so it rarely drives a theme on its own
+    if (own) { const r = themeRole(p.text, theme); eng[own] += (r.make * 3 + r.use) * (own === 'Super' ? 0.3 : 1); }
     for (const sen of String(p.text || '').toLowerCase().split(/(?<=[.!?\n])\s+/)) {
       for (const [st, re] of Object.entries(STAT_ABILITY_RE)) {
         if (!re.test(sen)) continue;
-        if (theme.re.test(sen)) eng[st] += 1.5;
+        if (theme.re.test(sen)) eng[st] += st === 'Super' ? 0.5 : 1.5;
         if (/(energy|recharge|regenerat|refund|cooldown)/.test(sen) && /(grant|gain|refund|recharg|restor|faster|increas)/.test(sen)) eng[st] -= 0.5;
       }
     }
