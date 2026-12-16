@@ -11,11 +11,11 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1797387950';
-import { fullText } from './manifest.js?v=1797387950';
-import { mergeProfiles } from './goals.js?v=1797387950';
-import { buildChains, analyzeLoop } from './loop.js?v=1797387950';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797387950';
+import { exoticModeWeight } from './exoticmode.js?v=1797388818';
+import { fullText } from './manifest.js?v=1797388818';
+import { mergeProfiles } from './goals.js?v=1797388818';
+import { buildChains, analyzeLoop } from './loop.js?v=1797388818';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797388818';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -211,8 +211,101 @@ const FOCUS_WEIGHTS = [12, 2, 1.5, 1, 0.5, 0.25];
 const weightsFor = (order, focus) => Object.fromEntries(order.map((st, i) => [st, focus ? FOCUS_WEIGHTS[i] : ARMOR_STATS.length - i]));
 const statValue = (item, weights) => ARMOR_STATS.reduce((a, st) => a + (item.stats?.[st] || 0) * (weights[st] || 0), 0);
 
+// ---- PvE stat plan (Colin, 2026-12-15, from the Data Compendium breakdown):
+// abilities 0-70 = most of the cooldown value, 70-100 small, 100-200 = multiplicative damage (only
+// worth it for the ability the build leans on). Weapons 0-100 is weak, 100-200 is one of the best
+// stats (boss/major damage + bigger ammo bricks); double special wants ~140-160. Health: never in PvE.
+const ABILITY_STATS = ['Grenade', 'Melee', 'Class', 'Super'];
+const CURVES = {
+  main: [[100, 1], [200, 0.9]],
+  mainEven: [[70, 1], [100, 0.6], [200, 0.3]],
+  cycle: [[70, 1], [100, 0.35], [200, 0.05]],
+  minor: [[70, 0.4], [100, 0.12], [200, 0.02]],
+  weaponsMain: [[100, 0.25], [200, 1]],
+  weaponsDS: [[100, 0.2], [150, 1], [200, 0.2]],
+  weaponsLow: [[100, 0.1], [200, 0.3]],
+  none: [[200, 0.01]],
+};
+const curveValue = (x, curve) => {
+  let v = 0, prev = 0;
+  for (const [upto, slope] of curve) { if (x <= prev) break; v += (Math.min(x, upto) - prev) * slope; prev = upto; }
+  return v;
+};
+// roles: stat -> curve name. order: for display (main first, Health last).
+export function pveStatPlan({ kitText, enc, statPriority, focus = true, doubleSpecial = false }) {
+  const t = lc(kitText);
+  const kit = (st) => STAT_WORDS[st].reduce((a, w) => a + (t.split(w).length - 1), 0);
+  const J = enc?.jobs || {};
+  const topJob = enc ? Object.entries(J).sort((a, b) => b[1] - a[1])[0]?.[0] : null;
+  const roles = { Health: 'none', Weapons: doubleSpecial ? 'weaponsDS' : 'weaponsLow' };
+  let mains = [];
+  if (statPriority?.length === ARMOR_STATS.length) {
+    mains = [statPriority[0]];
+    const rest = statPriority.slice(1).filter((st) => ABILITY_STATS.includes(st));
+    rest.forEach((st, i) => { roles[st] = i < 2 ? 'cycle' : 'minor'; });
+  } else {
+    const byKit = [...ABILITY_STATS].sort((a, b) => kit(b) - kit(a) || ABILITY_STATS.indexOf(a) - ABILITY_STATS.indexOf(b));
+    const top = enc?.topStat && enc.topStat !== 'Health' ? enc.topStat : null;
+    if (top === 'Weapons' || topJob === 'dps') mains = ['Weapons', 'Super'];
+    else if (top) mains = [top];
+    else mains = [byKit[0]];
+    const others = byKit.filter((st) => !mains.includes(st));
+    others.forEach((st, i) => { roles[st] = i < 2 && (i === 0 || kit(st) > 0) ? 'cycle' : 'minor'; });
+  }
+  for (const st of mains) roles[st] = st === 'Weapons' ? 'weaponsMain' : st === 'Health' ? 'main' : (focus ? 'main' : 'mainEven');
+  for (const st of ARMOR_STATS) roles[st] ||= 'minor';
+  const rank = { main: 0, mainEven: 0, weaponsMain: 0, weaponsDS: 1, cycle: 2, minor: 3, weaponsLow: 4, none: 5 };
+  const order = [...ARMOR_STATS].sort((a, b) => rank[roles[a]] - rank[roles[b]] || (mains.indexOf(a) + 9) % 10 - (mains.indexOf(b) + 9) % 10 || kit(b) - kit(a));
+  const utility = (totals) => ARMOR_STATS.reduce((a, st) => a + curveValue(Math.max(0, totals[st] || 0), CURVES[roles[st]]), 0);
+  // Linear weights to seed the armor pick before the utility refinement
+  const SEED = { main: 10, mainEven: 6, weaponsMain: 10, weaponsDS: 6, cycle: 4, minor: 1.5, weaponsLow: 0.8, none: 0.1 };
+  const weights = Object.fromEntries(ARMOR_STATS.map((st) => [st, SEED[roles[st]]]));
+  return { roles, order, utility, weights, mains };
+}
+
+// Swap armor copies slot by slot while the total stat utility goes up.
+function refineArmor(armor, candidates, utility, offset) {
+  const total = () => {
+    const t = { ...offset };
+    for (const p of Object.values(armor)) for (const st of ARMOR_STATS) t[st] = (t[st] || 0) + (p.stats?.[st] || 0);
+    return t;
+  };
+  for (let pass = 0; pass < 3; pass++) {
+    let changed = false;
+    for (const [b, list] of Object.entries(candidates)) {
+      let bestP = armor[b], bestU = utility(total());
+      for (const c of list) {
+        if (c === armor[b]) continue;
+        const keep = armor[b]; armor[b] = c;
+        const u = utility(total());
+        if (u > bestU + 1e-6) { bestU = u; bestP = c; }
+        armor[b] = keep;
+      }
+      if (bestP !== armor[b]) { armor[b] = bestP; changed = true; }
+    }
+    if (!changed) break;
+  }
+  return armor;
+}
+
 // Pick armor for the 4 non-exotic slots, built around set bonuses.
-function chooseArmor({ inv, manifest, charId, char, exotic, filters, kitScore, weights, forcedPlan }) {
+function chooseArmor(args) {
+  const res = chooseArmorBase(args);
+  const { refine, exoticCopies, inv, charId, char } = args;
+  if (!refine || args.filters.armorMode === 'current') return res;
+  const pool = inv.items.filter((i) => i.def.type === 2 && !i.exotic && i.classType === char.classType && canUse(i, charId));
+  const candidates = {};
+  for (const [b, piece] of Object.entries(res.armor)) {
+    if (piece.exotic) { candidates[b] = exoticCopies?.length ? exoticCopies : [piece]; continue; }
+    // Stay inside the set plan: a set slot only swaps to another copy from the same set
+    const setHash = (res.plan || []).find((part) => part.slots.map(String).includes(String(b)))?.h;
+    const list = pool.filter((i) => String(i.bucket) === String(b) && (!setHash || String(i.def.set) === String(setHash)));
+    candidates[b] = list.sort((x, y) => statValue(y, args.weights) - statValue(x, args.weights)).slice(0, 40);
+  }
+  refineArmor(res.armor, candidates, refine.utility, refine.offset);
+  return res;
+}
+function chooseArmorBase({ inv, manifest, charId, char, exotic, filters, kitScore, weights, forcedPlan }) {
   const slots = ARMOR_BUCKETS.filter((b) => b !== exotic.bucket);
   const equipped = (b) => inv.items.find((i) => i.owner === charId && i.equipped && i.bucket === b);
   const pool = inv.items.filter((i) => i.def.type === 2 && !i.exotic && i.classType === char.classType && canUse(i, charId));
@@ -557,7 +650,10 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   // ---- 5. Armor with set bonuses, best copies for the stat priorities
   // The encounter's main job always sets the #1 stat; the rest follow the kit.
   const topJob = enc ? Object.entries(J).sort((a, b) => b[1] - a[1])[0][0] : null;
-  const autoOrder = autoStatPriority(kitText, mode, enc ? {
+  const fragOffset = {};
+  for (const f of subclassPlan.fragments || []) for (const [st, v] of Object.entries(manifest.items[f.hash]?.stats || {})) fragOffset[st] = (fragOffset[st] || 0) + v;
+  let pvePlan = mode === 'pve' ? pveStatPlan({ kitText, enc, statPriority: statPriority && statPriority.length === ARMOR_STATS.length ? statPriority : null, focus: statFocus }) : null;
+  const autoOrder = pvePlan ? pvePlan.order : autoStatPriority(kitText, mode, enc ? {
     Weapons: 6 * J.dps + 1.5 * J.adclear + (topJob === 'dps' ? 100 : 0),
     Super: 3 * J.dps,
     Grenade: 4 * J.adclear + (topJob === 'adclear' ? 100 : 0),
@@ -565,17 +661,23 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     Health: 5 * J.survival + (topJob === 'survival' ? 100 : 0),
     ...(enc.topStat ? { [enc.topStat]: 250 } : {}),
   } : null);
-  const statOrder = statPriority && statPriority.length === ARMOR_STATS.length ? statPriority : autoOrder;
-  const weights = weightsFor(statOrder, statFocus);
+  const statOrder = pvePlan ? pvePlan.order : (statPriority && statPriority.length === ARMOR_STATS.length ? statPriority : autoOrder);
+  const weights = pvePlan ? pvePlan.weights : weightsFor(statOrder, statFocus);
+  const exoticCopies = inv.items.filter((i) => i.name === exotic.name && i.def.type === 2 && canUse(i, charId));
   if (!keep('exotic') || keepSets) {
-    const copies = inv.items.filter((i) => i.name === exotic.name && i.def.type === 2 && canUse(i, charId));
-    exotic = copies.sort((a, b) => statValue(b, weights) - statValue(a, weights))[0] || exotic;
+    exotic = [...exoticCopies].sort((a, b) => statValue(b, weights) - statValue(a, weights))[0] || exotic;
   }
   const forcedPlan = keepSets && previous?.charId === charId && previous.exoticName === exotic.name ? previous.setPlan : null;
-  const { armor, setInfo, plan: setPlan } = chooseArmor({ inv, manifest, charId, char, exotic, filters, kitScore, weights, forcedPlan });
-  const statTotals = Object.fromEntries(ARMOR_STATS.map((st) => [st, Object.values(armor).reduce((a, p) => a + (p.stats?.[st] || 0), 0)]));
-  // Fragments can cost stats (Ember of Empyrean -10 Health), so count them like the game does
-  for (const f of subclassPlan.fragments || []) for (const [st, v] of Object.entries(manifest.items[f.hash]?.stats || {})) if (st in statTotals) statTotals[st] += v;
+  const refineFor = (plan) => (plan ? { utility: plan.utility, offset: fragOffset } : null);
+  let { armor, setInfo, plan: setPlan } = chooseArmor({ inv, manifest, charId, char, exotic, filters, kitScore, weights, forcedPlan, refine: refineFor(pvePlan), exoticCopies: (!keep('exotic') || keepSets) ? exoticCopies : [exotic] });
+  const totalsOf = (arm) => {
+    const t = Object.fromEntries(ARMOR_STATS.map((st) => [st, Object.values(arm).reduce((a, p) => a + (p.stats?.[st] || 0), 0)]));
+    // Fragments can cost stats (Ember of Empyrean -10 Health), so count them like the game does
+    for (const [st, v] of Object.entries(fragOffset)) if (st in t) t[st] += v;
+    return t;
+  };
+  exotic = armor[exotic.bucket] || exotic;
+  let statTotals = totalsOf(armor);
   const setText = setInfo.flatMap((s) => s.perks.filter((p) => p.active).map((p) => p.name + ' ' + p.desc)).join(' ');
   const fullKitLc = lc(kitText + ' ' + setText);
   const kitNamesType = (typeName) => plural(typeName).some((t) => fullKitLc.includes(' ' + t + ' ') || fullKitLc.includes(' ' + t + ','));
@@ -663,6 +765,14 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     const w = pickWeighted(pool, (x) => weaponScore(x) - (takenTypes.has(x.def.typeName) ? 4 : 0), 5);
     if (w) { weapons[key] = w; if (w.exotic) exoticWeaponTaken = true; }
   }
+  // Double special loadout: Weapons wants ~140-160 for the bigger ammo bricks. Re-pick the copies (same sets).
+  const dsNow = weapons.kinetic?.def.ammo === 2 && weapons.energy?.def.ammo === 2;
+  if (pvePlan && dsNow && pvePlan.roles.Weapons !== 'weaponsMain') {
+    pvePlan = pveStatPlan({ kitText, enc, statPriority: statPriority && statPriority.length === ARMOR_STATS.length ? statPriority : null, focus: statFocus, doubleSpecial: true });
+    ({ armor, setInfo, plan: setPlan } = chooseArmor({ inv, manifest, charId, char, exotic, filters, kitScore, weights: pvePlan.weights, forcedPlan: setPlan, refine: refineFor(pvePlan), exoticCopies: (!keep('exotic') || keepSets) ? exoticCopies : [exotic] }));
+    exotic = armor[exotic.bucket] || exotic;
+    statTotals = totalsOf(armor);
+  }
   for (const [key, w] of Object.entries(weapons)) {
     const matched = perkNamesMatching(w, manifest, kitWords);
     const wl = score ? score(w, mode) : null;
@@ -705,6 +815,15 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     return 2 - i * 0.05;
   };
   const mods = [];
+  // Stat mods (+10 Super etc.) go where the PvE stat plan gains the most; running totals follow each pick
+  const running = { ...statTotals };
+  const statDelta = (d, cur) => {
+    if (!pvePlan || !d.stats) return 0;
+    const after = { ...running };
+    for (const [st, v] of Object.entries(cur?.stats || {})) after[st] = (after[st] || 0) - v;
+    for (const [st, v] of Object.entries(d.stats)) after[st] = (after[st] || 0) + v;
+    return (pvePlan.utility(after) - pvePlan.utility(running)) * 0.4;
+  };
   for (const piece of Object.values(armor)) {
     const slots = armorModSockets(piece, manifest, inv, charId);
     if (!slots.length) continue;
@@ -718,13 +837,18 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
       const affordable = slot.mods.filter((d) => !used.has(modKind(d)) && (d.cost || 0) <= budget - reserve);
       const pool = affordable.length ? affordable : slot.mods.filter((d) => (d.cost || 0) <= budget);
       if (!pool.length) return;
-      const ranked = pool.map((d) => ({ d, s: modScore(d) })).sort((a, b) => b.s - a.s);
+      const curPlug = manifest.items[piece.sockets[slot.index]?.plug];
+      const ranked = pool.map((d) => ({ d, s: modScore(d) + statDelta(d, curPlug) })).sort((a, b) => b.s - a.s);
       let pick = ranked[0].s >= 2.5 ? ranked[0].d : null;
       if (!pick) {
         // nothing ties to the kit: keep a decent mod that is already there, else a staple
         const cur = manifest.items[piece.sockets[slot.index]?.plug];
         const curOk = cur && cur.name && !/^empty/i.test(cur.name) && pool.includes(cur) && stapleScore(cur) >= 0;
-        pick = curOk ? cur : pool.map((d) => ({ d, s: stapleScore(d) + modScore(d) })).sort((a, b) => b.s - a.s)[0].d;
+        pick = curOk && statDelta(cur, cur) >= 0 && !(cur.stats && pool.some((d) => statDelta(d, cur) > 0.5)) ? cur : pool.map((d) => ({ d, s: stapleScore(d) + modScore(d) + statDelta(d, curPlug) })).sort((a, b) => b.s - a.s)[0].d;
+      }
+      if (pick.stats || curPlug?.stats) {
+        for (const [st, v] of Object.entries(curPlug?.stats || {})) running[st] = (running[st] || 0) - v;
+        for (const [st, v] of Object.entries(pick.stats || {})) running[st] = (running[st] || 0) + v;
       }
       used.add(modKind(pick));
       budget -= pick.cost || 0;
@@ -840,7 +964,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     setPlan,
     armorMods,
     statOrder,
-    statAuto: statOrder === autoOrder,
+    statAuto: !(statPriority && statPriority.length === ARMOR_STATS.length),
     statFocus,
     statTotals,
     mods,
