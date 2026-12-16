@@ -70,9 +70,11 @@ export function buildName(b) {
 // Short "what it does" line under the name: the shared keywords + the stat it leans on.
 export function buildTagline(b) {
   if (!b) return '';
-  const words = (b.links || []).slice(0, 3).map((l) => l.word.replace(/\b\w/g, (c) => c.toUpperCase()));
+  const kt = b.keyTheme?.label;
+  const words = (b.links || []).map((l) => l.word.replace(/\b\w/g, (c) => c.toUpperCase())).filter((w) => !kt || w.toLowerCase() !== kt.toLowerCase()).slice(0, kt ? 2 : 3);
   const lead = b.statOrder?.[0];
   const bits = [];
+  if (kt) bits.push(`${kt} theme`);
   if (words.length) bits.push(words.join(' + '));
   if (lead) bits.push(`${lead} focus`);
   bits.push(b.exoticName);

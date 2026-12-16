@@ -11,11 +11,11 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1797402265';
-import { fullText } from './manifest.js?v=1797402265';
-import { mergeProfiles } from './goals.js?v=1797402265';
-import { buildChains, analyzeLoop } from './loop.js?v=1797402265';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797402265';
+import { exoticModeWeight } from './exoticmode.js?v=1797430938';
+import { fullText } from './manifest.js?v=1797430938';
+import { mergeProfiles } from './goals.js?v=1797430938';
+import { buildChains, analyzeLoop } from './loop.js?v=1797430938';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797430938';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -198,6 +198,62 @@ const STAT_WORDS = {
   Weapons: ['weapon damage', 'reload', 'heavy ammo', 'special ammo', 'surge', 'precision', 'handling'],
   Health: ['heal', 'healing', 'damage resistance', 'overshield', 'restoration', 'woven mail', 'frost armor', 'cure'],
 };
+// ---- Keyword themes (Colin 2026-12-16): a build is about a verb (jolt, devour, woven mail...)
+// and the abilities are tools that make it or cash it in. The roll picks a theme first, then
+// fills every slot with pieces that make or use it; the main stat goes to the ability that
+// drives the theme, not the one whose name shows up most.
+export const THEMES = [
+  ['jolt', 'Jolt', /\bjolt/, 'arc'], ['blind', 'Blind', /\bblind/, 'arc'], ['amplified', 'Amplified', /amplif/, 'arc'],
+  ['ionic', 'Ionic Traces', /ionic trace/, 'arc'], ['bolt', 'Bolt Charge', /bolt charge/, 'arc'],
+  ['scorch', 'Scorch', /scorch/, 'solar'], ['ignition', 'Ignitions', /ignit/, 'solar'], ['radiant', 'Radiant', /radiant/, 'solar'],
+  ['restoration', 'Restoration', /restoration/, 'solar'], ['cure', 'Cure', /\bcure/, 'solar'], ['sunspot', 'Sunspots', /sunspot/, 'solar'],
+  ['firesprite', 'Firesprites', /firesprite/, 'solar'],
+  ['volatile', 'Volatile', /volatile/, 'void'], ['weaken', 'Weaken', /weaken/, 'void'], ['suppress', 'Suppression', /suppress/, 'void'],
+  ['devour', 'Devour', /devour/, 'void'], ['invis', 'Invisibility', /invisib/, 'void'], ['overshield', 'Overshield', /overshield/, 'void'],
+  ['breach', 'Void Breaches', /void breach/, 'void'],
+  ['slow', 'Slow', /\bslow(?:s|ed|ing)?\b/, 'stasis'], ['freeze', 'Freeze', /freez|frozen/, 'stasis'], ['shatter', 'Shatter', /shatter/, 'stasis'],
+  ['crystal', 'Stasis Crystals', /stasis crystal|\bcrystals?\b/, 'stasis'], ['frost', 'Frost Armor', /frost armor/, 'stasis'],
+  ['unravel', 'Unravel', /unravel/, 'strand'], ['suspend', 'Suspend', /suspend/, 'strand'], ['sever', 'Sever', /\bsever/, 'strand'],
+  ['woven', 'Woven Mail', /woven mail/, 'strand'], ['threadling', 'Threadlings', /threadling/, 'strand'], ['tangle', 'Tangles', /tangle/, 'strand'],
+].map(([id, label, re, el]) => ({ id, label, re, el }));
+const MAKE_RE = /(creat|grant|appl|caus|spawn|becom|make|inflict|leav|emit|releas|unleash|gain|trigger|summon|detonat|chain|jolt|blind|scorch|ignit|weaken|suppress|slow|freez|sever|suspend|unravel)\w*/;
+const USE_RE = /(while|when|against|on|from|to|defeat\w*|final blows?|kills?|damag\w* to|hits? on|affected by|picking up|consum\w*|destroy\w*|shatter\w*)\s+(?:\w+\s+){0,3}$/;
+// How a piece of text relates to a theme: makes it (2), uses it (1), or not at all (0).
+export function themeRole(text, theme) {
+  if (!theme) return { make: 0, use: 0 };
+  let make = 0, use = 0;
+  for (const sen of String(text || '').toLowerCase().split(/(?<=[.!?\n])\s+/)) {
+    const m = sen.match(theme.re);
+    if (!m) continue;
+    const before = sen.slice(0, m.index);
+    if (USE_RE.test(before)) use++;
+    else if (MAKE_RE.test(before) || MAKE_RE.test(m[0])) make++;
+    else use++;
+  }
+  return { make: Math.min(make, 2), use: Math.min(use, 2) };
+}
+const themeFit = (text, theme) => { const r = themeRole(text, theme); return r.make * 3 + r.use * 1.5; };
+// Which ability stat drives the theme: the ability itself makes it, or kit lines tie the
+// ability to the theme ("Arc grenades jolt targets"). Kit lines that refund an ability's
+// energy mean it's already fast, so the stat matters a bit less.
+const STAT_ABILITY_RE = { Grenade: /grenade/, Melee: /melee|finisher/, Class: /class abilit|\brift\b|barricade|\bdodge\b/, Super: /\bsuper\b/ };
+export function themeEngine(pieces, theme) {
+  const eng = { Grenade: 0, Melee: 0, Class: 0, Super: 0 };
+  if (!theme) return eng;
+  const KIND_STAT = { Grenade: 'Grenade', Melee: 'Melee', 'Class ability': 'Class', Super: 'Super' };
+  for (const p of pieces) {
+    const own = KIND_STAT[p.kind];
+    if (own) { const r = themeRole(p.text, theme); eng[own] += r.make * 3 + r.use; }
+    for (const sen of String(p.text || '').toLowerCase().split(/(?<=[.!?\n])\s+/)) {
+      for (const [st, re] of Object.entries(STAT_ABILITY_RE)) {
+        if (!re.test(sen)) continue;
+        if (theme.re.test(sen)) eng[st] += 1.5;
+        if (/(energy|recharge|regenerat|refund|cooldown)/.test(sen) && /(grant|gain|refund|recharg|restor|faster|increas)/.test(sen)) eng[st] -= 0.5;
+      }
+    }
+  }
+  return eng;
+}
 // PvP nudges Weapons and Health up a little; the kit still decides the top stat.
 export function autoStatPriority(kitText, mode = 'pve', extra = null) {
   const t = lc(kitText);
@@ -232,9 +288,12 @@ const curveValue = (x, curve) => {
   return v;
 };
 // roles: stat -> curve name. order: for display (main first, Health last).
-export function pveStatPlan({ kitText, enc, statPriority, focus = true, doubleSpecial = false }) {
+export function pveStatPlan({ kitText, enc, statPriority, focus = true, doubleSpecial = false, engine = null }) {
   const t = lc(kitText);
-  const kit = (st) => STAT_WORDS[st].reduce((a, w) => a + (t.split(w).length - 1), 0);
+  const words = (st) => STAT_WORDS[st].reduce((a, w) => a + (t.split(w).length - 1), 0);
+  // With a theme, the ability that drives it leads; word counts only break ties.
+  const hasEngine = engine && Object.values(engine).some((v) => v > 0);
+  const kit = (st) => (hasEngine ? (engine[st] || 0) + 0.05 * words(st) : words(st));
   const J = enc?.jobs || {};
   const topJob = enc ? Object.entries(J).sort((a, b) => b[1] - a[1])[0]?.[0] : null;
   const roles = { Health: 'none', Weapons: doubleSpecial ? 'weaponsDS' : 'weaponsLow' };
@@ -248,7 +307,11 @@ export function pveStatPlan({ kitText, enc, statPriority, focus = true, doubleSp
     const top = enc?.topStat && enc.topStat !== 'Health' ? enc.topStat : null;
     if (top === 'Weapons' || topJob === 'dps') mains = ['Weapons', 'Super'];
     else if (top) mains = [top];
-    else mains = [byKit[0]];
+    else {
+      mains = [byKit[0]];
+      // Two abilities that drive the theme about equally: run both high instead of one dump stat
+      if (hasEngine && kit(byKit[1]) >= 3 && kit(byKit[1]) >= 0.8 * kit(byKit[0])) { mains = [byKit[0], byKit[1]]; focus = false; }
+    }
     const others = byKit.filter((st) => !mains.includes(st));
     others.forEach((st, i) => { roles[st] = i < 2 && (i === 0 || kit(st) > 0) ? 'cycle' : 'minor'; });
   }
@@ -260,7 +323,7 @@ export function pveStatPlan({ kitText, enc, statPriority, focus = true, doubleSp
   // Linear weights to seed the armor pick before the utility refinement
   const SEED = { main: 10, mainEven: 6, weaponsMain: 10, weaponsDS: 6, cycle: 4, minor: 1.5, weaponsLow: 0.8, none: 0.1 };
   const weights = Object.fromEntries(ARMOR_STATS.map((st) => [st, SEED[roles[st]]]));
-  return { roles, order, utility, weights, mains };
+  return { roles, order, utility, weights, mains, engine: hasEngine ? engine : null };
 }
 
 // Swap armor copies slot by slot while the total stat utility goes up.
@@ -497,7 +560,7 @@ export function weaponFitFor(w, weaponFit) {
   return null;
 }
 
-export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, score, filters = DEFAULT_FILTERS, statPriority = null, keepSets = false, statFocus = true, encounter = null, goal = null, forced = null, recentSets = {} }) {
+export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, score, filters = DEFAULT_FILTERS, statPriority = null, keepSets = false, statFocus = true, encounter = null, goal = null, forced = null, recentSets = {}, recentThemes = {} }) {
   filters = { ...DEFAULT_FILTERS, ...filters };
   const mode = filters.mode === 'pvp' ? 'pvp' : 'pve';
   // Encounter tuning (Activities tab): what the fight needs pulls the whole roll toward it.
@@ -605,6 +668,29 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     ? [...PRISMATIC_WORDS, ...Object.values(ELEMENT_WORDS).flat()]
     : ELEMENT_WORDS[element];
 
+  // ---- 2b. Keyword theme: something this subclass can make, ideally what the exotic talks about
+  let keyTheme = keep('subclass') && previous.keyTheme ? THEMES.find((t) => t.id === previous.keyTheme.id) : null;
+  if (!keyTheme) {
+    let groupsT = {};
+    try { groupsT = subclassSockets(sub.item, manifest, inv, charId); } catch { groupsT = {}; }
+    const optText = (kind) => (groupsT[kind]?.options || []).map((d) => ({ name: d.name, text: fullText(manifest, d.hash) }));
+    const core = ['grenades', 'melee', 'class_abilities', 'aspects', 'supers'].flatMap(optText);
+    const frags = optText('fragments');
+    const exRole = (t) => themeRole(exoticText, t);
+    const cands = THEMES.filter((t) => element === 'prismatic' || t.el === element || exRole(t).make + exRole(t).use > 0).map((t) => {
+      const makers = core.filter((o) => themeRole(o.text, t).make).length;
+      const fragMakers = frags.filter((o) => themeRole(o.text, t).make).length;
+      const users = [...core, ...frags].filter((o) => themeRole(o.text, t).use).length;
+      const ex = exRole(t);
+      const encFit = enc ? encScore(t.label) * 0.5 : 0;
+      // Needs a real source (an ability/aspect, or the exotic) and something that pays it off
+      if (!makers && !ex.make && fragMakers < 2) return null;
+      const sc = Math.min(makers, 4) * 1.2 + Math.min(fragMakers, 3) * 0.5 + Math.min(users, 4) * 0.6 + ex.make * 3 + ex.use * 2.5 + encFit - 1.5 * (recentThemes[t.id] || 0);
+      return { t, sc };
+    }).filter(Boolean);
+    keyTheme = (forced ? null : pickWeighted(cands, (c) => c.sc, 4)?.t) || null;
+  }
+
   const exoticThemeWords = [...new Set([...exoticWords, ...elementWords])];
   const exoticScore = (text) => {
     let s = 0;
@@ -623,13 +709,13 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
       plan.groups[kind] = g.indexes;
       const named = kind === 'fragments' ? [] : namedOptions(kind, g.options);
       if (kind === 'aspects') {
-        const picks = pickTopDistinct(g.options, (d) => { const t = fullText(manifest, d.hash); return exoticScore(t) + encScore(t) + (named.includes(d) ? 50 : 0) + forcedBonus('aspects', d); }, g.indexes.length, 5);
+        const picks = pickTopDistinct(g.options, (d) => { const t = fullText(manifest, d.hash); return exoticScore(t) + encScore(t) + 1.5 * themeFit(t, keyTheme) + (named.includes(d) ? 50 : 0) + forcedBonus('aspects', d); }, g.indexes.length, 5);
         plan.aspects = picks.map((d) => ({ hash: d.hash, name: d.name, cap: d.cap || 0 }));
       } else if (kind !== 'fragments') {
         const idx = g.indexes[0];
         const current = sub.item.sockets[idx]?.plug;
         const forcedOne = g.options.find((d) => forcedBonus(kind, d));
-        const best = forcedOne || pickWeighted(named.length ? named : g.options, (d) => { const t = fullText(manifest, d.hash); return exoticScore(t) + encScore(t) + (d.hash === current ? 0.5 : 0); }, 3);
+        const best = forcedOne || pickWeighted(named.length ? named : g.options, (d) => { const t = fullText(manifest, d.hash); return exoticScore(t) + encScore(t) + 1.5 * themeFit(t, keyTheme) + (d.hash === current ? 0.5 : 0); }, 3);
         if (best) plan.abilities.push({ kind, index: idx, hash: best.hash, name: best.name });
       }
     }
@@ -640,7 +726,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
       const aspectWords = wordsIn(plan.aspects.map((a) => fullText(manifest, a.hash)).join(' '), ALL_WORDS);
       const picks = pickTopDistinct(frag.options, (d) => {
         const t = fullText(manifest, d.hash);
-        return exoticScore(t) + wordsIn(t, aspectWords).length + encScore(t) + forcedBonus('fragments', d);
+        return exoticScore(t) + wordsIn(t, aspectWords).length + encScore(t) + 1.2 * themeFit(t, keyTheme) + forcedBonus('fragments', d);
       }, capacity, 7);
       plan.fragments = picks.map((d) => ({ hash: d.hash, name: d.name }));
       plan.fragmentCapacity = capacity;
@@ -671,7 +757,8 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   const topJob = enc ? Object.entries(J).sort((a, b) => b[1] - a[1])[0][0] : null;
   const fragOffset = {};
   for (const f of subclassPlan.fragments || []) for (const [st, v] of Object.entries(manifest.items[f.hash]?.stats || {})) fragOffset[st] = (fragOffset[st] || 0) + v;
-  let pvePlan = mode === 'pve' ? pveStatPlan({ kitText, enc, statPriority: statPriority && statPriority.length === ARMOR_STATS.length ? statPriority : null, focus: statFocus }) : null;
+  const engine = themeEngine(kitPieces, keyTheme);
+  let pvePlan = mode === 'pve' ? pveStatPlan({ kitText, enc, statPriority: statPriority && statPriority.length === ARMOR_STATS.length ? statPriority : null, focus: statFocus, engine }) : null;
   const autoOrder = pvePlan ? pvePlan.order : autoStatPriority(kitText, mode, enc ? {
     Weapons: 6 * J.dps + 1.5 * J.adclear + (topJob === 'dps' ? 100 : 0),
     Super: 3 * J.dps,
@@ -719,6 +806,8 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   const demandOf = (el) => weaponDemand[el]?.length || 0;
   const weaponScore = (w) => {
     let s = kitScore(itemPerkText(w, manifest)) * 1.2;
+    // Weapon perks that make or use the theme (Voltshot -> jolt), and the theme's element
+    if (keyTheme) { s += 1.5 * themeFit(itemPerkText(w, manifest), keyTheme); if (DAMAGE[w.damage] === keyTheme.el) s += 1.5; }
     const el = DAMAGE[w.damage];
     if (element === 'prismatic') { if (el && el !== 'kinetic') s += 1.5; }
     else if (el === element) s += 3;
@@ -787,7 +876,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   // Double special loadout: Weapons wants ~140-160 for the bigger ammo bricks. Re-pick the copies (same sets).
   const dsNow = weapons.kinetic?.def.ammo === 2 && weapons.energy?.def.ammo === 2;
   if (pvePlan && dsNow && pvePlan.roles.Weapons !== 'weaponsMain') {
-    pvePlan = pveStatPlan({ kitText, enc, statPriority: statPriority && statPriority.length === ARMOR_STATS.length ? statPriority : null, focus: statFocus, doubleSpecial: true });
+    pvePlan = pveStatPlan({ kitText, enc, statPriority: statPriority && statPriority.length === ARMOR_STATS.length ? statPriority : null, focus: statFocus, doubleSpecial: true, engine });
     ({ armor, setInfo, plan: setPlan } = chooseArmor({ inv, manifest, charId, char, exotic, filters, kitScore, weights: pvePlan.weights, forcedPlan: setPlan, refine: refineFor(pvePlan), exoticCopies: (!keep('exotic') || keepSets) ? exoticCopies : [exotic] }));
     exotic = armor[exotic.bucket] || exotic;
     statTotals = totalsOf(armor);
@@ -968,6 +1057,11 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     element,
     elementLabel: ELEMENT_LABEL[element],
     theme: [...new Set(exoticWords)].map((w) => w.trim()),
+    keyTheme: keyTheme ? (() => {
+      const role = (p) => themeRole(p.text, keyTheme);
+      const ps = [...kitPieces, ...Object.values(weapons).map((w) => ({ name: w.name, text: itemPerkText(w, manifest) }))];
+      return { id: keyTheme.id, label: keyTheme.label, el: keyTheme.el, makers: ps.filter((p) => role(p).make).map((p) => p.name), users: ps.filter((p) => !role(p).make && role(p).use).map((p) => p.name), engine: pvePlan?.engine || engine };
+    })() : null,
     exoticId: exotic.id,
     exoticName: exotic.name,
     exoticSlot: SLOT_NAMES[exotic.bucket],
