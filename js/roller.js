@@ -11,11 +11,11 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1797389071';
-import { fullText } from './manifest.js?v=1797389071';
-import { mergeProfiles } from './goals.js?v=1797389071';
-import { buildChains, analyzeLoop } from './loop.js?v=1797389071';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797389071';
+import { exoticModeWeight } from './exoticmode.js?v=1797389170';
+import { fullText } from './manifest.js?v=1797389170';
+import { mergeProfiles } from './goals.js?v=1797389170';
+import { buildChains, analyzeLoop } from './loop.js?v=1797389170';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797389170';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -357,6 +357,8 @@ function chooseArmorBase({ inv, manifest, charId, char, exotic, filters, kitScor
     }
   }
   if (!plans.length) return fallback();
+  // PvE: a no-set outfit competes too, so a weak set bonus can't drag the stats down
+  if (refine) plans.push({ parts: [], value: 0 });
   // Add how well the actual pieces fit the stat priorities
   for (const plan of plans) {
     if (refine) {
