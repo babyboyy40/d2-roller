@@ -11,11 +11,11 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1797432071';
-import { fullText } from './manifest.js?v=1797432071';
-import { mergeProfiles } from './goals.js?v=1797432071';
-import { buildChains, analyzeLoop } from './loop.js?v=1797432071';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797432071';
+import { exoticModeWeight } from './exoticmode.js?v=1797448185';
+import { fullText } from './manifest.js?v=1797448185';
+import { mergeProfiles } from './goals.js?v=1797448185';
+import { buildChains, analyzeLoop } from './loop.js?v=1797448185';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797448185';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -643,6 +643,46 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   };
   const forcedBonus = (kind, d) => (forcedNames(kind).includes(deburr(d.name)) ? 1e5 : 0);
 
+  // ---- 0. Subclasses on this character, and which element each ability belongs to
+  let subclasses = inv.items.filter((i) => i.def.type === 16 && i.owner === charId)
+    .map((s) => ({ item: s, element: subclassElement(s.def) })).filter((s) => s.element);
+  if (filters.element !== 'any') subclasses = subclasses.filter((s) => s.element === filters.element);
+  if (forced?.subclass) {
+    const want = deburr(forced.subclass).replace(/ (warlock|hunter|titan)$/, '');
+    const f = subclasses.filter((s) => deburr(s.item.name).includes(want));
+    if (f.length) subclasses = f;
+  }
+  const ABILITY_KINDS = ['supers', 'grenades', 'melee', 'class_abilities', 'aspects'];
+  const abilityEl = new Map(); // ability name -> element (from the elemental subclasses)
+  const prismaticOpts = []; // [{ name, kind }]
+  for (const x of inv.items.filter((i) => i.def.type === 16 && i.owner === charId)) {
+    const el = subclassElement(x.def);
+    let g = {};
+    try { g = subclassSockets(x, manifest, inv, charId); } catch { g = {}; }
+    for (const kind of ABILITY_KINDS) for (const d of g[kind]?.options || []) {
+      if (el === 'prismatic') prismaticOpts.push({ name: lc(d.name).trim(), kind });
+      else if (el && d.name) abilityEl.set(lc(d.name).trim(), el);
+    }
+  }
+  const KIND_WORD = { grenade: 'grenades', melee: 'melee', super: 'supers', 'class abilit': 'class_abilities', aspect: 'aspects' };
+  const exoticNeeds = new Map();
+  const needsOf = (ex) => {
+    if (exoticNeeds.has(ex.hash)) return exoticNeeds.get(ex.hash);
+    const t = lc(exoticPerks(ex, manifest) || itemPerkText(ex, manifest));
+    const reqs = [];
+    for (const m of t.matchAll(/\b(arc|solar|void|stasis|strand)\s+(grenade|melee|super|class abilit|abilit|aspect|subclass)/g)) reqs.push({ el: m[1], kind: KIND_WORD[m[2]] || null });
+    for (const [name, el] of abilityEl) if (name.length > 4 && t.includes(' ' + name)) reqs.push({ el, name });
+    exoticNeeds.set(ex.hash, reqs);
+    return reqs;
+  };
+  const exoticFits = (ex, x) => {
+    const reqs = needsOf(ex);
+    if (!reqs.length) return true;
+    if (x.element !== 'prismatic') return reqs.some((r) => r.el === x.element);
+    // Prismatic: has the named ability, or an ability of that element and kind
+    return reqs.some((r) => prismaticOpts.some((o) => (r.name ? o.name === r.name : abilityEl.get(o.name) === r.el && (!r.kind || o.kind === r.kind))));
+  };
+
   // ---- 1. Exotic armor anchor
   let exotic = keep('exotic') ? byId.get(previous.exoticId) : null;
   if (!exotic) {
@@ -652,6 +692,9 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
       list = list.filter((e) => String(e.hash) === String(filters.exotic) || e.name === wantName);
     }
     if (forced?.exotic) { const f = list.filter((e) => deburr(e.name) === deburr(forced.exotic)); if (f.length) list = f; }
+    // Subclass already settled (fresh-subclass reroll or a preset): only exotics that work with it
+    if (forced?.subclass && subclasses.length === 1) { const f = list.filter((e) => exoticFits(e, subclasses[0])); if (f.length) list = f; }
+    else if (filters.element !== 'any') { const f = list.filter((e) => subclasses.some((x) => exoticFits(e, x))); if (f.length) list = f; }
     if (!list.length) throw new Error(filters.exotic !== 'any' ? 'That exotic isn\'t available to this character.' : `No exotic armor found for your ${char.className}.`);
     // Community PvE/PvP lean scales every candidate (Nighthawk leans PvE, Knucklehead PvP)
     const mw = (e) => exoticModeWeight(e.name, mode);
@@ -674,13 +717,13 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   };
 
   // ---- 2. Subclass
-  let subclasses = inv.items.filter((i) => i.def.type === 16 && i.owner === charId)
-    .map((s) => ({ item: s, element: subclassElement(s.def) })).filter((s) => s.element);
-  if (filters.element !== 'any') subclasses = subclasses.filter((s) => s.element === filters.element);
-  if (forced?.subclass) {
-    const want = deburr(forced.subclass).replace(/ (warlock|hunter|titan)$/, '');
-    const f = subclasses.filter((s) => deburr(s.item.name).includes(want));
-    if (f.length) subclasses = f;
+  // Only subclasses the exotic actually works with (Sunbracers = Solar grenades: Solar, or
+  // Prismatic if it has a Solar grenade). Exotics that name no element ability fit anything.
+  { const fit = subclasses.filter((x) => exoticFits(exotic, x)); if (fit.length) subclasses = fit; }
+  if (exotic.bucket === BUCKETS.classItem) {
+    // Exotic class items (Solipsism) are Prismatic's own exotic
+    const pr = subclasses.filter((x) => x.element === 'prismatic');
+    if (pr.length && Math.random() < 0.75) subclasses = pr;
   }
   let sub = keep('subclass') ? subclasses.find((s) => s.item.id === previous.subclass?.id) : null;
   if (!sub) {
