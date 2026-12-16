@@ -11,11 +11,11 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1797395767';
-import { fullText } from './manifest.js?v=1797395767';
-import { mergeProfiles } from './goals.js?v=1797395767';
-import { buildChains, analyzeLoop } from './loop.js?v=1797395767';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797395767';
+import { exoticModeWeight } from './exoticmode.js?v=1797396060';
+import { fullText } from './manifest.js?v=1797396060';
+import { mergeProfiles } from './goals.js?v=1797396060';
+import { buildChains, analyzeLoop } from './loop.js?v=1797396060';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797396060';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -305,7 +305,7 @@ function chooseArmor(args) {
   refineArmor(res.armor, candidates, refine.utility, refine.offset);
   return res;
 }
-function chooseArmorBase({ inv, manifest, charId, char, exotic, filters, kitScore, weights, forcedPlan, refine }) {
+function chooseArmorBase({ inv, manifest, charId, char, exotic, filters, kitScore, weights, forcedPlan, refine, recentSets = {} }) {
   const slots = ARMOR_BUCKETS.filter((b) => b !== exotic.bucket);
   const equipped = (b) => inv.items.find((i) => i.owner === charId && i.equipped && i.bucket === b);
   const pool = inv.items.filter((i) => i.def.type === 2 && !i.exotic && i.classType === char.classType && canUse(i, charId));
@@ -376,10 +376,12 @@ function chooseArmorBase({ inv, manifest, charId, char, exotic, filters, kitScor
     }
   }
   if (refine) {
-    // Stats decide which plans are allowed (within ~30 utility of the best); set bonuses and a bit of luck pick among them
+    // Stats decide which plans are allowed (within ~40 utility of the best); set bonuses and a bit of luck pick among them
     const top = Math.max(...plans.map((p) => p.statU));
-    for (const p of plans) p.value += (p.statU - top) / 10 - (p.statU < top - 30 ? 100 : 0);
+    for (const p of plans) p.value += (p.statU - top) / 10 - (p.statU < top - 40 ? 100 : 0);
   }
+  // Variety: sets used in recent rolls lose a little value
+  for (const p of plans) for (const part of p.parts) p.value -= 0.9 * (recentSets[manifest.sets[part.h]?.name] || 0);
   const forcedOk = forcedPlan && forcedPlan.every((part) => part.slots.every((b) => bySet.get(part.h)?.has(b)));
   const plan = forcedOk ? { parts: forcedPlan } : pickWeighted(plans, (p) => p.value, refine ? 5 : 6);
 
@@ -495,7 +497,7 @@ export function weaponFitFor(w, weaponFit) {
   return null;
 }
 
-export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, score, filters = DEFAULT_FILTERS, statPriority = null, keepSets = false, statFocus = true, encounter = null, goal = null, forced = null }) {
+export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, score, filters = DEFAULT_FILTERS, statPriority = null, keepSets = false, statFocus = true, encounter = null, goal = null, forced = null, recentSets = {} }) {
   filters = { ...DEFAULT_FILTERS, ...filters };
   const mode = filters.mode === 'pvp' ? 'pvp' : 'pve';
   // Encounter tuning (Activities tab): what the fight needs pulls the whole roll toward it.
@@ -686,7 +688,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   }
   const forcedPlan = keepSets && previous?.charId === charId && previous.exoticName === exotic.name ? previous.setPlan : null;
   const refineFor = (plan) => (plan ? { utility: plan.utility, offset: fragOffset } : null);
-  let { armor, setInfo, plan: setPlan } = chooseArmor({ inv, manifest, charId, char, exotic, filters, kitScore, weights, forcedPlan, refine: refineFor(pvePlan), exoticCopies: (!keep('exotic') || keepSets) ? exoticCopies : [exotic] });
+  let { armor, setInfo, plan: setPlan } = chooseArmor({ inv, manifest, charId, char, exotic, filters, kitScore, weights, forcedPlan, refine: refineFor(pvePlan), recentSets, exoticCopies: (!keep('exotic') || keepSets) ? exoticCopies : [exotic] });
   const totalsOf = (arm) => {
     const t = Object.fromEntries(ARMOR_STATS.map((st) => [st, Object.values(arm).reduce((a, p) => a + (p.stats?.[st] || 0), 0)]));
     // Fragments can cost stats (Ember of Empyrean -10 Health), so count them like the game does
