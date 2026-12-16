@@ -835,3 +835,9 @@ body[data-el="stasis"] { --page-el: var(--stasis); } body[data-el="strand"] { --
 .solo-pick em { font-style: normal; font-size: 11px; color: var(--ok); }
 .solo-pick:hover { border-color: #4a5260; }
 .solo-pick.on { border-color: var(--gold); background: #2a2416; }
+.vdrop { min-width: 220px; }
+.vr-pat { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.vpat { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; border: 1px solid var(--line); cursor: help; white-space: nowrap; }
+.vpat.deepsight { color: #ff6b5b; border-color: #8a3128; background: rgba(255,80,60,.1); }
+.vpat.harmonize { color: #e8c15a; border-color: #7a6326; background: rgba(232,193,90,.1); }
+.vpat.need { color: var(--muted); }

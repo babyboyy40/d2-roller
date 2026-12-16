@@ -96,7 +96,7 @@ export function buildInventory(profile, manifest) {
       adept: def.adept,
       holo: def.holo,
       kills,
-      sockets: (sockets[id]?.sockets || []).map((s) => ({ plug: s.plugHash || 0, enabled: s.isEnabled })),
+      sockets: (sockets[id]?.sockets || []).map((s) => ({ plug: s.plugHash || 0, enabled: s.isEnabled, visible: s.isVisible })),
       reusable: reusable[id]?.plugs || {},  // socketIndex -> [{plugItemHash, canInsert, enabled}]
     });
   };

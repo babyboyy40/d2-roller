@@ -4,25 +4,26 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797386561';
-import { loadManifest } from './manifest.js?v=1797386561';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797386561';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797386561';
-import { GOALS, goalProfile } from './goals.js?v=1797386561';
-import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797386561';
-import { weeklyGMActivities } from './weekly.js?v=1797386561';
-import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797386561';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797386561';
-import { applyBuild } from './equip.js?v=1797386561';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797386561';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797386561';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797386561';
-import { fullText } from './manifest.js?v=1797386561';
-import { buildName, buildTagline } from './naming.js?v=1797386561';
-import { makeHighlighter } from './highlight.js?v=1797386561';
-import { nodeLabel } from './loop.js?v=1797386561';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797386561';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797386561';
+} from './bungie.js?v=1797386927';
+import { loadManifest } from './manifest.js?v=1797386927';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797386927';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797386927';
+import { GOALS, goalProfile } from './goals.js?v=1797386927';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797386927';
+import { weeklyGMActivities } from './weekly.js?v=1797386927';
+import { loadPatterns } from './patterns.js?v=1797386927';
+import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797386927';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797386927';
+import { applyBuild } from './equip.js?v=1797386927';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797386927';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797386927';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797386927';
+import { fullText } from './manifest.js?v=1797386927';
+import { buildName, buildTagline } from './naming.js?v=1797386927';
+import { makeHighlighter } from './highlight.js?v=1797386927';
+import { nodeLabel } from './loop.js?v=1797386927';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797386927';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797386927';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -221,7 +222,7 @@ function addArtifact(b) {
 
 // Boss weapon-fit table from the simulator thread (data/sim/encounter-weapons.json)
 let encWeapons = null;
-fetch('./data/sim/encounter-weapons.json?v=1797386561').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
+fetch('./data/sim/encounter-weapons.json?v=1797386927').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
 const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function bossFit(actName, encName) {
   if (!encWeapons) return null;
@@ -233,7 +234,7 @@ function bossFit(actName, encName) {
 
 // Solo Master dungeon picks from the simulator thread (data/sim/solo-dungeons.json)
 let soloData = null;
-fetch('./data/sim/solo-dungeons.json?v=1797386561').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
+fetch('./data/sim/solo-dungeons.json?v=1797386927').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
 const SIM_TYPE_NAME = { pulse: ['Pulse Rifle'], sniper: ['Sniper Rifle'], linearfusion: ['Linear Fusion Rifle'], rocket: ['Rocket Launcher'], sword: ['Sword'], bow: ['Combat Bow'], glaive: ['Glaive'], machinegun: ['Machine Gun'], fusion: ['Fusion Rifle'], handcannon: ['Hand Cannon'], smg: ['Submachine Gun'], auto: ['Auto Rifle'], scout: ['Scout Rifle'], shotgun: ['Shotgun'], sidearm: ['Sidearm'], trace: ['Trace Rifle'], grenadelauncher: ['Grenade Launcher'], heavysniper: ['Sniper Rifle'], heavybow: ['Combat Bow'], heavytrace: ['Trace Rifle'], heavyfusion: ['Fusion Rifle'] };
 const SIM_TYPE_LABEL = (t) => (SIM_TYPE_NAME[t] ? (t.startsWith('heavy') ? 'Heavy ' : '') + SIM_TYPE_NAME[t][0] : t);
 function soloDungeon(actName) { return soloData?.dungeons?.find((d) => fold(d.name) === fold(actName)) || null; }
@@ -1297,22 +1298,35 @@ const PERK_PC = /^(barrels|tubes|scopes|magazines|magazines_gl|frames|blades|gua
 function weaponParts(w) {
   const M = state.manifest.items;
   const perks = [], traits = [];
-  let mod = null, mw = null, frame = null;
+  let mod = null, mw = null, frame = null, deepsight = false, harmonizable = false;
   w.sockets.forEach((sk) => {
     const d = M[sk.plug];
     if (!d || !d.name || /^empty|^default|kill tracker/i.test(d.name)) return;
     const pc = d.pc || '';
+    if (pc === 'crafting.plugs.weapons.mods.memories') { if (sk.visible !== false) deepsight = true; return; }
+    if (pc === 'crafting.plugs.weapons.mods.extractors') { if (sk.visible !== false) harmonizable = true; return; }
     if (pc.startsWith('v400.weapon.mod_')) { mod = d; return; }
     if (pc.startsWith('v400.plugs.weapons.masterworks.stat')) { mw = d; return; }
     if (pc === 'intrinsics') { frame = d; return; }
     if (pc === 'frames') traits.push(d);
     else if (PERK_PC.test(pc)) perks.push(d);
   });
-  return { perks, traits, mod, mw, frame };
+  return { perks, traits, mod, mw, frame, deepsight, harmonizable };
 }
+let patterns = null, patternsLoading = false;
 function renderVault() {
   const el = $('#vault');
   if (!state.inv || !state.manifest) return;
+  if (!patterns && !patternsLoading) {
+    patternsLoading = true;
+    loadPatterns().then((p) => { patterns = p; renderVault(); }).catch((e) => { console.warn('patterns', e); patterns = {}; });
+  }
+  // Pattern status: needs pattern + Deepsight already on it, or can take a Deepsight Harmonizer
+  const patOf = (r) => {
+    const p = patterns?.[r.w.name];
+    if (!p || p.complete) return null;
+    return { ...p, kind: r.deepsight ? 'deepsight' : r.harmonizable ? 'harmonize' : 'need' };
+  };
   const v = analyzeVault(state.inv, state.score);
   const tags = getLocal('vaultTags', {});
   const auto = new Map();
@@ -1322,6 +1336,7 @@ function renderVault() {
   for (const g of v.dupeGroups) for (const { w } of g.items) dupeCount.set(w.id, g.items.length);
   const loc = (w) => (w.owner === 'vault' ? 'Vault' : (state.inv.characters.find((c) => c.id === w.owner)?.className || 'Char'));
   const rows = v.weapons.map((w) => ({ w, ...weaponParts(w), tag: tags[w.id] || '', auto: auto.get(w.id)?.[0] || 'keep', why: auto.get(w.id)?.[1] || '' }));
+  for (const r of rows) r.pat = patOf(r);
 
   // Filters (everything but the perk chips), then the perk chip counts from what's left
   const q = vaultUI.q.toLowerCase();
@@ -1332,18 +1347,19 @@ function renderVault() {
     if (vaultUI.show === 'dupes' && !dupeCount.has(r.w.id)) return false;
     if (vaultUI.show.startsWith('tag:') && r.tag !== vaultUI.show.slice(4)) return false;
     if (vaultUI.show === 'untagged' && r.tag) return false;
-    if (q && !(r.w.name.toLowerCase().includes(q) || [...r.perks, ...r.traits, r.mod].some((d) => d && d.name.toLowerCase().includes(q)))) return false;
+    if (vaultUI.show === 'pattern' && !(r.pat && r.pat.kind !== 'need')) return false;
+    if (q && !(r.w.name.toLowerCase().includes(q) || [...r.perks, ...r.traits].some((d) => d && d.name.toLowerCase().includes(q)))) return false;
     return true;
   });
-  const has = (r, name) => [...r.perks, ...r.traits, r.mod].some((d) => d && d.name === name);
+  const has = (r, name) => [...r.perks, ...r.traits].some((d) => d && d.name === name);
   const shown = base.filter((r) => vaultUI.perks.every((p) => has(r, p)));
   const chipCount = new Map();
-  for (const r of shown) for (const d of [...r.traits, ...r.perks, r.mod].filter(Boolean)) {
-    const c = chipCount.get(d.name) || { d, n: 0, kind: r.mod === d ? 'Mod' : r.traits.includes(d) ? 'Trait' : 'Perk' };
+  for (const r of shown) for (const d of [...r.traits, ...r.perks].filter(Boolean)) {
+    const c = chipCount.get(d.name) || { d, n: 0, kind: r.traits.includes(d) ? 'Trait' : 'Perk' };
     c.n++; chipCount.set(d.name, c);
   }
-  const chipsOf = (kind) => [...chipCount.values()].filter((c) => c.kind === kind && (kind !== 'Perk' || c.n > 1)).sort((a, b) => b.n - a.n).slice(0, 70);
-  const chipRows = [['Trait', 'Traits'], ['Perk', 'Barrels / mags'], ['Mod', 'Weapon mods']].map(([k, l]) => [l, chipsOf(k)]).filter(([, l]) => l.length);
+  const chipsOf = (kind) => [...chipCount.values()].filter((c) => c.kind === kind && !vaultUI.perks.includes(c.d.name)).sort((a, b) => a.d.name.localeCompare(b.d.name));
+  const dropdown = (kind, label) => `<select class="vdrop" data-vdrop="${kind}"><option value="">${label}</option>${chipsOf(kind).map((c) => `<option value="${esc(c.d.name)}">${esc(c.d.name)} (${c.n})</option>`).join('')}</select>`;
   const sorters = {
     name: (a, b) => a.w.name.localeCompare(b.w.name) || (b.w.wl.score || 0) - (a.w.wl.score || 0),
     type: (a, b) => a.w.def.typeName.localeCompare(b.w.def.typeName) || a.w.name.localeCompare(b.w.name),
@@ -1365,7 +1381,7 @@ function renderVault() {
         <div class="sub"><span class="dmg ${esc(DAMAGE[r.w.damage] || '')}">${esc(DAMAGE[r.w.damage] || '')}</span> ${esc(r.w.def.typeName)} · ${esc(loc(r.w))}${r.w.gearTier ? ' · T' + r.w.gearTier : ''}</div></div>
       <div class="vr-perks">${r.perks.map((d) => perkIc(d, bs && bs.has(d.name) ? 'gr' : '')).join('')}</div>
       <div class="vr-traits">${traitHtml}</div>
-      <div class="vr-mod">${r.mod ? perkIc(r.mod, 'mod') : '<span class="muted small">no mod</span>'}<span class="muted small">${esc(mwName)}</span></div>
+      <div class="vr-pat">${r.pat ? `<span class="vpat ${r.pat.kind}" data-tip-name="${esc(r.pat.kind === 'deepsight' ? 'Deepsight ready' : r.pat.kind === 'harmonize' ? 'Use a Deepsight Harmonizer' : 'Pattern not done')}" data-tip-kind="Pattern ${r.pat.progress}/${r.pat.total}" data-tip-text="${esc(r.pat.kind === 'deepsight' ? 'This copy already has Deepsight. Complete its attunement to extract pattern progress.' : r.pat.kind === 'harmonize' ? 'You still need this pattern and this copy has no Deepsight. A Deepsight Harmonizer adds it.' : 'You still need this pattern, but this copy cannot take a Harmonizer.')}">${r.pat.kind === 'deepsight' ? 'Deepsight' : r.pat.kind === 'harmonize' ? 'Harmonize' : 'Pattern'} ${r.pat.progress}/${r.pat.total}</span>` : ''}<span class="muted small">${esc(mwName)}</span></div>
       <div class="vr-roll"><b>${pct(r.w.wl)}</b><span class="small ${r.auto}" title="${esc(r.why)}">${r.auto === 'keep' ? (r.w.protect.length ? esc(r.w.protect[0]) : 'keep') : r.auto}</span></div>
       <div class="vr-tags">${['keep', 'junk', 'dismantle'].map((t) => `<button class="vtag ${t} ${r.tag === t ? 'on' : ''}" data-vtag="${t}" data-vid="${esc(r.w.id)}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div>
     </div>`;
@@ -1394,15 +1410,20 @@ function renderVault() {
       <div class="vt-row">
         <input id="vq" placeholder="Search name or perk" value="${esc(vaultUI.q)}">
         <select id="vtype"><option value="">All types</option>${types.map((t) => `<option ${vaultUI.type === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>
-        <div class="seg">${[['all', 'All'], ['dupes', 'Dupes'], ['junk', 'Auto junk'], ['review', 'Review'], ['untagged', 'Untagged'], ['tag:keep', 'Keep'], ['tag:junk', 'Junk'], ['tag:dismantle', 'Dismantle']].map(([k, l]) => `<button class="${vaultUI.show === k ? 'on' : ''}" data-vshow="${k}">${l}</button>`).join('')}</div>
+        <div class="seg">${[['all', 'All'], ['dupes', 'Dupes'], ['junk', 'Auto junk'], ['review', 'Review'], ['untagged', 'Untagged'], ['tag:keep', 'Keep'], ['tag:junk', 'Junk'], ['tag:dismantle', 'Dismantle'], ['pattern', 'Patterns']].map(([k, l]) => `<button class="${vaultUI.show === k ? 'on' : ''}" data-vshow="${k}">${l}</button>`).join('')}</div>
         <span class="muted small">Sort</span>
         <div class="seg">${[['name', 'Name'], ['type', 'Type'], ['roll', 'God roll'], ['tier', 'Tier']].map(([k, l]) => `<button class="${vaultUI.sort === k ? 'on' : ''}" data-vsort="${k}">${l}</button>`).join('')}</div>
       </div>
-      ${vaultUI.perks.length ? `<div class="vchip-row"><span class="vchip-label">Filtering</span><div class="vchips"><button class="vchip clear" id="vclear">✕ Clear (${vaultUI.perks.length})</button>${vaultUI.perks.map((p) => `<button class="vchip on" data-vperk="${esc(p)}"><span>${esc(p)}</span></button>`).join('')}</div></div>` : ''}
-      ${chipRows.map(([label, chips]) => `<div class="vchip-row"><span class="vchip-label">${label}</span><div class="vchips">${chips.map((c) => `<button class="vchip ${c.kind.toLowerCase()} ${vaultUI.perks.includes(c.d.name) ? 'on' : ''}" data-vperk="${esc(c.d.name)}" data-tip-name="${esc(c.d.name)}" data-tip-kind="${esc(c.kind)} · on ${c.n} shown" data-tip-text="${esc(fullText(state.manifest, c.d.hash))}">${icon(c.d.icon, 'vc-img')}<span>${esc(c.d.name)}</span><em>${c.n}</em></button>`).join('')}</div></div>`).join('')}
+      <div class="vt-row">
+        ${dropdown('Trait', '+ Filter by trait')}
+        ${dropdown('Perk', '+ Filter by barrel / mag')}
+        ${vaultUI.perks.map((p) => `<button class="vchip on" data-vperk="${esc(p)}" title="Remove filter"><span>${esc(p)}</span> ✕</button>`).join('')}
+        ${vaultUI.perks.length > 1 ? '<button class="vchip clear" id="vclear">Clear all</button>' : ''}
+        ${patterns ? '' : '<span class="muted small">Loading pattern progress...</span>'}
+      </div>
     </div>
     <div class="card vtable">
-      <div class="vrow vhead"><span></span><span>Weapon</span><span>Barrel / mag / perks</span><span>Traits</span><span>Mod · MW</span><span>Roll</span><span>Tag</span></div>
+      <div class="vrow vhead"><span></span><span>Weapon</span><span>Barrel / mag / perks</span><span>Traits</span><span>Pattern · MW</span><span>Roll</span><span>Tag</span></div>
       ${shown.length ? shown.slice(0, 400).map(rowHtml).join('') : '<p class="muted">Nothing matches these filters.</p>'}
       ${shown.length > 400 ? `<p class="muted small">Showing 400 of ${shown.length}. Narrow the filters to see the rest.</p>` : ''}
     </div>`;
@@ -1419,6 +1440,7 @@ function renderVault() {
     rerender();
   };
   const vc = $('#vclear'); if (vc) vc.onclick = () => { vaultUI.perks = []; rerender(); };
+  for (const sel of el.querySelectorAll('[data-vdrop]')) sel.onchange = () => { if (sel.value && !vaultUI.perks.includes(sel.value)) vaultUI.perks = [...vaultUI.perks, sel.value]; rerender(); };
   for (const b of el.querySelectorAll('[data-vtag]')) b.onclick = () => {
     const t = getLocal('vaultTags', {});
     const id = b.dataset.vid;
