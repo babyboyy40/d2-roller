@@ -820,3 +820,8 @@ body[data-el="stasis"] { --page-el: var(--stasis); } body[data-el="strand"] { --
 .vchip-row { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 8px; margin-top: 6px; }
 .vchip-label { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); }
 .vchip-row .vchips { min-width: 0; }
+.wperks { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 6px; }
+.wperk { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 9px 0 2px; font-size: 11.5px; border-radius: 13px; border: 1px solid var(--line); background: rgba(255,255,255,.03); cursor: help; }
+.wperk .wp-img { width: 22px; height: 22px; border-radius: 50%; }
+.wperk.small { padding: 0 2px; opacity: .85; }
+.wperk.link { border-color: var(--gold); color: var(--gold); background: rgba(232,193,90,.08); }

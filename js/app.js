@@ -4,25 +4,25 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797385744';
-import { loadManifest } from './manifest.js?v=1797385744';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797385744';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797385744';
-import { GOALS, goalProfile } from './goals.js?v=1797385744';
-import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797385744';
-import { weeklyGMActivities } from './weekly.js?v=1797385744';
-import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797385744';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797385744';
-import { applyBuild } from './equip.js?v=1797385744';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797385744';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797385744';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797385744';
-import { fullText } from './manifest.js?v=1797385744';
-import { buildName, buildTagline } from './naming.js?v=1797385744';
-import { makeHighlighter } from './highlight.js?v=1797385744';
-import { nodeLabel } from './loop.js?v=1797385744';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797385744';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797385744';
+} from './bungie.js?v=1797385840';
+import { loadManifest } from './manifest.js?v=1797385840';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797385840';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797385840';
+import { GOALS, goalProfile } from './goals.js?v=1797385840';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797385840';
+import { weeklyGMActivities } from './weekly.js?v=1797385840';
+import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797385840';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797385840';
+import { applyBuild } from './equip.js?v=1797385840';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797385840';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797385840';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797385840';
+import { fullText } from './manifest.js?v=1797385840';
+import { buildName, buildTagline } from './naming.js?v=1797385840';
+import { makeHighlighter } from './highlight.js?v=1797385840';
+import { nodeLabel } from './loop.js?v=1797385840';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797385840';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797385840';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -221,7 +221,7 @@ function addArtifact(b) {
 
 // Boss weapon-fit table from the simulator thread (data/sim/encounter-weapons.json)
 let encWeapons = null;
-fetch('./data/sim/encounter-weapons.json?v=1797385744').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
+fetch('./data/sim/encounter-weapons.json?v=1797385840').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
 const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function bossFit(actName, encName) {
   if (!encWeapons) return null;
@@ -537,6 +537,20 @@ function renderBuild() {
     </div>`;
   };
 
+  // The weapon's rolled perks, gold when their text mentions something the kit does
+  const KIT_WORDS = ['jolt', 'volatile', 'scorch', 'ignit', 'unravel', 'sever', 'suspend', 'slow', 'freez', 'shatter', 'weaken', 'blind', 'radiant', 'amplif', 'restoration', 'cure', 'woven mail', 'frost armor', 'devour', 'invisib', 'threadling', 'tangle', 'stasis crystal', 'orb', 'grenade', 'melee', 'class ability', 'super', 'overshield', 'heal', 'arc', 'solar', 'void', 'strand', 'stasis'];
+  const kitLc = (b.kitText || '').toLowerCase();
+  const weaponPerks = (w) => {
+    const p = weaponParts(w);
+    const list = [...(w.exotic && p.frame ? [[p.frame, 'Exotic perk']] : []), ...p.traits.map((d) => [d, 'Trait']), ...p.perks.map((d) => [d, 'Barrel / mag'])];
+    if (!list.length) return '';
+    return `<div class="wperks">${list.map(([d, kind]) => {
+      const txt = fullText(state.manifest, d.hash).toLowerCase();
+      const links = kind === 'Barrel / mag' ? [] : KIT_WORDS.filter((k) => new RegExp('\\b' + k).test(txt) && new RegExp('\\b' + k).test(kitLc)).slice(0, 4);
+      return `<span class="wperk ${kind === 'Barrel / mag' ? 'small' : ''} ${links.length ? 'link' : ''}" data-tip-name="${esc(d.name)}" data-tip-kind="${esc(kind)}" ${links.length ? `data-tip-best="Links to your kit: ${esc(links.join(', '))}"` : ''} data-tip-text="${esc(fullText(state.manifest, d.hash))}">${icon(d.icon, 'wp-img')}${kind === 'Barrel / mag' ? '' : `<span>${esc(d.name)}</span>`}</span>`;
+    }).join('')}</div>`;
+  };
+
   const weaponRow = (key) => {
     const w = byId.get(b.weapons[key]);
     if (!w) return '';
@@ -546,6 +560,7 @@ function renderBuild() {
       <div class="grow"><div class="name">${esc(w.name)} ${w.exotic ? '<span class="tag ex">Exotic</span>' : ''}</div>
       <div class="sub"><span class="dmg ${esc(el2)}">${esc(el2 || '')}</span> ${esc(w.def.typeName)} · ${where(w)}</div>
       ${b.weaponReasons[key] ? `<div class="why">${esc(b.weaponReasons[key])}</div>` : ''}
+      ${weaponPerks(w)}
       ${weaponMods(w)}</div>
       ${lockBtn(key)}</div>`;
   };
