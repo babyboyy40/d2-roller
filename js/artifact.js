@@ -1,9 +1,9 @@
 // Seasonal artifact: reads which artifact is live (profile component 104), its
 // 5 columns and unlock thresholds (DestinyArtifactDefinition), and picks the
 // perks that fit a rolled build. Perk names, text and icons come from the manifest.
-import { api, getMembership } from './bungie.js?v=1797386927';
-import { getLocal, setLocal } from './store.js?v=1797386927';
-import { fullText } from './manifest.js?v=1797386927';
+import { api, getMembership } from './bungie.js?v=1797387042';
+import { getLocal, setLocal } from './store.js?v=1797387042';
+import { fullText } from './manifest.js?v=1797387042';
 
 export const ARTIFACT_POINTS = 12; // long-standing cap; not confirmed for every artifact
 
