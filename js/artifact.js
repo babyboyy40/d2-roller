@@ -1,28 +1,40 @@
-// Seasonal artifact: reads which artifact is live (profile component 104), its
-// 5 columns and unlock thresholds (DestinyArtifactDefinition), and picks the
-// perks that fit a rolled build. Perk names, text and icons come from the manifest.
-import { api, getMembership } from './bungie.js?v=1797396060';
-import { getLocal, setLocal } from './store.js?v=1797396060';
-import { fullText } from './manifest.js?v=1797396060';
+// Seasonal artifact. Since Edge of Fate the artifact is an equipped item (bucket 1506418338) with
+// mod sockets grouped in tiers (e.g. 2 + 3 + 2 + 1); each socket's plug set is the perks it can take.
+// This picks perks that fit a rolled build, and Equip inserts them like weapon mods (DIM does the same).
+// Perk names, text and icons come from the manifest.
+import { api } from './bungie.js?v=1797396443';
+import { getBig, getLocal, setLocal } from './store.js?v=1797396443';
+import { fullText } from './manifest.js?v=1797396443';
+import { availablePlugs } from './profile.js?v=1797396443';
 
-export const ARTIFACT_POINTS = 12; // long-standing cap; not confirmed for every artifact
+export const ARTIFACT_BUCKET = 1506418338;
 
-export async function loadArtifact() {
-  const m = await getMembership();
-  const r = await api(`/Destiny2/${m.membershipType}/Profile/${m.membershipId}/?components=104`);
-  const a = r.profileProgression?.data?.seasonalArtifact;
-  if (!a?.artifactHash) return null;
-  const cached = getLocal('artifactDef', null);
-  if (cached && cached.hash === a.artifactHash) return { ...cached, pointsAcquired: a.pointsAcquired || 0 };
-  const d = await api(`/Destiny2/Manifest/DestinyArtifactDefinition/${a.artifactHash}/`, { auth: false });
-  const art = {
-    hash: a.artifactHash,
-    name: d.displayProperties?.name || 'Artifact',
-    icon: d.displayProperties?.icon || '',
-    tiers: (d.tiers || []).map((t) => ({ min: t.minimumUnlockPointsUsedRequirement || 0, items: t.items.map((i) => i.itemHash) })),
-  };
-  setLocal('artifactDef', art);
-  return { ...art, pointsAcquired: a.pointsAcquired || 0 };
+// Reads the artifact equipped on a character from the cached profile + its item definition.
+export async function loadArtifact(charId, inv, manifest) {
+  const prof = await getBig('profile');
+  const eq = prof?.characterEquipment?.data?.[charId]?.items || [];
+  const a = eq.find((i) => i.bucketHash === ARTIFACT_BUCKET);
+  if (!a) return null;
+  let def = getLocal('artifactItemDef', null);
+  if (!def || def.hash !== a.itemHash) {
+    const d = await api(`/Destiny2/Manifest/DestinyInventoryItemDefinition/${a.itemHash}/`, { auth: false });
+    def = {
+      hash: a.itemHash, name: d.displayProperties?.name || 'Artifact', icon: d.displayProperties?.icon || '',
+      sockets: (d.sockets?.socketEntries || []).map((e) => ({ plugSet: e.reusablePlugSetHash || e.randomizedPlugSetHash || 0, empty: e.singleInitialItemHash || 0 })),
+      groups: (d.sockets?.socketCategories || []).map((c) => c.socketIndexes),
+    };
+    setLocal('artifactItemDef', def);
+  }
+  const live = prof?.itemComponents?.sockets?.data?.[a.itemInstanceId]?.sockets || [];
+  const groups = (def.groups.length ? def.groups : [def.sockets.map((_, i) => i)]).map((idxs) => idxs.map((i) => ({
+    index: i,
+    current: live[i]?.plugHash || 0,
+    enabled: live[i]?.isEnabled !== false,
+    // Unlocked choices: the character/profile plug lists; else the socket's full list
+    options: ((inv && availablePlugs(inv, charId, def.sockets[i]?.plugSet)) || manifest?.plugSets?.[def.sockets[i]?.plugSet] || [])
+      .filter((h) => manifest?.items?.[h]?.name && !/^empty/i.test(manifest.items[h].name)),
+  })).filter((sk) => sk.enabled && sk.options.length));
+  return { itemId: a.itemInstanceId, hash: def.hash, name: def.name, icon: def.icon, groups: groups.filter((g) => g.length), charId };
 }
 
 const lc = (s) => String(s || '').toLowerCase();
@@ -31,7 +43,7 @@ const ELEMS = ['arc', 'solar', 'void', 'stasis', 'strand', 'kinetic'];
 const CHAMP = { barrier: /\[shield-piercing\]|barrier champion/, overload: /\[disruption\]|overload champion/, unstoppable: /\[stagger\]|unstoppable champion/ };
 const champOf = (text) => Object.keys(CHAMP).find((c) => CHAMP[c].test(text)) || null;
 
-export function pickArtifactPerks(art, manifest, ctx, points = ARTIFACT_POINTS) {
+export function pickArtifactPerks(art, manifest, ctx) {
   if (!art) return null;
   const kit = lc(ctx.kitText);
   const wTypes = ctx.weapons.map((w) => lc(w.typeName)).filter(Boolean);
@@ -67,24 +79,28 @@ export function pickArtifactPerks(art, manifest, ctx, points = ARTIFACT_POINTS) 
     for (const w of kw) if (new RegExp(`\\b${w}(s|d|ed|es)?\\b`).test(text) && kit.includes(w)) { s += 1.2; if (why.length < 3) why.push(`feeds ${w}`); }
     return { s, why };
   };
-  const all = art.tiers.flatMap((t, ti) => t.items.map((h) => ({ h, ti, ...score(h) })));
-  const picked = [];
-  // Greedy: best perk whose column is unlocked by the points already spent
-  while (picked.length < points) {
-    const spent = picked.length;
-    const open = all.filter((p) => !picked.includes(p) && art.tiers[p.ti].min <= spent);
-    if (!open.length) break;
-    // Look ahead: a weak pick now can unlock a strong column later, so value filler a little
-    open.sort((a, b) => b.s - a.s || a.ti - b.ti);
-    picked.push(open[0]);
-  }
-  return {
-    name: art.name, icon: art.icon, points, pointsAcquired: art.pointsAcquired,
-    perks: picked.map((p) => {
+  // Fill each tier's sockets with the best distinct perks it allows; a perk already in a fitting
+  // socket stays there (Bungie won't put one perk in two sockets).
+  const used = new Set();
+  const perks = [];
+  art.groups.forEach((group, ti) => {
+    const pool = [...new Set(group.flatMap((sk) => sk.options))].map((h) => ({ h, ...score(h) })).sort((a, b) => b.s - a.s);
+    const picks = [];
+    for (const p of pool) { if (picks.length >= group.length) break; if (!used.has(p.h)) { picks.push(p); used.add(p.h); } }
+    const free = [...group];
+    const place = [];
+    for (const p of picks) { const i = free.findIndex((sk) => sk.current === p.h && sk.options.includes(p.h)); if (i >= 0) { place.push([free[i], p]); free.splice(i, 1); } }
+    for (const p of picks) { if (place.some(([, q]) => q === p)) continue; const i = free.findIndex((sk) => sk.options.includes(p.h)); if (i >= 0) { place.push([free[i], p]); free.splice(i, 1); } }
+    for (const [sk, p] of place) {
       const d = manifest.items[p.h] || {};
       const filler = p.s <= 0.5 && !p.why.length;
-      return { hash: p.h, name: d.name, icon: d.icon, tier: p.ti, text: fullText(manifest, p.h), why: filler ? [p.champ ? `filler, only here to unlock the next column (${p.skip || (ctx.gm ? 'no matching weapon equipped' : 'no champions outside GM mode')})` : 'filler, only here to unlock the next column'] : p.why.slice(0, 3), filler, score: +p.s.toFixed(1) };
-    }),
-    tiers: art.tiers.map((t) => t.min),
+      perks.push({ hash: p.h, name: d.name, icon: d.icon, tier: ti, socket: sk.index, changed: sk.current !== p.h, text: fullText(manifest, p.h), why: filler ? ['filler, nothing better fits this slot'] : p.why.slice(0, 3), filler, score: +p.s.toFixed(1) });
+    }
+  });
+  return {
+    name: art.name, icon: art.icon, itemId: art.itemId, points: perks.length,
+    perks,
+    tiers: art.groups.map((g, i) => `Tier ${i + 1}`),
+    mods: perks.filter((p) => p.changed).map((p) => ({ itemId: art.itemId, piece: art.name, index: p.socket, hash: p.hash, name: p.name })),
   };
 }

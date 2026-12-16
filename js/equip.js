@@ -2,8 +2,8 @@
 // sets subclass aspects/fragments/abilities, then armor mods.
 // Works only while you're in orbit or a social space (Bungie rule).
 
-import { transferItem, equipItems, insertPlugFree } from './bungie.js?v=1797396060';
-import { BUCKETS } from './profile.js?v=1797396060';
+import { transferItem, equipItems, insertPlugFree } from './bungie.js?v=1797396443';
+import { BUCKETS } from './profile.js?v=1797396443';
 
 const MAX_UNEQUIPPED_PER_BUCKET = 9;
 
@@ -73,7 +73,7 @@ export async function applyBuild(build, inv, log) {
 
   // 4. Armor mods, then weapon mods. Bungie checks armor energy at each insert while the
   // old mods are still in, so a swap can fail until a cheaper one goes in first: retry failures.
-  let pending = [...(build.mods || []), ...(build.weaponMods || [])];
+  let pending = [...(build.mods || []), ...(build.weaponMods || []), ...(build.artifact?.mods || [])];
   for (let pass = 0; pass < 3 && pending.length; pass++) {
     const failed = [];
     for (const m of pending) {
@@ -96,6 +96,7 @@ export async function applyBuild(build, inv, log) {
     ...(subclass ? subclassTargets(subclass, build.subclass) : []),
     ...(build.mods || []).map((m) => ({ itemId: m.itemId, index: m.index, hash: m.hash, label: `${m.name} on ${m.piece}` })),
     ...(build.weaponMods || []).map((m) => ({ itemId: m.itemId, index: m.index, hash: m.hash, label: `${m.name} on ${m.piece}` })),
+    ...(build.artifact?.mods || []).map((m) => ({ itemId: m.itemId, index: m.index, hash: m.hash, label: `${m.name} on ${m.piece}` })),
   ];
   if (expected.length) {
     log(`Checking ${expected.length} plugs with Bungie...`);
