@@ -11,11 +11,11 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1797388818';
-import { fullText } from './manifest.js?v=1797388818';
-import { mergeProfiles } from './goals.js?v=1797388818';
-import { buildChains, analyzeLoop } from './loop.js?v=1797388818';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797388818';
+import { exoticModeWeight } from './exoticmode.js?v=1797388973';
+import { fullText } from './manifest.js?v=1797388973';
+import { mergeProfiles } from './goals.js?v=1797388973';
+import { buildChains, analyzeLoop } from './loop.js?v=1797388973';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797388973';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -305,7 +305,7 @@ function chooseArmor(args) {
   refineArmor(res.armor, candidates, refine.utility, refine.offset);
   return res;
 }
-function chooseArmorBase({ inv, manifest, charId, char, exotic, filters, kitScore, weights, forcedPlan }) {
+function chooseArmorBase({ inv, manifest, charId, char, exotic, filters, kitScore, weights, forcedPlan, refine }) {
   const slots = ARMOR_BUCKETS.filter((b) => b !== exotic.bucket);
   const equipped = (b) => inv.items.find((i) => i.owner === charId && i.equipped && i.bucket === b);
   const pool = inv.items.filter((i) => i.def.type === 2 && !i.exotic && i.classType === char.classType && canUse(i, charId));
@@ -359,10 +359,21 @@ function chooseArmorBase({ inv, manifest, charId, char, exotic, filters, kitScor
   if (!plans.length) return fallback();
   // Add how well the actual pieces fit the stat priorities
   for (const plan of plans) {
-    let fit = 0;
-    for (const part of plan.parts) for (const b of part.slots) fit += statValue(best(bySet.get(part.h).get(b)), weights);
-    plan.value += fit / 150;
+    if (refine) {
+      // PvE: judge the whole outfit by the stat plan (main stat high, cycled ~70, Health worthless)
+      const arm = { [exotic.bucket]: exotic };
+      for (const part of plan.parts) for (const b of part.slots) arm[b] = best(bySet.get(part.h).get(b));
+      for (const b of slots) if (!arm[b]) arm[b] = best(pool.filter((i) => i.bucket === b));
+      const t = { ...refine.offset };
+      for (const p of Object.values(arm)) if (p) for (const st of ARMOR_STATS) t[st] = (t[st] || 0) + (p.stats?.[st] || 0);
+      plan.statU = refine.utility(t);
+    } else {
+      let fit = 0;
+      for (const part of plan.parts) for (const b of part.slots) fit += statValue(best(bySet.get(part.h).get(b)), weights);
+      plan.value += fit / 150;
+    }
   }
+  if (refine) { const top = Math.max(...plans.map((p) => p.statU)); for (const p of plans) p.value += (p.statU - top) / 8; }
   const forcedOk = forcedPlan && forcedPlan.every((part) => part.slots.every((b) => bySet.get(part.h)?.has(b)));
   const plan = forcedOk ? { parts: forcedPlan } : pickWeighted(plans, (p) => p.value, 6);
 
