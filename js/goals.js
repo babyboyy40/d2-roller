@@ -55,6 +55,6 @@ export function mergeProfiles(enc, goal) {
     prefer: [...new Set([...enc.prefer, ...goal.prefer])],
     words: [...new Set([...enc.words, ...goal.words])],
     mods: [...new Set([...enc.mods, ...goal.mods])],
-    topStat: goal.topStat,
+    topStat: goal.topStat || enc.topStat,
   };
 }

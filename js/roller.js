@@ -11,10 +11,10 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797386356';
-import { mergeProfiles } from './goals.js?v=1797386356';
-import { buildChains, analyzeLoop } from './loop.js?v=1797386356';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797386356';
+import { fullText } from './manifest.js?v=1797386471';
+import { mergeProfiles } from './goals.js?v=1797386471';
+import { buildChains, analyzeLoop } from './loop.js?v=1797386471';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797386471';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -413,7 +413,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     let v = 0;
     if (DPS_TYPES.includes(t)) v += 3 * J.dps * (w.bucket === BUCKETS.power ? 1.5 : 1);
     if (CLEAR_TYPES.includes(t)) v += 2.5 * J.adclear;
-    if (enc.prefer.includes(t)) v += 3;
+    if (enc.prefer.includes(t)) v += enc.preferBoost || 3;
     if (enc.avoid.includes(t)) v -= 6;
     if (w.exotic && enc.exotics.some((n) => deburr(w.name) === deburr(n))) v += 5;
     // Boss-specific damage fit (sim thread's encounter-weapons table), heavy and special
