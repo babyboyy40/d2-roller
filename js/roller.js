@@ -11,11 +11,11 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1797448185';
-import { fullText } from './manifest.js?v=1797448185';
-import { mergeProfiles } from './goals.js?v=1797448185';
-import { buildChains, analyzeLoop } from './loop.js?v=1797448185';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797448185';
+import { exoticModeWeight } from './exoticmode.js?v=1797448372';
+import { fullText } from './manifest.js?v=1797448372';
+import { mergeProfiles } from './goals.js?v=1797448372';
+import { buildChains, analyzeLoop } from './loop.js?v=1797448372';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797448372';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -202,6 +202,13 @@ const STAT_WORDS = {
 // and the abilities are tools that make it or cash it in. The roll picks a theme first, then
 // fills every slot with pieces that make or use it; the main stat goes to the ability that
 // drives the theme, not the one whose name shows up most.
+// Things only a subclass creates: an exotic built on one needs that subclass (or a Prismatic
+// that has the piece making it).
+const SUBCLASS_MECHANICS = [
+  ['void soul', 'void'], ['threadling', 'strand'], ['tangle', 'strand'], ['woven mail', 'strand'],
+  ['ionic trace', 'arc'], ['bolt charge', 'arc'], ['firesprite', 'solar'], ['sunspot', 'solar'],
+  ['stasis crystal', 'stasis'], ['stasis shard', 'stasis'], ['frost armor', 'stasis'], ['void breach', 'void'],
+];
 const THEME_GOALS = {
   jolt: "Keep packs jolted so every hit chains lightning through the group.",
   blind: "Blind groups so they can't fight back, then clean them up.",
@@ -655,12 +662,13 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   const ABILITY_KINDS = ['supers', 'grenades', 'melee', 'class_abilities', 'aspects'];
   const abilityEl = new Map(); // ability name -> element (from the elemental subclasses)
   const prismaticOpts = []; // [{ name, kind }]
+  let prismaticText = '';
   for (const x of inv.items.filter((i) => i.def.type === 16 && i.owner === charId)) {
     const el = subclassElement(x.def);
     let g = {};
     try { g = subclassSockets(x, manifest, inv, charId); } catch { g = {}; }
     for (const kind of ABILITY_KINDS) for (const d of g[kind]?.options || []) {
-      if (el === 'prismatic') prismaticOpts.push({ name: lc(d.name).trim(), kind });
+      if (el === 'prismatic') { prismaticOpts.push({ name: lc(d.name).trim(), kind }); prismaticText += ' ' + lc(fullText(manifest, d.hash)); }
       else if (el && d.name) abilityEl.set(lc(d.name).trim(), el);
     }
   }
@@ -672,6 +680,8 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     const reqs = [];
     for (const m of t.matchAll(/\b(arc|solar|void|stasis|strand)\s+(grenade|melee|super|class abilit|abilit|aspect|subclass)/g)) reqs.push({ el: m[1], kind: KIND_WORD[m[2]] || null });
     for (const [name, el] of abilityEl) if (name.length > 4 && t.includes(' ' + name)) reqs.push({ el, name });
+    // Mechanics only one subclass makes (Briarbinds = Void Souls from Child of the Old Gods)
+    for (const [word, el] of SUBCLASS_MECHANICS) if (t.includes(word)) reqs.push({ el, word });
     exoticNeeds.set(ex.hash, reqs);
     return reqs;
   };
@@ -680,7 +690,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     if (!reqs.length) return true;
     if (x.element !== 'prismatic') return reqs.some((r) => r.el === x.element);
     // Prismatic: has the named ability, or an ability of that element and kind
-    return reqs.some((r) => prismaticOpts.some((o) => (r.name ? o.name === r.name : abilityEl.get(o.name) === r.el && (!r.kind || o.kind === r.kind))));
+    return reqs.some((r) => (r.word ? prismaticText.includes(r.word) : prismaticOpts.some((o) => (r.name ? o.name === r.name : abilityEl.get(o.name) === r.el && (!r.kind || o.kind === r.kind)))));
   };
 
   // ---- 1. Exotic armor anchor
