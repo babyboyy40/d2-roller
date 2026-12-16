@@ -3,7 +3,7 @@
 // the same way DIM does. The client secret is typed into the app's
 // Setup screen and stays on this device only (never in the code).
 
-import { getLocal, setLocal, removeLocal } from './store.js?v=1797385497';
+import { getLocal, setLocal, removeLocal } from './store.js?v=1797385614';
 
 const BASE = 'https://www.bungie.net';
 const TOKEN_URL = BASE + '/platform/app/oauth/token/';

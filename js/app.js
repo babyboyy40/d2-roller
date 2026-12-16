@@ -4,25 +4,25 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797385497';
-import { loadManifest } from './manifest.js?v=1797385497';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797385497';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797385497';
-import { GOALS, goalProfile } from './goals.js?v=1797385497';
-import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797385497';
-import { weeklyGMActivities } from './weekly.js?v=1797385497';
-import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797385497';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797385497';
-import { applyBuild } from './equip.js?v=1797385497';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797385497';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797385497';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797385497';
-import { fullText } from './manifest.js?v=1797385497';
-import { buildName, buildTagline } from './naming.js?v=1797385497';
-import { makeHighlighter } from './highlight.js?v=1797385497';
-import { nodeLabel } from './loop.js?v=1797385497';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797385497';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797385497';
+} from './bungie.js?v=1797385614';
+import { loadManifest } from './manifest.js?v=1797385614';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797385614';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797385614';
+import { GOALS, goalProfile } from './goals.js?v=1797385614';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797385614';
+import { weeklyGMActivities } from './weekly.js?v=1797385614';
+import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797385614';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797385614';
+import { applyBuild } from './equip.js?v=1797385614';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797385614';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797385614';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797385614';
+import { fullText } from './manifest.js?v=1797385614';
+import { buildName, buildTagline } from './naming.js?v=1797385614';
+import { makeHighlighter } from './highlight.js?v=1797385614';
+import { nodeLabel } from './loop.js?v=1797385614';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797385614';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797385614';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -218,7 +218,7 @@ function addArtifact(b) {
 
 // Boss weapon-fit table from the simulator thread (data/sim/encounter-weapons.json)
 let encWeapons = null;
-fetch('./data/sim/encounter-weapons.json?v=1797385497').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
+fetch('./data/sim/encounter-weapons.json?v=1797385614').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
 const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function bossFit(actName, encName) {
   if (!encWeapons) return null;
@@ -1249,7 +1249,8 @@ function renderVault() {
     const c = chipCount.get(d.name) || { d, n: 0, kind: r.mod === d ? 'Mod' : r.traits.includes(d) ? 'Trait' : 'Perk' };
     c.n++; chipCount.set(d.name, c);
   }
-  const chips = [...chipCount.values()].filter((c) => c.kind !== 'Perk' || c.n > 1).sort((a, b) => (a.kind === 'Mod') - (b.kind === 'Mod') || b.n - a.n).slice(0, 80);
+  const chipsOf = (kind) => [...chipCount.values()].filter((c) => c.kind === kind && (kind !== 'Perk' || c.n > 1)).sort((a, b) => b.n - a.n).slice(0, 70);
+  const chipRows = [['Trait', 'Traits'], ['Perk', 'Barrels / mags'], ['Mod', 'Weapon mods']].map(([k, l]) => [l, chipsOf(k)]).filter(([, l]) => l.length);
   const sorters = {
     name: (a, b) => a.w.name.localeCompare(b.w.name) || (b.w.wl.score || 0) - (a.w.wl.score || 0),
     type: (a, b) => a.w.def.typeName.localeCompare(b.w.def.typeName) || a.w.name.localeCompare(b.w.name),
@@ -1304,7 +1305,8 @@ function renderVault() {
         <span class="muted small">Sort</span>
         <div class="seg">${[['name', 'Name'], ['type', 'Type'], ['roll', 'God roll'], ['tier', 'Tier']].map(([k, l]) => `<button class="${vaultUI.sort === k ? 'on' : ''}" data-vsort="${k}">${l}</button>`).join('')}</div>
       </div>
-      <div class="vchips">${vaultUI.perks.length ? `<button class="vchip clear" id="vclear">✕ Clear perks (${vaultUI.perks.length})</button>` : ''}${chips.map((c) => `<button class="vchip ${c.kind.toLowerCase()} ${vaultUI.perks.includes(c.d.name) ? 'on' : ''}" data-vperk="${esc(c.d.name)}" data-tip-name="${esc(c.d.name)}" data-tip-kind="${esc(c.kind)} · on ${c.n} shown" data-tip-text="${esc(fullText(state.manifest, c.d.hash))}">${icon(c.d.icon, 'vc-img')}<span>${esc(c.d.name)}</span><em>${c.n}</em></button>`).join('')}</div>
+      ${vaultUI.perks.length ? `<div class="vchip-row"><span class="vchip-label">Filtering</span><div class="vchips"><button class="vchip clear" id="vclear">✕ Clear (${vaultUI.perks.length})</button>${vaultUI.perks.map((p) => `<button class="vchip on" data-vperk="${esc(p)}"><span>${esc(p)}</span></button>`).join('')}</div></div>` : ''}
+      ${chipRows.map(([label, chips]) => `<div class="vchip-row"><span class="vchip-label">${label}</span><div class="vchips">${chips.map((c) => `<button class="vchip ${c.kind.toLowerCase()} ${vaultUI.perks.includes(c.d.name) ? 'on' : ''}" data-vperk="${esc(c.d.name)}" data-tip-name="${esc(c.d.name)}" data-tip-kind="${esc(c.kind)} · on ${c.n} shown" data-tip-text="${esc(fullText(state.manifest, c.d.hash))}">${icon(c.d.icon, 'vc-img')}<span>${esc(c.d.name)}</span><em>${c.n}</em></button>`).join('')}</div></div>`).join('')}
     </div>
     <div class="card vtable">
       <div class="vrow vhead"><span></span><span>Weapon</span><span>Barrel / mag / perks</span><span>Traits</span><span>Mod · MW</span><span>Roll</span><span>Tag</span></div>

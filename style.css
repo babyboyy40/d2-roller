@@ -815,3 +815,8 @@ body[data-el="stasis"] { --page-el: var(--stasis); } body[data-el="strand"] { --
   .vrow.vhead { display: none; }
   .vr-perks, .vr-traits, .vr-mod, .vr-roll, .vr-tags { grid-column: 2; }
 }
+.vt-row input { width: auto; flex: 1 1 260px; max-width: 420px; }
+.vt-row select { width: auto; flex: 0 0 auto; }
+.vchip-row { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 8px; margin-top: 6px; }
+.vchip-label { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); }
+.vchip-row .vchips { min-width: 0; }
