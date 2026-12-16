@@ -843,3 +843,4 @@ body[data-el="stasis"] { --page-el: var(--stasis); } body[data-el="strand"] { --
 .vpat.need { color: var(--muted); }
 .sub .ammo { display: inline-flex; align-items: center; gap: 3px; font-weight: 600; }
 .sub .ammo img { width: 16px; height: 16px; object-fit: contain; }
+.sub .ammo { min-width: 78px; }
