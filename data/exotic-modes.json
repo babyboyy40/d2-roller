@@ -1,0 +1,4622 @@
+{
+ "about": "PvE vs PvP lean for exotics. pve/pvp are 0..1 community scores; lean = which mode the community uses it for. Use exoticModeWeight() in js/exoticmode.js.",
+ "built": "2026-12-16",
+ "sources": {
+  "light.gg": "Community PvE/PvP star ratings per item (https://www.light.gg/db/category/-1/all-exotics/), averaged across item versions weighted by review count.",
+  "mobalytics": "Per-class PvE and PvP exotic armor tier lists (mobalytics.gg Destiny 2 tier lists; older, about Season 23).",
+  "trials.report": "Live Trials of Osiris exotic armor usage, week of 2026-12-16 (https://trials.report/), top 16 only."
+ },
+ "exotics": {
+  "ACD/0 Feedback Fence": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Gauntlets",
+   "pve": 0.5,
+   "pvp": 0.81,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 3.1,
+    "pvp": 4.9,
+    "reviews": 7
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics",
+    "trials.report"
+   ],
+   "trialsUsagePct": 2.0
+  },
+  "Abeyant Leap": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Leg Armor",
+   "pve": 1.0,
+   "pvp": 0.6,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 5,
+    "pvp": 3,
+    "reviews": 8
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Ace of Spades": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Hand Cannon",
+   "pve": 0.94,
+   "pvp": 0.98,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.7,
+    "pvp": 4.9,
+    "reviews": 55
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Actium War Rig": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Chest Armor",
+   "pve": 0.78,
+   "pvp": 0.59,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.83,
+    "pvp": 3.93,
+    "reviews": 11
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Aeon Safe": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Gauntlets",
+   "pve": 0.71,
+   "pvp": 0.42,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 2.72,
+    "pvp": 2.28,
+    "reviews": 4
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Aeon Soul": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Gauntlets",
+   "pve": 0.53,
+   "pvp": 0.33,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4,
+    "pvp": 1,
+    "reviews": 4
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Aeon Swift": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Arms",
+   "pve": 0.74,
+   "pvp": 0.55,
+   "lean": "both",
+   "lightgg": {
+    "pve": 3.16,
+    "pvp": 2.36,
+    "reviews": 5
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Ager's Scepter": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Trace Rifle",
+   "pve": 0.98,
+   "pvp": 0.64,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.9,
+    "pvp": 3.2,
+    "reviews": 22
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Alethonym": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Grenade Launcher",
+   "pve": 0.98,
+   "pvp": 0.62,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.9,
+    "pvp": 3.1,
+    "reviews": 16
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "An Insurmountable Skullfort": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Helmet",
+   "pve": 0.88,
+   "pvp": 0.76,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.83,
+    "pvp": 3.63,
+    "reviews": 14
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Anarchy": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Grenade Launcher",
+   "pve": 0.88,
+   "pvp": 0.36,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.4,
+    "pvp": 1.8,
+    "reviews": 23
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Antaeus Wards": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Leg Armor",
+   "pve": 0.48,
+   "pvp": 0.82,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 2.8,
+    "pvp": 4.2,
+    "reviews": 8
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Apotheosis Veil": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Head",
+   "pve": 0.47,
+   "pvp": 0.43,
+   "lean": "both",
+   "lightgg": {
+    "pve": 2.7,
+    "pvp": 2.3,
+    "reviews": 7
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Arbalest": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Linear Fusion Rifle",
+   "pve": 0.94,
+   "pvp": 0.78,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.7,
+    "pvp": 3.9,
+    "reviews": 33
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Arbor Warden": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Chest Armor",
+   "pve": 0.6,
+   "pvp": 0.72,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 3,
+    "pvp": 3.6,
+    "reviews": 10
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Armamentarium": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Chest Armor",
+   "pve": 0.72,
+   "pvp": 0.8,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.2,
+    "pvp": 4,
+    "reviews": 9
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Ashen Wake": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Gauntlets",
+   "pve": 0.77,
+   "pvp": 0.7,
+   "lean": "both",
+   "lightgg": {
+    "pve": 5,
+    "pvp": 4.2,
+    "reviews": 6
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Assassin's Cowl": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Head",
+   "pve": 0.99,
+   "pvp": 0.53,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.9,
+    "pvp": 2.3,
+    "reviews": 10
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Astrocyte Verse": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Head",
+   "pve": 0.47,
+   "pvp": 0.73,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 2.7,
+    "pvp": 4.13,
+    "reviews": 16
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics",
+    "trials.report"
+   ],
+   "trialsUsagePct": 2.3
+  },
+  "Athrys's Embrace": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Arms",
+   "pve": 0.75,
+   "pvp": 0.77,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.5,
+    "pvp": 4.7,
+    "reviews": 16
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Bad Juju": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Pulse Rifle",
+   "pve": 0.86,
+   "pvp": 0.58,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.3,
+    "pvp": 2.9,
+    "reviews": 24
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Balance of Power": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Legs",
+   "pve": 0.86,
+   "pvp": 0.0,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.3,
+    "pvp": 0,
+    "reviews": 3
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Ballidorse Wrathweavers": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Gauntlets",
+   "pve": 0.6,
+   "pvp": 0.54,
+   "lean": "both",
+   "lightgg": {
+    "pve": 3,
+    "pvp": 2.7,
+    "reviews": 7
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Barrow-Dyad": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Submachine Gun",
+   "pve": 0.84,
+   "pvp": 0.4,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.2,
+    "pvp": 2,
+    "reviews": 18
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Bastion": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Fusion Rifle",
+   "pve": 0.6,
+   "pvp": 0.82,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 3,
+    "pvp": 4.1,
+    "reviews": 49
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Black Talon": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Sword",
+   "pve": 0.74,
+   "pvp": 0.8,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 3.7,
+    "pvp": 4,
+    "reviews": 18
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Blastwave Striders": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Leg Armor",
+   "pve": 0.83,
+   "pvp": 0.23,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.17,
+    "pvp": 1.17,
+    "reviews": 6
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Blight Ranger": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Head",
+   "pve": 0.39,
+   "pvp": 0.38,
+   "lean": "both",
+   "lightgg": {
+    "pve": 1.9,
+    "pvp": 1.8,
+    "reviews": 19
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Boots of the Assembler": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Leg Armor",
+   "pve": 0.87,
+   "pvp": 0.84,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.7,
+    "pvp": 4.4,
+    "reviews": 15
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Borealis": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Sniper Rifle",
+   "pve": 0.78,
+   "pvp": 0.64,
+   "lean": "both",
+   "lightgg": {
+    "pve": 3.9,
+    "pvp": 3.2,
+    "reviews": 13
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Briarbinds": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Gauntlets",
+   "pve": 0.98,
+   "pvp": 0.86,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.9,
+    "pvp": 4.3,
+    "reviews": 7
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Buried Bloodline": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Sidearm",
+   "pve": 0.88,
+   "pvp": 0.64,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.4,
+    "pvp": 3.2,
+    "reviews": 8
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Cadmus Ridge Lancecap": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Helmet",
+   "pve": 0.84,
+   "pvp": 0.36,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.2,
+    "pvp": 1.8,
+    "reviews": 5
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Caliban's Hand": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Arms",
+   "pve": 0.92,
+   "pvp": 0.88,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.15,
+    "pvp": 3.81,
+    "reviews": 17
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Celestial Nighthawk": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Head",
+   "pve": 0.98,
+   "pvp": 0.34,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.79,
+    "pvp": 1.43,
+    "reviews": 14
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Cenotaph Mask": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Head",
+   "pve": 1.0,
+   "pvp": 0.4,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 5,
+    "pvp": 2,
+    "reviews": 4
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Centrifuse": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Auto Rifle",
+   "pve": 0.88,
+   "pvp": 0.82,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.4,
+    "pvp": 4.1,
+    "reviews": 11
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Cerberus+1": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Auto Rifle",
+   "pve": 0.68,
+   "pvp": 0.86,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 3.4,
+    "pvp": 4.3,
+    "reviews": 44
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Choir of One": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Auto Rifle",
+   "pve": 0.94,
+   "pvp": 0.62,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.7,
+    "pvp": 3.1,
+    "reviews": 20
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Chromatic Fire": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Chest Armor",
+   "pve": 0.69,
+   "pvp": 0.56,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4,
+    "pvp": 2.5,
+    "reviews": 6
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Citan's Ramparts": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Gauntlets",
+   "pve": 0.59,
+   "pvp": 0.94,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 2.9,
+    "pvp": 4.4,
+    "reviews": 8
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Claws of Ahamkara": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Gauntlets",
+   "pve": 0.47,
+   "pvp": 0.72,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 3,
+    "pvp": 2.8,
+    "reviews": 4
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Cloudstrike": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Sniper Rifle",
+   "pve": 0.94,
+   "pvp": 0.84,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.7,
+    "pvp": 4.2,
+    "reviews": 41
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Coldheart": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Trace Rifle",
+   "pve": 0.88,
+   "pvp": 0.7,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.4,
+    "pvp": 3.5,
+    "reviews": 13
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Collective Obligation": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Pulse Rifle",
+   "pve": 0.86,
+   "pvp": 0.62,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.3,
+    "pvp": 3.1,
+    "reviews": 41
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Conditional Finality": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Shotgun",
+   "pve": 0.96,
+   "pvp": 0.9,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.8,
+    "pvp": 4.5,
+    "reviews": 44
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Contraverse Hold": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Gauntlets",
+   "pve": 0.87,
+   "pvp": 0.66,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.67,
+    "pvp": 3.57,
+    "reviews": 12
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Crest of Alpha Lupi": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Chest Armor",
+   "pve": 0.84,
+   "pvp": 0.77,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.53,
+    "pvp": 3.53,
+    "reviews": 4
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Crimson": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Hand Cannon",
+   "pve": 0.7,
+   "pvp": 0.86,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 3.5,
+    "pvp": 4.3,
+    "reviews": 33
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Crown of Tempests": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Head",
+   "pve": 0.87,
+   "pvp": 0.69,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.7,
+    "pvp": 3.9,
+    "reviews": 9
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Cryosthesia 77K": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Sidearm",
+   "pve": 0.64,
+   "pvp": 0.5,
+   "lean": "both",
+   "lightgg": {
+    "pve": 3.2,
+    "pvp": 2.5,
+    "reviews": 44
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Cuirass of the Falling Star": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Chest Armor",
+   "pve": 0.98,
+   "pvp": 0.51,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.8,
+    "pvp": 3.1,
+    "reviews": 21
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Cull's Shadow": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Fusion Rifle",
+   "pve": 0.8,
+   "pvp": 0.4,
+   "lean": "both",
+   "thin": true,
+   "lightgg": {
+    "pve": 4,
+    "pvp": 2,
+    "reviews": 1
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Cyrtarachne's Facade": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Head",
+   "pve": 0.96,
+   "pvp": 1.0,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.8,
+    "pvp": 5,
+    "reviews": 4
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "D.A.R.C.I.": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Sniper Rifle",
+   "pve": 0.68,
+   "pvp": 0.52,
+   "lean": "both",
+   "lightgg": {
+    "pve": 3.4,
+    "pvp": 2.6,
+    "reviews": 17
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Dawn Chorus": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Head",
+   "pve": 0.75,
+   "pvp": 0.52,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.5,
+    "pvp": 3.2,
+    "reviews": 12
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Dead Man's Tale": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Scout Rifle",
+   "pve": 0.85,
+   "pvp": 0.92,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.23,
+    "pvp": 4.61,
+    "reviews": 183
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Dead Messenger": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Grenade Launcher",
+   "pve": 0.88,
+   "pvp": 0.58,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.42,
+    "pvp": 2.88,
+    "reviews": 44
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Deathbringer": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Rocket Launcher",
+   "pve": 0.84,
+   "pvp": 0.9,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.2,
+    "pvp": 4.5,
+    "reviews": 18
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Deimosuffusion": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Head",
+   "pve": 0.6,
+   "pvp": 0.0,
+   "lean": "both",
+   "thin": true,
+   "lightgg": {
+    "pve": 3,
+    "pvp": 0,
+    "reviews": 1
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Delicate Tomb": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Fusion Rifle",
+   "pve": 0.9,
+   "pvp": 0.5,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.5,
+    "pvp": 2.5,
+    "reviews": 11
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Deterministic Chaos": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Machine Gun",
+   "pve": 0.7,
+   "pvp": 0.38,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 3.5,
+    "pvp": 1.9,
+    "reviews": 20
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Devil's Ruin": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Sidearm",
+   "pve": 0.86,
+   "pvp": 0.86,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.3,
+    "pvp": 4.3,
+    "reviews": 24
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Divinity": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Trace Rifle",
+   "pve": 0.96,
+   "pvp": 0.76,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.8,
+    "pvp": 3.8,
+    "reviews": 38
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Doom Fang Pauldron": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Gauntlets",
+   "pve": 0.73,
+   "pvp": 0.67,
+   "lean": "both",
+   "lightgg": {
+    "pve": 5,
+    "pvp": 4,
+    "reviews": 4
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Dragon's Breath": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Rocket Launcher",
+   "pve": 0.9,
+   "pvp": 0.44,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.5,
+    "pvp": 2.2,
+    "reviews": 16
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Duality": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Shotgun",
+   "pve": 0.72,
+   "pvp": 0.84,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 3.6,
+    "pvp": 4.2,
+    "reviews": 27
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Dunemarchers": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Leg Armor",
+   "pve": 0.64,
+   "pvp": 0.92,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.37,
+    "pvp": 4.3,
+    "reviews": 12
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics",
+    "trials.report"
+   ],
+   "trialsUsagePct": 5.2
+  },
+  "Edge of Action": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Glaive",
+   "pve": 0.82,
+   "pvp": 0.52,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.1,
+    "pvp": 2.6,
+    "reviews": 19
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Edge of Concurrence": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Glaive",
+   "pve": 0.5,
+   "pvp": 0.4,
+   "lean": "both",
+   "lightgg": {
+    "pve": 2.5,
+    "pvp": 2,
+    "reviews": 27
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Edge of Intent": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Glaive",
+   "pve": 0.58,
+   "pvp": 0.34,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 2.9,
+    "pvp": 1.7,
+    "reviews": 18
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Ergo Sum": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Sword",
+   "pve": 0.92,
+   "pvp": 0.74,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.6,
+    "pvp": 3.7,
+    "reviews": 14
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Eriana's Vow": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Hand Cannon",
+   "pve": 0.9,
+   "pvp": 0.82,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.5,
+    "pvp": 4.1,
+    "reviews": 31
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Eternal Warrior": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Helmet",
+   "pve": 0.45,
+   "pvp": 0.59,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 2.45,
+    "pvp": 2.91,
+    "reviews": 11
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Eunoia": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Gauntlets",
+   "pve": 0.54,
+   "pvp": 0.5,
+   "lean": "both",
+   "lightgg": {
+    "pve": 2.7,
+    "pvp": 2.5,
+    "reviews": 3
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Euphony": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Linear Fusion Rifle",
+   "pve": 0.86,
+   "pvp": 0.3,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.3,
+    "pvp": 1.5,
+    "reviews": 9
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Ex Diris": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Grenade Launcher",
+   "pve": 0.9,
+   "pvp": 0.6,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.5,
+    "pvp": 3,
+    "reviews": 8
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Eye of Another World": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Head",
+   "pve": 0.72,
+   "pvp": 0.67,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.2,
+    "pvp": 3.7,
+    "reviews": 12
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Eyes of Tomorrow": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Rocket Launcher",
+   "pve": 0.9,
+   "pvp": 0.86,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.5,
+    "pvp": 4.3,
+    "reviews": 66
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Fafnir": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Linear Fusion Rifle",
+   "pve": 1.0,
+   "pvp": 0.6,
+   "lean": "both",
+   "thin": true,
+   "lightgg": {
+    "pve": 5,
+    "pvp": 3,
+    "reviews": 1
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Fallen Sunstar": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Head",
+   "pve": 0.92,
+   "pvp": 0.64,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.6,
+    "pvp": 3.2,
+    "reviews": 8
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Felwinter's Helm": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Head",
+   "pve": 0.76,
+   "pvp": 0.52,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.6,
+    "pvp": 3.2,
+    "reviews": 13
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Fighting Lion": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Grenade Launcher",
+   "pve": 0.84,
+   "pvp": 0.82,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.2,
+    "pvp": 4.1,
+    "reviews": 38
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Final Warning": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Sidearm",
+   "pve": 0.94,
+   "pvp": 0.84,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.7,
+    "pvp": 4.2,
+    "reviews": 28
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Finality's Auger": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Linear Fusion Rifle",
+   "pve": 0.8,
+   "pvp": 0.7,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4,
+    "pvp": 3.5,
+    "reviews": 9
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Foetracer": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Head",
+   "pve": 0.48,
+   "pvp": 0.69,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 2.8,
+    "pvp": 3.9,
+    "reviews": 10
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Forerunner": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Sidearm",
+   "pve": 0.82,
+   "pvp": 0.92,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.1,
+    "pvp": 4.6,
+    "reviews": 28
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Fr0st-EE5": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Legs",
+   "pve": 0.75,
+   "pvp": 0.89,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.54,
+    "pvp": 4.91,
+    "reviews": 12
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Gemini Jester": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Legs",
+   "pve": 0.51,
+   "pvp": 0.81,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 2.08,
+    "pvp": 4.08,
+    "reviews": 10
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Geomag Stabilizers": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Leg Armor",
+   "pve": 0.79,
+   "pvp": 0.52,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.94,
+    "pvp": 3.21,
+    "reviews": 12
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Getaway Artist": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Gauntlets",
+   "pve": 0.74,
+   "pvp": 0.79,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.39,
+    "pvp": 3.92,
+    "reviews": 12
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Gifted Conviction": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Chest Armor",
+   "pve": 1.0,
+   "pvp": 0.4,
+   "lean": "both",
+   "thin": true,
+   "lightgg": {
+    "pve": 5,
+    "pvp": 2,
+    "reviews": 2
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Gjallarhorn": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Rocket Launcher",
+   "pve": 0.92,
+   "pvp": 0.86,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.6,
+    "pvp": 4.3,
+    "reviews": 40
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Grand Overture": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Machine Gun",
+   "pve": 0.6,
+   "pvp": 0.32,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 3,
+    "pvp": 1.6,
+    "reviews": 33
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Graviton Forfeit": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Head",
+   "pve": 0.82,
+   "pvp": 0.66,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.23,
+    "pvp": 3.61,
+    "reviews": 8
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Graviton Lance": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Pulse Rifle",
+   "pve": 0.9,
+   "pvp": 0.82,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.5,
+    "pvp": 4.1,
+    "reviews": 39
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Graviton Spike": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Hand Cannon",
+   "pve": 0.92,
+   "pvp": 0.8,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.6,
+    "pvp": 4,
+    "reviews": 7
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Gwisin Vest": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Chest Armor",
+   "pve": 0.5,
+   "pvp": 0.66,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.5,
+    "pvp": 4.5,
+    "reviews": 2
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Gyrfalcon's Hauberk": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Chest Armor",
+   "pve": 0.96,
+   "pvp": 0.82,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.8,
+    "pvp": 4.1,
+    "reviews": 19
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Hallowfire Heart": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Chest Armor",
+   "pve": 0.67,
+   "pvp": 0.58,
+   "lean": "both",
+   "lightgg": {
+    "pve": 3.74,
+    "pvp": 2.74,
+    "reviews": 7
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Hard Light": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Auto Rifle",
+   "pve": 0.8,
+   "pvp": 0.88,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4,
+    "pvp": 4.4,
+    "reviews": 27
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Hawkmoon": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Hand Cannon",
+   "pve": 0.76,
+   "pvp": 0.82,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 3.8,
+    "pvp": 4.1,
+    "reviews": 139
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Hazardous Propulsion": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Chest Armor",
+   "pve": 1.0,
+   "pvp": 0.76,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 5,
+    "pvp": 3.8,
+    "reviews": 7
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Heart of Inmost Light": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Chest Armor",
+   "pve": 0.94,
+   "pvp": 0.71,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.37,
+    "pvp": 3.08,
+    "reviews": 13
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Heartshadow": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Sword",
+   "pve": 0.84,
+   "pvp": 0.46,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.2,
+    "pvp": 2.3,
+    "reviews": 12
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Heir Apparent": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Machine Gun",
+   "pve": 0.88,
+   "pvp": 0.82,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.4,
+    "pvp": 4.1,
+    "reviews": 42
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Heirloom": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Combat Bow",
+   "pve": 0.74,
+   "pvp": 0.4,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 3.7,
+    "pvp": 2,
+    "reviews": 3
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Helm of Saint-14": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Helmet",
+   "pve": 0.7,
+   "pvp": 0.49,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.13,
+    "pvp": 3,
+    "reviews": 6
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Hierarchy of Needs": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Combat Bow",
+   "pve": 0.86,
+   "pvp": 0.52,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.3,
+    "pvp": 2.6,
+    "reviews": 19
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Hoarfrost-Z": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Chest Armor",
+   "pve": 0.88,
+   "pvp": 0.63,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.8,
+    "pvp": 3.3,
+    "reviews": 8
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Ice Breaker": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Sniper Rifle",
+   "pve": 0.8,
+   "pvp": 0.82,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4,
+    "pvp": 4.1,
+    "reviews": 14
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Icefall Mantle": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Gauntlets",
+   "pve": 0.63,
+   "pvp": 0.54,
+   "lean": "both",
+   "lightgg": {
+    "pve": 3.3,
+    "pvp": 2.4,
+    "reviews": 29
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Izanagi's Burden": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Sniper Rifle",
+   "pve": 0.94,
+   "pvp": 0.6,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.7,
+    "pvp": 3,
+    "reviews": 38
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Jötunn": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Fusion Rifle",
+   "pve": 0.82,
+   "pvp": 0.92,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.1,
+    "pvp": 4.6,
+    "reviews": 42
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Karnstein Armlets": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Gauntlets",
+   "pve": 0.85,
+   "pvp": 0.82,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.53,
+    "pvp": 4.16,
+    "reviews": 18
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Khepri's Horn": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Helmet",
+   "pve": 0.64,
+   "pvp": 0.68,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 3.44,
+    "pvp": 3.81,
+    "reviews": 12
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Khepri's Sting": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Arms",
+   "pve": 0.62,
+   "pvp": 0.77,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 3.25,
+    "pvp": 4.72,
+    "reviews": 8
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Khvostov 7G-0X": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Auto Rifle",
+   "pve": 0.9,
+   "pvp": 0.78,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.5,
+    "pvp": 3.9,
+    "reviews": 18
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Knucklehead Radar": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Head",
+   "pve": 0.38,
+   "pvp": 0.82,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 1.8,
+    "pvp": 5,
+    "reviews": 6
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics",
+    "trials.report"
+   ],
+   "trialsUsagePct": 3.0
+  },
+  "Le Monarque": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Combat Bow",
+   "pve": 0.92,
+   "pvp": 0.88,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.6,
+    "pvp": 4.4,
+    "reviews": 30
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Legend of Acrius": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Shotgun",
+   "pve": 0.94,
+   "pvp": 0.89,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.69,
+    "pvp": 4.46,
+    "reviews": 9
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Leviathan's Breath": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Combat Bow",
+   "pve": 0.9,
+   "pvp": 0.8,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.5,
+    "pvp": 4,
+    "reviews": 29
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Liar's Handshake": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Arms",
+   "pve": 0.76,
+   "pvp": 0.65,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.63,
+    "pvp": 3.47,
+    "reviews": 9
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Lion Rampant": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Leg Armor",
+   "pve": 0.65,
+   "pvp": 0.84,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.46,
+    "pvp": 4.38,
+    "reviews": 9
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Lodestar": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Trace Rifle",
+   "pve": 0.8,
+   "pvp": 0.76,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4,
+    "pvp": 3.8,
+    "reviews": 8
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Lord of Wolves": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Shotgun",
+   "pve": 0.7,
+   "pvp": 0.64,
+   "lean": "both",
+   "lightgg": {
+    "pve": 3.5,
+    "pvp": 3.2,
+    "reviews": 25
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Loreley Splendor Helm": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Helmet",
+   "pve": 0.86,
+   "pvp": 0.86,
+   "lean": "both",
+   "lightgg": {
+    "pve": 3.6,
+    "pvp": 3.6,
+    "reviews": 29
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Lorentz Driver": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Linear Fusion Rifle",
+   "pve": 0.86,
+   "pvp": 0.94,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.3,
+    "pvp": 4.7,
+    "reviews": 22
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Lucky Pants": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Legs",
+   "pve": 0.74,
+   "pvp": 0.78,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.51,
+    "pvp": 4.26,
+    "reviews": 7
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics",
+    "trials.report"
+   ],
+   "trialsUsagePct": 2.1
+  },
+  "Lucky Raspberry": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Chest Armor",
+   "pve": 0.6,
+   "pvp": 0.54,
+   "lean": "both",
+   "lightgg": {
+    "pve": 3,
+    "pvp": 1.5,
+    "reviews": 2
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Lumina": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Hand Cannon",
+   "pve": 0.84,
+   "pvp": 0.76,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.2,
+    "pvp": 3.8,
+    "reviews": 34
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Lunafaction Boots": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Leg Armor",
+   "pve": 0.7,
+   "pvp": 0.48,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.2,
+    "pvp": 2.97,
+    "reviews": 6
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "MIDA Multi-Tool": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Scout Rifle",
+   "pve": 0.72,
+   "pvp": 0.88,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 3.6,
+    "pvp": 4.4,
+    "reviews": 16
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Malfeasance": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Hand Cannon",
+   "pve": 0.88,
+   "pvp": 0.78,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.4,
+    "pvp": 3.9,
+    "reviews": 44
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Mantle of Battle Harmony": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Chest Armor",
+   "pve": 0.83,
+   "pvp": 0.6,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.3,
+    "pvp": 3,
+    "reviews": 15
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Mask of Bakris": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Head",
+   "pve": 0.75,
+   "pvp": 0.83,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.5,
+    "pvp": 4.3,
+    "reviews": 16
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Mask of Fealty": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Head",
+   "pve": 1.0,
+   "pvp": 0.6,
+   "lean": "both",
+   "thin": true,
+   "lightgg": {
+    "pve": 5,
+    "pvp": 3,
+    "reviews": 2
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Mask of the Quiet One": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Helmet",
+   "pve": 0.78,
+   "pvp": 0.53,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 3.84,
+    "pvp": 2.29,
+    "reviews": 13
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Mataiodoxía": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Chest Armor",
+   "pve": 0.86,
+   "pvp": 0.6,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.3,
+    "pvp": 3,
+    "reviews": 3
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Mechaneer's Tricksleeves": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Gauntlets",
+   "pve": 0.47,
+   "pvp": 0.66,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 2.7,
+    "pvp": 3.6,
+    "reviews": 7
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Melas Panoplia": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Gauntlets",
+   "pve": 0.86,
+   "pvp": 0.54,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.3,
+    "pvp": 2.7,
+    "reviews": 3
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Merciless": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Fusion Rifle",
+   "pve": 0.9,
+   "pvp": 0.72,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.5,
+    "pvp": 3.6,
+    "reviews": 22
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Microcosm": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Trace Rifle",
+   "pve": 0.82,
+   "pvp": 0.92,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.1,
+    "pvp": 4.6,
+    "reviews": 13
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Mk. 44 Stand Asides": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Leg Armor",
+   "pve": 0.66,
+   "pvp": 0.66,
+   "lean": "both",
+   "lightgg": {
+    "pve": 3.8,
+    "pvp": 3.8,
+    "reviews": 5
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Monte Carlo": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Auto Rifle",
+   "pve": 0.96,
+   "pvp": 0.78,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.8,
+    "pvp": 3.9,
+    "reviews": 48
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Mothkeeper's Wraps": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Gauntlets",
+   "pve": 0.66,
+   "pvp": 0.6,
+   "lean": "both",
+   "lightgg": {
+    "pve": 3.3,
+    "pvp": 3,
+    "reviews": 6
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Necrochasm": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Auto Rifle",
+   "pve": 0.82,
+   "pvp": 0.76,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.1,
+    "pvp": 3.8,
+    "reviews": 13
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Necrotic Grip": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Gauntlets",
+   "pve": 0.88,
+   "pvp": 0.72,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.8,
+    "pvp": 4.2,
+    "reviews": 29
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "New Land Beyond": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Sniper Rifle",
+   "pve": 0.96,
+   "pvp": 1.0,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.8,
+    "pvp": 5,
+    "reviews": 5
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "New Malpais": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Pulse Rifle",
+   "pve": 1.0,
+   "pvp": 0.84,
+   "lean": "both",
+   "lightgg": {
+    "pve": 5,
+    "pvp": 4.2,
+    "reviews": 4
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Nezarec's Sin": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Helmet",
+   "pve": 0.99,
+   "pvp": 0.76,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.92,
+    "pvp": 3.56,
+    "reviews": 13
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "No Backup Plans": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Gauntlets",
+   "pve": 0.65,
+   "pvp": 0.74,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 3.48,
+    "pvp": 3.41,
+    "reviews": 19
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "No Time to Explain": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Pulse Rifle",
+   "pve": 0.9,
+   "pvp": 0.96,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.5,
+    "pvp": 4.8,
+    "reviews": 36
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Nothing Manacles": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Gauntlets",
+   "pve": 0.61,
+   "pvp": 0.61,
+   "lean": "both",
+   "lightgg": {
+    "pve": 3.1,
+    "pvp": 3.1,
+    "reviews": 17
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Oathkeeper": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Gauntlets",
+   "pve": 0.43,
+   "pvp": 0.69,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 2.37,
+    "pvp": 4,
+    "reviews": 6
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Omnioculus": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Chest Armor",
+   "pve": 0.9,
+   "pvp": 0.94,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 5,
+    "pvp": 4.4,
+    "reviews": 11
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "One Thousand Voices": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Fusion Rifle",
+   "pve": 0.96,
+   "pvp": 0.9,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.8,
+    "pvp": 4.5,
+    "reviews": 33
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "One-Eyed Mask": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Helmet",
+   "pve": 0.68,
+   "pvp": 0.85,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 3.77,
+    "pvp": 4.33,
+    "reviews": 9
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics",
+    "trials.report"
+   ],
+   "trialsUsagePct": 3.0
+  },
+  "Ophidia Spathe": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Chest Armor",
+   "pve": 0.68,
+   "pvp": 0.67,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.2,
+    "pvp": 4,
+    "reviews": 4
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Ophidian Aspect": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Gauntlets",
+   "pve": 0.61,
+   "pvp": 0.93,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.13,
+    "pvp": 4.38,
+    "reviews": 8
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics",
+    "trials.report"
+   ],
+   "trialsUsagePct": 5.7
+  },
+  "Orpheus Rig": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Legs",
+   "pve": 0.83,
+   "pvp": 0.39,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.33,
+    "pvp": 1.83,
+    "reviews": 6
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Osmiomancy Gloves": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Gauntlets",
+   "pve": 0.98,
+   "pvp": 0.9,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.8,
+    "pvp": 4,
+    "reviews": 9
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Osteo Striga": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Submachine Gun",
+   "pve": 0.98,
+   "pvp": 0.82,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.9,
+    "pvp": 4.1,
+    "reviews": 61
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Outbreak Perfected": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Pulse Rifle",
+   "pve": 0.99,
+   "pvp": 0.88,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.93,
+    "pvp": 4.42,
+    "reviews": 51
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Parasite": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Grenade Launcher",
+   "pve": 0.96,
+   "pvp": 0.48,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.8,
+    "pvp": 2.4,
+    "reviews": 35
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Peacekeepers": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Legs",
+   "pve": 0.43,
+   "pvp": 0.79,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 2.3,
+    "pvp": 4.5,
+    "reviews": 8
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics",
+    "trials.report"
+   ],
+   "trialsUsagePct": 1.7
+  },
+  "Peregrine Greaves": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Legs",
+   "pve": 0.85,
+   "pvp": 0.76,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.52,
+    "pvp": 3.77,
+    "reviews": 8
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics",
+    "trials.report"
+   ],
+   "trialsUsagePct": 1.8
+  },
+  "Phoenix Cradle": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Legs",
+   "pve": 0.87,
+   "pvp": 0.63,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.7,
+    "pvp": 3.3,
+    "reviews": 7
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Phoenix Protocol": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Chest Armor",
+   "pve": 0.87,
+   "pvp": 0.39,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 5,
+    "pvp": 1.8,
+    "reviews": 4
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Point-Contact Cannon Brace": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Gauntlets",
+   "pve": 0.5,
+   "pvp": 0.34,
+   "lean": "both",
+   "lightgg": {
+    "pve": 2.5,
+    "pvp": 1.7,
+    "reviews": 16
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Polaris Lance": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Scout Rifle",
+   "pve": 0.9,
+   "pvp": 0.72,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.5,
+    "pvp": 3.6,
+    "reviews": 22
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Praxic Blade": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Sword",
+   "pve": 1.0,
+   "pvp": 0.46,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 5,
+    "pvp": 2.3,
+    "reviews": 3
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Praxic Vestment": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Chest Armor",
+   "pve": 0.8,
+   "pvp": 0.46,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4,
+    "pvp": 2.3,
+    "reviews": 3
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Precious Scars": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Helmet",
+   "pve": 0.81,
+   "pvp": 0.6,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.1,
+    "pvp": 3,
+    "reviews": 9
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Prometheus Lens": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Trace Rifle",
+   "pve": 0.96,
+   "pvp": 0.64,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.8,
+    "pvp": 3.2,
+    "reviews": 21
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Promethium Spur": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Leg Armor",
+   "pve": 0.62,
+   "pvp": 0.47,
+   "lean": "both",
+   "lightgg": {
+    "pve": 3.2,
+    "pvp": 2.7,
+    "reviews": 8
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Pyrogale Gauntlets": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Gauntlets",
+   "pve": 1.0,
+   "pvp": 1.0,
+   "lean": "both",
+   "lightgg": {
+    "pve": 5,
+    "pvp": 5,
+    "reviews": 7
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Quicksilver Storm": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Auto Rifle",
+   "pve": 0.94,
+   "pvp": 0.82,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.7,
+    "pvp": 4.1,
+    "reviews": 52
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Radiant Dance Machines": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Legs",
+   "pve": 0.58,
+   "pvp": 0.66,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 3.8,
+    "pvp": 3.6,
+    "reviews": 26
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Raiden Flux": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Chest Armor",
+   "pve": 0.64,
+   "pvp": 0.4,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4,
+    "pvp": 2,
+    "reviews": 2
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Raiju's Harness": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Chest Armor",
+   "pve": 0.47,
+   "pvp": 0.55,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 2.8,
+    "pvp": 3.8,
+    "reviews": 6
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Rain of Fire": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Leg Armor",
+   "pve": 0.86,
+   "pvp": 0.85,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.6,
+    "pvp": 4.5,
+    "reviews": 19
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Rat King": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Sidearm",
+   "pve": 0.88,
+   "pvp": 0.9,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.4,
+    "pvp": 4.5,
+    "reviews": 22
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Red Death Reformed": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Pulse Rifle",
+   "pve": 0.88,
+   "pvp": 0.9,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.4,
+    "pvp": 4.5,
+    "reviews": 14
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Relativism": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Class Item",
+   "pve": 0.98,
+   "pvp": 0.92,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.9,
+    "pvp": 3.9,
+    "reviews": 31
+   },
+   "sources": [
+    "light.gg",
+    "trials.report"
+   ],
+   "trialsUsagePct": 9.2
+  },
+  "Renewal Grasps": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Gauntlets",
+   "pve": 0.66,
+   "pvp": 0.68,
+   "lean": "both",
+   "lightgg": {
+    "pve": 3.6,
+    "pvp": 2.8,
+    "reviews": 9
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Revision Zero": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Pulse Rifle",
+   "pve": 0.82,
+   "pvp": 0.86,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.1,
+    "pvp": 4.3,
+    "reviews": 26
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Rime-coat Raiment": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Chest Armor",
+   "pve": 0.94,
+   "pvp": 0.8,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.7,
+    "pvp": 4,
+    "reviews": 7
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Riskrunner": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Submachine Gun",
+   "pve": 0.94,
+   "pvp": 0.64,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.7,
+    "pvp": 3.2,
+    "reviews": 40
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Ruinous Effigy": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Trace Rifle",
+   "pve": 0.9,
+   "pvp": 0.6,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.5,
+    "pvp": 3,
+    "reviews": 33
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "SUROS Regime": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Auto Rifle",
+   "pve": 0.64,
+   "pvp": 0.84,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 3.2,
+    "pvp": 4.2,
+    "reviews": 24
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Salvation's Grip": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Grenade Launcher",
+   "pve": 0.76,
+   "pvp": 0.38,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 3.8,
+    "pvp": 1.9,
+    "reviews": 34
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Sanguine Alchemy": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Chest Armor",
+   "pve": 0.65,
+   "pvp": 0.59,
+   "lean": "both",
+   "lightgg": {
+    "pve": 3.5,
+    "pvp": 2.9,
+    "reviews": 8
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Sealed Ahamkara Grasps": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Gauntlets",
+   "pve": 0.77,
+   "pvp": 0.48,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 3.86,
+    "pvp": 2.86,
+    "reviews": 7
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Secant Filaments": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Leg Armor",
+   "pve": 0.71,
+   "pvp": 0.69,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.1,
+    "pvp": 3.9,
+    "reviews": 14
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Second Chance": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Gauntlets",
+   "pve": 0.49,
+   "pvp": 0.35,
+   "lean": "both",
+   "lightgg": {
+    "pve": 2.9,
+    "pvp": 1.5,
+    "reviews": 11
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Service of Luzaku": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Machine Gun",
+   "pve": 0.96,
+   "pvp": 0.7,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.8,
+    "pvp": 3.5,
+    "reviews": 4
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Severance Enclosure": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Chest Armor",
+   "pve": 0.63,
+   "pvp": 0.39,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 3.3,
+    "pvp": 1.9,
+    "reviews": 21
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Shards of Galanor": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Gauntlets",
+   "pve": 0.88,
+   "pvp": 0.67,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.75,
+    "pvp": 3.67,
+    "reviews": 11
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Shinobu's Vow": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Gauntlets",
+   "pve": 0.49,
+   "pvp": 0.84,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 3.7,
+    "pvp": 4.7,
+    "reviews": 3
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Skull of Dire Ahamkara": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Helmet",
+   "pve": 0.53,
+   "pvp": 0.42,
+   "lean": "both",
+   "lightgg": {
+    "pve": 3.29,
+    "pvp": 2.15,
+    "reviews": 15
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Skyburner's Oath": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Scout Rifle",
+   "pve": 0.74,
+   "pvp": 0.54,
+   "lean": "both",
+   "lightgg": {
+    "pve": 3.7,
+    "pvp": 2.7,
+    "reviews": 39
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Slayer's Fang": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Shotgun",
+   "pve": 0.8,
+   "pvp": 0.66,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4,
+    "pvp": 3.3,
+    "reviews": 13
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Sleeper Simulant": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Linear Fusion Rifle",
+   "pve": 0.96,
+   "pvp": 0.74,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.8,
+    "pvp": 3.7,
+    "reviews": 17
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Solipsism": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Class Item",
+   "pve": 0.94,
+   "pvp": 0.84,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.7,
+    "pvp": 4,
+    "reviews": 14
+   },
+   "sources": [
+    "light.gg",
+    "trials.report"
+   ],
+   "trialsUsagePct": 3.2
+  },
+  "Speaker's Sight": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Helmet",
+   "pve": 1.0,
+   "pvp": 0.96,
+   "lean": "both",
+   "lightgg": {
+    "pve": 5,
+    "pvp": 4.8,
+    "reviews": 6
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Speedloader Slacks": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Legs",
+   "pve": 0.84,
+   "pvp": 0.86,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.2,
+    "pvp": 4.3,
+    "reviews": 4
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "St0mp-EE5": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Legs",
+   "pve": 0.8,
+   "pvp": 0.94,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 5,
+    "pvp": 4.9,
+    "reviews": 9
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics",
+    "trials.report"
+   ],
+   "trialsUsagePct": 9.8
+  },
+  "Star-Eater Scales": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Legs",
+   "pve": 0.97,
+   "pvp": 0.56,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.7,
+    "pvp": 3.6,
+    "reviews": 14
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Starfire Protocol": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Chest Armor",
+   "pve": 0.9,
+   "pvp": 0.53,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4,
+    "pvp": 2.27,
+    "reviews": 11
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Still Hunt": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Sniper Rifle",
+   "pve": 0.98,
+   "pvp": 0.92,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.9,
+    "pvp": 4.6,
+    "reviews": 15
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Stoicism": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Class Item",
+   "pve": 0.96,
+   "pvp": 0.91,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.8,
+    "pvp": 3.7,
+    "reviews": 12
+   },
+   "sources": [
+    "light.gg",
+    "trials.report"
+   ],
+   "trialsUsagePct": 12.6
+  },
+  "Stormdancer's Brace": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Chest Armor",
+   "pve": 0.66,
+   "pvp": 0.51,
+   "lean": "both",
+   "lightgg": {
+    "pve": 3.7,
+    "pvp": 2,
+    "reviews": 6
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Stronghold": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Gauntlets",
+   "pve": 0.7,
+   "pvp": 0.4,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4,
+    "pvp": 2,
+    "reviews": 10
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Sturm": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Hand Cannon",
+   "pve": 0.8,
+   "pvp": 0.88,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4,
+    "pvp": 4.4,
+    "reviews": 21
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Sunbracers": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Gauntlets",
+   "pve": 0.99,
+   "pvp": 0.61,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.91,
+    "pvp": 3.13,
+    "reviews": 14
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Sunshot": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Hand Cannon",
+   "pve": 0.96,
+   "pvp": 0.82,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.8,
+    "pvp": 4.1,
+    "reviews": 49
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Swarmers": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Leg Armor",
+   "pve": 0.74,
+   "pvp": 0.54,
+   "lean": "both",
+   "lightgg": {
+    "pve": 3.7,
+    "pvp": 2.7,
+    "reviews": 7
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Sweet Business": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Auto Rifle",
+   "pve": 0.92,
+   "pvp": 0.88,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.6,
+    "pvp": 4.4,
+    "reviews": 46
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Symmetry": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Scout Rifle",
+   "pve": 0.82,
+   "pvp": 0.84,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.1,
+    "pvp": 4.2,
+    "reviews": 27
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Synthoceps": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Gauntlets",
+   "pve": 0.99,
+   "pvp": 0.84,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.91,
+    "pvp": 4.36,
+    "reviews": 12
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Tarrabah": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Submachine Gun",
+   "pve": 0.8,
+   "pvp": 0.82,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4,
+    "pvp": 4.1,
+    "reviews": 35
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Telesto": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Fusion Rifle",
+   "pve": 0.96,
+   "pvp": 0.98,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.8,
+    "pvp": 4.9,
+    "reviews": 40
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Tessellation": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Fusion Rifle",
+   "pve": 0.98,
+   "pvp": 0.92,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.9,
+    "pvp": 4.6,
+    "reviews": 10
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "The Bombardiers": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Legs",
+   "pve": 0.67,
+   "pvp": 0.75,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 3.8,
+    "pvp": 4.8,
+    "reviews": 6
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "The Chaperone": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Shotgun",
+   "pve": 0.68,
+   "pvp": 0.98,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 3.4,
+    "pvp": 4.9,
+    "reviews": 24
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "The Colony": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Grenade Launcher",
+   "pve": 0.74,
+   "pvp": 0.88,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 3.7,
+    "pvp": 4.4,
+    "reviews": 15
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "The Dragon's Shadow": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Chest Armor",
+   "pve": 0.53,
+   "pvp": 0.87,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4,
+    "pvp": 4.8,
+    "reviews": 4
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics",
+    "trials.report"
+   ],
+   "trialsUsagePct": 4.4
+  },
+  "The Fourth Horseman": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Shotgun",
+   "pve": 0.96,
+   "pvp": 0.62,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.8,
+    "pvp": 3.1,
+    "reviews": 16
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "The Huckleberry": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Submachine Gun",
+   "pve": 0.92,
+   "pvp": 0.72,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.6,
+    "pvp": 3.6,
+    "reviews": 37
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "The Jade Rabbit": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Scout Rifle",
+   "pve": 0.35,
+   "pvp": 0.84,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 1.75,
+    "pvp": 4.19,
+    "reviews": 38
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "The Lament": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Sword",
+   "pve": 0.98,
+   "pvp": 0.72,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.9,
+    "pvp": 3.6,
+    "reviews": 41
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "The Last Word": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Hand Cannon",
+   "pve": 0.66,
+   "pvp": 0.9,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 3.3,
+    "pvp": 4.5,
+    "reviews": 48
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "The Manticore": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Submachine Gun",
+   "pve": 0.6,
+   "pvp": 0.72,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 3,
+    "pvp": 3.6,
+    "reviews": 25
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "The Navigator": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Trace Rifle",
+   "pve": 0.96,
+   "pvp": 0.86,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.8,
+    "pvp": 4.3,
+    "reviews": 11
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "The Path of Burning Steps": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Legs",
+   "pve": 0.75,
+   "pvp": 0.64,
+   "lean": "both",
+   "lightgg": {
+    "pve": 3.5,
+    "pvp": 3.4,
+    "reviews": 23
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "The Prospector": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Grenade Launcher",
+   "pve": 0.78,
+   "pvp": 0.44,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 3.9,
+    "pvp": 2.2,
+    "reviews": 16
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "The Queenbreaker": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Linear Fusion Rifle",
+   "pve": 0.62,
+   "pvp": 0.74,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 3.1,
+    "pvp": 3.7,
+    "reviews": 18
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "The Sixth Coyote": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Chest Armor",
+   "pve": 0.77,
+   "pvp": 0.74,
+   "lean": "both",
+   "lightgg": {
+    "pve": 3.67,
+    "pvp": 3.33,
+    "reviews": 6
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "The Stag": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Helmet",
+   "pve": 0.69,
+   "pvp": 0.83,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 3.86,
+    "pvp": 3.28,
+    "reviews": 15
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "The Wardcliff Coil": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Rocket Launcher",
+   "pve": 0.82,
+   "pvp": 0.9,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.1,
+    "pvp": 4.5,
+    "reviews": 11
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Third Iteration": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Scout Rifle",
+   "pve": 0.86,
+   "pvp": 1.0,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.3,
+    "pvp": 5,
+    "reviews": 3
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Thorn": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Hand Cannon",
+   "pve": 0.88,
+   "pvp": 0.92,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.4,
+    "pvp": 4.6,
+    "reviews": 34
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Thunderlord": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Machine Gun",
+   "pve": 0.92,
+   "pvp": 0.82,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.6,
+    "pvp": 4.1,
+    "reviews": 31
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Ticuu's Divination": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Combat Bow",
+   "pve": 0.92,
+   "pvp": 0.7,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.6,
+    "pvp": 3.5,
+    "reviews": 38
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Tommy's Matchbook": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Auto Rifle",
+   "pve": 0.9,
+   "pvp": 0.76,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.5,
+    "pvp": 3.8,
+    "reviews": 36
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Touch of Malice": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Scout Rifle",
+   "pve": 0.88,
+   "pvp": 0.8,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.4,
+    "pvp": 4,
+    "reviews": 29
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Tractor Cannon": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Shotgun",
+   "pve": 0.94,
+   "pvp": 0.84,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.7,
+    "pvp": 4.2,
+    "reviews": 19
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Transversive Steps": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Leg Armor",
+   "pve": 0.66,
+   "pvp": 0.94,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.64,
+    "pvp": 4.41,
+    "reviews": 14
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics",
+    "trials.report"
+   ],
+   "trialsUsagePct": 6.5
+  },
+  "Traveler's Chosen": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Sidearm",
+   "pve": 0.92,
+   "pvp": 0.92,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.6,
+    "pvp": 4.6,
+    "reviews": 39
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Trespasser": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Sidearm",
+   "pve": 0.64,
+   "pvp": 0.68,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 3.2,
+    "pvp": 3.4,
+    "reviews": 16
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Trinity Ghoul": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Combat Bow",
+   "pve": 0.96,
+   "pvp": 0.56,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.8,
+    "pvp": 2.8,
+    "reviews": 31
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Triton Vice": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Gauntlets",
+   "pve": 0.8,
+   "pvp": 0.2,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4,
+    "pvp": 1,
+    "reviews": 7
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Truth": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Rocket Launcher",
+   "pve": 0.48,
+   "pvp": 0.74,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 2.4,
+    "pvp": 3.7,
+    "reviews": 21
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Turncoat": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Hand Cannon",
+   "pve": 1.0,
+   "pvp": 0.0,
+   "lean": "both",
+   "thin": true,
+   "lightgg": {
+    "pve": 5,
+    "pvp": 0,
+    "reviews": 1
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Two-Tailed Fox": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Rocket Launcher",
+   "pve": 0.84,
+   "pvp": 0.72,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.2,
+    "pvp": 3.6,
+    "reviews": 21
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Ursa Furiosa": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Gauntlets",
+   "pve": 0.69,
+   "pvp": 0.62,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.67,
+    "pvp": 3.33,
+    "reviews": 3
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Verglas Curve": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Combat Bow",
+   "pve": 0.94,
+   "pvp": 0.58,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.7,
+    "pvp": 2.9,
+    "reviews": 17
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Verity's Brow": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Helmet",
+   "pve": 0.9,
+   "pvp": 0.74,
+   "lean": "both",
+   "lightgg": {
+    "pve": 5,
+    "pvp": 3.4,
+    "reviews": 11
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Vesper of Radius": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Chest Armor",
+   "pve": 0.55,
+   "pvp": 0.43,
+   "lean": "both",
+   "lightgg": {
+    "pve": 3.57,
+    "pvp": 2.31,
+    "reviews": 7
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Vex Mythoclast": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Fusion Rifle",
+   "pve": 0.86,
+   "pvp": 0.8,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.3,
+    "pvp": 4,
+    "reviews": 140
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Vexcalibur": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Glaive",
+   "pve": 0.92,
+   "pvp": 0.52,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.6,
+    "pvp": 2.6,
+    "reviews": 16
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Vigilance Wing": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Pulse Rifle",
+   "pve": 0.56,
+   "pvp": 0.98,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 2.8,
+    "pvp": 4.9,
+    "reviews": 18
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Wavesplitter": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Trace Rifle",
+   "pve": 0.84,
+   "pvp": 0.92,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 4.2,
+    "pvp": 4.6,
+    "reviews": 20
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Whirling Ovation": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Rocket Launcher",
+   "pve": 0.9,
+   "pvp": 0.2,
+   "lean": "both",
+   "thin": true,
+   "lightgg": {
+    "pve": 4.5,
+    "pvp": 1,
+    "reviews": 2
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Whisper of the Worm": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Sniper Rifle",
+   "pve": 0.91,
+   "pvp": 0.45,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.55,
+    "pvp": 2.25,
+    "reviews": 31
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Wicked Implement": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Scout Rifle",
+   "pve": 0.72,
+   "pvp": 0.46,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 3.6,
+    "pvp": 2.3,
+    "reviews": 23
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Wings of Sacred Dawn": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Chest Armor",
+   "pve": 0.57,
+   "pvp": 0.76,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 3.67,
+    "pvp": 3.64,
+    "reviews": 9
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Winter's Guile": {
+   "kind": "armor",
+   "class": "Warlock",
+   "type": "Gauntlets",
+   "pve": 0.81,
+   "pvp": 0.47,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.1,
+    "pvp": 2.8,
+    "reviews": 7
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Winterbite": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Glaive",
+   "pve": 0.84,
+   "pvp": 0.62,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.2,
+    "pvp": 3.1,
+    "reviews": 13
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Wish-Ender": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Combat Bow",
+   "pve": 0.82,
+   "pvp": 0.78,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.1,
+    "pvp": 3.9,
+    "reviews": 18
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Wish-Keeper": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Combat Bow",
+   "pve": 0.9,
+   "pvp": 0.62,
+   "lean": "pve",
+   "lightgg": {
+    "pve": 4.5,
+    "pvp": 3.1,
+    "reviews": 11
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Wishful Ignorance": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Gauntlets",
+   "pve": 1.0,
+   "pvp": 0.86,
+   "lean": "both",
+   "lightgg": {
+    "pve": 5,
+    "pvp": 4.3,
+    "reviews": 5
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Witherhoard": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Grenade Launcher",
+   "pve": 0.98,
+   "pvp": 0.88,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.9,
+    "pvp": 4.4,
+    "reviews": 46
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Worldline Zero": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Sword",
+   "pve": 0.42,
+   "pvp": 0.44,
+   "lean": "pvp",
+   "lightgg": {
+    "pve": 2.1,
+    "pvp": 2.2,
+    "reviews": 16
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Wormgod Caress": {
+   "kind": "armor",
+   "class": "Titan",
+   "type": "Gauntlets",
+   "pve": 0.87,
+   "pvp": 0.68,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.7,
+    "pvp": 3.8,
+    "reviews": 12
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  },
+  "Wormhusk Crown": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Head",
+   "pve": 0.97,
+   "pvp": 0.93,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.72,
+    "pvp": 4.91,
+    "reviews": 10
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics",
+    "trials.report"
+   ],
+   "trialsUsagePct": 3.2
+  },
+  "Xenophage": {
+   "kind": "weapon",
+   "class": null,
+   "type": "Machine Gun",
+   "pve": 0.8,
+   "pvp": 0.6,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4,
+    "pvp": 3,
+    "reviews": 56
+   },
+   "sources": [
+    "light.gg"
+   ]
+  },
+  "Young Ahamkara's Spine": {
+   "kind": "armor",
+   "class": "Hunter",
+   "type": "Gauntlets",
+   "pve": 0.94,
+   "pvp": 0.88,
+   "lean": "both",
+   "lightgg": {
+    "pve": 4.4,
+    "pvp": 3.8,
+    "reviews": 10
+   },
+   "sources": [
+    "light.gg",
+    "mobalytics"
+   ]
+  }
+ }
+}

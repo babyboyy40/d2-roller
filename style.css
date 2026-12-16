@@ -841,3 +841,5 @@ body[data-el="stasis"] { --page-el: var(--stasis); } body[data-el="strand"] { --
 .vpat.deepsight { color: #ff6b5b; border-color: #8a3128; background: rgba(255,80,60,.1); }
 .vpat.harmonize { color: #e8c15a; border-color: #7a6326; background: rgba(232,193,90,.1); }
 .vpat.need { color: var(--muted); }
+.sub .ammo { display: inline-flex; align-items: center; gap: 3px; font-weight: 600; }
+.sub .ammo img { width: 16px; height: 16px; object-fit: contain; }

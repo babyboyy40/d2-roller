@@ -11,10 +11,11 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797387042';
-import { mergeProfiles } from './goals.js?v=1797387042';
-import { buildChains, analyzeLoop } from './loop.js?v=1797387042';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797387042';
+import { exoticModeWeight } from './exoticmode.js?v=1797387179';
+import { fullText } from './manifest.js?v=1797387179';
+import { mergeProfiles } from './goals.js?v=1797387179';
+import { buildChains, analyzeLoop } from './loop.js?v=1797387179';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797387179';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -444,9 +445,11 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     }
     if (forced?.exotic) { const f = list.filter((e) => deburr(e.name) === deburr(forced.exotic)); if (f.length) list = f; }
     if (!list.length) throw new Error(filters.exotic !== 'any' ? 'That exotic isn\'t available to this character.' : `No exotic armor found for your ${char.className}.`);
+    // Community PvE/PvP lean scales every candidate (Nighthawk leans PvE, Knucklehead PvP)
+    const mw = (e) => exoticModeWeight(e.name, mode);
     exotic = enc
-      ? pickWeighted(list, (e) => encScore(itemPerkText(e, manifest)) + (enc.exotics.some((n) => deburr(e.name) === deburr(n)) ? 8 : 0), 6) || list[0]
-      : list[Math.floor(Math.random() * list.length)];
+      ? pickWeighted(list, (e) => (encScore(itemPerkText(e, manifest)) + 1) * mw(e) + (enc.exotics.some((n) => deburr(e.name) === deburr(n)) ? 8 : 0), 6) || list[0]
+      : (() => { const ws = list.map(mw); let r = Math.random() * ws.reduce((a, b) => a + b, 0); for (let i = 0; i < list.length; i++) { r -= ws[i]; if (r <= 0) return list[i]; } return list[0]; })();
   }
   const exoticText = itemPerkText(exotic, manifest);
   const exoticWords = wordsIn(exoticText, ALL_WORDS);
@@ -604,6 +607,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     const wl = score ? score(w, mode) : { score: 0 };
     if (mode === 'pvp' && PVP_TYPES.includes(w.def.typeName)) s += 1.5;
     s += encWeaponScore(w);
+    if (w.exotic) s += 4 * (exoticModeWeight(w.name, mode) - 1); // community PvE/PvP lean
     s += wl.score * 2 + w.gearTier * 0.3 + (w.masterwork ? 0.3 : 0) + (w.crafted ? 0.4 : 0);
     return s;
   };
