@@ -4,27 +4,27 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797431218';
-import { loadManifest } from './manifest.js?v=1797431218';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797431218';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797431218';
-import { GOALS, goalProfile } from './goals.js?v=1797431218';
-import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797431218';
-import { weeklyGMActivities } from './weekly.js?v=1797431218';
-import { loadExoticModes } from './exoticmode.js?v=1797431218';
-import { loadPatterns } from './patterns.js?v=1797431218';
-import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797431218';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797431218';
-import { applyBuild } from './equip.js?v=1797431218';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797431218';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797431218';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797431218';
-import { fullText } from './manifest.js?v=1797431218';
-import { buildName, buildTagline } from './naming.js?v=1797431218';
-import { makeHighlighter } from './highlight.js?v=1797431218';
-import { nodeLabel } from './loop.js?v=1797431218';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797431218';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797431218';
+} from './bungie.js?v=1797431948';
+import { loadManifest } from './manifest.js?v=1797431948';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797431948';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797431948';
+import { GOALS, goalProfile } from './goals.js?v=1797431948';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797431948';
+import { weeklyGMActivities } from './weekly.js?v=1797431948';
+import { loadExoticModes } from './exoticmode.js?v=1797431948';
+import { loadPatterns } from './patterns.js?v=1797431948';
+import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797431948';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797431948';
+import { applyBuild } from './equip.js?v=1797431948';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797431948';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797431948';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797431948';
+import { fullText } from './manifest.js?v=1797431948';
+import { buildName, buildTagline } from './naming.js?v=1797431948';
+import { makeHighlighter } from './highlight.js?v=1797431948';
+import { nodeLabel } from './loop.js?v=1797431948';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797431948';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797431948';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -210,6 +210,48 @@ async function loadGMWeekly(force = false) {
   renderBuild();
 }
 
+// Game plan (Colin 2026-12-16): how the pieces feed one overarching goal, built from the
+// roll's theme: who makes it, what drives it, the loop that keeps it going, who cashes in.
+function gamePlanHtml(b, chains, hl) {
+  const t = b.keyTheme;
+  const sc = b.subclass || {};
+  const abilityNames = new Set((sc.abilities || []).map((a) => a.name));
+  const byIdW = (id) => state.inv?.items.find((x) => x.id === id);
+  const weaponNames = new Set(Object.values(b.weapons || {}).map((id) => byIdW(id)?.name).filter(Boolean));
+  const list = (a) => (a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
+  const lines = [];
+  // Engine: the ability (and stat) that produces the theme
+  const eng = Object.entries(t.engine || {}).sort((x, y) => y[1] - x[1]);
+  const KIND_OF = { Grenade: 'grenades', Melee: 'melee', Class: 'class_abilities', Super: 'supers' };
+  const top = eng[0] && eng[0][1] > 0 ? eng[0][0] : b.statOrder?.[0];
+  const topAb = (sc.abilities || []).find((a) => a.kind === KIND_OF[top]);
+  const val = Math.round(b.statTotals?.[top] || 0);
+  const abilityMakers = t.makers.filter((n) => abilityNames.has(n));
+  const otherMakers = t.makers.filter((n) => !abilityNames.has(n) && !weaponNames.has(n));
+  if (topAb) lines.push(`<b>Engine:</b> ${hl(topAb.name)}${abilityMakers.includes(topAb.name) ? ` makes ${esc(t.label)} itself` : ` sets up ${esc(t.label)}`}, and ${esc(top)} sits at ${val} so it's back fast.`);
+  const second = eng[1] && eng[1][1] >= 3 && eng[1][1] >= 0.8 * eng[0][1] ? (sc.abilities || []).find((a) => a.kind === KIND_OF[eng[1][0]]) : null;
+  if (second) lines.push(`${hl(second.name)} is a second source, so ${esc(eng[1][0])} is high too (${Math.round(b.statTotals?.[eng[1][0]] || 0)}).`);
+  const extra = [...abilityMakers.filter((n) => n !== topAb?.name && n !== second?.name), ...otherMakers];
+  if (extra.length) lines.push(`<b>More ${esc(t.label)}:</b> ${list(extra.slice(0, 4).map(hl))}.`);
+  // The loop that refills the engine
+  const node = t.id === 'frost' ? 'frostArmor' : t.id;
+  const via = (c) => c.steps.some((st) => st.to === node);
+  const loop = chains.find((c) => c.loops && via(c)) || chains.find(via) || chains.find((c) => c.loops) || chains[0];
+  if (loop) {
+    const path = [loop.label || loop.start, ...loop.steps.map((st) => nodeLabel(st.to))];
+    lines.push(`<b>${loop.loops ? 'Loop' : 'Chain'}:</b> ${esc(path.join(' → '))}${loop.loops ? ', then it starts again.' : '.'}`);
+  }
+  // Payoffs
+  const users = t.users.filter((n) => !weaponNames.has(n));
+  if (users.length) lines.push(`<b>Payoff:</b> ${list(users.slice(0, 4).map(hl))} ${users.length > 1 ? 'hit' : 'hits'} harder or ${users.length > 1 ? 'give' : 'gives'} more while ${esc(t.label)} is up.`);
+  // Weapons that join in
+  const wIn = [...weaponNames].filter((n) => t.makers.includes(n) || t.users.includes(n));
+  if (wIn.length) lines.push(`<b>Weapons:</b> ${list(wIn.map(hl))} ${wIn.length > 1 ? 'feed' : 'feeds'} ${esc(t.label)} from ${wIn.length > 1 ? 'their' : 'its'} perks.`);
+  // Keep the survival and set-bonus notes from the old summary
+  for (const x of (b.summary?.steps || []).filter((x) => /^Staying alive:|^Set bonuses:/.test(x))) lines.push(hl(x));
+  return `<div class="label">Game plan</div><ul class="gameplan">${lines.map((l) => `<li>${l}</li>`).join('')}</ul>`;
+}
+
 // The artifact equipped on the current character (its sockets and unlocked perks)
 async function refreshArtifact() {
   try { state.artifactDef = await loadArtifact(state.charId, state.inv, state.manifest); }
@@ -234,7 +276,7 @@ function addArtifact(b) {
 // Boss weapon-fit table from the simulator thread (data/sim/encounter-weapons.json)
 let encWeapons = null;
 loadExoticModes(); // community PvE/PvP exotic lean (data/exotic-modes.json); unknown = neutral
-fetch('./data/sim/encounter-weapons.json?v=1797431218').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
+fetch('./data/sim/encounter-weapons.json?v=1797431948').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
 const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function bossFit(actName, encName) {
   if (!encWeapons) return null;
@@ -246,7 +288,7 @@ function bossFit(actName, encName) {
 
 // Solo Master dungeon picks from the simulator thread (data/sim/solo-dungeons.json)
 let soloData = null;
-fetch('./data/sim/solo-dungeons.json?v=1797431218').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
+fetch('./data/sim/solo-dungeons.json?v=1797431948').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
 const SIM_TYPE_NAME = { pulse: ['Pulse Rifle'], sniper: ['Sniper Rifle'], linearfusion: ['Linear Fusion Rifle'], rocket: ['Rocket Launcher'], sword: ['Sword'], bow: ['Combat Bow'], glaive: ['Glaive'], machinegun: ['Machine Gun'], fusion: ['Fusion Rifle'], handcannon: ['Hand Cannon'], smg: ['Submachine Gun'], auto: ['Auto Rifle'], scout: ['Scout Rifle'], shotgun: ['Shotgun'], sidearm: ['Sidearm'], trace: ['Trace Rifle'], grenadelauncher: ['Grenade Launcher'], heavysniper: ['Sniper Rifle'], heavybow: ['Combat Bow'], heavytrace: ['Trace Rifle'], heavyfusion: ['Fusion Rifle'] };
 const SIM_TYPE_LABEL = (t) => (SIM_TYPE_NAME[t] ? (t.startsWith('heavy') ? 'Heavy ' : '') + SIM_TYPE_NAME[t][0] : t);
 function soloDungeon(actName) { return soloData?.dungeons?.find((d) => fold(d.name) === fold(actName)) || null; }
@@ -749,7 +791,7 @@ function renderBuild() {
   const summaryHtml = b.summary ? `
     <div class="card summary ${esc(b.element)}">
       <div class="kicker">The play loop</div>
-      <div class="title sm">${hl(b.summary.headline)}</div>
+      <div class="title sm">${b.keyTheme?.goal ? `<span class="theme-tag el-${esc(b.keyTheme.el)}">${esc(b.keyTheme.label)}</span> ${esc(b.keyTheme.goal)}` : hl(b.summary.headline)}</div>
       ${b.loopCheck ? (() => {
         const lc2 = b.loopCheck;
         const items = [];
@@ -772,8 +814,9 @@ function renderBuild() {
         }
         return `<div class="label">Loop check</div><ul class="loopcheck">${items.join('')}</ul>`;
       })() : ''}
-      ${chains.length ? `<div class="label">What each action sets off <span class="muted">(click a row for the why)</span></div><div class="chains">${chains.map(chainHtml).join('')}</div><div class="label">Around it</div>` : ''}
-      <ol>${loopSteps.map((x) => `<li>${hl(x)}</li>`).join('')}</ol>
+      ${b.keyTheme ? gamePlanHtml(b, chains, hl) : ''}
+      ${chains.length ? `<div class="label">What each action sets off <span class="muted">(click a row for the why)</span></div><div class="chains">${chains.map(chainHtml).join('')}</div>` : ''}
+      ${b.keyTheme ? '' : `${chains.length ? '<div class="label">Around it</div>' : ''}<ol>${loopSteps.map((x) => `<li>${hl(x)}</li>`).join('')}</ol>`}
     </div>` : '';
 
   const supers = sc.abilities.filter((a) => a.kind === 'supers');

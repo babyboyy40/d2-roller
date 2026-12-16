@@ -11,11 +11,11 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1797431218';
-import { fullText } from './manifest.js?v=1797431218';
-import { mergeProfiles } from './goals.js?v=1797431218';
-import { buildChains, analyzeLoop } from './loop.js?v=1797431218';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797431218';
+import { exoticModeWeight } from './exoticmode.js?v=1797431948';
+import { fullText } from './manifest.js?v=1797431948';
+import { mergeProfiles } from './goals.js?v=1797431948';
+import { buildChains, analyzeLoop } from './loop.js?v=1797431948';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797431948';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -202,6 +202,38 @@ const STAT_WORDS = {
 // and the abilities are tools that make it or cash it in. The roll picks a theme first, then
 // fills every slot with pieces that make or use it; the main stat goes to the ability that
 // drives the theme, not the one whose name shows up most.
+const THEME_GOALS = {
+  jolt: "Keep packs jolted so every hit chains lightning through the group.",
+  blind: "Blind groups so they can't fight back, then clean them up.",
+  amplified: "Stay amplified for the speed and damage resistance, and keep it rolling with Arc kills.",
+  ionic: "Turn Arc kills into Ionic Traces that pour energy back into your abilities.",
+  bolt: "Build Bolt Charge and let the lightning strikes do the work.",
+  scorch: "Stack scorch until targets ignite, and let the ignitions clear the room.",
+  ignition: "Chain ignitions so each explosion sets up the next one.",
+  radiant: "Stay radiant for the weapon damage bonus and keep refreshing it.",
+  restoration: "Stay in restoration and heal through damage while you keep shooting.",
+  cure: "Lean on cure bursts to heal you and your team mid-fight.",
+  sunspot: "Drop sunspots and fight on top of them.",
+  firesprite: "Make Firesprites and grab them to feed your abilities.",
+  volatile: "Spread volatile so every hit makes enemies blow up into each other.",
+  weaken: "Weaken priority targets so everything you throw at them hits harder.",
+  suppress: "Suppress the dangerous enemies to shut their abilities down.",
+  devour: "Stay in Devour so every kill heals you and keeps it going.",
+  invis: "Go invisible to reposition, revive and reset fights on your terms.",
+  overshield: "Keep an overshield up and play aggressive behind it.",
+  breach: "Make Void Breaches and grab them for their bonuses.",
+  slow: "Slow everything near you and control the pace of the fight.",
+  freeze: "Freeze groups solid, then shatter them.",
+  shatter: "Freeze or crystallize targets and shatter them for big area damage.",
+  crystal: "Grow Stasis crystals and shatter them into groups.",
+  frost: "Stack Frost Armor and shrug off damage up close.",
+  unravel: "Unravel targets so damage spreads from one to the rest.",
+  suspend: "Suspend groups to lift them out of the fight.",
+  sever: "Sever enemies to cut their damage output.",
+  woven: "Keep Woven Mail up and fight close behind its damage resistance.",
+  threadling: "Flood the room with Threadlings that hunt enemies for you.",
+  tangle: "Make Tangles and throw or shoot them into groups.",
+};
 export const THEMES = [
   ['jolt', 'Jolt', /\bjolt/, 'arc'], ['blind', 'Blind', /\bblind/, 'arc'], ['amplified', 'Amplified', /amplif/, 'arc'],
   ['ionic', 'Ionic Traces', /ionic trace/, 'arc'], ['bolt', 'Bolt Charge', /bolt charge/, 'arc'],
@@ -215,7 +247,7 @@ export const THEMES = [
   ['crystal', 'Stasis Crystals', /stasis crystal|\bcrystals?\b/, 'stasis'], ['frost', 'Frost Armor', /frost armor/, 'stasis'],
   ['unravel', 'Unravel', /unravel/, 'strand'], ['suspend', 'Suspend', /suspend/, 'strand'], ['sever', 'Sever', /\bsever/, 'strand'],
   ['woven', 'Woven Mail', /woven mail/, 'strand'], ['threadling', 'Threadlings', /threadling/, 'strand'], ['tangle', 'Tangles', /tangle/, 'strand'],
-].map(([id, label, re, el]) => ({ id, label, re, el }));
+].map(([id, label, re, el]) => ({ id, label, re, el, goal: THEME_GOALS[id] }));
 const MAKE_RE = /(creat|grant|appl|caus|spawn|becom|make|inflict|leav|emit|releas|unleash|gain|trigger|summon|detonat|chain|jolt|blind|scorch|ignit|weaken|suppress|slow|freez|sever|suspend|unravel)\w*/;
 const USE_RE = /(while|when|against|on|from|to|defeat\w*|final blows?|kills?|damag\w* to|hits? on|affected by|picking up|consum\w*|destroy\w*|shatter\w*)\s+(?:\w+\s+){0,3}$/;
 // How a piece of text relates to a theme: makes it (2), uses it (1), or not at all (0).
@@ -1062,7 +1094,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     keyTheme: keyTheme ? (() => {
       const role = (p) => themeRole(p.text, keyTheme);
       const ps = [...kitPieces, ...Object.values(weapons).map((w) => ({ name: w.name, text: itemPerkText(w, manifest) }))];
-      return { id: keyTheme.id, label: keyTheme.label, el: keyTheme.el, makers: ps.filter((p) => role(p).make).map((p) => p.name), users: ps.filter((p) => !role(p).make && role(p).use).map((p) => p.name), engine: pvePlan?.engine || engine };
+      return { id: keyTheme.id, label: keyTheme.label, el: keyTheme.el, goal: keyTheme.goal, makers: ps.filter((p) => role(p).make).map((p) => p.name), users: ps.filter((p) => !role(p).make && role(p).use).map((p) => p.name), engine: pvePlan?.engine || engine };
     })() : null,
     exoticId: exotic.id,
     exoticName: exotic.name,

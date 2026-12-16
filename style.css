@@ -890,3 +890,9 @@ body[data-el="stasis"] { --page-el: var(--stasis); } body[data-el="strand"] { --
 
 .art-perk.art-new { position: relative; }
 .art-perk.art-new::after { content: ''; position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+
+.theme-tag { display: inline-block; font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; padding: 2px 8px; margin-right: 6px; border-radius: 4px; vertical-align: 2px; border: 1px solid var(--el, var(--gold)); color: var(--el, var(--gold)); }
+.theme-tag.el-arc { --el: #7fd3ff; } .theme-tag.el-solar { --el: #ff9a3c; } .theme-tag.el-void { --el: #b48cff; } .theme-tag.el-stasis { --el: #6fa8ff; } .theme-tag.el-strand { --el: #4fe39a; }
+.gameplan { list-style: none; padding: 0; margin: 4px 0 10px; display: grid; gap: 6px; }
+.gameplan li { line-height: 1.4; }
+.gameplan li b { color: var(--gold); font-weight: 600; margin-right: 2px; }
