@@ -1,9 +1,9 @@
 // Seasonal artifact: reads which artifact is live (profile component 104), its
 // 5 columns and unlock thresholds (DestinyArtifactDefinition), and picks the
 // perks that fit a rolled build. Perk names, text and icons come from the manifest.
-import { api, getMembership } from './bungie.js?v=1797385614';
-import { getLocal, setLocal } from './store.js?v=1797385614';
-import { fullText } from './manifest.js?v=1797385614';
+import { api, getMembership } from './bungie.js?v=1797385744';
+import { getLocal, setLocal } from './store.js?v=1797385744';
+import { fullText } from './manifest.js?v=1797385744';
 
 export const ARTIFACT_POINTS = 12; // long-standing cap; not confirmed for every artifact
 
@@ -27,9 +27,10 @@ export async function loadArtifact() {
 
 const lc = (s) => String(s || '').toLowerCase();
 const ELEMS = ['arc', 'solar', 'void', 'stasis', 'strand', 'kinetic'];
-const CHAMP = { barrier: /anti-barrier|barrier|shield-piercing/, overload: /overload|disrupt/, unstoppable: /unstoppable|stagger/ };
+// Which champion a perk stuns, from its text ("Strong against [Stagger] Unstoppable Champions")
+const CHAMP = { barrier: /\[shield-piercing\]|barrier champion/, overload: /\[disruption\]|overload champion/, unstoppable: /\[stagger\]|unstoppable champion/ };
+const champOf = (text) => Object.keys(CHAMP).find((c) => CHAMP[c].test(text)) || null;
 
-// build: rolled build; ctx: { weapons:[{typeName, element}], kitText, element, superElement, gm:{champions}|null }
 export function pickArtifactPerks(art, manifest, ctx, points = ARTIFACT_POINTS) {
   if (!art) return null;
   const kit = lc(ctx.kitText);
@@ -42,16 +43,20 @@ export function pickArtifactPerks(art, manifest, ctx, points = ARTIFACT_POINTS) 
     if (!d) return { s: -99, why: [] };
     const name = lc(d.name), text = lc(name + ' ' + fullText(manifest, h));
     let s = 0; const why = [];
+    const champ = champOf(text);
+    const typeHit = wTypes.some((t) => text.includes(t.replace(/s$/, '')));
+    if (champ) {
+      // Anti-champion perks only matter when champions are expected (GM mode), the perk's
+      // weapon type is equipped, and nothing already stuns that champion (e.g. Bastion = Unstoppable).
+      const coveredBy = (ctx.covered || {})[champ];
+      if (!champsNeeded.includes(champ)) return { s: -4, why: [], champ };
+      if (coveredBy) return { s: -4, why: [], champ, skip: `${coveredBy} already stuns ${champ}` };
+      if (!typeHit) return { s: -4, why: [], champ };
+      return { s: 8, why: [`stuns ${champ} champions with your equipped weapon`], champ };
+    }
     for (const t of wTypes) {
       const stem = t.replace(/s$/, '');
       if (text.includes(stem)) { s += 5; why.push(`uses your ${t}`); }
-    }
-    for (const [c, re] of Object.entries(CHAMP)) {
-      if (re.test(name)) {
-        const typeHit = wTypes.some((t) => text.includes(t.replace(/s$/, '')));
-        if (champsNeeded.includes(c) && typeHit) { s += 6; why.push(`stuns ${c} champions`); }
-        else if (!typeHit) s -= 3; // champion mod for a weapon you aren't running
-      }
     }
     for (const el of ELEMS) {
       if (!new RegExp(`\\b${el}\\b`).test(text)) continue;

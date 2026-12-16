@@ -4,25 +4,25 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797385614';
-import { loadManifest } from './manifest.js?v=1797385614';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797385614';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797385614';
-import { GOALS, goalProfile } from './goals.js?v=1797385614';
-import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797385614';
-import { weeklyGMActivities } from './weekly.js?v=1797385614';
-import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797385614';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797385614';
-import { applyBuild } from './equip.js?v=1797385614';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797385614';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797385614';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797385614';
-import { fullText } from './manifest.js?v=1797385614';
-import { buildName, buildTagline } from './naming.js?v=1797385614';
-import { makeHighlighter } from './highlight.js?v=1797385614';
-import { nodeLabel } from './loop.js?v=1797385614';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797385614';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797385614';
+} from './bungie.js?v=1797385744';
+import { loadManifest } from './manifest.js?v=1797385744';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797385744';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797385744';
+import { GOALS, goalProfile } from './goals.js?v=1797385744';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797385744';
+import { weeklyGMActivities } from './weekly.js?v=1797385744';
+import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797385744';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797385744';
+import { applyBuild } from './equip.js?v=1797385744';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797385744';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797385744';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797385744';
+import { fullText } from './manifest.js?v=1797385744';
+import { buildName, buildTagline } from './naming.js?v=1797385744';
+import { makeHighlighter } from './highlight.js?v=1797385744';
+import { nodeLabel } from './loop.js?v=1797385744';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797385744';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797385744';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -211,14 +211,17 @@ function addArtifact(b) {
   if (!state.artifactDef || !b) return;
   const byIdW = (id) => state.inv.items.find((x) => x.id === id);
   const weapons = ['kinetic', 'energy', 'power'].map((k) => byIdW(b.weapons?.[k])).filter(Boolean)
-    .map((w) => ({ typeName: w.def.typeName, element: DAMAGE[w.damage] }));
-  try { b.artifact = pickArtifactPerks(state.artifactDef, state.manifest, { weapons, kitText: b.kitText || '', element: b.element, gm: gmArgs() }); }
+    .map((w) => ({ typeName: w.def.typeName, element: DAMAGE[w.damage], name: w.name, breaker: w.def.breaker || 0 }));
+  // Champions your weapons already stun on their own (intrinsic, e.g. Bastion = Unstoppable)
+  const covered = {};
+  for (const w of weapons) { const c = ['', 'barrier', 'overload', 'unstoppable'][w.breaker]; if (c && !covered[c]) covered[c] = w.name; }
+  try { b.artifact = pickArtifactPerks(state.artifactDef, state.manifest, { weapons, covered, kitText: b.kitText || '', element: b.element, gm: gmArgs() }); }
   catch (e) { console.warn('artifact pick', e); }
 }
 
 // Boss weapon-fit table from the simulator thread (data/sim/encounter-weapons.json)
 let encWeapons = null;
-fetch('./data/sim/encounter-weapons.json?v=1797385614').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
+fetch('./data/sim/encounter-weapons.json?v=1797385744').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
 const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function bossFit(actName, encName) {
   if (!encWeapons) return null;
