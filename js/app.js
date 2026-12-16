@@ -4,27 +4,27 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797389271';
-import { loadManifest } from './manifest.js?v=1797389271';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797389271';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797389271';
-import { GOALS, goalProfile } from './goals.js?v=1797389271';
-import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797389271';
-import { weeklyGMActivities } from './weekly.js?v=1797389271';
-import { loadExoticModes } from './exoticmode.js?v=1797389271';
-import { loadPatterns } from './patterns.js?v=1797389271';
-import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797389271';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797389271';
-import { applyBuild } from './equip.js?v=1797389271';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797389271';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797389271';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797389271';
-import { fullText } from './manifest.js?v=1797389271';
-import { buildName, buildTagline } from './naming.js?v=1797389271';
-import { makeHighlighter } from './highlight.js?v=1797389271';
-import { nodeLabel } from './loop.js?v=1797389271';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797389271';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797389271';
+} from './bungie.js?v=1797390052';
+import { loadManifest } from './manifest.js?v=1797390052';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797390052';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797390052';
+import { GOALS, goalProfile } from './goals.js?v=1797390052';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797390052';
+import { weeklyGMActivities } from './weekly.js?v=1797390052';
+import { loadExoticModes } from './exoticmode.js?v=1797390052';
+import { loadPatterns } from './patterns.js?v=1797390052';
+import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797390052';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797390052';
+import { applyBuild } from './equip.js?v=1797390052';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797390052';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797390052';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797390052';
+import { fullText } from './manifest.js?v=1797390052';
+import { buildName, buildTagline } from './naming.js?v=1797390052';
+import { makeHighlighter } from './highlight.js?v=1797390052';
+import { nodeLabel } from './loop.js?v=1797390052';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797390052';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797390052';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -224,7 +224,7 @@ function addArtifact(b) {
 // Boss weapon-fit table from the simulator thread (data/sim/encounter-weapons.json)
 let encWeapons = null;
 loadExoticModes(); // community PvE/PvP exotic lean (data/exotic-modes.json); unknown = neutral
-fetch('./data/sim/encounter-weapons.json?v=1797389271').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
+fetch('./data/sim/encounter-weapons.json?v=1797390052').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
 const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function bossFit(actName, encName) {
   if (!encWeapons) return null;
@@ -236,7 +236,7 @@ function bossFit(actName, encName) {
 
 // Solo Master dungeon picks from the simulator thread (data/sim/solo-dungeons.json)
 let soloData = null;
-fetch('./data/sim/solo-dungeons.json?v=1797389271').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
+fetch('./data/sim/solo-dungeons.json?v=1797390052').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
 const SIM_TYPE_NAME = { pulse: ['Pulse Rifle'], sniper: ['Sniper Rifle'], linearfusion: ['Linear Fusion Rifle'], rocket: ['Rocket Launcher'], sword: ['Sword'], bow: ['Combat Bow'], glaive: ['Glaive'], machinegun: ['Machine Gun'], fusion: ['Fusion Rifle'], handcannon: ['Hand Cannon'], smg: ['Submachine Gun'], auto: ['Auto Rifle'], scout: ['Scout Rifle'], shotgun: ['Shotgun'], sidearm: ['Sidearm'], trace: ['Trace Rifle'], grenadelauncher: ['Grenade Launcher'], heavysniper: ['Sniper Rifle'], heavybow: ['Combat Bow'], heavytrace: ['Trace Rifle'], heavyfusion: ['Fusion Rifle'] };
 const SIM_TYPE_LABEL = (t) => (SIM_TYPE_NAME[t] ? (t.startsWith('heavy') ? 'Heavy ' : '') + SIM_TYPE_NAME[t][0] : t);
 function soloDungeon(actName) { return soloData?.dungeons?.find((d) => fold(d.name) === fold(actName)) || null; }
@@ -591,24 +591,27 @@ function renderBuild() {
     const el2 = DAMAGE[w.damage];
     const ammo = AMMO[w.def.ammo];
     const t = weaponTip(w, state.manifest);
-    const best = [t.best, b.weaponReasons[key] ? 'Why it was picked: ' + b.weaponReasons[key] : ''].filter(Boolean).join('\n');
     const p = weaponParts(w);
-    const traits = [...(w.exotic && p.frame ? [[p.frame, 'Exotic perk']] : []), ...p.traits.map((d) => [d, 'Trait'])];
-    const where2 = where(w);
-    return `<div class="wtile" style="--el: var(--${esc(el2 || 'gold')})">
-      <div class="wt-ic" data-tip-name="${esc(w.name)}" data-tip-kind="${esc(t.kind)}" data-tip-best="${esc(best)}" data-tip-text="${esc(t.text)}" data-tip-el="${esc(el2 || '')}">${icon(w.def.icon)}</div>
-      <div class="wt-info">
-        <div class="name">${esc(w.name)} ${w.exotic ? '<span class="tag ex">Exotic</span>' : ''}</div>
-        <div class="wt-meta">
-          <span class="wt-k">Ammo</span><span class="ammo">${ammo ? `<img src="https://www.bungie.net/img/destiny_content/ammo_types/${ammo.toLowerCase()}.png" alt="">${ammo}` : '-'}</span>
-          <span class="wt-k">Type</span><span><span class="dmg ${esc(el2)}">${esc(el2 ? el2[0].toUpperCase() + el2.slice(1) : '')}</span> ${esc(w.def.typeName)}</span>
-          <span class="wt-k">Where</span><span class="${where2 === 'equipped' ? 'ok' : 'muted'}">${esc(where2[0].toUpperCase() + where2.slice(1))}${w.gearTier ? ` · Tier ${w.gearTier}` : ''}</span>
-        </div>
+    weaponMods(w); // records the suggested mod for Equip; details go in the tooltip
+    const sug = (b.weaponMods || []).find((m) => m.itemId === w.id);
+    const mwName = p.mw?.name ? p.mw.name.replace(/^Masterworked:\s*/i, '').replace(/^Tier (\d+):\s*(.+)$/, '$2 T$1') : (w.crafted ? 'crafted' : '');
+    const extra = [
+      b.weaponReasons[key] ? 'Why it was picked: ' + b.weaponReasons[key] : '',
+      `Mod: ${p.mod && !/^empty/i.test(p.mod.name) ? p.mod.name : 'none'}${sug ? ` → Equip adds ${sug.name}` : ''}${mwName ? ' · Masterwork: ' + mwName : ''}`,
+      p.perks.length ? 'Barrel / mag: ' + p.perks.map((d) => d.name).join(', ') : '',
+      `Where: ${where(w)}`,
+    ].filter(Boolean).join('\n');
+    const best = [t.best, extra].filter(Boolean).join('\n');
+    const traits = [...(w.exotic && p.frame ? [[p.frame, 'Exotic perk']] : []), ...p.traits.map((d) => [d, 'Trait'])].slice(0, 2);
+    const elName = el2 ? el2[0].toUpperCase() + el2.slice(1) : '';
+    return `<div class="wtile2" style="--el: var(--${esc(el2 || 'gold')})">
+      <div class="wt2-ic" data-tip-name="${esc(w.name)}" data-tip-kind="${esc(t.kind)}" data-tip-best="${esc(best)}" data-tip-text="${esc(t.text)}" data-tip-el="${esc(el2 || '')}">${icon(w.def.icon)}</div>
+      <div class="wt2-info">
+        <div class="wt2-name">${esc(w.name)}${w.exotic ? '<span class="wt2-ex">Exotic</span>' : ''}</div>
+        <div class="wt2-type">${ammo ? `<img class="wt2-ammo" src="https://www.bungie.net/img/destiny_content/ammo_types/${ammo.toLowerCase()}.png" alt="${ammo}" title="${ammo} ammo">` : ''}<span class="dmg ${esc(el2)}">${esc(elName)}</span> ${esc(w.def.typeName)}</div>
       </div>
-      <div class="wt-col"><div class="wt-k">Perks</div><div class="wt-list">${traits.map(([d, k]) => perkChip(d, k)).join('') || '<span class="muted small">none</span>'}</div></div>
-      <div class="wt-col"><div class="wt-k">Barrel · Mag</div><div class="wt-list">${p.perks.map((d) => perkChip(d, 'Barrel / mag')).join('') || '<span class="muted small">none</span>'}</div></div>
-      <div class="wt-col"><div class="wt-k">Mod · Masterwork</div>${weaponMods(w)}</div>
-      <div class="wt-lock">${lockBtn(key)}</div>
+      <div class="wt2-perks">${traits.map(([d, k]) => perkChip(d, k)).join('')}</div>
+      <div class="wt2-lock">${lockBtn(key)}</div>
     </div>`;
   };
 
