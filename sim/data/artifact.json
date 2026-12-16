@@ -1,24 +1,77 @@
 {
- "_source": "Bungie manifest (DestinyArtifactDefinition + DestinySandboxPerkDefinition), read 2026-12-14. Perk text is Bungie's; no numbers are published.",
- "name": "Implement of Curiosity",
- "hash": 2894222926,
- "tierUnlockPoints": [0, 3, 5, 7, 10],
- "tiers": [
-  ["Anti-Barrier Hand Cannon", "Anti-Barrier Sniper Rifle", "Overload Pulse Rifle", "Overload Submachine Gun", "Unstoppable Bow", "Stunning Fusion", "Shield-Shattering Rounds"],
-  ["Impact, Shock, Gravity", "Gravitic-Voltaic Charge", "Expert Handling", "Fastest Draw", "Elemental Siphon", "Concentrated Forward Firepower", "Vanguard Surplus Discounts"],
-  ["Press The Advantage", "Kinetic Synthesis", "Reload at Range", "Riposte", "Power from Pain", "Fierce Proxemics", "Rapid Remedy"],
-  ["Dielectric", "Armorsmith", "Counter Energy", "Combination Argent Blade", "Singularity Blade", "Blinding Jolts", "Precision Equity"],
-  ["Elemental Orbs: Arc", "Kinetic Rupture", "Sniper's Meditation", "Sword Storm Combo", "Void Infestation", "Tazer Tag", "Sticker Shock"]
+ "_source": "Colin's equipped artifact item (bucket 1506418338), verified live by the roller thread 2026-12-16. Perk text and numbers: Destiny Data Compendium 'Artifact Perks' tab, NPA section. Anti-champion perks: from the roller's plug set dump (pending). Plug list: /mnt/project-files/d2-app/data/artifact-npa-dump.json.",
+ "name": "NPA Repulsion Regulator",
+ "hash": 1504442987,
+ "elements": [
+  "arc",
+  "void",
+  "strand"
  ],
- "championPerks": {
-  "Anti-Barrier Hand Cannon": { "champion": "barrier", "slot": "primary", "weaponTypes": ["handcannon"] },
-  "Anti-Barrier Sniper Rifle": { "champion": "barrier", "slot": "special", "weaponTypes": ["sniper"] },
-  "Shield-Shattering Rounds": { "champion": "barrier", "slot": "heavy", "weaponTypes": ["machinegun"] },
-  "Overload Pulse Rifle": { "champion": "overload", "slot": "primary", "weaponTypes": ["pulse"] },
-  "Overload Submachine Gun": { "champion": "overload", "slot": "primary", "weaponTypes": ["smg"] },
-  "Unstoppable Bow": { "champion": "unstoppable", "slot": "primary", "weaponTypes": ["bow", "crossbow"] },
-  "Stunning Fusion": { "champion": "unstoppable", "slot": "special", "weaponTypes": ["fusion", "linearfusion"] },
-  "Kinetic Rupture": { "champion": "unstoppable", "anyKinetic": true }
+ "weaponFocus": [
+  "glaive",
+  "auto"
+ ],
+ "championPerks": {},
+ "notModeled": [
+  "Counter Charge",
+  "Squad Goals",
+  "Bricks from Beyond"
+ ],
+ "notModeledWhy": "Armor Charge, finishers, ally buffs and ammo economy are not in the sim.",
+ "perkTier": {
+  "Improved Unraveling": 1,
+  "Volatile Flow": 1,
+  "Unto the Breach": 1,
+  "Amped Up": 1,
+  "Thunderous Retort": 1,
+  "Sustained Fire": 1,
+  "Shatter Orbs": 1,
+  "Strand Soldier": 2,
+  "Suppressing Glaive": 2,
+  "Protective Breach": 2,
+  "Counter Charge": 2,
+  "Bricks from Beyond": 2,
+  "Overload Grenades": 2,
+  "Targeting Autoloader": 2,
+  "Conductive Cosmic Needle": 3,
+  "Shock and Awe": 3,
+  "Supernova": 3,
+  "Squad Goals": 3,
+  "Lightning Strikes Twice": 3,
+  "Passive Aggressive Guard": 3,
+  "Void Weapon Channeling": 3
  },
- "notModeled": ["Impact, Shock, Gravity", "Gravitic-Voltaic Charge", "Expert Handling", "Fastest Draw", "Concentrated Forward Firepower", "Vanguard Surplus Discounts", "Press The Advantage", "Kinetic Synthesis", "Reload at Range", "Riposte", "Fierce Proxemics", "Armorsmith", "Combination Argent Blade", "Sword Storm Combo"]
+ "perkHash": {
+  "Improved Unraveling": 255237660,
+  "Volatile Flow": 255237663,
+  "Unto the Breach": 255237662,
+  "Amped Up": 255237657,
+  "Thunderous Retort": 255237656,
+  "Sustained Fire": 255237659,
+  "Shatter Orbs": 255237658,
+  "Strand Soldier": 4232817857,
+  "Suppressing Glaive": 4232817858,
+  "Protective Breach": 4232817859,
+  "Counter Charge": 4232817860,
+  "Bricks from Beyond": 4232817861,
+  "Overload Grenades": 4232817862,
+  "Targeting Autoloader": 4232817863,
+  "Conductive Cosmic Needle": 2311625538,
+  "Shock and Awe": 2311625537,
+  "Supernova": 2311625536,
+  "Squad Goals": 2311625543,
+  "Lightning Strikes Twice": 2311625542,
+  "Passive Aggressive Guard": 2311625541,
+  "Void Weapon Channeling": 2311625540
+ },
+ "sockets": "7 active perks: sockets 0-1 take tier 1, sockets 2-4 tier 1-2, sockets 5-6 tier 1-3 (roller dump 2026-12-16). Socket 7 = Reset Artifact.",
+ "maxActive": 7,
+ "antiChampion": {
+  "overload": [
+   "Overload Grenades"
+  ],
+  "barrier": [],
+  "unstoppable": [],
+  "note": "Only one anti-champion perk on this artifact. breakerType is 0 on every plug item; the stun is stated in the perk text ('Strong against [Disruption] Overload Champions'). Overload Grenades also carries a second, nameless perk 1523819442."
+ }
 }

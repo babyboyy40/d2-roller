@@ -13,7 +13,6 @@ import { fileURLToPath } from 'node:url';
 import { rng } from './lib.mjs';
 import { simulate } from './engine.mjs';
 import { randomBuild, ALL_PIECES } from './batch.mjs';
-import { ARTIFACT_DATA } from './pieces/artifact.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const SUBCLASSES = ['Broodweaver', 'Voidwalker', 'Dawnblade', 'Stormcaller', 'Shadebinder', 'Prismatic Warlock'];
@@ -97,8 +96,8 @@ if (mode === 'sample') {
     jobs: Object.fromEntries(Object.entries(f.z).map(([k, v]) => [k, +v.toFixed(2)])),
     raw: { survivalDR: +((f.s['dng-adds:survival'] + f.s['dng-boss:survival']) / 2).toFixed(1), killsPerMin: f.s['dng-adds:adclear'], bossDps: f.s['dng-boss:dps'], championsPerMin: champsPerMin(f.s) },
     build: { subclass: f.b.subclass, super: f.b.super, grenade: f.b.grenade, melee: f.b.melee, class: f.b.class, aspects: f.b.aspects, fragments: f.b.fragments, exotic: f.b.exotic,
-      // only the anti-champion perks are kept: they decide champion coverage. The roller picks the rest of the artifact.
-      championPerks: f.b.artifact.filter((n) => ARTIFACT_DATA.championPerks[n]), weapons: f.b.weapons },
+      // full artifact loadout (NPA Repulsion Regulator, legal 7-socket set) the sim ran with
+      artifact: f.b.artifact, weapons: f.b.weapons },
   });
   const general = { survival: 2, champions: 1, dps: 1, adclear: 1 };
   const bestPerSub = Object.fromEntries(SUBCLASSES.map((sub) => {

@@ -44,14 +44,13 @@ export function randomBuild(subclass, r) {
   const grenade = one(sc.grenade);
   // weapon types (needed by artifact champion perks and a few exotics)
   const types = { primary: one(['handcannon', 'pulse', 'smg', 'auto', 'scout', 'bow', 'sidearm']), special: r() < 0.15 ? 'fusion' : one(['sniper', 'shotgun', 'glaive', 'trace', 'fusion']), heavy: one(['machinegun', 'rocket', 'linearfusion', 'sword', 'grenadelauncher']) };
-  // artifact: for each champion type, 35% of builds bring a matching anti-champion perk + weapon; other modeled perks 35% each
-  const CP = ARTIFACT_DATA.championPerks;
-  const artifact = [];
-  for (const champ of ['barrier', 'overload', 'unstoppable']) if (r() < 0.35) {
-    const opts = Object.entries(CP).filter(([, c]) => c.champion === champ && !c.anyKinetic);
-    const [name, c] = one(opts); artifact.push(name); types[c.slot] = one(c.weaponTypes);
-  }
-  for (const n of Object.keys(ARTIFACT)) if (!(CP[n] && !CP[n].anyKinetic) && r() < 0.35) artifact.push(n);
+  // artifact (NPA Repulsion Regulator): each modeled perk 35%, then trimmed to a legal loadout:
+  // 7 sockets; at most 2 tier-3 perks (sockets 5-6) and at most 5 tier-2/3 perks (sockets 2-6)
+  const T = ARTIFACT_DATA.perkTier || {};
+  let artifact = Object.keys(ARTIFACT).filter(() => r() < 0.35).sort(() => r() - 0.5);
+  const keep = []; let t3 = 0, t23 = 0;
+  for (const n of artifact) { const t = T[n] || 1; if (keep.length >= 7 || (t === 3 && t3 >= 2) || (t >= 2 && t23 >= 5)) continue; keep.push(n); if (t === 3) t3++; if (t >= 2) t23++; }
+  artifact = keep;
   return {
     subclass, superElement, grenade, grenadeElement: GRENADE_EL[grenade] || sc.element,
     melee: one(sc.melee), class: one(sc.class), super: sup,

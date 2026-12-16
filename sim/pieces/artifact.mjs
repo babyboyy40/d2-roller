@@ -1,23 +1,23 @@
-// Seasonal artifact "Implement of Curiosity" (Bungie manifest, read 2026-12-14). Destiny 2 is in its final season,
-// so these perks are semi-permanent. Bungie publishes no numbers: every value below is a GUESS unless noted.
-// Each perk is a full piece: it reacts to the same events as aspects, fragments and exotics, so it chains with them.
+// Colin's real artifact: "NPA Repulsion Regulator" (equipped item in bucket 1506418338, verified live 2026-12-16).
+// Perk text and numbers from the Destiny Data Compendium (data/artifact-npa-compendium.json).
+// Values marked GUESS are not published anywhere; the rest are the Compendium's numbers.
+// The old seasonal artifact (Implement of Curiosity) lives in artifact-curiosity.mjs for reference.
 import { load } from '../lib.mjs';
 import { explodeKills } from '../verbs.mjs';
 import { stun } from '../gm.mjs';
 
 export const ARTIFACT_DATA = load('artifact.json');
-const rankPick = (rank, t) => t[rank] ?? t.minor;
-const VOID_BUFFS = ['devour', 'overshield', 'invisible', 'volatileRounds'];
-const SIPHON_PICKUP = { solar: 'firesprite', arc: 'ionicTrace', void: 'voidBreach', stasis: 'stasisShard' };
-const STICKER = ['Arc Flux Grenade', 'Flux Grenade', 'Magnetic Grenade', 'Fusion Grenade'];
-const rapid = (ctx, key, n = 2, secs = 3) => { const a = (ctx.counters[key] ||= []); a.push(ctx.t); while (a.length && a[0] < ctx.t - secs) a.shift(); if (a.length >= n) { a.length = 0; return true; } return false; };
+const SC_EL = { Broodweaver: 'strand', Voidwalker: 'void', Dawnblade: 'solar', Stormcaller: 'arc', Shadebinder: 'stasis', 'Prismatic Warlock': 'prismatic' };
+const onSub = (ctx, ...els) => els.includes(SC_EL[ctx.build.subclass]) || (els.includes('prismatic') && ctx.build.subclass === 'Prismatic Warlock');
+const VOID_DEBUFFS = ['volatile', 'weaken', 'strongWeaken', 'suppress'];
+const STRAND_DEBUFFS = ['unravel', 'suspend', 'sever'];
+const area = (ctx, n) => Math.max(1, Math.round(n * ctx.scen.density));
 
-// Anti-champion weapon perks: hits from the named weapon type on that champion stun it (Bungie text)
+// Anti-champion weapon perks (filled from the roller's plug set dump): hits from the named weapon type stun that champion
 const champPerk = (name) => {
   const c = ARTIFACT_DATA.championPerks[name];
   return { on: { weaponHit(ctx, { enemy, weapon, slot }) {
     if (!enemy?.champ || enemy.champ !== c.champion) return;
-    if (c.anyKinetic) { if (weapon?.element === 'kinetic' && ctx.chance(0.08)) stun(ctx, enemy, 'unstoppable'); return; } // Kinetic Rupture: "chance" GUESS 8% per hit
     if (slot === c.slot && c.weaponTypes.includes(weapon?.type)) stun(ctx, enemy, c.champion);
   } } };
 };
@@ -25,104 +25,103 @@ const champPerk = (name) => {
 export const ARTIFACT = {
   ...Object.fromEntries(Object.keys(ARTIFACT_DATA.championPerks).map((n) => [n, champPerk(n)])),
 
-  // Kinetic Rupture also blows up on big targets outside champion fights
-  'Kinetic Rupture': {
-    on: { weaponHit(ctx, { enemy, weapon }) {
-      if (weapon?.element !== 'kinetic' || !enemy) return;
-      if (enemy.champ === 'unstoppable' && ctx.chance(0.08)) stun(ctx, enemy, 'unstoppable');
-      if (['elite', 'miniboss', 'boss', 'champion'].includes(enemy.rank) && ctx.chance(0.05) && ctx.ready('rupture', 3)) {
-        ctx.later(1, () => { explodeKills(ctx, 1.5, 'rupture', 'kinetic'); if (ctx.scen.boss) ctx.bossDamage(0.3, 'Kinetic Rupture'); });
-      }
-    } },
-  },
+  // Unraveling Threads deal 15% more damage -> 15% more of the unravel chain's kills
+  'Improved Unraveling': { on: { kill(ctx, ev) { if (ev.debuffs.includes('unravel')) explodeKills(ctx, 0.6 * 0.15, 'unravel', 'strand'); } } },
 
-  // "Rapid final blows with a Kinetic weapon or a weapon matching your Super create an Elemental pickup matching your Super"
-  'Elemental Siphon': { on: { kill(ctx, ev) {
-    if (ev.source !== 'weapon' || !(ev.element === 'kinetic' || ev.element === ctx.build.superElement)) return;
-    if (!rapid(ctx, 'siphonK', 3, 4) || !ctx.ready('elSiphon', 4)) return;
-    if (ctx.build.superElement === 'strand') ctx.emit('spawnTangle', {});
-    else if (SIPHON_PICKUP[ctx.build.superElement]) ctx.pickup(SIPHON_PICKUP[ctx.build.superElement], 1.2, 0.85);
-  } } },
-
-  // "Rapid final blows against weakened combatants grant you Devour"
-  'Power from Pain': { on: { kill(ctx, ev) {
-    if (!ev.debuffs.some((d) => d === 'weaken' || d === 'strongWeaken')) return;
-    if (rapid(ctx, 'pfp', 2, 3)) ctx.buff('devour', 10);
-  } } },
-
-  // "Machine Gun rapid final blows heal you"
-  'Rapid Remedy': { on: { kill(ctx, ev) { if (ev.source === 'weapon' && ev.weapon?.type === 'machinegun' && rapid(ctx, 'remedy', 2, 3)) ctx.buff('restoration', 2); } } },
-
-  // "Defeating Arc debuffed targets grants Bolt Charge. Rapidly defeating Arc debuffed targets spawns an Orb and heals"
-  Dielectric: { on: { kill(ctx, ev) {
-    if (!ev.debuffs.some((d) => d === 'jolt' || d === 'blind')) return;
-    if (ctx.progress('dielectric', 0.1) >= 1) { // 10 Bolt Charge stacks fire a bolt (K)
-      const hit = ctx.targets(Math.max(1, Math.round(3 * ctx.scen.density)));
-      for (const e of hit) { ctx.debuff(e, 'jolt', 4); if (!e.immortal && !e.champ && ctx.chance({ minor: 0.5, elite: 0.05 }[e.rank] ?? 0)) ctx.kill(e, { source: 'bolt', element: 'arc' }); }
-      ctx.emit('bolt', { n: hit.length });
-    }
-    if (rapid(ctx, 'dielRapid', 2, 3) && ctx.ready('dielOrb', 5)) { ctx.orb(0.025, 'Dielectric'); ctx.buff('restoration', 1.5); }
-  } } },
-
-  // "When you or a member of your fireteam stuns a champion, you gain energy for your least-charged ability"
-  'Counter Energy': { on: { champStun(ctx) {
-    const bar = ['grenade', 'melee', 'class'].sort((a, b) => ctx.bar[a] - ctx.bar[b])[0];
-    ctx.energy(bar, 0.25, 'Counter Energy', { raw: true }); // 25% GUESS
-  } } },
-
-  // "While you have a Void buff, melee hits weaken targets; melee final blows create a weakening burst"
-  'Singularity Blade': { on: {
-    damage(ctx, ev) { if (ev.source === 'melee' && VOID_BUFFS.some((b) => ctx.active(b))) for (const e of ev.enemies || []) ctx.debuff(e, 'weaken', 6); },
-    kill(ctx, ev) { if (ev.source === 'melee' && VOID_BUFFS.some((b) => ctx.active(b))) ctx.applyArea(Math.max(1, Math.round(3 * ctx.scen.density)), 'weaken', 6); },
+  // Woven Mail (Strand/Prismatic) grants Unraveling Rounds for 10 s (Strand weapons only: GUESS, same as Thread of Propagation)
+  'Strand Soldier': { on: {
+    buff(ctx, { name }) { if (name === 'wovenMail' && onSub(ctx, 'strand', 'prismatic')) ctx.buff('unravelRounds', 10); },
+    weaponHit(ctx, ev) { if (ev.element === 'strand' && ctx.active('unravelRounds') && ctx.ready('soldierUnrav', 1)) ctx.debuff(ev.enemy, 'unravel', 6); },
   } },
 
-  // "Final blows on jolted combatants blind nearby combatants"
-  'Blinding Jolts': { on: { kill(ctx, ev) { if (ev.debuffs.includes('jolt') && ctx.ready('blindJolt', 1)) ctx.applyArea(Math.max(1, Math.round(2 * ctx.scen.density)), 'blind', 4); } } },
+  // Arc or Void Super equipped: +5% Arc/Void ability damage per Strand debuff on the target (up to 3 = 15.76%)
+  'Conductive Cosmic Needle': { on: { damage(ctx, ev) {
+    if (!['arc', 'void'].includes(ctx.build.superElement) || !['grenade', 'melee', 'super'].includes(ev.source) || !['arc', 'void'].includes(ev.element)) return;
+    const n = (ev.enemies || []).filter((e) => STRAND_DEBUFFS.some((d) => ctx.hasDebuff(e, d))).length;
+    if (n) explodeKills(ctx, 0.1 * n, 'cosmicNeedle', ev.element);
+    if (ctx.scen.boss && ev.boss) { const b = ctx.enemies.find((e) => e.immortal); const k = b ? STRAND_DEBUFFS.filter((d) => ctx.hasDebuff(b, d)).length : 0; if (k) ctx.bossDamage(ev.boss * (1.05 ** k - 1), 'Conductive Cosmic Needle'); }
+  } } },
 
-  // "Precision final blows build progress towards a large Orb that also grants bonus weapon damage on pickup"
-  'Precision Equity': {
+  // Orb of Power or Void Breach pickup: Volatile Rounds for 9 s (Void weapons)
+  'Volatile Flow': { on: {
+    pickup(ctx, { type }) { if (type === 'orb' || type === 'voidBreach') ctx.buff('volatileRounds', 9); },
+    weaponHit(ctx, ev) { if (ev.element === 'void' && ctx.active('volatileRounds') && ctx.ready('flowVol', 0.5)) ctx.debuff(ev.enemy, 'volatile', 6); },
+  } },
+
+  // Glaive damage suppresses for 10 s (Suppress stuns Overload champions)
+  'Suppressing Glaive': { on: { weaponHit(ctx, ev) { if (ev.weapon?.type === 'glaive' && ev.enemy) ctx.debuff(ev.enemy, 'suppress', 10); } } },
+
+  // Arc/Prismatic, while Amplified: Arc kills release a jolting burst (8 m, 5 s cooldown)
+  'Shock and Awe': { on: { kill(ctx, ev) {
+    if (!onSub(ctx, 'arc', 'prismatic') || !ctx.active('amplified') || ev.element !== 'arc' || !ctx.ready('shockAwe', 5)) return;
+    ctx.applyArea(area(ctx, 3), 'jolt', 4); explodeKills(ctx, 1, 'shockAndAwe', 'arc');
+  } } },
+
+  // Void/Prismatic: void-debuffed kills spawn a Void Breach (no cooldown published; 2 s GUESS)
+  'Unto the Breach': { on: { kill(ctx, ev) { if (onSub(ctx, 'void', 'prismatic') && ev.debuffs.some((d) => VOID_DEBUFFS.includes(d)) && ctx.ready('untoBreach', 2)) ctx.pickup('voidBreach', 1.5, 0.8); } } },
+
+  // Void Breach pickup: +45 Void Overshield
+  'Protective Breach': { on: { pickup(ctx, { type }) { if (type === 'voidBreach') ctx.buff('overshield', 10); } } },
+
+  // Void Breach pickup: next Void damage within 10 s releases an 8 m weakening burst (8 s)
+  Supernova: { on: {
+    pickup(ctx, { type }) { if (type === 'voidBreach') ctx.buff('supernovaReady', 10); },
+    weaponHit(ctx, ev) { if (ev.element === 'void' && ctx.consume('supernovaReady')) { ctx.applyArea(area(ctx, 3), 'weaken', 8); if (ctx.scen.boss) { const b = ctx.enemies.find((e) => e.immortal); if (b) ctx.debuff(b, 'weaken', 8); } } },
+  } },
+
+  // Arc/Prismatic: Amplified lasts 20 s
+  'Amped Up': { on: { buff(ctx, { name }) { if (name === 'amplified' && onSub(ctx, 'arc', 'prismatic')) ctx.buffs.amplified.until = Math.max(ctx.buffs.amplified.until, ctx.t + 20); } } },
+
+  // While Amplified (or at critical health, not modeled): +30% Arc Super damage
+  'Thunderous Retort': { on: { damage(ctx, ev) { if (ev.source === 'super' && ev.element === 'arc' && ev.boss && ctx.scen.boss && ctx.active('amplified')) ctx.bossDamage(ev.boss * 0.3, 'Thunderous Retort'); } } },
+
+  // Arc grenade cast: +130% grenade recharge for 5 s; Arc kills add 3 s, up to 20 s
+  'Lightning Strikes Twice': {
+    on: {
+      cast(ctx, { bar }) { if (bar === 'grenade' && ctx.build.grenadeElement === 'arc') ctx.buff('lst', 5); },
+      kill(ctx, ev) { if (ev.element === 'arc' && ctx.active('lst')) ctx.buffs.lst.until = Math.min(ctx.t + 20, ctx.buffs.lst.until + 3); },
+    },
+    regen(ctx) { if (ctx.active('lst')) ctx.regenBonus.grenade += 1.3; },
+  },
+
+  // Auto Rifle: 10 hits in 1.5 s on one target -> 25% DR for 6 s (2 s cooldown). Sim has no per-target hit stream: 35% chance per auto hit GUESS
+  'Sustained Fire': {
+    on: { weaponHit(ctx, ev) { if (ev.weapon?.type === 'auto' && ctx.chance(0.35) && ctx.ready('sustained', 2)) ctx.buff('sustainedFire', 6); } },
+    survive(ctx) { return ctx.active('sustainedFire') ? 0.25 : 0; },
+  },
+
+  // Void grenade damage disrupts (stuns Overload champions)
+  'Overload Grenades': { on: { damage(ctx, ev) { if (ev.source === 'grenade' && ev.element === 'void') for (const e of ev.enemies || []) if (e.champ === 'overload') stun(ctx, e, 'overload'); } } },
+
+  // Glaive readied: 50% DR vs combatants within 20 m. Counted for the time the glaive is out x half of incoming being close (GUESS)
+  'Passive Aggressive Guard': { survive(ctx) { return ctx.build.weapons.special?.type === 'glaive' ? 0.5 * (ctx.scen.slotShare.special || 0) * 0.6 : 0; } },
+
+  // First shield break on a combatant: Orb (7.15% Super). Shields aren't modeled: 20% of elite kills had a shield (GUESS)
+  'Shatter Orbs': { on: { kill(ctx, ev) { if (ev.rank === 'elite' && ctx.chance(0.2)) ctx.orb(0.0715, 'Shatter Orbs'); } } },
+
+  // Auto Rifle kills build stacks (max 5, 15 s): +10/13/16/18/20% Auto Rifle damage
+  'Targeting Autoloader': {
+    on: { kill(ctx, ev) { if (ev.source === 'weapon' && ev.weapon?.type === 'auto' && ctx.progress('autoload', ctx.stacks('autoloader') >= 5 ? 1 : 0.5) >= 1) ctx.buff('autoloader', 15, 1, 5); } },
+    dmg(ctx) {
+      const s = ctx.stacks('autoloader'); if (!s) return {};
+      const share = ['primary', 'special', 'heavy'].reduce((a, k) => a + (ctx.build.weapons[k]?.type === 'auto' ? ctx.scen.slotShare[k] || 0 : 0), 0);
+      return { surge: [0, 0.10, 0.13, 0.16, 0.18, 0.20][s] * share };
+    },
+  },
+
+  // Void weapon kill with a charged Void ability: Weapon Surge x(charged Void abilities, max 4) for 11 s. Surge value per stack 5% GUESS
+  'Void Weapon Channeling': {
     on: { kill(ctx, ev) {
-      if (ev.source !== 'weapon' || !ev.precision) return;
-      if (ctx.progress('precEq', rankPick(ev.rank, { minor: 0.15, elite: 0.35, miniboss: 1 })) >= 1) { // progress GUESS
-        ctx.orb(0.05, 'Precision Equity'); ctx.later(1.5, () => ctx.buff('precisionEquity', 10));
-      }
+      if (ev.source !== 'weapon' || ev.element !== 'void' || !onSub(ctx, 'void', 'prismatic')) return;
+      const n = ['grenade', 'melee', 'class', 'super'].filter((b) => ctx.bar[b] >= 1).length; // Prismatic: counts all charged bars (GUESS)
+      if (n) { ctx.buffs.voidChannel = { until: ctx.t + 11, stacks: Math.min(4, n) }; }
     } },
-    dmg(ctx) { return ctx.active('precisionEquity') ? { emp: 0.10 } : {}; }, // GUESS 10%
+    dmg(ctx) {
+      const s = ctx.stacks('voidChannel'); if (!s) return {};
+      const share = ['primary', 'special', 'heavy'].reduce((a, k) => a + (ctx.build.weapons[k]?.element === 'void' ? ctx.scen.slotShare[k] || 0 : 0), 0);
+      return { surge: 0.05 * s * share };
+    },
   },
-
-  // "Arc weapon final blows have a chance to spawn an Arc Elemental Orb ... explosion that jolts"
-  'Elemental Orbs: Arc': { on: { kill(ctx, ev) {
-    if (ev.source !== 'weapon' || ev.element !== 'arc' || !ctx.chance(0.12)) return; // chance GUESS
-    ctx.later(1.5, () => {
-      ctx.applyArea(Math.max(1, Math.round(3 * ctx.scen.density)), 'jolt', 4);
-      explodeKills(ctx, 1.5, 'arcOrb', 'arc');
-      if (ctx.scen.boss) ctx.bossDamage(0.2, 'Elemental Orbs: Arc');
-    });
-  } } },
-
-  // "Defeating a weakened target spawns a tracking projectile that weakens other targets"
-  'Void Infestation': { on: { kill(ctx, ev) {
-    if (!ev.debuffs.some((d) => d === 'weaken' || d === 'strongWeaken') || !ctx.ready('infest', 0.5)) return;
-    const pref = ctx.scen.boss ? ctx.enemies.filter((e) => e.immortal) : [];
-    const t = pref[0] && ctx.chance(0.5) ? pref[0] : ctx.targets(1)[0];
-    if (t) ctx.debuff(t, 'weaken', 6);
-  } } },
-
-  // "Arc-powered melee hits jolt combatants and deal further damage for a short duration"
-  'Tazer Tag': { on: { damage(ctx, ev) {
-    if (ev.source !== 'melee' || ev.element !== 'arc') return;
-    for (const e of ev.enemies || []) ctx.debuff(e, 'jolt', 4);
-    if (ctx.scen.boss) { const b = ctx.enemies.find((e) => e.immortal); if (b) ctx.debuff(b, 'jolt', 4); ctx.bossDamage(0.3, 'Tazer Tag'); }
-  } } },
-
-  // "Arc Flux, Magnetic, and Fusion Grenades deal more damage when attached; final blows release micro-missiles"
-  'Sticker Shock': { on: {
-    damage(ctx, ev) { if (ev.source === 'grenade' && STICKER.includes(ev.ability) && ctx.scen.boss && ev.boss) ctx.bossDamage(ev.boss * 0.3, 'Sticker Shock'); },
-    kill(ctx, ev) { if (ev.source === 'grenade' && STICKER.includes(ctx.build.grenade) && ctx.ready('sticker', 1)) explodeKills(ctx, 1.5, 'stickerMissiles', ev.element || 'arc'); },
-  } },
-
-  // "Sniper Rifle hits grant stacking Sniper Rifle damage..." Only boosts the sniper's share of your damage.
-  "Sniper's Meditation": { dmg(ctx) { return ctx.build.weapons.special?.type === 'sniper' ? { surge: 0.15 * (ctx.scen.slotShare.special || 0) } : {}; } },
 };
 
 export const ARTIFACT_MODELED = Object.keys(ARTIFACT);
