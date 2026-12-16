@@ -879,3 +879,4 @@ body[data-el="stasis"] { --page-el: var(--stasis); } body[data-el="strand"] { --
 .wt2-perks .wperk { height: 30px; font-size: 12px; padding-right: 11px; }
 .wt2-perks .wperk .wp-img { width: 26px; height: 26px; }
 .wt2-lock { justify-self: end; }
+.cls-svg { width: 22px; height: 15px; flex: none; display: block; }
