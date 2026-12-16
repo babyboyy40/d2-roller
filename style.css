@@ -825,3 +825,13 @@ body[data-el="stasis"] { --page-el: var(--stasis); } body[data-el="strand"] { --
 .wperk .wp-img { width: 22px; height: 22px; border-radius: 50%; }
 .wperk.small { padding: 0 2px; opacity: .85; }
 .wperk.link { border-color: var(--gold); color: var(--gold); background: rgba(232,193,90,.08); }
+.act-filter { margin: 0 0 var(--gap, 12px); }
+.solo { margin: 10px 0 6px; padding-top: 8px; border-top: 1px solid var(--line); }
+.solo-h { font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+.solo-h .muted { text-transform: none; letter-spacing: 0; }
+.solo-picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.solo-pick { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255,255,255,.03); color: var(--text); cursor: pointer; font: inherit; min-width: 0; }
+.solo-pick b { font-size: 12px; } .solo-pick span { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.solo-pick em { font-style: normal; font-size: 11px; color: var(--ok); }
+.solo-pick:hover { border-color: #4a5260; }
+.solo-pick.on { border-color: var(--gold); background: #2a2416; }

@@ -11,10 +11,10 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { fullText } from './manifest.js?v=1797385978';
-import { mergeProfiles } from './goals.js?v=1797385978';
-import { buildChains, analyzeLoop } from './loop.js?v=1797385978';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797385978';
+import { fullText } from './manifest.js?v=1797386356';
+import { mergeProfiles } from './goals.js?v=1797386356';
+import { buildChains, analyzeLoop } from './loop.js?v=1797386356';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797386356';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -384,7 +384,7 @@ export function weaponFitFor(w, weaponFit) {
   return null;
 }
 
-export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, score, filters = DEFAULT_FILTERS, statPriority = null, keepSets = false, statFocus = true, encounter = null, goal = null }) {
+export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, score, filters = DEFAULT_FILTERS, statPriority = null, keepSets = false, statFocus = true, encounter = null, goal = null, forced = null }) {
   filters = { ...DEFAULT_FILTERS, ...filters };
   const mode = filters.mode === 'pvp' ? 'pvp' : 'pve';
   // Encounter tuning (Activities tab): what the fight needs pulls the whole roll toward it.
@@ -425,6 +425,14 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   if (!char) throw new Error('Character not found');
   const byId = new Map(inv.items.map((i) => [i.id, i]));
   const keep = (key) => locks[key] && previous && previous.charId === charId;
+  // A preset build (e.g. the simulator's solo-dungeon pick) names the pieces it wants
+  const FORCE_KEYS = { supers: 'super', grenades: 'grenade', melee: 'melee', class_abilities: 'class' };
+  const forcedNames = (kind) => {
+    if (!forced) return [];
+    if (kind === 'aspects' || kind === 'fragments') return (forced[kind] || []).map(deburr);
+    return forced[FORCE_KEYS[kind]] ? [deburr(forced[FORCE_KEYS[kind]])] : [];
+  };
+  const forcedBonus = (kind, d) => (forcedNames(kind).includes(deburr(d.name)) ? 1e5 : 0);
 
   // ---- 1. Exotic armor anchor
   let exotic = keep('exotic') ? byId.get(previous.exoticId) : null;
@@ -434,6 +442,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
       const wantName = manifest.items[filters.exotic]?.name;
       list = list.filter((e) => String(e.hash) === String(filters.exotic) || e.name === wantName);
     }
+    if (forced?.exotic) { const f = list.filter((e) => deburr(e.name) === deburr(forced.exotic)); if (f.length) list = f; }
     if (!list.length) throw new Error(filters.exotic !== 'any' ? 'That exotic isn\'t available to this character.' : `No exotic armor found for your ${char.className}.`);
     exotic = enc
       ? pickWeighted(list, (e) => encScore(itemPerkText(e, manifest)) + (enc.exotics.some((n) => deburr(e.name) === deburr(n)) ? 8 : 0), 6) || list[0]
@@ -457,6 +466,11 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   let subclasses = inv.items.filter((i) => i.def.type === 16 && i.owner === charId)
     .map((s) => ({ item: s, element: subclassElement(s.def) })).filter((s) => s.element);
   if (filters.element !== 'any') subclasses = subclasses.filter((s) => s.element === filters.element);
+  if (forced?.subclass) {
+    const want = deburr(forced.subclass).replace(/ (warlock|hunter|titan)$/, '');
+    const f = subclasses.filter((s) => deburr(s.item.name).includes(want));
+    if (f.length) subclasses = f;
+  }
   let sub = keep('subclass') ? subclasses.find((s) => s.item.id === previous.subclass?.id) : null;
   if (!sub) {
     const scoreEl = (el) => el === 'prismatic'
@@ -494,12 +508,13 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
       plan.groups[kind] = g.indexes;
       const named = kind === 'fragments' ? [] : namedOptions(kind, g.options);
       if (kind === 'aspects') {
-        const picks = pickTopDistinct(g.options, (d) => { const t = fullText(manifest, d.hash); return exoticScore(t) + encScore(t) + (named.includes(d) ? 50 : 0); }, g.indexes.length, 5);
+        const picks = pickTopDistinct(g.options, (d) => { const t = fullText(manifest, d.hash); return exoticScore(t) + encScore(t) + (named.includes(d) ? 50 : 0) + forcedBonus('aspects', d); }, g.indexes.length, 5);
         plan.aspects = picks.map((d) => ({ hash: d.hash, name: d.name, cap: d.cap || 0 }));
       } else if (kind !== 'fragments') {
         const idx = g.indexes[0];
         const current = sub.item.sockets[idx]?.plug;
-        const best = pickWeighted(named.length ? named : g.options, (d) => { const t = fullText(manifest, d.hash); return exoticScore(t) + encScore(t) + (d.hash === current ? 0.5 : 0); }, 3);
+        const forcedOne = g.options.find((d) => forcedBonus(kind, d));
+        const best = forcedOne || pickWeighted(named.length ? named : g.options, (d) => { const t = fullText(manifest, d.hash); return exoticScore(t) + encScore(t) + (d.hash === current ? 0.5 : 0); }, 3);
         if (best) plan.abilities.push({ kind, index: idx, hash: best.hash, name: best.name });
       }
     }
@@ -510,7 +525,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
       const aspectWords = wordsIn(plan.aspects.map((a) => fullText(manifest, a.hash)).join(' '), ALL_WORDS);
       const picks = pickTopDistinct(frag.options, (d) => {
         const t = fullText(manifest, d.hash);
-        return exoticScore(t) + wordsIn(t, aspectWords).length + encScore(t);
+        return exoticScore(t) + wordsIn(t, aspectWords).length + encScore(t) + forcedBonus('fragments', d);
       }, capacity, 7);
       plan.fragments = picks.map((d) => ({ hash: d.hash, name: d.name }));
       plan.fragmentCapacity = capacity;

@@ -4,25 +4,25 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797385978';
-import { loadManifest } from './manifest.js?v=1797385978';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797385978';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797385978';
-import { GOALS, goalProfile } from './goals.js?v=1797385978';
-import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797385978';
-import { weeklyGMActivities } from './weekly.js?v=1797385978';
-import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797385978';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797385978';
-import { applyBuild } from './equip.js?v=1797385978';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797385978';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797385978';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797385978';
-import { fullText } from './manifest.js?v=1797385978';
-import { buildName, buildTagline } from './naming.js?v=1797385978';
-import { makeHighlighter } from './highlight.js?v=1797385978';
-import { nodeLabel } from './loop.js?v=1797385978';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797385978';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797385978';
+} from './bungie.js?v=1797386356';
+import { loadManifest } from './manifest.js?v=1797386356';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797386356';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797386356';
+import { GOALS, goalProfile } from './goals.js?v=1797386356';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797386356';
+import { weeklyGMActivities } from './weekly.js?v=1797386356';
+import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797386356';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797386356';
+import { applyBuild } from './equip.js?v=1797386356';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797386356';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797386356';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797386356';
+import { fullText } from './manifest.js?v=1797386356';
+import { buildName, buildTagline } from './naming.js?v=1797386356';
+import { makeHighlighter } from './highlight.js?v=1797386356';
+import { nodeLabel } from './loop.js?v=1797386356';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797386356';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797386356';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -215,24 +215,58 @@ function addArtifact(b) {
   // Champions your weapons already stun on their own (intrinsic, e.g. Bastion = Unstoppable)
   const covered = {};
   for (const w of weapons) { const c = ['', 'barrier', 'overload', 'unstoppable'][w.breaker]; if (c && !covered[c]) covered[c] = w.name; }
-  try { b.artifact = pickArtifactPerks(state.artifactDef, state.manifest, { weapons, covered, kitText: b.kitText || '', element: b.element, gm: gmArgs() }); }
+  try { b.artifact = pickArtifactPerks(state.artifactDef, state.manifest, { weapons, covered, kitText: b.kitText || '', element: b.element, gm: gmArgs(), forcePerks: forcedBuild()?.championPerks || [] }); }
   catch (e) { console.warn('artifact pick', e); }
 }
 
 // Boss weapon-fit table from the simulator thread (data/sim/encounter-weapons.json)
 let encWeapons = null;
-fetch('./data/sim/encounter-weapons.json?v=1797385978').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
+fetch('./data/sim/encounter-weapons.json?v=1797386356').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
 const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function bossFit(actName, encName) {
   if (!encWeapons) return null;
-  const e = encWeapons.find((x) => fold(x.activity) === fold(actName) && fold(encName).includes(fold(x.boss)));
+  const e = encWeapons.find((x) => fold(x.activity).replace(/^the /, '') === fold(actName).replace(/^the /, '') && fold(encName).includes(fold(x.boss)));
   if (!e) return null;
   const tab = (list) => Object.fromEntries((list || []).map((x) => [x.type, x.fit]));
   return { boss: e.boss, heavy: tab(e.heavy), special: tab(e.special), best: { heavy: e.heavy?.[0], special: e.special?.[0] } };
 }
 
+// Solo Master dungeon picks from the simulator thread (data/sim/solo-dungeons.json)
+let soloData = null;
+fetch('./data/sim/solo-dungeons.json?v=1797386356').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
+const SIM_TYPE_NAME = { pulse: ['Pulse Rifle'], sniper: ['Sniper Rifle'], linearfusion: ['Linear Fusion Rifle'], rocket: ['Rocket Launcher'], sword: ['Sword'], bow: ['Combat Bow'], glaive: ['Glaive'], machinegun: ['Machine Gun'], fusion: ['Fusion Rifle'], handcannon: ['Hand Cannon'], smg: ['Submachine Gun'], auto: ['Auto Rifle'], scout: ['Scout Rifle'], shotgun: ['Shotgun'], sidearm: ['Sidearm'], trace: ['Trace Rifle'], grenadelauncher: ['Grenade Launcher'], heavysniper: ['Sniper Rifle'], heavybow: ['Combat Bow'], heavytrace: ['Trace Rifle'], heavyfusion: ['Fusion Rifle'] };
+const SIM_TYPE_LABEL = (t) => (SIM_TYPE_NAME[t] ? (t.startsWith('heavy') ? 'Heavy ' : '') + SIM_TYPE_NAME[t][0] : t);
+function soloDungeon(actName) { return soloData?.dungeons?.find((d) => fold(d.name) === fold(actName)) || null; }
+function soloPick() {
+  const e = state.encounter;
+  if (!e || e.enc !== 'solo') return null;
+  const act = ACTIVITIES.find((a) => a.id === e.act);
+  const d = act && soloDungeon(act.name);
+  const pick = d?.picks?.[e.pick || 0];
+  return pick ? { act, d, pick, idx: e.pick || 0 } : null;
+}
+function soloProfile() {
+  const sp = soloPick();
+  if (!sp) return null;
+  const { act, d, pick, idx } = sp;
+  const w = d.weights || {};
+  const max = Math.max(w.survival || 0, w.adclear || 0, w.dps || 0, 1);
+  const b = pick.build;
+  const prefer = Object.values(b.weapons || {}).flatMap((x) => SIM_TYPE_NAME[x.type] || []);
+  // Heavy/special fit: best value across the dungeon's bosses
+  const merge = (key) => { const o = {}; for (const boss of d.bosses || []) for (const x of boss[key] || []) o[x.type] = Math.max(o[x.type] || 0, x.fit); return o; };
+  return {
+    label: `${act.name} · Solo Master (pick ${idx + 1})`,
+    jobs: { survival: (w.survival || 0) / max, adclear: (w.adclear || 0) / max, dps: (w.dps || 0) / max },
+    prefer, avoid: [], exotics: [b.exotic].filter(Boolean), words: [], mods: [], topStat: 'Health',
+    weaponFit: { boss: 'all bosses', heavy: merge('heavy'), special: merge('special') },
+  };
+}
+const forcedBuild = () => soloPick()?.pick.build || null;
+
 function currentEncounter() {
   if (!state.encounter) return null;
+  if (state.encounter.enc === 'solo') return soloProfile();
   const p = encounterProfile(state.encounter.act, state.encounter.enc);
   if (p) {
     const [actName, encName] = p.label.split(' · ');
@@ -250,6 +284,7 @@ function reroll() {
       statPriority: state.statPriority, statFocus: state.statFocus,
       encounter: currentEncounter(),
       goal: goalProfile(state.filters.goal || 'all'),
+      forced: forcedBuild(),
     };
     let best = null;
     const t0 = performance.now();
@@ -293,7 +328,7 @@ function rerollArmorOnly() {
       locks: { exotic: true, subclass: true, kinetic: true, energy: true, power: true },
       previous: state.build, score: state.score, filters: state.filters,
       statPriority: state.statPriority, statFocus: state.statFocus, keepSets: true,
-      encounter: currentEncounter(),
+      encounter: currentEncounter(), forced: forcedBuild(),
       goal: goalProfile(state.filters.goal || 'all'),
     });
     setLocal('build', state.build);
@@ -1166,6 +1201,29 @@ function renderSaved(flashId = null) {
   };
 }
 
+let actFilter = getLocal('actFilter', 'all');
+const RELEASE = ['last-wish', 'garden-of-salvation', 'deep-stone-crypt', 'vault-of-glass', 'vow-of-the-disciple', 'kings-fall', 'root-of-nightmares', 'crotas-end', 'salvations-edge', 'desert-perpetual',
+  'shattered-throne', 'pit-of-heresy', 'prophecy', 'grasp-of-avarice', 'duality', 'spire-of-the-watcher', 'ghosts-of-the-deep', 'warlords-ruin', 'vespers-host', 'sundered-doctrine', 'equilibrium'];
+// Solo Master picks for a dungeon card (simulator's top 3, one per subclass)
+function soloHtml(a, cur) {
+  if (a.type !== 'Dungeon') return '';
+  const d = soloDungeon(a.name);
+  if (!d?.picks?.length) return '';
+  const charCls = state.inv?.characters.find((c) => c.id === state.charId)?.className;
+  const pct = (x) => (x >= 0 ? '+' : '') + x.toFixed(2);
+  const heavy = (d.bosses || []).map((bs) => `${bs.boss}: ${(bs.heavy || []).map((h) => `${SIM_TYPE_LABEL(h.type)} (${h.example})`).join(', ')}`).join('\n');
+  return `<div class="solo">
+    <div class="solo-h">Solo Master <span class="muted small">simulator picks${charCls && charCls !== 'Warlock' ? ' · Warlock only so far' : ''}</span></div>
+    <div class="solo-picks">${d.picks.map((p, i) => {
+      const b = p.build;
+      const on = cur && cur.act === a.id && cur.enc === 'solo' && (cur.pick || 0) === i;
+      const tip = `${b.super} · ${b.grenade} · ${b.melee} · ${b.class}\nAspects: ${b.aspects.join(', ')}\nFragments: ${b.fragments.join(', ')}\nWeapons: ${Object.entries(b.weapons).map(([k, w]) => `${k} ${w.element} ${SIM_TYPE_LABEL(w.type)}`).join(', ')}\nChampion perks: ${(b.championPerks || []).join(', ') || 'none'}\nScores vs average: survival ${pct(p.jobs.survival)}, add clear ${pct(p.jobs.adclear)}, boss ${pct(p.jobs.dps)}, champions ${pct(p.jobs.champions)}\n\nHeavy per boss:\n${heavy}`;
+      return `<button class="solo-pick ${on ? 'on' : ''}" data-solo-act="${esc(a.id)}" data-solo="${i}" data-tip-name="${esc(b.subclass + ' · ' + b.exotic)}" data-tip-kind="Solo Master pick ${i + 1} · score ${esc(pct(p.score))}" data-tip-text="${esc(tip)}">
+        <b>${esc(b.subclass)}</b><span>${esc(b.exotic)}</span><em>${esc(pct(p.score))}</em></button>`;
+    }).join('')}</div>
+  </div>`;
+}
+
 function renderActivities() {
   const el = $('#activities');
   if (!el) return;
@@ -1179,8 +1237,10 @@ function renderActivities() {
       ${pvp ? '<p class="warn small">You are on PvP. Picking an encounter switches you back to PvE.</p>' : ''}
       ${cur ? `<button id="act-clear" class="ghost">Clear encounter tuning</button>` : ''}
     </div>
+    <div class="act-filter seg">${[['all', 'All'], ['Raid', 'Raids'], ['Dungeon', 'Dungeons'], ['featured', 'Featured']].map(([k, l]) => `<button class="${actFilter === k ? 'on' : ''}" data-actf="${k}">${l}</button>`).join('')}</div>
     <div class="act-grid">
-    ${ACTIVITIES.map((a) => `
+    ${ACTIVITIES.filter((a) => actFilter === 'all' || (actFilter === 'featured' ? a.featured : a.type === actFilter))
+      .sort((x, y) => (x.type === y.type ? RELEASE.indexOf(x.id) - RELEASE.indexOf(y.id) : x.type === 'Raid' ? -1 : 1)).map((a) => `
       <div class="card act-card">
         <div class="act-top"><span class="tag ${a.type === 'Raid' ? 'raid' : 'dungeon'}">${esc(a.type)}</span>${a.featured ? '<span class="tag feat">Featured</span>' : ''}</div>
         <div class="title sm">${esc(a.name)}</div>
@@ -1195,6 +1255,7 @@ function renderActivities() {
           </button>`;
         }).join('')}
         </div>
+        ${soloHtml(a, cur)}
         <a class="small muted" href="${esc(a.source)}" target="_blank" rel="noopener">Encounter guide</a>
       </div>`).join('')}
     </div>
@@ -1203,6 +1264,20 @@ function renderActivities() {
     btn.onclick = () => {
       state.encounter = { act: btn.dataset.act, enc: btn.dataset.enc };
       setLocal('encounter', state.encounter);
+      if (state.filters.mode === 'pvp') { state.filters.mode = 'pve'; setLocal('filters', state.filters); }
+      if (!state.inv) return;
+      reroll();
+      showTab('build');
+      renderBuild(); renderFashion(); renderActivities();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+  }
+  for (const btn of el.querySelectorAll('[data-actf]')) btn.onclick = () => { actFilter = btn.dataset.actf; setLocal('actFilter', actFilter); renderActivities(); };
+  for (const btn of el.querySelectorAll('.solo-pick')) {
+    btn.onclick = () => {
+      state.encounter = { act: btn.dataset.soloAct, enc: 'solo', pick: +btn.dataset.solo };
+      setLocal('encounter', state.encounter);
+      state.locks = {}; setLocal('locks', state.locks);
       if (state.filters.mode === 'pvp') { state.filters.mode = 'pve'; setLocal('filters', state.filters); }
       if (!state.inv) return;
       reroll();

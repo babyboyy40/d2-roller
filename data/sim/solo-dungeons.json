@@ -1,0 +1,2965 @@
+{
+ "_about": "Solo Master dungeon builds (Warlock). Simulated: dng-adds / dng-champions / dng-boss fights (solo, tough 1.8, one champion of each type). Scores are pooled z-scores (0 = average random build). Weights per dungeon from its bosses (GUESS). Heavy/special from encounter-weapons.json (fireteam-based damage sheet). Generated 2026-12-16T01:53:29.634Z",
+ "weightsGeneral": {
+  "survival": 2,
+  "champions": 1,
+  "dps": 1,
+  "adclear": 1
+ },
+ "bestPerSubclass": {
+  "Broodweaver": {
+   "score": 1.85,
+   "jobs": {
+    "survival": 1.57,
+    "adclear": 4.33,
+    "dps": 1.36,
+    "champions": 0.4
+   },
+   "raw": {
+    "survivalDR": 24.3,
+    "killsPerMin": 34.83,
+    "bossDps": 1.384,
+    "championsPerMin": {
+     "barrier": 0,
+     "overload": 1.54,
+     "unstoppable": 2.06
+    }
+   },
+   "build": {
+    "subclass": "Broodweaver",
+    "super": "Needlestorm",
+    "grenade": "Shackle Grenade",
+    "melee": "Arcane Needle",
+    "class": "Empowering Rift",
+    "aspects": [
+     "Weaver's Call",
+     "Weavewalk"
+    ],
+    "fragments": [
+     "Thread of Evolution",
+     "Thread of Ascent",
+     "Thread of Warding",
+     "Thread of Rebirth"
+    ],
+    "exotic": "Eye of Another World",
+    "championPerks": [
+     "Overload Pulse Rifle",
+     "Kinetic Rupture"
+    ],
+    "weapons": {
+     "primary": {
+      "element": "strand",
+      "type": "pulse"
+     },
+     "special": {
+      "element": "strand",
+      "type": "glaive"
+     },
+     "heavy": {
+      "element": "strand",
+      "type": "machinegun"
+     }
+    }
+   }
+  },
+  "Voidwalker": {
+   "score": 1.74,
+   "jobs": {
+    "survival": 2.24,
+    "adclear": 0.92,
+    "dps": 2.85,
+    "champions": 0.45
+   },
+   "raw": {
+    "survivalDR": 26.8,
+    "killsPerMin": 27.2,
+    "bossDps": 1.521,
+    "championsPerMin": {
+     "barrier": 0.97,
+     "overload": 2.26,
+     "unstoppable": 0
+    }
+   },
+   "build": {
+    "subclass": "Voidwalker",
+    "super": "Nova Bomb: Vortex",
+    "grenade": "Void Spike",
+    "melee": "Pocket Singularity",
+    "class": "Empowering Rift",
+    "aspects": [
+     "Child of the Old Gods",
+     "Soul Siphon"
+    ],
+    "fragments": [
+     "Echo of Instability",
+     "Echo of Obscurity",
+     "Echo of Dilation",
+     "Echo of Provision"
+    ],
+    "exotic": "Nezarec's Sin",
+    "championPerks": [
+     "Shield-Shattering Rounds",
+     "Overload Pulse Rifle",
+     "Kinetic Rupture"
+    ],
+    "weapons": {
+     "primary": {
+      "element": "void",
+      "type": "pulse"
+     },
+     "special": {
+      "element": "void",
+      "type": "fusion"
+     },
+     "heavy": {
+      "element": "void",
+      "type": "machinegun"
+     }
+    }
+   }
+  },
+  "Dawnblade": {
+   "score": 0.8,
+   "jobs": {
+    "survival": -0.11,
+    "adclear": 0.83,
+    "dps": 2.57,
+    "champions": 0.81
+   },
+   "raw": {
+    "survivalDR": 8.7,
+    "killsPerMin": 27,
+    "bossDps": 1.495,
+    "championsPerMin": {
+     "barrier": 1.82,
+     "overload": 0,
+     "unstoppable": 2.38
+    }
+   },
+   "build": {
+    "subclass": "Dawnblade",
+    "super": "Well of Radiance",
+    "grenade": "Fusion Grenade",
+    "melee": "Incinerator Snap",
+    "class": "Empowering Rift",
+    "aspects": [
+     "Hellion",
+     "Touch of Flame"
+    ],
+    "fragments": [
+     "Ember of Torches",
+     "Ember of Tempering",
+     "Ember of Eruption",
+     "Ember of Singeing"
+    ],
+    "exotic": null,
+    "championPerks": [
+     "Anti-Barrier Hand Cannon",
+     "Stunning Fusion"
+    ],
+    "weapons": {
+     "primary": {
+      "element": "stasis",
+      "type": "handcannon"
+     },
+     "special": {
+      "element": "solar",
+      "type": "fusion"
+     },
+     "heavy": {
+      "element": "solar",
+      "type": "machinegun"
+     }
+    }
+   }
+  },
+  "Stormcaller": {
+   "score": 1.29,
+   "jobs": {
+    "survival": 0.66,
+    "adclear": 2.58,
+    "dps": 2.23,
+    "champions": 0.32
+   },
+   "raw": {
+    "survivalDR": 15.5,
+    "killsPerMin": 30.91,
+    "bossDps": 1.464,
+    "championsPerMin": {
+     "barrier": 0,
+     "overload": 2.4,
+     "unstoppable": 0.86
+    }
+   },
+   "build": {
+    "subclass": "Stormcaller",
+    "super": "Chaos Reach",
+    "grenade": "Storm Grenade",
+    "melee": "Chain Lightning",
+    "class": "Empowering Rift",
+    "aspects": [
+     "Lightning Surge",
+     "Ionic Sentry"
+    ],
+    "fragments": [
+     "Spark of Beacons",
+     "Spark of Momentum",
+     "Spark of Feedback",
+     "Spark of Resistance"
+    ],
+    "exotic": "Crown of Tempests",
+    "championPerks": [
+     "Overload Submachine Gun"
+    ],
+    "weapons": {
+     "primary": {
+      "element": "arc",
+      "type": "smg"
+     },
+     "special": {
+      "element": "arc",
+      "type": "glaive"
+     },
+     "heavy": {
+      "element": "arc",
+      "type": "grenadelauncher"
+     }
+    }
+   }
+  },
+  "Shadebinder": {
+   "score": 1.73,
+   "jobs": {
+    "survival": 4.25,
+    "adclear": 0.15,
+    "dps": -0.64,
+    "champions": 0.65
+   },
+   "raw": {
+    "survivalDR": 41.2,
+    "killsPerMin": 25.46,
+    "bossDps": 1.2,
+    "championsPerMin": {
+     "barrier": 1.38,
+     "overload": 2.29,
+     "unstoppable": 0
+    }
+   },
+   "build": {
+    "subclass": "Shadebinder",
+    "super": "Winter's Wrath",
+    "grenade": "Glacier Grenade",
+    "melee": "Penumbral Blast",
+    "class": "Empowering Rift",
+    "aspects": [
+     "Glacial Harvest",
+     "Bleak Watcher"
+    ],
+    "fragments": [
+     "Whisper of Conduction",
+     "Whisper of Rime",
+     "Whisper of Torment",
+     "Whisper of Durance"
+    ],
+    "exotic": "Verity's Brow",
+    "championPerks": [
+     "Anti-Barrier Sniper Rifle"
+    ],
+    "weapons": {
+     "primary": {
+      "element": "strand",
+      "type": "pulse"
+     },
+     "special": {
+      "element": "arc",
+      "type": "sniper"
+     },
+     "heavy": {
+      "element": "stasis",
+      "type": "rocket"
+     }
+    }
+   }
+  },
+  "Prismatic Warlock": {
+   "score": 1.93,
+   "jobs": {
+    "survival": 1.5,
+    "adclear": 2.61,
+    "dps": 3.62,
+    "champions": 0.4
+   },
+   "raw": {
+    "survivalDR": 21,
+    "killsPerMin": 30.97,
+    "bossDps": 1.592,
+    "championsPerMin": {
+     "barrier": 1.04,
+     "overload": 1.59,
+     "unstoppable": 0.53
+    }
+   },
+   "build": {
+    "subclass": "Prismatic Warlock",
+    "super": "Song of Flame",
+    "grenade": "Storm Grenade",
+    "melee": "Incinerator Snap",
+    "class": "Empowering Rift",
+    "aspects": [
+     "Feed the Void",
+     "Weaver's Call"
+    ],
+    "fragments": [
+     "Facet of Bravery",
+     "Facet of Hope",
+     "Facet of Dawn",
+     "Facet of Command"
+    ],
+    "exotic": "Felwinter's Helm",
+    "championPerks": [
+     "Kinetic Rupture"
+    ],
+    "weapons": {
+     "primary": {
+      "element": "solar",
+      "type": "bow"
+     },
+     "special": {
+      "element": "kinetic",
+      "type": "glaive"
+     },
+     "heavy": {
+      "element": "solar",
+      "type": "sword"
+     }
+    }
+   }
+  }
+ },
+ "dungeons": [
+  {
+   "name": "The Shattered Throne",
+   "weights": {
+    "survival": 2,
+    "champions": 1,
+    "dps": 0.6,
+    "adclear": 1
+   },
+   "bosses": [
+    {
+     "boss": "Vorgeth",
+     "range": "Close",
+     "adds": "Few Far",
+     "heavy": [
+      {
+       "type": "sword",
+       "fit": 1,
+       "example": "The Lament"
+      },
+      {
+       "type": "heavysniper",
+       "fit": 0.82,
+       "example": "Whisper of the Worm"
+      }
+     ],
+     "special": [
+      {
+       "type": "sniper",
+       "fit": 1,
+       "example": "Adaptive sniper"
+      },
+      {
+       "type": "linearfusion",
+       "fit": 0.91,
+       "example": "Euphony"
+      }
+     ]
+    },
+    {
+     "boss": "Dûl Incaru",
+     "range": "Close",
+     "adds": "Many Medium",
+     "heavy": [
+      {
+       "type": "sword",
+       "fit": 1,
+       "example": "The Lament"
+      },
+      {
+       "type": "heavysniper",
+       "fit": 0.72,
+       "example": "Whisper of the Worm"
+      }
+     ],
+     "special": [
+      {
+       "type": "sniper",
+       "fit": 1,
+       "example": "Adaptive sniper"
+      },
+      {
+       "type": "linearfusion",
+       "fit": 0.92,
+       "example": "Euphony"
+      }
+     ]
+    }
+   ],
+   "picks": [
+    {
+     "score": 1.94,
+     "jobs": {
+      "survival": 4.25,
+      "adclear": 0.15,
+      "dps": -0.64,
+      "champions": 0.65
+     },
+     "raw": {
+      "survivalDR": 41.2,
+      "killsPerMin": 25.46,
+      "bossDps": 1.2,
+      "championsPerMin": {
+       "barrier": 1.38,
+       "overload": 2.29,
+       "unstoppable": 0
+      }
+     },
+     "build": {
+      "subclass": "Shadebinder",
+      "super": "Winter's Wrath",
+      "grenade": "Glacier Grenade",
+      "melee": "Penumbral Blast",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Glacial Harvest",
+       "Bleak Watcher"
+      ],
+      "fragments": [
+       "Whisper of Conduction",
+       "Whisper of Rime",
+       "Whisper of Torment",
+       "Whisper of Durance"
+      ],
+      "exotic": "Verity's Brow",
+      "championPerks": [
+       "Anti-Barrier Sniper Rifle"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "strand",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "arc",
+        "type": "sniper"
+       },
+       "heavy": {
+        "element": "stasis",
+        "type": "rocket"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.9,
+     "jobs": {
+      "survival": 2.1,
+      "adclear": 2.44,
+      "dps": 2.08,
+      "champions": 0.88
+     },
+     "raw": {
+      "survivalDR": 25.3,
+      "killsPerMin": 30.6,
+      "bossDps": 1.45,
+      "championsPerMin": {
+       "barrier": 0.46,
+       "overload": 2.06,
+       "unstoppable": 2.23
+      }
+     },
+     "build": {
+      "subclass": "Prismatic Warlock",
+      "super": "Nova Bomb: Cataclysm",
+      "grenade": "Storm Grenade",
+      "melee": "Penumbral Blast",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Feed the Void",
+       "Weaver's Call"
+      ],
+      "fragments": [
+       "Facet of Dominance",
+       "Facet of Bravery",
+       "Facet of Justice",
+       "Facet of Generosity"
+      ],
+      "exotic": "The Stag",
+      "championPerks": [
+       "Shield-Shattering Rounds",
+       "Overload Pulse Rifle",
+       "Stunning Fusion"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "void",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "void",
+        "type": "linearfusion"
+       },
+       "heavy": {
+        "element": "void",
+        "type": "machinegun"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.89,
+     "jobs": {
+      "survival": 1.57,
+      "adclear": 4.33,
+      "dps": 1.36,
+      "champions": 0.4
+     },
+     "raw": {
+      "survivalDR": 24.3,
+      "killsPerMin": 34.83,
+      "bossDps": 1.384,
+      "championsPerMin": {
+       "barrier": 0,
+       "overload": 1.54,
+       "unstoppable": 2.06
+      }
+     },
+     "build": {
+      "subclass": "Broodweaver",
+      "super": "Needlestorm",
+      "grenade": "Shackle Grenade",
+      "melee": "Arcane Needle",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Weaver's Call",
+       "Weavewalk"
+      ],
+      "fragments": [
+       "Thread of Evolution",
+       "Thread of Ascent",
+       "Thread of Warding",
+       "Thread of Rebirth"
+      ],
+      "exotic": "Eye of Another World",
+      "championPerks": [
+       "Overload Pulse Rifle",
+       "Kinetic Rupture"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "strand",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "strand",
+        "type": "glaive"
+       },
+       "heavy": {
+        "element": "strand",
+        "type": "machinegun"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Pit of Heresy",
+   "weights": {
+    "survival": 2,
+    "champions": 1,
+    "dps": 0.6,
+    "adclear": 1.4
+   },
+   "bosses": [
+    {
+     "boss": "Zulmak",
+     "range": "Close",
+     "adds": "Many Close",
+     "heavy": [
+      {
+       "type": "sword",
+       "fit": 1,
+       "example": "The Lament"
+      },
+      {
+       "type": "heavysniper",
+       "fit": 0.91,
+       "example": "Whisper of the Worm"
+      }
+     ],
+     "special": [
+      {
+       "type": "sniper",
+       "fit": 1,
+       "example": "Adaptive sniper"
+      },
+      {
+       "type": "linearfusion",
+       "fit": 0.92,
+       "example": "Euphony"
+      }
+     ]
+    }
+   ],
+   "picks": [
+    {
+     "score": 2.09,
+     "jobs": {
+      "survival": 1.57,
+      "adclear": 4.33,
+      "dps": 1.36,
+      "champions": 0.4
+     },
+     "raw": {
+      "survivalDR": 24.3,
+      "killsPerMin": 34.83,
+      "bossDps": 1.384,
+      "championsPerMin": {
+       "barrier": 0,
+       "overload": 1.54,
+       "unstoppable": 2.06
+      }
+     },
+     "build": {
+      "subclass": "Broodweaver",
+      "super": "Needlestorm",
+      "grenade": "Shackle Grenade",
+      "melee": "Arcane Needle",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Weaver's Call",
+       "Weavewalk"
+      ],
+      "fragments": [
+       "Thread of Evolution",
+       "Thread of Ascent",
+       "Thread of Warding",
+       "Thread of Rebirth"
+      ],
+      "exotic": "Eye of Another World",
+      "championPerks": [
+       "Overload Pulse Rifle",
+       "Kinetic Rupture"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "strand",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "strand",
+        "type": "glaive"
+       },
+       "heavy": {
+        "element": "strand",
+        "type": "machinegun"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.95,
+     "jobs": {
+      "survival": 2.1,
+      "adclear": 2.44,
+      "dps": 2.08,
+      "champions": 0.88
+     },
+     "raw": {
+      "survivalDR": 25.3,
+      "killsPerMin": 30.6,
+      "bossDps": 1.45,
+      "championsPerMin": {
+       "barrier": 0.46,
+       "overload": 2.06,
+       "unstoppable": 2.23
+      }
+     },
+     "build": {
+      "subclass": "Prismatic Warlock",
+      "super": "Nova Bomb: Cataclysm",
+      "grenade": "Storm Grenade",
+      "melee": "Penumbral Blast",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Feed the Void",
+       "Weaver's Call"
+      ],
+      "fragments": [
+       "Facet of Dominance",
+       "Facet of Bravery",
+       "Facet of Justice",
+       "Facet of Generosity"
+      ],
+      "exotic": "The Stag",
+      "championPerks": [
+       "Shield-Shattering Rounds",
+       "Overload Pulse Rifle",
+       "Stunning Fusion"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "void",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "void",
+        "type": "linearfusion"
+       },
+       "heavy": {
+        "element": "void",
+        "type": "machinegun"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.79,
+     "jobs": {
+      "survival": 4.25,
+      "adclear": 0.15,
+      "dps": -0.64,
+      "champions": 0.65
+     },
+     "raw": {
+      "survivalDR": 41.2,
+      "killsPerMin": 25.46,
+      "bossDps": 1.2,
+      "championsPerMin": {
+       "barrier": 1.38,
+       "overload": 2.29,
+       "unstoppable": 0
+      }
+     },
+     "build": {
+      "subclass": "Shadebinder",
+      "super": "Winter's Wrath",
+      "grenade": "Glacier Grenade",
+      "melee": "Penumbral Blast",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Glacial Harvest",
+       "Bleak Watcher"
+      ],
+      "fragments": [
+       "Whisper of Conduction",
+       "Whisper of Rime",
+       "Whisper of Torment",
+       "Whisper of Durance"
+      ],
+      "exotic": "Verity's Brow",
+      "championPerks": [
+       "Anti-Barrier Sniper Rifle"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "strand",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "arc",
+        "type": "sniper"
+       },
+       "heavy": {
+        "element": "stasis",
+        "type": "rocket"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Prophecy",
+   "weights": {
+    "survival": 2,
+    "champions": 1,
+    "dps": 0.62,
+    "adclear": 1
+   },
+   "bosses": [
+    {
+     "boss": "Phalanx Echo",
+     "range": "Close",
+     "adds": "Many Close",
+     "heavy": [
+      {
+       "type": "sword",
+       "fit": 1,
+       "example": "The Lament"
+      },
+      {
+       "type": "heavysniper",
+       "fit": 0.91,
+       "example": "Whisper of the Worm"
+      }
+     ],
+     "special": [
+      {
+       "type": "sniper",
+       "fit": 1,
+       "example": "Adaptive sniper"
+      },
+      {
+       "type": "linearfusion",
+       "fit": 0.92,
+       "example": "Euphony"
+      }
+     ]
+    },
+    {
+     "boss": "Kell Echo",
+     "range": "Far",
+     "adds": "Few Far",
+     "heavy": [
+      {
+       "type": "heavysniper",
+       "fit": 1,
+       "example": "Whisper of the Worm"
+      },
+      {
+       "type": "heavybow",
+       "fit": 0.97,
+       "example": "High-impact bow"
+      }
+     ],
+     "special": [
+      {
+       "type": "sniper",
+       "fit": 1,
+       "example": "Adaptive sniper"
+      },
+      {
+       "type": "linearfusion",
+       "fit": 0.95,
+       "example": "Euphony"
+      }
+     ]
+    }
+   ],
+   "picks": [
+    {
+     "score": 1.93,
+     "jobs": {
+      "survival": 4.25,
+      "adclear": 0.15,
+      "dps": -0.64,
+      "champions": 0.65
+     },
+     "raw": {
+      "survivalDR": 41.2,
+      "killsPerMin": 25.46,
+      "bossDps": 1.2,
+      "championsPerMin": {
+       "barrier": 1.38,
+       "overload": 2.29,
+       "unstoppable": 0
+      }
+     },
+     "build": {
+      "subclass": "Shadebinder",
+      "super": "Winter's Wrath",
+      "grenade": "Glacier Grenade",
+      "melee": "Penumbral Blast",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Glacial Harvest",
+       "Bleak Watcher"
+      ],
+      "fragments": [
+       "Whisper of Conduction",
+       "Whisper of Rime",
+       "Whisper of Torment",
+       "Whisper of Durance"
+      ],
+      "exotic": "Verity's Brow",
+      "championPerks": [
+       "Anti-Barrier Sniper Rifle"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "strand",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "arc",
+        "type": "sniper"
+       },
+       "heavy": {
+        "element": "stasis",
+        "type": "rocket"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.9,
+     "jobs": {
+      "survival": 2.1,
+      "adclear": 2.44,
+      "dps": 2.08,
+      "champions": 0.88
+     },
+     "raw": {
+      "survivalDR": 25.3,
+      "killsPerMin": 30.6,
+      "bossDps": 1.45,
+      "championsPerMin": {
+       "barrier": 0.46,
+       "overload": 2.06,
+       "unstoppable": 2.23
+      }
+     },
+     "build": {
+      "subclass": "Prismatic Warlock",
+      "super": "Nova Bomb: Cataclysm",
+      "grenade": "Storm Grenade",
+      "melee": "Penumbral Blast",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Feed the Void",
+       "Weaver's Call"
+      ],
+      "fragments": [
+       "Facet of Dominance",
+       "Facet of Bravery",
+       "Facet of Justice",
+       "Facet of Generosity"
+      ],
+      "exotic": "The Stag",
+      "championPerks": [
+       "Shield-Shattering Rounds",
+       "Overload Pulse Rifle",
+       "Stunning Fusion"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "void",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "void",
+        "type": "linearfusion"
+       },
+       "heavy": {
+        "element": "void",
+        "type": "machinegun"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.89,
+     "jobs": {
+      "survival": 1.57,
+      "adclear": 4.33,
+      "dps": 1.36,
+      "champions": 0.4
+     },
+     "raw": {
+      "survivalDR": 24.3,
+      "killsPerMin": 34.83,
+      "bossDps": 1.384,
+      "championsPerMin": {
+       "barrier": 0,
+       "overload": 1.54,
+       "unstoppable": 2.06
+      }
+     },
+     "build": {
+      "subclass": "Broodweaver",
+      "super": "Needlestorm",
+      "grenade": "Shackle Grenade",
+      "melee": "Arcane Needle",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Weaver's Call",
+       "Weavewalk"
+      ],
+      "fragments": [
+       "Thread of Evolution",
+       "Thread of Ascent",
+       "Thread of Warding",
+       "Thread of Rebirth"
+      ],
+      "exotic": "Eye of Another World",
+      "championPerks": [
+       "Overload Pulse Rifle",
+       "Kinetic Rupture"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "strand",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "strand",
+        "type": "glaive"
+       },
+       "heavy": {
+        "element": "strand",
+        "type": "machinegun"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Grasp of Avarice",
+   "weights": {
+    "survival": 2,
+    "champions": 1,
+    "dps": 0.85,
+    "adclear": 1.4
+   },
+   "bosses": [
+    {
+     "boss": "Phry'zhia",
+     "range": "Close to medium",
+     "adds": "Many Close",
+     "heavy": [
+      {
+       "type": "heavysniper",
+       "fit": 1,
+       "example": "Whisper of the Worm"
+      },
+      {
+       "type": "heavybow",
+       "fit": 0.94,
+       "example": "High-impact bow"
+      }
+     ],
+     "special": [
+      {
+       "type": "sniper",
+       "fit": 1,
+       "example": "Adaptive sniper"
+      },
+      {
+       "type": "linearfusion",
+       "fit": 0.91,
+       "example": "Euphony"
+      }
+     ]
+    },
+    {
+     "boss": "Avarokk",
+     "range": "Medium",
+     "adds": "Many Medium",
+     "heavy": [
+      {
+       "type": "heavysniper",
+       "fit": 1,
+       "example": "Whisper of the Worm"
+      },
+      {
+       "type": "heavybow",
+       "fit": 0.97,
+       "example": "High-impact bow"
+      }
+     ],
+     "special": [
+      {
+       "type": "sniper",
+       "fit": 1,
+       "example": "Adaptive sniper"
+      },
+      {
+       "type": "linearfusion",
+       "fit": 0.91,
+       "example": "Euphony"
+      }
+     ]
+    }
+   ],
+   "picks": [
+    {
+     "score": 2.05,
+     "jobs": {
+      "survival": 1.57,
+      "adclear": 4.33,
+      "dps": 1.36,
+      "champions": 0.4
+     },
+     "raw": {
+      "survivalDR": 24.3,
+      "killsPerMin": 34.83,
+      "bossDps": 1.384,
+      "championsPerMin": {
+       "barrier": 0,
+       "overload": 1.54,
+       "unstoppable": 2.06
+      }
+     },
+     "build": {
+      "subclass": "Broodweaver",
+      "super": "Needlestorm",
+      "grenade": "Shackle Grenade",
+      "melee": "Arcane Needle",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Weaver's Call",
+       "Weavewalk"
+      ],
+      "fragments": [
+       "Thread of Evolution",
+       "Thread of Ascent",
+       "Thread of Warding",
+       "Thread of Rebirth"
+      ],
+      "exotic": "Eye of Another World",
+      "championPerks": [
+       "Overload Pulse Rifle",
+       "Kinetic Rupture"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "strand",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "strand",
+        "type": "glaive"
+       },
+       "heavy": {
+        "element": "strand",
+        "type": "machinegun"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.95,
+     "jobs": {
+      "survival": 2.1,
+      "adclear": 2.44,
+      "dps": 2.08,
+      "champions": 0.88
+     },
+     "raw": {
+      "survivalDR": 25.3,
+      "killsPerMin": 30.6,
+      "bossDps": 1.45,
+      "championsPerMin": {
+       "barrier": 0.46,
+       "overload": 2.06,
+       "unstoppable": 2.23
+      }
+     },
+     "build": {
+      "subclass": "Prismatic Warlock",
+      "super": "Nova Bomb: Cataclysm",
+      "grenade": "Storm Grenade",
+      "melee": "Penumbral Blast",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Feed the Void",
+       "Weaver's Call"
+      ],
+      "fragments": [
+       "Facet of Dominance",
+       "Facet of Bravery",
+       "Facet of Justice",
+       "Facet of Generosity"
+      ],
+      "exotic": "The Stag",
+      "championPerks": [
+       "Shield-Shattering Rounds",
+       "Overload Pulse Rifle",
+       "Stunning Fusion"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "void",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "void",
+        "type": "linearfusion"
+       },
+       "heavy": {
+        "element": "void",
+        "type": "machinegun"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.68,
+     "jobs": {
+      "survival": 4.25,
+      "adclear": 0.15,
+      "dps": -0.64,
+      "champions": 0.65
+     },
+     "raw": {
+      "survivalDR": 41.2,
+      "killsPerMin": 25.46,
+      "bossDps": 1.2,
+      "championsPerMin": {
+       "barrier": 1.38,
+       "overload": 2.29,
+       "unstoppable": 0
+      }
+     },
+     "build": {
+      "subclass": "Shadebinder",
+      "super": "Winter's Wrath",
+      "grenade": "Glacier Grenade",
+      "melee": "Penumbral Blast",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Glacial Harvest",
+       "Bleak Watcher"
+      ],
+      "fragments": [
+       "Whisper of Conduction",
+       "Whisper of Rime",
+       "Whisper of Torment",
+       "Whisper of Durance"
+      ],
+      "exotic": "Verity's Brow",
+      "championPerks": [
+       "Anti-Barrier Sniper Rifle"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "strand",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "arc",
+        "type": "sniper"
+       },
+       "heavy": {
+        "element": "stasis",
+        "type": "rocket"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Duality",
+   "weights": {
+    "survival": 2,
+    "champions": 1,
+    "dps": 1.09,
+    "adclear": 0.87
+   },
+   "bosses": [
+    {
+     "boss": "Gahlran",
+     "range": "Close",
+     "adds": "Few Close",
+     "heavy": [
+      {
+       "type": "sword",
+       "fit": 1,
+       "example": "The Lament"
+      },
+      {
+       "type": "heavysniper",
+       "fit": 0.74,
+       "example": "Whisper of the Worm"
+      }
+     ],
+     "special": [
+      {
+       "type": "sniper",
+       "fit": 1,
+       "example": "Adaptive sniper"
+      },
+      {
+       "type": "linearfusion",
+       "fit": 0.93,
+       "example": "Euphony"
+      }
+     ]
+    },
+    {
+     "boss": "Ka'hok Emonut Uroa",
+     "range": "Close",
+     "adds": "Many Close",
+     "heavy": [
+      {
+       "type": "heavysniper",
+       "fit": 1,
+       "example": "Whisper of the Worm"
+      },
+      {
+       "type": "sword",
+       "fit": 0.97,
+       "example": "The Lament"
+      }
+     ],
+     "special": [
+      {
+       "type": "sniper",
+       "fit": 1,
+       "example": "Adaptive sniper"
+      },
+      {
+       "type": "linearfusion",
+       "fit": 0.91,
+       "example": "Euphony"
+      }
+     ]
+    },
+    {
+     "boss": "Caiatl",
+     "range": "Close",
+     "adds": "Few Varies",
+     "heavy": [
+      {
+       "type": "sword",
+       "fit": 1,
+       "example": "The Lament"
+      },
+      {
+       "type": "heavysniper",
+       "fit": 0.73,
+       "example": "Whisper of the Worm"
+      }
+     ],
+     "special": [
+      {
+       "type": "sniper",
+       "fit": 1,
+       "example": "Adaptive sniper"
+      },
+      {
+       "type": "linearfusion",
+       "fit": 0.91,
+       "example": "Euphony"
+      }
+     ]
+    }
+   ],
+   "picks": [
+    {
+     "score": 1.94,
+     "jobs": {
+      "survival": 1.5,
+      "adclear": 2.61,
+      "dps": 3.62,
+      "champions": 0.4
+     },
+     "raw": {
+      "survivalDR": 21,
+      "killsPerMin": 30.97,
+      "bossDps": 1.592,
+      "championsPerMin": {
+       "barrier": 1.04,
+       "overload": 1.59,
+       "unstoppable": 0.53
+      }
+     },
+     "build": {
+      "subclass": "Prismatic Warlock",
+      "super": "Song of Flame",
+      "grenade": "Storm Grenade",
+      "melee": "Incinerator Snap",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Feed the Void",
+       "Weaver's Call"
+      ],
+      "fragments": [
+       "Facet of Bravery",
+       "Facet of Hope",
+       "Facet of Dawn",
+       "Facet of Command"
+      ],
+      "exotic": "Felwinter's Helm",
+      "championPerks": [
+       "Kinetic Rupture"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "solar",
+        "type": "bow"
+       },
+       "special": {
+        "element": "kinetic",
+        "type": "glaive"
+       },
+       "heavy": {
+        "element": "solar",
+        "type": "sword"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.78,
+     "jobs": {
+      "survival": 2.24,
+      "adclear": 0.92,
+      "dps": 2.85,
+      "champions": 0.45
+     },
+     "raw": {
+      "survivalDR": 26.8,
+      "killsPerMin": 27.2,
+      "bossDps": 1.521,
+      "championsPerMin": {
+       "barrier": 0.97,
+       "overload": 2.26,
+       "unstoppable": 0
+      }
+     },
+     "build": {
+      "subclass": "Voidwalker",
+      "super": "Nova Bomb: Vortex",
+      "grenade": "Void Spike",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Child of the Old Gods",
+       "Soul Siphon"
+      ],
+      "fragments": [
+       "Echo of Instability",
+       "Echo of Obscurity",
+       "Echo of Dilation",
+       "Echo of Provision"
+      ],
+      "exotic": "Nezarec's Sin",
+      "championPerks": [
+       "Shield-Shattering Rounds",
+       "Overload Pulse Rifle",
+       "Kinetic Rupture"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "void",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "void",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "void",
+        "type": "machinegun"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.77,
+     "jobs": {
+      "survival": 1.57,
+      "adclear": 4.33,
+      "dps": 1.36,
+      "champions": 0.4
+     },
+     "raw": {
+      "survivalDR": 24.3,
+      "killsPerMin": 34.83,
+      "bossDps": 1.384,
+      "championsPerMin": {
+       "barrier": 0,
+       "overload": 1.54,
+       "unstoppable": 2.06
+      }
+     },
+     "build": {
+      "subclass": "Broodweaver",
+      "super": "Needlestorm",
+      "grenade": "Shackle Grenade",
+      "melee": "Arcane Needle",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Weaver's Call",
+       "Weavewalk"
+      ],
+      "fragments": [
+       "Thread of Evolution",
+       "Thread of Ascent",
+       "Thread of Warding",
+       "Thread of Rebirth"
+      ],
+      "exotic": "Eye of Another World",
+      "championPerks": [
+       "Overload Pulse Rifle",
+       "Kinetic Rupture"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "strand",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "strand",
+        "type": "glaive"
+       },
+       "heavy": {
+        "element": "strand",
+        "type": "machinegun"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Spire of the Watcher",
+   "weights": {
+    "survival": 2,
+    "champions": 1,
+    "dps": 1.04,
+    "adclear": 0.6
+   },
+   "bosses": [
+    {
+     "boss": "Akelous",
+     "range": "Close to medium",
+     "adds": "Few Varies",
+     "heavy": [
+      {
+       "type": "heavysniper",
+       "fit": 1,
+       "example": "Whisper of the Worm"
+      },
+      {
+       "type": "heavybow",
+       "fit": 0.98,
+       "example": "High-impact bow"
+      }
+     ],
+     "special": [
+      {
+       "type": "sniper",
+       "fit": 1,
+       "example": "Adaptive sniper"
+      },
+      {
+       "type": "linearfusion",
+       "fit": 0.91,
+       "example": "Euphony"
+      }
+     ]
+    },
+    {
+     "boss": "Persys",
+     "range": "Close to medium",
+     "adds": "Few Close",
+     "heavy": [
+      {
+       "type": "heavybow",
+       "fit": 1,
+       "example": "High-impact bow"
+      },
+      {
+       "type": "heavysniper",
+       "fit": 0.9,
+       "example": "Whisper of the Worm"
+      }
+     ],
+     "special": [
+      {
+       "type": "sniper",
+       "fit": 1,
+       "example": "Adaptive sniper"
+      },
+      {
+       "type": "linearfusion",
+       "fit": 0.91,
+       "example": "Euphony"
+      }
+     ]
+    }
+   ],
+   "picks": [
+    {
+     "score": 1.88,
+     "jobs": {
+      "survival": 1.5,
+      "adclear": 2.61,
+      "dps": 3.62,
+      "champions": 0.4
+     },
+     "raw": {
+      "survivalDR": 21,
+      "killsPerMin": 30.97,
+      "bossDps": 1.592,
+      "championsPerMin": {
+       "barrier": 1.04,
+       "overload": 1.59,
+       "unstoppable": 0.53
+      }
+     },
+     "build": {
+      "subclass": "Prismatic Warlock",
+      "super": "Song of Flame",
+      "grenade": "Storm Grenade",
+      "melee": "Incinerator Snap",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Feed the Void",
+       "Weaver's Call"
+      ],
+      "fragments": [
+       "Facet of Bravery",
+       "Facet of Hope",
+       "Facet of Dawn",
+       "Facet of Command"
+      ],
+      "exotic": "Felwinter's Helm",
+      "championPerks": [
+       "Kinetic Rupture"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "solar",
+        "type": "bow"
+       },
+       "special": {
+        "element": "kinetic",
+        "type": "glaive"
+       },
+       "heavy": {
+        "element": "solar",
+        "type": "sword"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.85,
+     "jobs": {
+      "survival": 4.25,
+      "adclear": 0.15,
+      "dps": -0.64,
+      "champions": 0.65
+     },
+     "raw": {
+      "survivalDR": 41.2,
+      "killsPerMin": 25.46,
+      "bossDps": 1.2,
+      "championsPerMin": {
+       "barrier": 1.38,
+       "overload": 2.29,
+       "unstoppable": 0
+      }
+     },
+     "build": {
+      "subclass": "Shadebinder",
+      "super": "Winter's Wrath",
+      "grenade": "Glacier Grenade",
+      "melee": "Penumbral Blast",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Glacial Harvest",
+       "Bleak Watcher"
+      ],
+      "fragments": [
+       "Whisper of Conduction",
+       "Whisper of Rime",
+       "Whisper of Torment",
+       "Whisper of Durance"
+      ],
+      "exotic": "Verity's Brow",
+      "championPerks": [
+       "Anti-Barrier Sniper Rifle"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "strand",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "arc",
+        "type": "sniper"
+       },
+       "heavy": {
+        "element": "stasis",
+        "type": "rocket"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.82,
+     "jobs": {
+      "survival": 2.24,
+      "adclear": 0.92,
+      "dps": 2.85,
+      "champions": 0.45
+     },
+     "raw": {
+      "survivalDR": 26.8,
+      "killsPerMin": 27.2,
+      "bossDps": 1.521,
+      "championsPerMin": {
+       "barrier": 0.97,
+       "overload": 2.26,
+       "unstoppable": 0
+      }
+     },
+     "build": {
+      "subclass": "Voidwalker",
+      "super": "Nova Bomb: Vortex",
+      "grenade": "Void Spike",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Child of the Old Gods",
+       "Soul Siphon"
+      ],
+      "fragments": [
+       "Echo of Instability",
+       "Echo of Obscurity",
+       "Echo of Dilation",
+       "Echo of Provision"
+      ],
+      "exotic": "Nezarec's Sin",
+      "championPerks": [
+       "Shield-Shattering Rounds",
+       "Overload Pulse Rifle",
+       "Kinetic Rupture"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "void",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "void",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "void",
+        "type": "machinegun"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Ghosts of the Deep",
+   "weights": {
+    "survival": 2,
+    "champions": 1,
+    "dps": 1.3,
+    "adclear": 1
+   },
+   "bosses": [
+    {
+     "boss": "Ecthar",
+     "range": "Close to medium",
+     "adds": "Few Medium",
+     "heavy": [
+      {
+       "type": "sword",
+       "fit": 1,
+       "example": "The Lament"
+      },
+      {
+       "type": "heavysniper",
+       "fit": 0.88,
+       "example": "Whisper of the Worm"
+      }
+     ],
+     "special": [
+      {
+       "type": "sniper",
+       "fit": 1,
+       "example": "Adaptive sniper"
+      },
+      {
+       "type": "linearfusion",
+       "fit": 0.92,
+       "example": "Euphony"
+      }
+     ]
+    },
+    {
+     "boss": "Simmumah",
+     "range": "Far",
+     "adds": "Many Varies",
+     "heavy": [
+      {
+       "type": "heavysniper",
+       "fit": 1,
+       "example": "Whisper of the Worm"
+      },
+      {
+       "type": "heavybow",
+       "fit": 0.95,
+       "example": "High-impact bow"
+      }
+     ],
+     "special": [
+      {
+       "type": "sniper",
+       "fit": 1,
+       "example": "Adaptive sniper"
+      },
+      {
+       "type": "linearfusion",
+       "fit": 0.92,
+       "example": "Euphony"
+      }
+     ]
+    }
+   ],
+   "picks": [
+    {
+     "score": 2.02,
+     "jobs": {
+      "survival": 1.5,
+      "adclear": 2.61,
+      "dps": 3.62,
+      "champions": 0.4
+     },
+     "raw": {
+      "survivalDR": 21,
+      "killsPerMin": 30.97,
+      "bossDps": 1.592,
+      "championsPerMin": {
+       "barrier": 1.04,
+       "overload": 1.59,
+       "unstoppable": 0.53
+      }
+     },
+     "build": {
+      "subclass": "Prismatic Warlock",
+      "super": "Song of Flame",
+      "grenade": "Storm Grenade",
+      "melee": "Incinerator Snap",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Feed the Void",
+       "Weaver's Call"
+      ],
+      "fragments": [
+       "Facet of Bravery",
+       "Facet of Hope",
+       "Facet of Dawn",
+       "Facet of Command"
+      ],
+      "exotic": "Felwinter's Helm",
+      "championPerks": [
+       "Kinetic Rupture"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "solar",
+        "type": "bow"
+       },
+       "special": {
+        "element": "kinetic",
+        "type": "glaive"
+       },
+       "heavy": {
+        "element": "solar",
+        "type": "sword"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.82,
+     "jobs": {
+      "survival": 1.57,
+      "adclear": 4.33,
+      "dps": 1.36,
+      "champions": 0.4
+     },
+     "raw": {
+      "survivalDR": 24.3,
+      "killsPerMin": 34.83,
+      "bossDps": 1.384,
+      "championsPerMin": {
+       "barrier": 0,
+       "overload": 1.54,
+       "unstoppable": 2.06
+      }
+     },
+     "build": {
+      "subclass": "Broodweaver",
+      "super": "Needlestorm",
+      "grenade": "Shackle Grenade",
+      "melee": "Arcane Needle",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Weaver's Call",
+       "Weavewalk"
+      ],
+      "fragments": [
+       "Thread of Evolution",
+       "Thread of Ascent",
+       "Thread of Warding",
+       "Thread of Rebirth"
+      ],
+      "exotic": "Eye of Another World",
+      "championPerks": [
+       "Overload Pulse Rifle",
+       "Kinetic Rupture"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "strand",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "strand",
+        "type": "glaive"
+       },
+       "heavy": {
+        "element": "strand",
+        "type": "machinegun"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.8,
+     "jobs": {
+      "survival": 2.24,
+      "adclear": 0.92,
+      "dps": 2.85,
+      "champions": 0.45
+     },
+     "raw": {
+      "survivalDR": 26.8,
+      "killsPerMin": 27.2,
+      "bossDps": 1.521,
+      "championsPerMin": {
+       "barrier": 0.97,
+       "overload": 2.26,
+       "unstoppable": 0
+      }
+     },
+     "build": {
+      "subclass": "Voidwalker",
+      "super": "Nova Bomb: Vortex",
+      "grenade": "Void Spike",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Child of the Old Gods",
+       "Soul Siphon"
+      ],
+      "fragments": [
+       "Echo of Instability",
+       "Echo of Obscurity",
+       "Echo of Dilation",
+       "Echo of Provision"
+      ],
+      "exotic": "Nezarec's Sin",
+      "championPerks": [
+       "Shield-Shattering Rounds",
+       "Overload Pulse Rifle",
+       "Kinetic Rupture"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "void",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "void",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "void",
+        "type": "machinegun"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Warlord's Ruin",
+   "weights": {
+    "survival": 2,
+    "champions": 1,
+    "dps": 2,
+    "adclear": 1.13
+   },
+   "bosses": [
+    {
+     "boss": "Rathil",
+     "range": "Close",
+     "adds": "Few Close",
+     "heavy": [
+      {
+       "type": "heavybow",
+       "fit": 1,
+       "example": "High-impact bow"
+      },
+      {
+       "type": "sword",
+       "fit": 0.98,
+       "example": "The Lament"
+      }
+     ],
+     "special": [
+      {
+       "type": "sniper",
+       "fit": 1,
+       "example": "Adaptive sniper"
+      },
+      {
+       "type": "linearfusion",
+       "fit": 0.91,
+       "example": "Euphony"
+      }
+     ]
+    },
+    {
+     "boss": "Locus",
+     "range": "Close to medium",
+     "adds": "Many Close",
+     "heavy": [
+      {
+       "type": "heavysniper",
+       "fit": 1,
+       "example": "Whisper of the Worm"
+      },
+      {
+       "type": "heavybow",
+       "fit": 0.95,
+       "example": "High-impact bow"
+      }
+     ],
+     "special": [
+      {
+       "type": "sniper",
+       "fit": 1,
+       "example": "Adaptive sniper"
+      },
+      {
+       "type": "linearfusion",
+       "fit": 0.93,
+       "example": "Euphony"
+      }
+     ]
+    },
+    {
+     "boss": "Hefnd",
+     "range": "Medium",
+     "adds": "Many Close",
+     "heavy": [
+      {
+       "type": "heavybow",
+       "fit": 1,
+       "example": "High-impact bow"
+      },
+      {
+       "type": "rocket",
+       "fit": 0.85,
+       "example": "Truth"
+      }
+     ],
+     "special": [
+      {
+       "type": "sniper",
+       "fit": 1,
+       "example": "Adaptive sniper"
+      },
+      {
+       "type": "linearfusion",
+       "fit": 0.91,
+       "example": "Euphony"
+      }
+     ]
+    }
+   ],
+   "picks": [
+    {
+     "score": 2.22,
+     "jobs": {
+      "survival": 1.5,
+      "adclear": 2.61,
+      "dps": 3.62,
+      "champions": 0.4
+     },
+     "raw": {
+      "survivalDR": 21,
+      "killsPerMin": 30.97,
+      "bossDps": 1.592,
+      "championsPerMin": {
+       "barrier": 1.04,
+       "overload": 1.59,
+       "unstoppable": 0.53
+      }
+     },
+     "build": {
+      "subclass": "Prismatic Warlock",
+      "super": "Song of Flame",
+      "grenade": "Storm Grenade",
+      "melee": "Incinerator Snap",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Feed the Void",
+       "Weaver's Call"
+      ],
+      "fragments": [
+       "Facet of Bravery",
+       "Facet of Hope",
+       "Facet of Dawn",
+       "Facet of Command"
+      ],
+      "exotic": "Felwinter's Helm",
+      "championPerks": [
+       "Kinetic Rupture"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "solar",
+        "type": "bow"
+       },
+       "special": {
+        "element": "kinetic",
+        "type": "glaive"
+       },
+       "heavy": {
+        "element": "solar",
+        "type": "sword"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.9,
+     "jobs": {
+      "survival": 2.24,
+      "adclear": 0.92,
+      "dps": 2.85,
+      "champions": 0.45
+     },
+     "raw": {
+      "survivalDR": 26.8,
+      "killsPerMin": 27.2,
+      "bossDps": 1.521,
+      "championsPerMin": {
+       "barrier": 0.97,
+       "overload": 2.26,
+       "unstoppable": 0
+      }
+     },
+     "build": {
+      "subclass": "Voidwalker",
+      "super": "Nova Bomb: Vortex",
+      "grenade": "Void Spike",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Child of the Old Gods",
+       "Soul Siphon"
+      ],
+      "fragments": [
+       "Echo of Instability",
+       "Echo of Obscurity",
+       "Echo of Dilation",
+       "Echo of Provision"
+      ],
+      "exotic": "Nezarec's Sin",
+      "championPerks": [
+       "Shield-Shattering Rounds",
+       "Overload Pulse Rifle",
+       "Kinetic Rupture"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "void",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "void",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "void",
+        "type": "machinegun"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.82,
+     "jobs": {
+      "survival": 1.57,
+      "adclear": 4.33,
+      "dps": 1.36,
+      "champions": 0.4
+     },
+     "raw": {
+      "survivalDR": 24.3,
+      "killsPerMin": 34.83,
+      "bossDps": 1.384,
+      "championsPerMin": {
+       "barrier": 0,
+       "overload": 1.54,
+       "unstoppable": 2.06
+      }
+     },
+     "build": {
+      "subclass": "Broodweaver",
+      "super": "Needlestorm",
+      "grenade": "Shackle Grenade",
+      "melee": "Arcane Needle",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Weaver's Call",
+       "Weavewalk"
+      ],
+      "fragments": [
+       "Thread of Evolution",
+       "Thread of Ascent",
+       "Thread of Warding",
+       "Thread of Rebirth"
+      ],
+      "exotic": "Eye of Another World",
+      "championPerks": [
+       "Overload Pulse Rifle",
+       "Kinetic Rupture"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "strand",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "strand",
+        "type": "glaive"
+       },
+       "heavy": {
+        "element": "strand",
+        "type": "machinegun"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Vesper's Host",
+   "weights": {
+    "survival": 2,
+    "champions": 1,
+    "dps": 1.73,
+    "adclear": 1
+   },
+   "bosses": [
+    {
+     "boss": "Raneiks",
+     "range": "Close",
+     "adds": "Many Close",
+     "heavy": [
+      {
+       "type": "heavybow",
+       "fit": 1,
+       "example": "High-impact bow"
+      },
+      {
+       "type": "rocket",
+       "fit": 0.89,
+       "example": "Truth"
+      }
+     ],
+     "special": [
+      {
+       "type": "sniper",
+       "fit": 1,
+       "example": "Adaptive sniper"
+      },
+      {
+       "type": "linearfusion",
+       "fit": 0.91,
+       "example": "Euphony"
+      }
+     ]
+    },
+    {
+     "boss": "Puppeteer",
+     "range": "Medium to far",
+     "adds": "Few Close",
+     "heavy": [
+      {
+       "type": "heavysniper",
+       "fit": 1,
+       "example": "Whisper of the Worm"
+      },
+      {
+       "type": "heavybow",
+       "fit": 0.96,
+       "example": "High-impact bow"
+      }
+     ],
+     "special": [
+      {
+       "type": "sniper",
+       "fit": 1,
+       "example": "Adaptive sniper"
+      },
+      {
+       "type": "linearfusion",
+       "fit": 0.95,
+       "example": "Euphony"
+      }
+     ]
+    }
+   ],
+   "picks": [
+    {
+     "score": 2.14,
+     "jobs": {
+      "survival": 1.5,
+      "adclear": 2.61,
+      "dps": 3.62,
+      "champions": 0.4
+     },
+     "raw": {
+      "survivalDR": 21,
+      "killsPerMin": 30.97,
+      "bossDps": 1.592,
+      "championsPerMin": {
+       "barrier": 1.04,
+       "overload": 1.59,
+       "unstoppable": 0.53
+      }
+     },
+     "build": {
+      "subclass": "Prismatic Warlock",
+      "super": "Song of Flame",
+      "grenade": "Storm Grenade",
+      "melee": "Incinerator Snap",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Feed the Void",
+       "Weaver's Call"
+      ],
+      "fragments": [
+       "Facet of Bravery",
+       "Facet of Hope",
+       "Facet of Dawn",
+       "Facet of Command"
+      ],
+      "exotic": "Felwinter's Helm",
+      "championPerks": [
+       "Kinetic Rupture"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "solar",
+        "type": "bow"
+       },
+       "special": {
+        "element": "kinetic",
+        "type": "glaive"
+       },
+       "heavy": {
+        "element": "solar",
+        "type": "sword"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.88,
+     "jobs": {
+      "survival": 2.24,
+      "adclear": 0.92,
+      "dps": 2.85,
+      "champions": 0.45
+     },
+     "raw": {
+      "survivalDR": 26.8,
+      "killsPerMin": 27.2,
+      "bossDps": 1.521,
+      "championsPerMin": {
+       "barrier": 0.97,
+       "overload": 2.26,
+       "unstoppable": 0
+      }
+     },
+     "build": {
+      "subclass": "Voidwalker",
+      "super": "Nova Bomb: Vortex",
+      "grenade": "Void Spike",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Child of the Old Gods",
+       "Soul Siphon"
+      ],
+      "fragments": [
+       "Echo of Instability",
+       "Echo of Obscurity",
+       "Echo of Dilation",
+       "Echo of Provision"
+      ],
+      "exotic": "Nezarec's Sin",
+      "championPerks": [
+       "Shield-Shattering Rounds",
+       "Overload Pulse Rifle",
+       "Kinetic Rupture"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "void",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "void",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "void",
+        "type": "machinegun"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.79,
+     "jobs": {
+      "survival": 1.57,
+      "adclear": 4.33,
+      "dps": 1.36,
+      "champions": 0.4
+     },
+     "raw": {
+      "survivalDR": 24.3,
+      "killsPerMin": 34.83,
+      "bossDps": 1.384,
+      "championsPerMin": {
+       "barrier": 0,
+       "overload": 1.54,
+       "unstoppable": 2.06
+      }
+     },
+     "build": {
+      "subclass": "Broodweaver",
+      "super": "Needlestorm",
+      "grenade": "Shackle Grenade",
+      "melee": "Arcane Needle",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Weaver's Call",
+       "Weavewalk"
+      ],
+      "fragments": [
+       "Thread of Evolution",
+       "Thread of Ascent",
+       "Thread of Warding",
+       "Thread of Rebirth"
+      ],
+      "exotic": "Eye of Another World",
+      "championPerks": [
+       "Overload Pulse Rifle",
+       "Kinetic Rupture"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "strand",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "strand",
+        "type": "glaive"
+       },
+       "heavy": {
+        "element": "strand",
+        "type": "machinegun"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Sundered Doctrine",
+   "weights": {
+    "survival": 2,
+    "champions": 1,
+    "dps": 2,
+    "adclear": 0.6
+   },
+   "bosses": [
+    {
+     "boss": "Zoetic Lockset",
+     "range": "Far",
+     "adds": "Varies Medium",
+     "heavy": [
+      {
+       "type": "heavytrace",
+       "fit": 1,
+       "example": "Microcosm"
+      },
+      {
+       "type": "rocket",
+       "fit": 0.98,
+       "example": "Truth"
+      }
+     ],
+     "special": [
+      {
+       "type": "trace",
+       "fit": 1,
+       "example": "Trace rifle"
+      },
+      {
+       "type": "sniper",
+       "fit": 0.83,
+       "example": "Adaptive sniper"
+      }
+     ]
+    },
+    {
+     "boss": "Kerrev",
+     "range": "Close to medium",
+     "adds": "Few Medium",
+     "heavy": [
+      {
+       "type": "sword",
+       "fit": 1,
+       "example": "The Lament"
+      },
+      {
+       "type": "heavysniper",
+       "fit": 0.89,
+       "example": "Whisper of the Worm"
+      }
+     ],
+     "special": [
+      {
+       "type": "sniper",
+       "fit": 1,
+       "example": "Adaptive sniper"
+      },
+      {
+       "type": "linearfusion",
+       "fit": 0.92,
+       "example": "Euphony"
+      }
+     ]
+    }
+   ],
+   "picks": [
+    {
+     "score": 2.18,
+     "jobs": {
+      "survival": 1.5,
+      "adclear": 2.61,
+      "dps": 3.62,
+      "champions": 0.4
+     },
+     "raw": {
+      "survivalDR": 21,
+      "killsPerMin": 30.97,
+      "bossDps": 1.592,
+      "championsPerMin": {
+       "barrier": 1.04,
+       "overload": 1.59,
+       "unstoppable": 0.53
+      }
+     },
+     "build": {
+      "subclass": "Prismatic Warlock",
+      "super": "Song of Flame",
+      "grenade": "Storm Grenade",
+      "melee": "Incinerator Snap",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Feed the Void",
+       "Weaver's Call"
+      ],
+      "fragments": [
+       "Facet of Bravery",
+       "Facet of Hope",
+       "Facet of Dawn",
+       "Facet of Command"
+      ],
+      "exotic": "Felwinter's Helm",
+      "championPerks": [
+       "Kinetic Rupture"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "solar",
+        "type": "bow"
+       },
+       "special": {
+        "element": "kinetic",
+        "type": "glaive"
+       },
+       "heavy": {
+        "element": "solar",
+        "type": "sword"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.99,
+     "jobs": {
+      "survival": 2.24,
+      "adclear": 0.92,
+      "dps": 2.85,
+      "champions": 0.45
+     },
+     "raw": {
+      "survivalDR": 26.8,
+      "killsPerMin": 27.2,
+      "bossDps": 1.521,
+      "championsPerMin": {
+       "barrier": 0.97,
+       "overload": 2.26,
+       "unstoppable": 0
+      }
+     },
+     "build": {
+      "subclass": "Voidwalker",
+      "super": "Nova Bomb: Vortex",
+      "grenade": "Void Spike",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Child of the Old Gods",
+       "Soul Siphon"
+      ],
+      "fragments": [
+       "Echo of Instability",
+       "Echo of Obscurity",
+       "Echo of Dilation",
+       "Echo of Provision"
+      ],
+      "exotic": "Nezarec's Sin",
+      "championPerks": [
+       "Shield-Shattering Rounds",
+       "Overload Pulse Rifle",
+       "Kinetic Rupture"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "void",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "void",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "void",
+        "type": "machinegun"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.58,
+     "jobs": {
+      "survival": 1.57,
+      "adclear": 4.33,
+      "dps": 1.36,
+      "champions": 0.4
+     },
+     "raw": {
+      "survivalDR": 24.3,
+      "killsPerMin": 34.83,
+      "bossDps": 1.384,
+      "championsPerMin": {
+       "barrier": 0,
+       "overload": 1.54,
+       "unstoppable": 2.06
+      }
+     },
+     "build": {
+      "subclass": "Broodweaver",
+      "super": "Needlestorm",
+      "grenade": "Shackle Grenade",
+      "melee": "Arcane Needle",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Weaver's Call",
+       "Weavewalk"
+      ],
+      "fragments": [
+       "Thread of Evolution",
+       "Thread of Ascent",
+       "Thread of Warding",
+       "Thread of Rebirth"
+      ],
+      "exotic": "Eye of Another World",
+      "championPerks": [
+       "Overload Pulse Rifle",
+       "Kinetic Rupture"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "strand",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "strand",
+        "type": "glaive"
+       },
+       "heavy": {
+        "element": "strand",
+        "type": "machinegun"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Equilibrium",
+   "weights": {
+    "survival": 2,
+    "champions": 1,
+    "dps": 1.4,
+    "adclear": 1.4
+   },
+   "bosses": [
+    {
+     "boss": "Harrow",
+     "range": "Close",
+     "adds": "Many Close",
+     "heavy": [
+      {
+       "type": "sword",
+       "fit": 1,
+       "example": "The Lament"
+      },
+      {
+       "type": "heavysniper",
+       "fit": 0.96,
+       "example": "Whisper of the Worm"
+      }
+     ],
+     "special": [
+      {
+       "type": "sniper",
+       "fit": 1,
+       "example": "Adaptive sniper"
+      },
+      {
+       "type": "linearfusion",
+       "fit": 0.91,
+       "example": "Euphony"
+      }
+     ]
+    },
+    {
+     "boss": "Sere",
+     "range": "Close to medium",
+     "adds": "Many Close",
+     "heavy": [
+      {
+       "type": "heavysniper",
+       "fit": 1,
+       "example": "Whisper of the Worm"
+      },
+      {
+       "type": "heavybow",
+       "fit": 0.94,
+       "example": "High-impact bow"
+      }
+     ],
+     "special": [
+      {
+       "type": "sniper",
+       "fit": 1,
+       "example": "Adaptive sniper"
+      },
+      {
+       "type": "linearfusion",
+       "fit": 0.91,
+       "example": "Euphony"
+      }
+     ]
+    }
+   ],
+   "picks": [
+    {
+     "score": 2.09,
+     "jobs": {
+      "survival": 1.5,
+      "adclear": 2.61,
+      "dps": 3.62,
+      "champions": 0.4
+     },
+     "raw": {
+      "survivalDR": 21,
+      "killsPerMin": 30.97,
+      "bossDps": 1.592,
+      "championsPerMin": {
+       "barrier": 1.04,
+       "overload": 1.59,
+       "unstoppable": 0.53
+      }
+     },
+     "build": {
+      "subclass": "Prismatic Warlock",
+      "super": "Song of Flame",
+      "grenade": "Storm Grenade",
+      "melee": "Incinerator Snap",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Feed the Void",
+       "Weaver's Call"
+      ],
+      "fragments": [
+       "Facet of Bravery",
+       "Facet of Hope",
+       "Facet of Dawn",
+       "Facet of Command"
+      ],
+      "exotic": "Felwinter's Helm",
+      "championPerks": [
+       "Kinetic Rupture"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "solar",
+        "type": "bow"
+       },
+       "special": {
+        "element": "kinetic",
+        "type": "glaive"
+       },
+       "heavy": {
+        "element": "solar",
+        "type": "sword"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.99,
+     "jobs": {
+      "survival": 1.57,
+      "adclear": 4.33,
+      "dps": 1.36,
+      "champions": 0.4
+     },
+     "raw": {
+      "survivalDR": 24.3,
+      "killsPerMin": 34.83,
+      "bossDps": 1.384,
+      "championsPerMin": {
+       "barrier": 0,
+       "overload": 1.54,
+       "unstoppable": 2.06
+      }
+     },
+     "build": {
+      "subclass": "Broodweaver",
+      "super": "Needlestorm",
+      "grenade": "Shackle Grenade",
+      "melee": "Arcane Needle",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Weaver's Call",
+       "Weavewalk"
+      ],
+      "fragments": [
+       "Thread of Evolution",
+       "Thread of Ascent",
+       "Thread of Warding",
+       "Thread of Rebirth"
+      ],
+      "exotic": "Eye of Another World",
+      "championPerks": [
+       "Overload Pulse Rifle",
+       "Kinetic Rupture"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "strand",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "strand",
+        "type": "glaive"
+       },
+       "heavy": {
+        "element": "strand",
+        "type": "machinegun"
+       }
+      }
+     }
+    },
+    {
+     "score": 1.76,
+     "jobs": {
+      "survival": 2.24,
+      "adclear": 0.92,
+      "dps": 2.85,
+      "champions": 0.45
+     },
+     "raw": {
+      "survivalDR": 26.8,
+      "killsPerMin": 27.2,
+      "bossDps": 1.521,
+      "championsPerMin": {
+       "barrier": 0.97,
+       "overload": 2.26,
+       "unstoppable": 0
+      }
+     },
+     "build": {
+      "subclass": "Voidwalker",
+      "super": "Nova Bomb: Vortex",
+      "grenade": "Void Spike",
+      "melee": "Pocket Singularity",
+      "class": "Empowering Rift",
+      "aspects": [
+       "Child of the Old Gods",
+       "Soul Siphon"
+      ],
+      "fragments": [
+       "Echo of Instability",
+       "Echo of Obscurity",
+       "Echo of Dilation",
+       "Echo of Provision"
+      ],
+      "exotic": "Nezarec's Sin",
+      "championPerks": [
+       "Shield-Shattering Rounds",
+       "Overload Pulse Rifle",
+       "Kinetic Rupture"
+      ],
+      "weapons": {
+       "primary": {
+        "element": "void",
+        "type": "pulse"
+       },
+       "special": {
+        "element": "void",
+        "type": "fusion"
+       },
+       "heavy": {
+        "element": "void",
+        "type": "machinegun"
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

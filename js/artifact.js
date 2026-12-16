@@ -1,9 +1,9 @@
 // Seasonal artifact: reads which artifact is live (profile component 104), its
 // 5 columns and unlock thresholds (DestinyArtifactDefinition), and picks the
 // perks that fit a rolled build. Perk names, text and icons come from the manifest.
-import { api, getMembership } from './bungie.js?v=1797385978';
-import { getLocal, setLocal } from './store.js?v=1797385978';
-import { fullText } from './manifest.js?v=1797385978';
+import { api, getMembership } from './bungie.js?v=1797386356';
+import { getLocal, setLocal } from './store.js?v=1797386356';
+import { fullText } from './manifest.js?v=1797386356';
 
 export const ARTIFACT_POINTS = 12; // long-standing cap; not confirmed for every artifact
 
@@ -43,6 +43,7 @@ export function pickArtifactPerks(art, manifest, ctx, points = ARTIFACT_POINTS) 
     if (!d) return { s: -99, why: [] };
     const name = lc(d.name), text = lc(name + ' ' + fullText(manifest, h));
     let s = 0; const why = [];
+    if ((ctx.forcePerks || []).some((n) => lc(n) === name)) return { s: 20, why: ['the simulator\'s pick for this solo dungeon build'] };
     const champ = champOf(text);
     const typeHit = wTypes.some((t) => text.includes(t.replace(/s$/, '')));
     if (champ) {
