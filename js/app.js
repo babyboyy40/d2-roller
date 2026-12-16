@@ -4,27 +4,27 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797396812';
-import { loadManifest } from './manifest.js?v=1797396812';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797396812';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797396812';
-import { GOALS, goalProfile } from './goals.js?v=1797396812';
-import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797396812';
-import { weeklyGMActivities } from './weekly.js?v=1797396812';
-import { loadExoticModes } from './exoticmode.js?v=1797396812';
-import { loadPatterns } from './patterns.js?v=1797396812';
-import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797396812';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797396812';
-import { applyBuild } from './equip.js?v=1797396812';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797396812';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797396812';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797396812';
-import { fullText } from './manifest.js?v=1797396812';
-import { buildName, buildTagline } from './naming.js?v=1797396812';
-import { makeHighlighter } from './highlight.js?v=1797396812';
-import { nodeLabel } from './loop.js?v=1797396812';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797396812';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797396812';
+} from './bungie.js?v=1797402265';
+import { loadManifest } from './manifest.js?v=1797402265';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797402265';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797402265';
+import { GOALS, goalProfile } from './goals.js?v=1797402265';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797402265';
+import { weeklyGMActivities } from './weekly.js?v=1797402265';
+import { loadExoticModes } from './exoticmode.js?v=1797402265';
+import { loadPatterns } from './patterns.js?v=1797402265';
+import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797402265';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797402265';
+import { applyBuild } from './equip.js?v=1797402265';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797402265';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797402265';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797402265';
+import { fullText } from './manifest.js?v=1797402265';
+import { buildName, buildTagline } from './naming.js?v=1797402265';
+import { makeHighlighter } from './highlight.js?v=1797402265';
+import { nodeLabel } from './loop.js?v=1797402265';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797402265';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797402265';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -227,14 +227,14 @@ function addArtifact(b) {
   // Champions your weapons already stun on their own (intrinsic, e.g. Bastion = Unstoppable)
   const covered = {};
   for (const w of weapons) { const c = ['', 'barrier', 'overload', 'unstoppable'][w.breaker]; if (c && !covered[c]) covered[c] = w.name; }
-  try { b.artifact = pickArtifactPerks(state.artifactDef, state.manifest, { weapons, covered, kitText: b.kitText || '', element: b.element, gm: gmArgs(), forcePerks: forcedBuild()?.championPerks || [] }); }
+  try { b.artifact = pickArtifactPerks(state.artifactDef, state.manifest, { weapons, covered, kitText: b.kitText || '', element: b.element, gm: gmArgs(), forcePerks: forcedBuild()?.artifact || forcedBuild()?.championPerks || [] }); }
   catch (e) { console.warn('artifact pick', e); }
 }
 
 // Boss weapon-fit table from the simulator thread (data/sim/encounter-weapons.json)
 let encWeapons = null;
 loadExoticModes(); // community PvE/PvP exotic lean (data/exotic-modes.json); unknown = neutral
-fetch('./data/sim/encounter-weapons.json?v=1797396812').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
+fetch('./data/sim/encounter-weapons.json?v=1797402265').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
 const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function bossFit(actName, encName) {
   if (!encWeapons) return null;
@@ -246,7 +246,7 @@ function bossFit(actName, encName) {
 
 // Solo Master dungeon picks from the simulator thread (data/sim/solo-dungeons.json)
 let soloData = null;
-fetch('./data/sim/solo-dungeons.json?v=1797396812').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
+fetch('./data/sim/solo-dungeons.json?v=1797402265').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
 const SIM_TYPE_NAME = { pulse: ['Pulse Rifle'], sniper: ['Sniper Rifle'], linearfusion: ['Linear Fusion Rifle'], rocket: ['Rocket Launcher'], sword: ['Sword'], bow: ['Combat Bow'], glaive: ['Glaive'], machinegun: ['Machine Gun'], fusion: ['Fusion Rifle'], handcannon: ['Hand Cannon'], smg: ['Submachine Gun'], auto: ['Auto Rifle'], scout: ['Scout Rifle'], shotgun: ['Shotgun'], sidearm: ['Sidearm'], trace: ['Trace Rifle'], grenadelauncher: ['Grenade Launcher'], heavysniper: ['Sniper Rifle'], heavybow: ['Combat Bow'], heavytrace: ['Trace Rifle'], heavyfusion: ['Fusion Rifle'] };
 const SIM_TYPE_LABEL = (t) => (SIM_TYPE_NAME[t] ? (t.startsWith('heavy') ? 'Heavy ' : '') + SIM_TYPE_NAME[t][0] : t);
 function soloDungeon(actName) { return soloData?.dungeons?.find((d) => fold(d.name) === fold(actName)) || null; }
@@ -1263,7 +1263,7 @@ function soloHtml(a, cur) {
     <div class="solo-picks">${d.picks.map((p, i) => {
       const b = p.build;
       const on = cur && cur.act === a.id && cur.enc === 'solo' && (cur.pick || 0) === i;
-      const tip = `${b.super} · ${b.grenade} · ${b.melee} · ${b.class}\nAspects: ${b.aspects.join(', ')}\nFragments: ${b.fragments.join(', ')}\nWeapons: ${Object.entries(b.weapons).map(([k, w]) => `${k} ${w.element} ${SIM_TYPE_LABEL(w.type)}`).join(', ')}\nChampion perks: ${(b.championPerks || []).join(', ') || 'none'}\nScores vs average: survival ${pct(p.jobs.survival)}, add clear ${pct(p.jobs.adclear)}, boss ${pct(p.jobs.dps)}, champions ${pct(p.jobs.champions)}\n\nHeavy per boss:\n${heavy}`;
+      const tip = `${b.super} · ${b.grenade} · ${b.melee} · ${b.class}\nAspects: ${b.aspects.join(', ')}\nFragments: ${b.fragments.join(', ')}\nWeapons: ${Object.entries(b.weapons).map(([k, w]) => `${k} ${w.element} ${SIM_TYPE_LABEL(w.type)}`).join(', ')}\nArtifact: ${(b.artifact || b.championPerks || []).join(', ') || 'none'}\nScores vs average: survival ${pct(p.jobs.survival)}, add clear ${pct(p.jobs.adclear)}, boss ${pct(p.jobs.dps)}, champions ${pct(p.jobs.champions)}\n\nHeavy per boss:\n${heavy}`;
       return `<button class="solo-pick ${on ? 'on' : ''}" data-solo-act="${esc(a.id)}" data-solo="${i}" data-tip-name="${esc(b.subclass + ' · ' + b.exotic)}" data-tip-kind="Solo Master pick ${i + 1} · score ${esc(pct(p.score))}" data-tip-text="${esc(tip)}">
         <b>${esc(b.subclass)}</b><span>${esc(b.exotic)}</span><em>${esc(pct(p.score))}</em></button>`;
     }).join('')}</div>

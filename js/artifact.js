@@ -2,10 +2,10 @@
 // mod sockets grouped in tiers (e.g. 2 + 3 + 2 + 1); each socket's plug set is the perks it can take.
 // This picks perks that fit a rolled build, and Equip inserts them like weapon mods (DIM does the same).
 // Perk names, text and icons come from the manifest.
-import { api } from './bungie.js?v=1797396812';
-import { getBig, getLocal, setLocal } from './store.js?v=1797396812';
-import { fullText } from './manifest.js?v=1797396812';
-import { availablePlugs } from './profile.js?v=1797396812';
+import { api } from './bungie.js?v=1797402265';
+import { getBig, getLocal, setLocal } from './store.js?v=1797402265';
+import { fullText } from './manifest.js?v=1797402265';
+import { availablePlugs } from './profile.js?v=1797402265';
 
 export const ARTIFACT_BUCKET = 1506418338;
 
@@ -55,7 +55,7 @@ export function pickArtifactPerks(art, manifest, ctx) {
     if (!d) return { s: -99, why: [] };
     const name = lc(d.name), text = lc(name + ' ' + fullText(manifest, h));
     let s = 0; const why = [];
-    if ((ctx.forcePerks || []).some((n) => lc(n) === name)) return { s: 20, why: ['the simulator\'s pick for this solo dungeon build'] };
+    if ((ctx.forcePerks || []).some((n) => lc(n) === name)) return { s: 20, why: ['the simulator\'s artifact pick for this solo dungeon build'] };
     const champ = champOf(text);
     const typeHit = wTypes.some((t) => text.includes(t.replace(/s$/, '')));
     if (champ) {

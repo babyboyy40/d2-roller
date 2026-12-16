@@ -13,7 +13,7 @@
 //   simScore(build, goalId, { weaponElements, artifact: ['Dielectric', 'Overload Submachine Gun'], weaponTypes: { primary: 'smg', special: 'sniper', heavy: 'rocket' } })
 //   champions = this week's champion types (empty = all three); surges = this week's surge elements.
 //   s.parts.champions -> how well the kit stuns AND kills those champion types solo (no artifact mods counted)
-import { goalProfile } from './goals.js?v=1797396812';
+import { goalProfile } from './goals.js?v=1797402265';
 
 const FILES = { Broodweaver: 'broodweaver', Voidwalker: 'voidwalker', Dawnblade: 'dawnblade', Stormcaller: 'stormcaller', Shadebinder: 'shadebinder', 'Prismatic Warlock': 'prismatic-warlock' };
 // Which simulated fight answers which objective
@@ -31,7 +31,7 @@ const TABLES = {};
 
 export async function loadSimTables(base = './data/sim/') {
   await Promise.all(Object.entries(FILES).map(async ([name, file]) => {
-    try { const r = await fetch(`${base}warlock-${file}.json?v=1797396812`); if (r.ok) TABLES[name] = await r.json(); } catch (e) { /* table missing: that subclass scores 0 */ }
+    try { const r = await fetch(`${base}warlock-${file}.json?v=1797402265`); if (r.ok) TABLES[name] = await r.json(); } catch (e) { /* table missing: that subclass scores 0 */ }
   }));
   return Object.keys(TABLES);
 }
@@ -42,13 +42,10 @@ const SUPER_ELEMENT = {
   Daybreak: 'solar', 'Well of Radiance': 'solar', 'Song of Flame': 'solar', Needlestorm: 'strand',
 };
 
-// Artifact (Implement of Curiosity). Anti-champion perks only count when the matching weapon type is equipped.
-export const ARTIFACT_CHAMPION_PERKS = {
-  'Anti-Barrier Hand Cannon': ['barrier', 'primary', ['handcannon']], 'Anti-Barrier Sniper Rifle': ['barrier', 'special', ['sniper']],
-  'Shield-Shattering Rounds': ['barrier', 'heavy', ['machinegun']], 'Overload Pulse Rifle': ['overload', 'primary', ['pulse']],
-  'Overload Submachine Gun': ['overload', 'primary', ['smg']], 'Unstoppable Bow': ['unstoppable', 'primary', ['bow', 'crossbow']],
-  'Stunning Fusion': ['unstoppable', 'special', ['fusion', 'linearfusion']],
-};
+// Artifact (NPA Repulsion Regulator, Colin's equipped one). It has no weapon-type anti-champion perks
+// (Overload Grenades and Suppressing Glaive stun through the sim itself), so every perk is a plain artifact:<name> feature.
+// Kept as a map for older artifacts: name -> [champion, slot, weaponTypes].
+export const ARTIFACT_CHAMPION_PERKS = {};
 export function artifactFeatures(perks = [], weaponTypes = {}) {
   const f = [];
   for (const n of perks) {

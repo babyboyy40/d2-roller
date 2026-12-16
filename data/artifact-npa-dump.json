@@ -1,0 +1,430 @@
+{
+ "source": "Bungie manifest (DestinyPlugSetDefinition + DestinyInventoryItemDefinition + DestinySandboxPerkDefinition) and Colin's profile plug sets, read 2026-12-16 from his live session.",
+ "artifact": {
+  "name": "NPA Repulsion Regulator",
+  "itemHash": 1504442987,
+  "bucketHash": 1506418338,
+  "equippedOn": "Warlock (char 2305843009753294887) only; Hunter and Titan have 'Queensfoil Censer' (3518286241) in that bucket, not dumped",
+  "sockets": 8,
+  "socketTiers": {
+   "tier1": [
+    0,
+    1
+   ],
+   "tier2": [
+    2,
+    3,
+    4
+   ],
+   "tier3": [
+    5,
+    6
+   ],
+   "tier4": [
+    7
+   ]
+  },
+  "plugSets": {
+   "tier1": 3122605097,
+   "tier2": 3122605098,
+   "tier3": 3122605099,
+   "tier4": 3730151587
+  },
+  "maxActivePerks": 7,
+  "rules": [
+   "Plug sets are cumulative: tier 2 sockets accept tier 1+2 perks, tier 3 sockets accept tier 1+2+3 perks.",
+   "So at most 7 perks active (sockets 0-6); socket 7 only holds Reset Artifact (artifact_reset) or Empty.",
+   "A perk can't be in two sockets at once.",
+   "Empty plug for every socket: 'Empty Artifact Mod' 1235188590."
+  ]
+ },
+ "antiChampion": {
+  "overload": [
+   "Overload Grenades"
+  ],
+  "barrier": [],
+  "unstoppable": [],
+  "note": "Only one anti-champion perk on this artifact. breakerType is 0 on every plug item; the stun is stated in the perk text ('Strong against [Disruption] Overload Champions'). Overload Grenades also carries a second, nameless perk 1523819442."
+ },
+ "plugs": [
+  {
+   "name": "Improved Unraveling",
+   "hash": 255237660,
+   "perkHash": 2482799789,
+   "firstTier": 1,
+   "firstPlugSet": 3122605097,
+   "allowedSockets": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "description": "Increases the amount of damage dealt by unraveling a target.",
+   "plugCategoryIdentifier": "artifact_perks",
+   "breakerType": 0,
+   "unlockedForColin": true
+  },
+  {
+   "name": "Volatile Flow",
+   "hash": 255237663,
+   "perkHash": 3743286080,
+   "firstTier": 1,
+   "firstPlugSet": 3122605097,
+   "allowedSockets": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "description": "Picking up an Orb of Power grants your Void weapons Volatile rounds.",
+   "plugCategoryIdentifier": "artifact_perks",
+   "breakerType": 0,
+   "unlockedForColin": true
+  },
+  {
+   "name": "Unto the Breach",
+   "hash": 255237662,
+   "perkHash": 2482799791,
+   "firstTier": 1,
+   "firstPlugSet": 3122605097,
+   "allowedSockets": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "description": "Defeating a Void debuffed target creates a Void Breach while your Void or Prismatic subclass is equipped.",
+   "plugCategoryIdentifier": "artifact_perks",
+   "breakerType": 0,
+   "unlockedForColin": true
+  },
+  {
+   "name": "Amped Up",
+   "hash": 255237657,
+   "perkHash": 2482799784,
+   "firstTier": 1,
+   "firstPlugSet": 3122605097,
+   "allowedSockets": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "description": "Stay amplified longer while your Arc or Prismatic subclass is equipped.",
+   "plugCategoryIdentifier": "artifact_perks",
+   "breakerType": 0,
+   "unlockedForColin": true
+  },
+  {
+   "name": "Thunderous Retort",
+   "hash": 255237656,
+   "perkHash": 2482799785,
+   "firstTier": 1,
+   "firstPlugSet": 3122605097,
+   "allowedSockets": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "description": "Grants bonus Arc Super damage if cast while critically wounded or while amplified. Lasts until the end of the Super activation.",
+   "plugCategoryIdentifier": "artifact_perks",
+   "breakerType": 0,
+   "unlockedForColin": true
+  },
+  {
+   "name": "Sustained Fire",
+   "hash": 255237659,
+   "perkHash": 4192675790,
+   "firstTier": 1,
+   "firstPlugSet": 3122605097,
+   "allowedSockets": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "description": "Continuously damaging combatants or healing allies with an Auto Rifle grants you damage resistance.",
+   "plugCategoryIdentifier": "artifact_perks",
+   "breakerType": 0,
+   "unlockedForColin": true
+  },
+  {
+   "name": "Shatter Orbs",
+   "hash": 255237658,
+   "perkHash": 3743286084,
+   "firstTier": 1,
+   "firstPlugSet": 3122605097,
+   "allowedSockets": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "description": "The first time you break a combatant's shield, you create an Orb of Power if you break the shield with the matching damage type.",
+   "plugCategoryIdentifier": "artifact_perks",
+   "breakerType": 0,
+   "unlockedForColin": true
+  },
+  {
+   "name": "Strand Soldier",
+   "hash": 4232817857,
+   "perkHash": 1602976880,
+   "firstTier": 2,
+   "firstPlugSet": 3122605098,
+   "allowedSockets": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "description": "Your Strand weapons gain Unraveling Rounds whenever you gain Woven Mail while your Strand or Prismatic subclass is equipped.",
+   "plugCategoryIdentifier": "artifact_perks",
+   "breakerType": 0,
+   "unlockedForColin": true
+  },
+  {
+   "name": "Suppressing Glaive",
+   "hash": 4232817858,
+   "perkHash": 1040975043,
+   "firstTier": 2,
+   "firstPlugSet": 3122605098,
+   "allowedSockets": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "description": "Damaging combatants with your Glaive suppresses them, preventing them from using abilities for a short time.",
+   "plugCategoryIdentifier": "artifact_perks",
+   "breakerType": 0,
+   "unlockedForColin": true
+  },
+  {
+   "name": "Protective Breach",
+   "hash": 4232817859,
+   "perkHash": 1602976882,
+   "firstTier": 2,
+   "firstPlugSet": 3122605098,
+   "allowedSockets": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "description": "Picking up a Void Breach gives you an overshield or refreshes your existing overshield.",
+   "plugCategoryIdentifier": "artifact_perks",
+   "breakerType": 0,
+   "unlockedForColin": true
+  },
+  {
+   "name": "Counter Charge",
+   "hash": 4232817860,
+   "perkHash": 1602976885,
+   "firstTier": 2,
+   "firstPlugSet": 3122605098,
+   "allowedSockets": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "description": "Gain a stack of Armor Charge when you stun a Champion.",
+   "plugCategoryIdentifier": "artifact_perks",
+   "breakerType": 0,
+   "unlockedForColin": true
+  },
+  {
+   "name": "Bricks from Beyond",
+   "hash": 4232817861,
+   "perkHash": 3013157001,
+   "firstTier": 2,
+   "firstPlugSet": 3122605098,
+   "allowedSockets": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "description": "Defeating a powerful combatant with a Void weapon has a chance to generate Heavy ammo progress for you and your teammates.",
+   "plugCategoryIdentifier": "artifact_perks",
+   "breakerType": 0,
+   "unlockedForColin": true
+  },
+  {
+   "name": "Overload Grenades",
+   "hash": 4232817862,
+   "perkHash": 2648846626,
+   "firstTier": 2,
+   "firstPlugSet": 3122605098,
+   "allowedSockets": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "description": "Void grenades disrupt combatants, stunning them, delaying ability energy regeneration and lowering combatant damage output. Strong against [Disruption] Overload Champions.",
+   "plugCategoryIdentifier": "artifact_perks",
+   "breakerType": 0,
+   "unlockedForColin": true
+  },
+  {
+   "name": "Targeting Autoloader",
+   "hash": 4232817863,
+   "perkHash": 1244576979,
+   "firstTier": 2,
+   "firstPlugSet": 3122605098,
+   "allowedSockets": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "description": "While you have an Auto Rifle equipped, defeating combatants reloads your equipped weapon and temporarily increases weapon damage.\n\nAwards bonus progress when dealing final blows while surrounded.",
+   "plugCategoryIdentifier": "artifact_perks",
+   "breakerType": 0,
+   "unlockedForColin": true
+  },
+  {
+   "name": "Conductive Cosmic Needle",
+   "hash": 2311625538,
+   "perkHash": 4187005647,
+   "firstTier": 3,
+   "firstPlugSet": 3122605099,
+   "allowedSockets": [
+    5,
+    6
+   ],
+   "description": "Targets affected by Strand debuffs take increased damage from Arc and Void abilities.",
+   "plugCategoryIdentifier": "artifact_perks",
+   "breakerType": 0,
+   "unlockedForColin": true
+  },
+  {
+   "name": "Shock and Awe",
+   "hash": 2311625537,
+   "perkHash": 4187005644,
+   "firstTier": 3,
+   "firstPlugSet": 3122605099,
+   "allowedSockets": [
+    5,
+    6
+   ],
+   "description": "Arc final blows while you are amplified summon a burst of lightning that damages and jolts targets.",
+   "plugCategoryIdentifier": "artifact_perks",
+   "breakerType": 0,
+   "unlockedForColin": true
+  },
+  {
+   "name": "Supernova",
+   "hash": 2311625536,
+   "perkHash": 4187005645,
+   "firstTier": 3,
+   "firstPlugSet": 3122605099,
+   "allowedSockets": [
+    5,
+    6
+   ],
+   "description": "Picking up a Void Breach causes your next source of Void damage to create a large weakening pulse.",
+   "plugCategoryIdentifier": "artifact_perks",
+   "breakerType": 0,
+   "unlockedForColin": true
+  },
+  {
+   "name": "Squad Goals",
+   "hash": 2311625543,
+   "perkHash": 4187005642,
+   "firstTier": 3,
+   "firstPlugSet": 3122605099,
+   "allowedSockets": [
+    5,
+    6
+   ],
+   "description": "Performing a finisher while you are amplified grants Amplified to nearby allies.\n\nPerforming a finisher while you have Woven Mail grants Woven Mail to nearby allies.\n\nPerforming a finisher while you have Devour grants Devour to nearby allies.",
+   "plugCategoryIdentifier": "artifact_perks",
+   "breakerType": 0,
+   "unlockedForColin": true
+  },
+  {
+   "name": "Lightning Strikes Twice",
+   "hash": 2311625542,
+   "perkHash": 4187005643,
+   "firstTier": 3,
+   "firstPlugSet": 3122605099,
+   "allowedSockets": [
+    5,
+    6
+   ],
+   "description": "After throwing an Arc grenade, gain increased grenade recharge for a short time. Arc final blows extend the duration of this benefit.",
+   "plugCategoryIdentifier": "artifact_perks",
+   "breakerType": 0,
+   "unlockedForColin": true
+  },
+  {
+   "name": "Passive Aggressive Guard",
+   "hash": 2311625541,
+   "perkHash": 3431943687,
+   "firstTier": 3,
+   "firstPlugSet": 3122605099,
+   "allowedSockets": [
+    5,
+    6
+   ],
+   "description": "Receive less damage from combatants that are close to you while you are wielding a Glaive.",
+   "plugCategoryIdentifier": "artifact_perks",
+   "breakerType": 0,
+   "unlockedForColin": true
+  },
+  {
+   "name": "Void Weapon Channeling",
+   "hash": 2311625540,
+   "perkHash": 3824205128,
+   "firstTier": 3,
+   "firstPlugSet": 3122605099,
+   "allowedSockets": [
+    5,
+    6
+   ],
+   "description": "You gain a temporary bonus to Void weapon damage after you defeat a target with a Void weapon while at least one of your Void abilities is fully charged. This damage bonus increases based on the number of fully charged Void abilities you have.",
+   "plugCategoryIdentifier": "artifact_perks",
+   "breakerType": 0,
+   "unlockedForColin": true
+  }
+ ],
+ "resetPlug": {
+  "name": "Reset Artifact",
+  "hash": 3967741860,
+  "plugSet": 3730151587,
+  "plugCategoryIdentifier": "artifact_reset",
+  "description": "Reset which mods you've used with the artifact.",
+  "note": "Never insert."
+ }
+}
