@@ -14,4 +14,5 @@ for (const f of readdirSync(join(here, 'out')).filter((x) => x.startsWith('warlo
 }
 copyFileSync(join(here, 'simscore.js'), join(app, 'js', 'simscore.js'));
 try { copyFileSync(join(here, 'out', 'encounter-weapons.json'), join(app, 'data', 'sim', 'encounter-weapons.json')); console.log('copied encounter-weapons.json'); } catch (e) { /* run sim/weapons.mjs first */ }
+try { copyFileSync(join(here, 'out', 'solo-dungeons.json'), join(app, 'data', 'sim', 'solo-dungeons.json')); console.log('copied solo-dungeons.json'); } catch (e) { /* run sim/dungeons.mjs pick first */ }
 console.log('copied simscore.js');
