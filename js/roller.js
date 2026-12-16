@@ -11,11 +11,11 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1797431073';
-import { fullText } from './manifest.js?v=1797431073';
-import { mergeProfiles } from './goals.js?v=1797431073';
-import { buildChains, analyzeLoop } from './loop.js?v=1797431073';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797431073';
+import { exoticModeWeight } from './exoticmode.js?v=1797431218';
+import { fullText } from './manifest.js?v=1797431218';
+import { mergeProfiles } from './goals.js?v=1797431218';
+import { buildChains, analyzeLoop } from './loop.js?v=1797431218';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797431218';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -689,7 +689,8 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
       const sc = Math.min(makers, 4) * 1.2 + Math.min(fragMakers, 3) * 0.5 + Math.min(users, 4) * 0.6 + ex.make * 3 + ex.use * 2.5 + encFit - 1.5 * (recentThemes[t.id] || 0);
       return { t, sc };
     }).filter(Boolean);
-    keyTheme = (forced ? null : pickWeighted(cands, (c) => c.sc, 4)?.t) || null;
+    // A full preset (solo pick) brings its own kit; a subclass-only nudge still gets a theme
+    keyTheme = (forced?.aspects?.length ? null : pickWeighted(cands, (c) => c.sc, 4)?.t) || null;
   }
 
   const exoticThemeWords = [...new Set([...exoticWords, ...elementWords])];
