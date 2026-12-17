@@ -919,7 +919,7 @@ body[data-el="stasis"] { --page-el: var(--stasis); } body[data-el="strand"] { --
 .rg-node { position: absolute; transform: translate(-50%, -50%); z-index: 2; background: #12161c; font-size: 12.5px; padding: 5px 12px; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
 .rg-node.is-theme { box-shadow: 0 0 0 2px var(--gold), 0 0 18px color-mix(in srgb, var(--gold) 45%, transparent); }
 .rg-link { position: absolute; transform: translate(-50%, -50%); z-index: 3; display: flex; align-items: center; gap: 3px; padding: 3px; border-radius: 10px; background: rgba(10,13,18,.85); }
-.rg-chev { position: absolute; left: 50%; top: -13px; margin-left: -4px; font-style: normal; font-size: 16px; line-height: 1; color: color-mix(in srgb, var(--el, var(--gold)) 80%, white); }
+.rg-chev { position: absolute; z-index: 1; font-style: normal; font-size: 11px; line-height: 1; color: color-mix(in srgb, var(--el, var(--gold)) 80%, white); }
 .rg-via { display: inline-flex; cursor: help; }
 .rg-img { width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--line); }
 .rg-refill { font-size: 14px; color: var(--muted); padding: 0 4px; }
