@@ -4,27 +4,27 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797479080';
-import { loadManifest } from './manifest.js?v=1797479080';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797479080';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797479080';
-import { GOALS, goalProfile } from './goals.js?v=1797479080';
-import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797479080';
-import { weeklyGMActivities } from './weekly.js?v=1797479080';
-import { loadExoticModes } from './exoticmode.js?v=1797479080';
-import { loadPatterns } from './patterns.js?v=1797479080';
-import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797479080';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797479080';
-import { applyBuild } from './equip.js?v=1797479080';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797479080';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797479080';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797479080';
-import { fullText } from './manifest.js?v=1797479080';
-import { buildName, buildTagline } from './naming.js?v=1797479080';
-import { makeHighlighter } from './highlight.js?v=1797479080';
-import { nodeLabel } from './loop.js?v=1797479080';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797479080';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797479080';
+} from './bungie.js?v=1797479196';
+import { loadManifest } from './manifest.js?v=1797479196';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797479196';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797479196';
+import { GOALS, goalProfile } from './goals.js?v=1797479196';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797479196';
+import { weeklyGMActivities } from './weekly.js?v=1797479196';
+import { loadExoticModes } from './exoticmode.js?v=1797479196';
+import { loadPatterns } from './patterns.js?v=1797479196';
+import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797479196';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797479196';
+import { applyBuild } from './equip.js?v=1797479196';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797479196';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797479196';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797479196';
+import { fullText } from './manifest.js?v=1797479196';
+import { buildName, buildTagline } from './naming.js?v=1797479196';
+import { makeHighlighter } from './highlight.js?v=1797479196';
+import { nodeLabel } from './loop.js?v=1797479196';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797479196';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797479196';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -276,7 +276,7 @@ function addArtifact(b) {
 // Boss weapon-fit table from the simulator thread (data/sim/encounter-weapons.json)
 let encWeapons = null;
 loadExoticModes(); // community PvE/PvP exotic lean (data/exotic-modes.json); unknown = neutral
-fetch('./data/sim/encounter-weapons.json?v=1797479080').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
+fetch('./data/sim/encounter-weapons.json?v=1797479196').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
 const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function bossFit(actName, encName) {
   if (!encWeapons) return null;
@@ -288,7 +288,7 @@ function bossFit(actName, encName) {
 
 // Solo Master dungeon picks from the simulator thread (data/sim/solo-dungeons.json)
 let soloData = null;
-fetch('./data/sim/solo-dungeons.json?v=1797479080').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
+fetch('./data/sim/solo-dungeons.json?v=1797479196').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
 const SIM_TYPE_NAME = { pulse: ['Pulse Rifle'], sniper: ['Sniper Rifle'], linearfusion: ['Linear Fusion Rifle'], rocket: ['Rocket Launcher'], sword: ['Sword'], bow: ['Combat Bow'], glaive: ['Glaive'], machinegun: ['Machine Gun'], fusion: ['Fusion Rifle'], handcannon: ['Hand Cannon'], smg: ['Submachine Gun'], auto: ['Auto Rifle'], scout: ['Scout Rifle'], shotgun: ['Shotgun'], sidearm: ['Sidearm'], trace: ['Trace Rifle'], grenadelauncher: ['Grenade Launcher'], heavysniper: ['Sniper Rifle'], heavybow: ['Combat Bow'], heavytrace: ['Trace Rifle'], heavyfusion: ['Fusion Rifle'] };
 const SIM_TYPE_LABEL = (t) => (SIM_TYPE_NAME[t] ? (t.startsWith('heavy') ? 'Heavy ' : '') + SIM_TYPE_NAME[t][0] : t);
 function soloDungeon(actName) { return soloData?.dungeons?.find((d) => fold(d.name) === fold(actName)) || null; }
@@ -805,7 +805,8 @@ function renderBuild() {
   const ringHtml = (c, ci) => {
     const nodes = [{ id: c.start, label: START_LABEL[c.start] || c.label }, ...c.steps.map((st) => ({ id: st.to, label: nodeLabel(st.to) }))];
     // A loop that ends where it started: don't draw the start twice
-    if (c.loops && nodes.length > 2 && nodes[nodes.length - 1].label === nodes[0].label) nodes.pop();
+    let popped = false;
+    if (c.loops && nodes.length > 2 && nodes[nodes.length - 1].label === nodes[0].label) { nodes.pop(); popped = true; }
     const n = nodes.length;
     const pos = (i, r = 1) => { const ang = -Math.PI / 2 + (i * 2 * Math.PI) / n; return [50 + 39 * r * Math.cos(ang), 50 + 40 * r * Math.sin(ang)]; };
     const nodeEls = nodes.map((nd, i) => { const [x, y] = pos(i); return `<div class="rg-node c-node n-${esc(nd.id)} ${i === 0 ? 'start' : ''} ${nd.id === themeNode ? 'is-theme' : ''}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%">${esc(nd.label)}</div>`; }).join('');
@@ -819,10 +820,17 @@ function renderBuild() {
       const vias = st.via.slice(0, 3).map((v) => `<span class="rg-via" data-tip-name="${esc(v.piece)}" data-tip-kind="${esc(v.kind || '')}" data-tip-text="${esc(v.sentence)}" data-tip-el="${esc(b.element)}">${icon(v.icon, 'rg-img')}</span>`).join('');
       return `<i class="rg-chev" style="left:${chx.toFixed(1)}%;top:${chy.toFixed(1)}%;transform:translate(-50%,-50%) rotate(${chA.toFixed(0)}deg)">➤</i><div class="rg-link" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%">${vias || '<span class="rg-refill" title="Comes back on its own">⟳</span>'}</div>`;
     }).join('');
+    // Energy refills the ability it started from: close the ring with a refill link
+    const closer = c.loops && !popped ? (() => {
+      const t = n - 0.5; const a = -Math.PI / 2 + (t * 2 * Math.PI) / n; const [x, y] = pos(t);
+      const t2 = n - 0.26; const a2 = -Math.PI / 2 + (t2 * 2 * Math.PI) / n; const [x2, y2] = pos(t2);
+      const ang = Math.atan2(40 * Math.cos(a2) / 1.35, -39 * Math.sin(a2)) * 180 / Math.PI;
+      return `<i class="rg-chev" style="left:${x2.toFixed(1)}%;top:${y2.toFixed(1)}%;transform:translate(-50%,-50%) rotate(${ang.toFixed(0)}deg)">➤</i><div class="rg-link" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%"><span class="rg-refill" data-tip-name="Comes back" data-tip-text="${esc(nodes[n - 1].label)} refills ${esc(nodes[0].label)}, so the loop starts again.">⟳</span></div>`;
+    })() : '';
     const gap = c.loops ? '' : `<div class="rg-open">doesn't loop back yet</div>`;
     return `<div class="rg ring-${ci} ${c.loops ? 'loops' : 'open'}">
       <svg class="rg-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse cx="50" cy="50" rx="39" ry="40" /></svg>
-      ${nodeEls}${links}
+      ${nodeEls}${links}${closer}
       <div class="rg-center">
         ${b.keyTheme ? `<span class="theme-tag el-${esc(b.keyTheme.el)}">${esc(b.keyTheme.label)}</span>` : ''}
         <div class="rg-goal">${esc(b.keyTheme?.goal || b.summary?.headline || '')}</div>
@@ -846,7 +854,7 @@ function renderBuild() {
       ${ringChains.length ? `
         <div class="pl-rings">
           ${ringChains.map((c, i) => `<input type="radio" name="pl-pick" id="pl-${i}" class="pl-radio" ${i === 0 ? 'checked' : ''}>`).join('')}
-          ${ringChains.length > 1 ? `<div class="pl-tabs">${ringChains.map((c, i) => `<label for="pl-${i}" class="pl-tab">${esc(START_LABEL[c.start] || c.label)}${c.loops ? ' ↺' : ''}</label>`).join('')}</div>` : ''}
+          ${ringChains.length > 1 ? `<div class="pl-tabs">${ringChains.map((c, i) => `<label for="pl-${i}" class="pl-tab">${esc(START_LABEL[c.start] || c.label)} → ${esc(nodeLabel((c.steps.find((st) => st.to === themeNode) || c.steps[c.steps.length - 1]).to))}${c.loops ? ' ↺' : ''}</label>`).join('')}</div>` : ''}
           ${ringChains.map(ringHtml).join('')}
         </div>
         <div class="muted small pl-hint">Hover an icon on a link to see what makes it happen.</div>`
