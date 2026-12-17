@@ -256,6 +256,9 @@ export function buildChains(pieces, { maxDepth = 7, superElement = null, abiliti
     for (const c of merged) {
       const sig = c.steps.map((x) => x.to).join('>');
       if (kept.some((k) => k.steps.map((x) => x.to).join('>').startsWith(sig))) continue;
+      // Same loop with a shortcut (skips a step of a kept one): not a separate loop
+      const nodes = c.steps.map((x) => x.to);
+      if (kept.some((k) => { const kn = k.steps.map((x) => x.to); return kn.length > nodes.length && nodes.every((x) => kn.includes(x)); })) continue;
       if (!c.loops && kept.some((k) => !k.loops)) continue;
       if (c.loops && kept.filter((k) => k.loops).length >= 3) continue;
       kept.push(c);
