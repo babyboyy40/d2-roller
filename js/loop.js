@@ -192,6 +192,11 @@ export function buildEdges(pieces, superElement = null, abilities = null) {
       // Weapon perks: weapon kills are the trigger.
       if (!trig.length && /^Weapon perk/.test(p.kind || '')) trig = ['weapon'];
       eff = eff.filter((x) => !ACTIONS.has(x)); // you can't "get" a grenade; only its energy
+      // "gain increased stacks of Bolt Charge", "longer duration of X": boosts something, doesn't make it
+      for (const mm of lower.matchAll(/(?:increased|additional|more|extra|bonus|longer)\s+(?:stacks?|duration)\s+(?:of|for|from)\s+([a-z' ]{3,30})/g)) {
+        const boosted = nodesIn(mm[1]);
+        eff = eff.filter((x) => !boosted.includes(x));
+      }
       if (/\beither\b|based on/.test(lower) && superElement && EL_GROUP[superElement]) {
         // "jolts, scorches, slows... based on your Super": keep only the Super's element
         const all = Object.values(EL_GROUP).flat();
@@ -317,4 +322,75 @@ export function analyzeLoop(pieces, { superElement = null, abilities = null } = 
   const usefulReach = [...reach].filter((n) => !STARTS[n]).length;
   const score = loops * 5 + usefulReach * 0.6 - unfed.length * 3 - deadEnds.length * 1.5;
   return { score, loops, unfed, deadEnds, reach: [...reach], spends: edges.spends };
+}
+
+
+// ---- Build judge (Colin 2026-12-17): one real engine, the exotic must matter, conflicts cost.
+const SURVIVE = new Set(['heal', 'restoration', 'cure', 'overshield', 'woven', 'frostArmor', 'devour', 'invis']);
+const JOB_NODES = {
+  adclear: ['jolt', 'volatile', 'ignition', 'scorch', 'unravel', 'threadling', 'shatter', 'sunspot', 'tangle', 'suspend', 'firesprite', 'freeze', 'blind'],
+  survival: [...SURVIVE],
+  dps: ['weaponDmg', 'radiant', 'weaken', 'superEn', 'amplified', 'meleeDmg', 'grenadeDmg', 'heavy'],
+};
+const EN_RES = { grenadeEn: 'grenade', meleeEn: 'melee', classEn: 'classAb' };
+const verbPhrase = (n) => ({ grenade: 'throw your grenade', melee: 'hit your melee', classAb: 'use your class ability', super: 'cast your Super', weapon: 'get weapon kills', finisher: 'finish a target', airDodge: 'air dodge' })[n] || `use ${nodeLabel(n)}`;
+// pieces as for buildChains; exoticName: the exotic armor piece's name; jobs: { dps, adclear, survival }
+export function judgeBuild(pieces, { superElement = null, abilities = null, exoticName = '', jobs = null, chains = null } = {}) {
+  const edges = buildEdges(pieces, superElement, abilities);
+  chains = chains || buildChains(pieces, { superElement, abilities });
+  const real = (c) => new Set(c.steps.flatMap((st) => st.via.map((v) => v.piece)).filter((n) => { const p = pieces.find((x) => x.name === n); return p && p.kind !== 'Keyword'; }));
+  // Engine: the loop with the most distinct real pieces (keyword glossaries don't count as pieces)
+  const loops = chains.filter((c) => c.loops).map((c) => ({ c, pieces: real(c) })).sort((a, b) => b.pieces.size - a.pieces.size || b.c.steps.length - a.c.steps.length);
+  const eng = loops[0] && loops[0].pieces.size >= 2 ? loops[0] : null;
+  const engineNodes = eng ? new Set([eng.c.start, ...eng.c.steps.map((st) => st.to)]) : new Set();
+  // What the build actually reaches when you play
+  const out = new Map();
+  for (const e of edges) { if (!out.has(e.from)) out.set(e.from, []); out.get(e.from).push(e); }
+  const reach = new Set(Object.keys(STARTS));
+  const q = [...reach];
+  for (const [en, act] of Object.entries(EN_RES)) if (!out.has(en)) out.set(en, []);
+  while (q.length) {
+    const n = q.shift();
+    const nexts = [...(out.get(n) || []).map((e) => e.to), ...(EN_RES[n] ? [EN_RES[n]] : []), ...(n === 'abilityEn' ? ['grenade', 'melee', 'classAb'] : [])];
+    for (const t of nexts) if (!reach.has(t)) { reach.add(t); q.push(t); }
+  }
+  // Exotic role
+  const exEdges = edges.filter((e) => e.piece === exoticName && reach.has(e.from));
+  let exotic = { role: 'unused', edge: null };
+  if (eng && [...eng.pieces].includes(exoticName)) exotic = { role: 'core', edge: eng.c.steps.find((st) => st.via.some((v) => v.piece === exoticName)) };
+  else {
+    const feeds = exEdges.find((e) => engineNodes.has(e.from) || engineNodes.has(e.to));
+    const survives = exEdges.find((e) => SURVIVE.has(e.to) || JOB_NODES.dps.includes(e.to));
+    if (feeds) exotic = { role: 'support', edge: feeds };
+    else if (survives || exEdges.length) exotic = { role: 'weak', edge: survives || exEdges[0] };
+  }
+  // Conflicts: two pieces that want the same ability energy. A refill shrinks the cost, never erases it.
+  const conflicts = [];
+  for (const [en, act] of Object.entries(EN_RES)) {
+    const spenders = (edges.spends || []).filter((x) => x.res === en).map((x) => x.piece);
+    if (!spenders.length) continue;
+    const wanters = [...new Set(edges.filter((e) => e.from === act && !spenders.includes(e.piece) && (pieces.find((p) => p.name === e.piece)?.kind || '') !== nodeLabel(act)).map((e) => e.piece))];
+    if (!wanters.length && spenders.length < 2) continue;
+    const refills = [...new Set(edges.filter((e) => e.to === en && e.from !== act).map((e) => e.piece))];
+    conflicts.push({ res: en, spenders, wanters, refills, cost: (refills.length ? 1.5 : 3) * Math.max(1, spenders.length + wanters.length - 1) });
+  }
+  // Job fit from what the build reaches
+  const J = jobs || { dps: 1, adclear: 1, survival: 1 };
+  const jobFit = Object.entries(JOB_NODES).reduce((a, [j, ns]) => a + (J[j] || 0) * Math.min(3, ns.filter((n) => reach.has(n)).length), 0);
+  const survive = [...SURVIVE].filter((n) => reach.has(n)).length;
+  const engineQ = eng ? Math.min(10, eng.pieces.size * 2 + eng.c.steps.length * 0.5) : 0;
+  const fails = [];
+  if (!eng) fails.push('no real engine');
+  if (exotic.role === 'unused') fails.push('exotic unused');
+  const score = engineQ + jobFit * 0.8 + Math.min(survive, 3) * 1 + ({ core: 4, support: 2.5, weak: 0.5, unused: 0 })[exotic.role] - conflicts.reduce((a, c) => a + c.cost, 0);
+  // One-sentence pitch, from the engine's own links only
+  let pitch = null;
+  if (eng) {
+    const steps = eng.c.steps.filter((st) => st.via.length).map((st) => `${nodeLabel(st.to)} (${st.via[0].piece})`);
+    const exPart = exotic.role === 'core' ? `${exoticName} is one of those links`
+      : exotic.edge ? `${exoticName} adds ${nodeLabel(exotic.edge.to)} off ${nodeLabel(exotic.edge.from)}${exotic.role === 'weak' ? ', a side benefit the loop doesn\'t need' : ''}`
+      : `${exoticName} doesn't touch it`;
+    pitch = `You ${verbPhrase(eng.c.start)}, which makes ${steps.join(', then ')}, and it comes back around; ${exPart}.`;
+  }
+  return { score, fails, engine: eng ? { start: eng.c.start, steps: eng.c.steps, pieces: [...eng.pieces] } : null, exotic, conflicts, jobFit, survive, pitch };
 }

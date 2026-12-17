@@ -4,27 +4,27 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797482496';
-import { loadManifest } from './manifest.js?v=1797482496';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797482496';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797482496';
-import { GOALS, goalProfile } from './goals.js?v=1797482496';
-import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797482496';
-import { weeklyGMActivities } from './weekly.js?v=1797482496';
-import { loadExoticModes } from './exoticmode.js?v=1797482496';
-import { loadPatterns } from './patterns.js?v=1797482496';
-import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797482496';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797482496';
-import { applyBuild } from './equip.js?v=1797482496';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797482496';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797482496';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797482496';
-import { fullText } from './manifest.js?v=1797482496';
-import { buildName, buildTagline } from './naming.js?v=1797482496';
-import { makeHighlighter } from './highlight.js?v=1797482496';
-import { nodeLabel } from './loop.js?v=1797482496';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797482496';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797482496';
+} from './bungie.js?v=1797482574';
+import { loadManifest } from './manifest.js?v=1797482574';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797482574';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797482574';
+import { GOALS, goalProfile } from './goals.js?v=1797482574';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797482574';
+import { weeklyGMActivities } from './weekly.js?v=1797482574';
+import { loadExoticModes } from './exoticmode.js?v=1797482574';
+import { loadPatterns } from './patterns.js?v=1797482574';
+import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797482574';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797482574';
+import { applyBuild } from './equip.js?v=1797482574';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797482574';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797482574';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797482574';
+import { fullText } from './manifest.js?v=1797482574';
+import { buildName, buildTagline } from './naming.js?v=1797482574';
+import { makeHighlighter } from './highlight.js?v=1797482574';
+import { nodeLabel } from './loop.js?v=1797482574';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797482574';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797482574';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -276,7 +276,7 @@ function addArtifact(b) {
 // Boss weapon-fit table from the simulator thread (data/sim/encounter-weapons.json)
 let encWeapons = null;
 loadExoticModes(); // community PvE/PvP exotic lean (data/exotic-modes.json); unknown = neutral
-fetch('./data/sim/encounter-weapons.json?v=1797482496').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
+fetch('./data/sim/encounter-weapons.json?v=1797482574').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
 const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function bossFit(actName, encName) {
   if (!encWeapons) return null;
@@ -288,7 +288,7 @@ function bossFit(actName, encName) {
 
 // Solo Master dungeon picks from the simulator thread (data/sim/solo-dungeons.json)
 let soloData = null;
-fetch('./data/sim/solo-dungeons.json?v=1797482496').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
+fetch('./data/sim/solo-dungeons.json?v=1797482574').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
 const SIM_TYPE_NAME = { pulse: ['Pulse Rifle'], sniper: ['Sniper Rifle'], linearfusion: ['Linear Fusion Rifle'], rocket: ['Rocket Launcher'], sword: ['Sword'], bow: ['Combat Bow'], glaive: ['Glaive'], machinegun: ['Machine Gun'], fusion: ['Fusion Rifle'], handcannon: ['Hand Cannon'], smg: ['Submachine Gun'], auto: ['Auto Rifle'], scout: ['Scout Rifle'], shotgun: ['Shotgun'], sidearm: ['Sidearm'], trace: ['Trace Rifle'], grenadelauncher: ['Grenade Launcher'], heavysniper: ['Sniper Rifle'], heavybow: ['Combat Bow'], heavytrace: ['Trace Rifle'], heavyfusion: ['Fusion Rifle'] };
 const SIM_TYPE_LABEL = (t) => (SIM_TYPE_NAME[t] ? (t.startsWith('heavy') ? 'Heavy ' : '') + SIM_TYPE_NAME[t][0] : t);
 function soloDungeon(actName) { return soloData?.dungeons?.find((d) => fold(d.name) === fold(actName)) || null; }
@@ -381,7 +381,10 @@ function reroll() {
       addArtifact(cand);
       try { cand.sim = simScore(cand, state.filters.goal || 'all', { weaponElements, weaponTypes, gm: gmArgs() }); } catch (e) { cand.sim = null; }
       const fresh = 1.5 * seen('ex', cand.exoticName) + setNames(cand).reduce((a, n) => a + 1.2 * seen('sets', n), 0) + exoticWeapons(cand).reduce((a, n) => a + 1.2 * seen('exw', n), 0);
-      const sc = (cand.loopCheck ? cand.loopCheck.score : 0) + (cand.sim && !cand.sim.missing ? 5 * cand.sim.score : 0) - fresh;
+      // Judge (Colin 2026-12-17): a failed check (no real engine / exotic unused) ranks below any pass;
+      // one failure above two. Then engine, job fit, survival, conflicts. The sim only breaks ties.
+      const jd = cand.judge;
+      const sc = (jd ? -100 * jd.fails.length + jd.score : (cand.loopCheck ? cand.loopCheck.score : 0)) + (cand.sim && !cand.sim.missing ? 1 * cand.sim.score : 0) - fresh;
       if (!best || sc > best.sc) best = { b: cand, sc };
       if (performance.now() - t0 > 900) break; // keep rerolls snappy
       window.__rolls = i + 1;
@@ -810,7 +813,8 @@ function renderBuild() {
   const themeNode = b.keyTheme ? (b.keyTheme.id === 'frost' ? 'frostArmor' : b.keyTheme.id) : null;
   const hasTheme = (c) => c.steps.some((st) => st.to === themeNode);
   const tabLabel = (c) => `${START_LABEL[c.start] || c.label} → ${nodeLabel((c.steps.find((st) => st.to === themeNode) || c.steps[c.steps.length - 1]).to)}`;
-  const rank = (c) => (c.loops ? 2 : 0) + (hasTheme(c) ? 1 : 0);
+  const engSig = b.judge?.engine ? b.judge.engine.start + '>' + b.judge.engine.steps.map((st) => st.to).join('>') : null;
+  const rank = (c) => (engSig && c.start + '>' + c.steps.map((st) => st.to).join('>') === engSig ? 10 : 0) + (c.loops ? 2 : 0) + (hasTheme(c) ? 1 : 0);
   const seenTab = new Set();
   const ringChains = [...chains].sort((x, y) => rank(y) - rank(x)).filter((c) => { const k = tabLabel(c); if (seenTab.has(k)) return false; seenTab.add(k); return true; }).slice(0, 4);
   const ringHtml = (c, ci) => {
@@ -851,6 +855,13 @@ function renderBuild() {
     </div>`;
   };
   const badges = [];
+  const jd = b.judge;
+  if (jd) {
+    for (const f of jd.fails) badges.push(`<span class="pl-badge dead" data-tip-name="Check failed" data-tip-text="${esc(f === 'no real engine' ? 'No loop runs through two or more real pieces. Every other roll failed a check too, so this is the best one.' : 'The exotic\'s perk doesn\'t trigger from anything this build does.')}">${esc(f)}</span>`);
+    const ER = { core: ['ok', 'Exotic: core', 'The exotic is one of the engine\'s links.'], support: ['ok', 'Exotic: support', 'The exotic feeds the engine without being part of the loop.'], weak: ['warn', 'Exotic: weak link', 'The exotic triggers, but only adds a side benefit the engine doesn\'t need.'] }[jd.exotic.role];
+    if (ER) badges.push(`<span class="pl-badge ${ER[0]}" data-tip-name="${esc(ER[1])}" data-tip-text="${esc(ER[2] + (jd.exotic.edge?.sentence ? '\n\n“' + jd.exotic.edge.sentence + '”' : (jd.exotic.edge?.via?.[0]?.sentence ? '\n\n“' + jd.exotic.edge.via[0].sentence + '”' : '')))}">${esc(ER[1])}</span>`);
+    for (const c of jd.conflicts) badges.push(`<span class="pl-badge warn" data-tip-name="Competing for ${esc(nodeLabel(c.res))}" data-tip-text="${esc(`${c.spenders.join(', ')} spend${c.spenders.length > 1 ? '' : 's'} it${c.wanters.length ? `; ${c.wanters.join(', ')} need${c.wanters.length > 1 ? '' : 's'} the ability it refills` : ''}.${c.refills.length ? ` ${c.refills.join(', ')} refill${c.refills.length > 1 ? '' : 's'} it, so it's a smaller cost.` : ''}`)}">⚔ ${esc(nodeLabel(c.res))}</span>`);
+  }
   if (b.loopCheck) badges.push(`<span class="pl-badge ok" data-tip-name="Loops" data-tip-text="${esc(b.loopCheck.loops ? `${b.loopCheck.loops} chains come back to where they started, so the build keeps feeding itself.` : 'No chain comes back to its start yet.')}">↺ ${b.loopCheck.loops || 0}</span>`);
   if (checkItems.warn.length) badges.push(`<span class="pl-badge warn" data-tip-name="Never triggers" data-tip-text="${esc(checkItems.warn.join('\n'))}">! ${checkItems.warn.length}</span>`);
   if (checkItems.dead.length) badges.push(`<span class="pl-badge dead" data-tip-name="Goes nowhere" data-tip-text="${esc(checkItems.dead.join('\n'))}">✕ ${checkItems.dead.length}</span>`);
@@ -862,6 +873,7 @@ function renderBuild() {
   const summaryHtml = b.summary ? `
     <div class="card summary playloop ${esc(b.element)}">
       <div class="pl-top"><div class="kicker">The play loop</div><div class="pl-badges">${badges.join('')}</div></div>
+      ${jd?.pitch ? `<div class="pl-pitch">${esc(jd.pitch)}</div>` : ''}
       ${ringChains.length ? `
         <div class="pl-rings">
           ${ringChains.map((c, i) => `<input type="radio" name="pl-pick" id="pl-${i}" class="pl-radio" ${i === 0 ? 'checked' : ''}>`).join('')}

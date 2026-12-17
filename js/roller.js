@@ -11,11 +11,11 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1797482496';
-import { fullText } from './manifest.js?v=1797482496';
-import { mergeProfiles } from './goals.js?v=1797482496';
-import { buildChains, analyzeLoop, buildEdges } from './loop.js?v=1797482496';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797482496';
+import { exoticModeWeight } from './exoticmode.js?v=1797482574';
+import { fullText } from './manifest.js?v=1797482574';
+import { mergeProfiles } from './goals.js?v=1797482574';
+import { buildChains, analyzeLoop, buildEdges, judgeBuild } from './loop.js?v=1797482574';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797482574';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -819,7 +819,10 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
       return { t, sc };
     }).filter(Boolean);
     // A full preset (solo pick) brings its own kit; a subclass-only nudge still gets a theme
-    keyTheme = (forced?.aspects?.length ? null : pickWeighted(cands, (c) => c.sc, 4)?.t) || null;
+    // The exotic steers (Colin 2026-12-17): mostly pick a theme the exotic's own perk makes or uses
+    const exCands = cands.filter((c) => { const r = exRole(c.t); return r.make + r.use > 0; });
+    const pool = exCands.length && Math.random() < 0.8 ? exCands : cands;
+    keyTheme = (forced?.aspects?.length ? null : pickWeighted(pool, (c) => c.sc, 4)?.t) || null;
   }
 
   const exoticThemeWords = [...new Set([...exoticWords, ...elementWords])];
@@ -1151,6 +1154,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
 
   let loop = [];
   let loopCheck = null;
+  let judge = null;
   try {
     // Which element is the Super? For Prismatic, read it off the Super's own description.
     const superPiece = subclassPlan.abilities.find((a) => a.kind === 'supers');
@@ -1171,6 +1175,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     const abilities = abilityNamesFor(sub.item, subclassPlan, manifest, inv, charId);
     loop = buildChains([...linkPieces, ...keywordPieces], { superElement, abilities });
     loopCheck = analyzeLoop([...linkPieces, ...keywordPieces], { superElement, abilities });
+    judge = judgeBuild([...linkPieces, ...keywordPieces], { superElement, abilities, exoticName: exotic.name, jobs: enc ? J : null, chains: loop });
   } catch (e) { console.error(e); }
 
   // Stat mods this build swaps in (e.g. Weapons Mod -> Super Mod) change the totals too
@@ -1186,6 +1191,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     mode,
     loop,
     loopCheck,
+    judge,
     encounter: mode === 'pve' && encounter ? encounter.label : null,
     goal: goal ? goal.label : null,
     charId,

@@ -930,3 +930,6 @@ body[data-el="stasis"] { --page-el: var(--stasis); } body[data-el="strand"] { --
 .rg-open { margin-top: 6px; font-size: 11px; color: #f2c94c; }
 .pl-hint { text-align: center; margin-top: 2px; }
 .playloop.arc { --el: var(--arc); } .playloop.solar { --el: var(--solar); } .playloop.void { --el: var(--void); } .playloop.stasis { --el: var(--stasis, #6fa8ff); } .playloop.strand { --el: var(--strand, #4fe39a); } .playloop.prismatic { --el: #e58fd8; }
+
+.pl-pitch { font-size: 13.5px; line-height: 1.45; margin: 6px 0 2px; color: #dfe6ee; }
+.pl-badges { flex-wrap: wrap; justify-content: flex-end; }
