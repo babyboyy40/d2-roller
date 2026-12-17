@@ -11,11 +11,11 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1797482372';
-import { fullText } from './manifest.js?v=1797482372';
-import { mergeProfiles } from './goals.js?v=1797482372';
-import { buildChains, analyzeLoop, buildEdges } from './loop.js?v=1797482372';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797482372';
+import { exoticModeWeight } from './exoticmode.js?v=1797482496';
+import { fullText } from './manifest.js?v=1797482496';
+import { mergeProfiles } from './goals.js?v=1797482496';
+import { buildChains, analyzeLoop, buildEdges } from './loop.js?v=1797482496';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797482496';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -673,9 +673,6 @@ export function weaponFitFor(w, weaponFit) {
   return null;
 }
 
-const __T = (globalThis.__rbT ||= {});
-let __last = 0, __lk = '';
-const __t = (k) => { const n = performance.now(); if (__lk && __lk !== 'end') __T[__lk] = (__T[__lk] || 0) + n - __last; __last = n; __lk = k; };
 export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, score, filters = DEFAULT_FILTERS, statPriority = null, keepSets = false, statFocus = true, encounter = null, goal = null, forced = null, recentSets = {}, recentThemes = {} }) {
   filters = { ...DEFAULT_FILTERS, ...filters };
   const mode = filters.mode === 'pvp' ? 'pvp' : 'pve';
@@ -726,7 +723,6 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   };
   const forcedBonus = (kind, d) => (forcedNames(kind).includes(deburr(d.name)) ? 1e5 : 0);
 
-  __t('s0');
   // ---- 0. Subclasses on this character, and which element each ability belongs to
   let subclasses = inv.items.filter((i) => i.def.type === 16 && i.owner === charId)
     .map((s) => ({ item: s, element: subclassElement(s.def) })).filter((s) => s.element);
@@ -738,7 +734,6 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   }
   const exoticFits = makeExoticFit(inv, manifest, charId);
 
-  __t('s1');
   // ---- 1. Exotic armor anchor
   let exotic = keep('exotic') ? byId.get(previous.exoticId) : null;
   if (!exotic) {
@@ -772,7 +767,6 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     });
   };
 
-  __t('s2');
   // ---- 2. Subclass
   // Only subclasses the exotic actually works with (Sunbracers = Solar grenades: Solar, or
   // Prismatic if it has a Solar grenade). Exotics that name no element ability fit anything.
@@ -801,7 +795,6 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     ? [...PRISMATIC_WORDS, ...Object.values(ELEMENT_WORDS).flat()]
     : ELEMENT_WORDS[element];
 
-  __t('s2b');
   // ---- 2b. Keyword theme: something this subclass can make, ideally what the exotic talks about
   let keyTheme = keep('subclass') && previous.keyTheme ? THEMES.find((t) => t.id === previous.keyTheme.id) : null;
   if (!keyTheme) {
@@ -836,7 +829,6 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     return s;
   };
 
-  __t('s3');
   // ---- 3. Subclass kit
   let subclassPlan;
   if (keep('subclass') && previous.subclass) {
@@ -877,7 +869,6 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     subclassPlan = plan;
   }
 
-  __t('s4');
   // ---- 4. Kit theme: everything the exotic + subclass kit talks about
   const iconOf = (h) => manifest.items[h]?.icon;
   const KIND = { supers: 'Super', grenades: 'Grenade', melee: 'Melee', class_abilities: 'Class ability', movement: 'Movement' };
@@ -895,7 +886,6 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     return s;
   };
 
-  __t('s5');
   // ---- 5. Armor with set bonuses, best copies for the stat priorities
   // The encounter's main job always sets the #1 stat; the rest follow the kit.
   const topJob = enc ? Object.entries(J).sort((a, b) => b[1] - a[1])[0][0] : null;
@@ -933,7 +923,6 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   const fullKitLc = lc(kitText + ' ' + setText);
   const kitNamesType = (typeName) => plural(typeName).some((t) => fullKitLc.includes(' ' + t + ' ') || fullKitLc.includes(' ' + t + ','));
 
-  __t('s6');
   // ---- 6. Weapons
   const weapons = {};
   const reasons = {};
@@ -1042,7 +1031,6 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     reasons[key] = bits.join(' · ');
   }
 
-  __t('s7');
   // ---- 7. Armor mods
   const weaponTypes = Object.values(weapons).map((w) => w.def.typeName).filter(Boolean);
   const elementName = ELEMENT_LABEL[element];
@@ -1161,7 +1149,6 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     summary.steps.push('PvP tuning: weapons favor rolls the god roll list tags for PvP, and Weapons and Health get a small stat nudge.');
   }
 
-  __t('s8');
   let loop = [];
   let loopCheck = null;
   try {
@@ -1195,7 +1182,6 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     for (const [st, v] of Object.entries(newStats)) if (st in statTotals) statTotals[st] += v;
   }
 
-  __t('end');
   return {
     mode,
     loop,

@@ -2,10 +2,10 @@
 // mod sockets grouped in tiers (e.g. 2 + 3 + 2 + 1); each socket's plug set is the perks it can take.
 // This picks perks that fit a rolled build, and Equip inserts them like weapon mods (DIM does the same).
 // Perk names, text and icons come from the manifest.
-import { api } from './bungie.js?v=1797482372';
-import { getBig, getLocal, setLocal } from './store.js?v=1797482372';
-import { fullText } from './manifest.js?v=1797482372';
-import { availablePlugs } from './profile.js?v=1797482372';
+import { api } from './bungie.js?v=1797482496';
+import { getBig, getLocal, setLocal } from './store.js?v=1797482496';
+import { fullText } from './manifest.js?v=1797482496';
+import { availablePlugs } from './profile.js?v=1797482496';
 
 export const ARTIFACT_BUCKET = 1506418338;
 
