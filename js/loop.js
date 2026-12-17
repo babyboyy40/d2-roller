@@ -51,8 +51,11 @@ const NODES = [
   ['threadling', 'Threadling', /threadling/],
   ['tangle', 'Tangle', /tangle/],
   ['transcend', 'Transcendence', /transcend/],
+  ['trance', "Weaver's Trance", /weaver's trance/],
+  ['weave', 'The weave', /\bthe weave\b/],
   ['grenade', 'Grenade', /\bgrenades?\b/],
-  ['melee', 'Melee', /\bmelee\b|finisher/],
+  ['finisher', 'Finisher', /finisher/],
+  ['melee', 'Melee', /\bmelee\b/],
   ['classAb', 'Class ability', /class abilit(?:y|ies)|\brift\b|barricade|\bdodge\b/],
   ['super', 'Super', /\bsuper\b/],
   ['weapon', 'Weapon kills', /weapon (?:final blows?|kills?|damage)|precision (?:final blows?|hits?|kills?)/],
@@ -66,10 +69,12 @@ export const STARTS = {
   classAb: { verb: 'Use your class ability', refill: ['classEn', 'abilityEn'] },
   weapon: { verb: 'Get weapon kills', refill: [] },
   super: { verb: 'Cast your Super', refill: ['superEn'] },
+  // Finishers cost no energy: their own action (Colin 2026-12-17), never folded into melee
+  finisher: { verb: 'Finish a target', refill: [] },
 };
 const KIND_START = { Grenade: 'grenade', Melee: 'melee', 'Class ability': 'classAb', Super: 'super' };
 
-const SPLIT = /\b(creates?|grants?|gives?|applies|apply|causes?|becomes?|become|spawns?|releases?|emits?|leaves?|returns?|regain|regains|recharges?|refunds?|restores?|makes?|inflicts?|triggers?|fires?|unleash(?:es)?|generates?|reduces?|increases?|extends?|refreshes?|increase|boosts?|improves?)\b/;
+const SPLIT = /\b(enters?|entering|creating|granting|generating|gaining|causing|applying|creates?|grants?|gives?|applies|apply|causes?|becomes?|become|spawns?|releases?|emits?|leaves?|returns?|regain|regains|recharges?|refunds?|restores?|makes?|inflicts?|triggers?|fires?|unleash(?:es)?|generates?|reduces?|increases?|extends?|refreshes?|increase|boosts?|improves?)\b/;
 
 function nodesIn(text) {
   let t = ` ${text.toLowerCase()} `;
@@ -116,9 +121,38 @@ const EL_GROUP = {
   strand: ['sever', 'suspend', 'unravel', 'threadling', 'tangle', 'woven'],
 };
 
+// Spending: "consume your melee energy", "your melee energy is drained", "consume your Shackle Grenade".
+// These are costs, not gains, so they're cut out of the sentence before reading what it makes.
+const RES = { grenade: 'grenadeEn', melee: 'meleeEn', 'class ability': 'classEn', super: 'superEn' };
+const RES_ACTION = { grenadeEn: 'grenade', meleeEn: 'melee', classEn: 'classAb', superEn: 'super' };
+const SPEND_RES = [
+  /\b(?:consum\w*|drain\w*|spend\w*|deplet\w*|expend\w*)\s+(?:all\s+(?:of\s+)?)?(?:your\s+)?(?:[a-z']+\s+){0,2}?(grenade|melee|class ability|super)(?:\s+ability)?(?:\s+energy)?/g,
+  /\b(?:your\s+)?(grenade|melee|class ability|super)(?:\s+ability)?\s+energy\s+(?:is|are|gets?)\s+(?:drained|consumed|spent|depleted)/g,
+];
+function cutSpends(lower) {
+  const res = [];
+  let t = lower;
+  for (const re of SPEND_RES) t = t.replace(re, (m, r) => { res.push(RES[r]); return ' '.repeat(m.length); });
+  return { text: t, res: [...new Set(res)] };
+}
+// Ability text is split into blocks ("[Grenade] : Hold to charge your Slicewire Grenade..."). A block
+// about an ability you don't have equipped doesn't apply (Colin 2026-12-17): drop it.
+const nameRe = (n) => new RegExp(`\\b${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}s?\\b`, 'i');
+export function applicableText(text, abilities) {
+  if (!abilities?.known?.length) return String(text || '');
+  const blocks = String(text || '').split(/\n\s*\n|(?=\[[^\]\n]{1,30}\]\s*:)/);
+  const keep = blocks.filter((b) => {
+    const named = abilities.known.filter((n) => nameRe(n).test(b));
+    return !named.length || named.some((n) => abilities.equipped.has(n));
+  });
+  return keep.join('\n\n');
+}
+
 // pieces: [{name, kind, icon, text}], superElement: 'arc' | 'solar' | ... (optional)
-export function buildEdges(pieces, superElement = null) {
+// abilities: { known: [lowercase names of every grenade/melee/class/super/grapple], equipped: Set }
+export function buildEdges(pieces, superElement = null, abilities = null) {
   const edges = [];
+  const spends = [];
   const seen = new Set();
   const add = (from, to, p, sentence) => {
     if (from === to) return;
@@ -130,8 +164,10 @@ export function buildEdges(pieces, superElement = null) {
   for (const p of pieces) {
     // An ability's own text is triggered by using it; a keyword's glossary text is triggered by the keyword itself.
     const own = KIND_START[p.kind] || (p.kind === 'Keyword' ? nodesIn(p.name)[0] : null);
-    for (const sen of sentencesOf(p.text)) {
-      const lower = sen.toLowerCase();
+    for (const sen of sentencesOf(applicableText(p.text, abilities))) {
+      const cut = cutSpends(sen.toLowerCase());
+      const lower = cut.text;
+      for (const r of cut.res) if (!spends.some((x) => x.piece === p.name && x.res === r)) spends.push({ piece: p.name, kind: p.kind, res: r, sentence: sen });
       const m = lower.match(SPLIT);
       let trig = [];
       let eff = [];
@@ -146,6 +182,9 @@ export function buildEdges(pieces, superElement = null) {
         const ord = nodesOrdered(lower);
         if (ord.length >= 2) { trig = [ord[0]]; eff = ord.slice(1); }
       }
+      // "Hold to consume your Shackle Grenade and activate Weaver's Trance": spending the
+      // grenade is using it, so the grenade is the trigger.
+      if (!trig.length && cut.res.length) { trig = cut.res.map((r) => RES_ACTION[r]).filter(Boolean); if (!eff.length) eff = nodesIn(lower); }
       // An ability's own description: using it is the trigger, everything it names is an effect.
       if (own && !trig.length) { trig = [own]; if (!eff.length) eff = nodesIn(lower).filter((x) => x !== own); }
       // Weapon perks: weapon kills are the trigger.
@@ -159,12 +198,13 @@ export function buildEdges(pieces, superElement = null) {
       for (const a of trig) for (const b of eff) add(a, b, p, sen);
     }
   }
+  edges.spends = spends;
   return edges;
 }
 
 // Walk outward from each action, keep the best chains.
-export function buildChains(pieces, { maxDepth = 5, superElement = null } = {}) {
-  const edges = buildEdges(pieces, superElement);
+export function buildChains(pieces, { maxDepth = 5, superElement = null, abilities = null } = {}) {
+  const edges = buildEdges(pieces, superElement, abilities);
   // Energy refills its ability: that's how one action leads into the next.
   const REFILL = { grenadeEn: 'grenade', meleeEn: 'melee', classEn: 'classAb', superEn: 'super' };
   for (const [en, act] of Object.entries(REFILL)) {
@@ -228,8 +268,8 @@ export const nodeLabel = (id) => LABEL[id] || id;
 // "deadEnds": something the build makes that nothing uses (e.g. melee energy, but the melee sets nothing off).
 const PAYOFF = new Set(['heal', 'restoration', 'cure', 'overshield', 'frostArmor', 'woven', 'weaponDmg', 'meleeDmg', 'grenadeDmg',
   'radiant', 'invis', 'superEn', 'heavy', 'armorCharge', 'amplified', 'transcend']);
-export function analyzeLoop(pieces, { superElement = null } = {}) {
-  const edges = buildEdges(pieces, superElement);
+export function analyzeLoop(pieces, { superElement = null, abilities = null } = {}) {
+  const edges = buildEdges(pieces, superElement, abilities);
   const REFILL = { grenadeEn: 'grenade', meleeEn: 'melee', classEn: 'classAb', superEn: 'super' };
   const all = [...edges];
   for (const [en, act] of Object.entries(REFILL)) all.push({ from: en, to: act, piece: '', refill: true });
@@ -263,9 +303,9 @@ export function analyzeLoop(pieces, { superElement = null } = {}) {
     if (n === 'abilityEn') continue;
     if (!(out.get(n) || []).length) deadEnds.push({ node: n, why: 'nothing in the build uses it' });
   }
-  const chains = buildChains(pieces, { superElement });
+  const chains = buildChains(pieces, { superElement, abilities });
   const loops = chains.filter((c) => c.loops).length;
   const usefulReach = [...reach].filter((n) => !STARTS[n]).length;
   const score = loops * 5 + usefulReach * 0.6 - unfed.length * 3 - deadEnds.length * 1.5;
-  return { score, loops, unfed, deadEnds, reach: [...reach] };
+  return { score, loops, unfed, deadEnds, reach: [...reach], spends: edges.spends };
 }

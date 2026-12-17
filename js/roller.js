@@ -11,11 +11,11 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1797479308';
-import { fullText } from './manifest.js?v=1797479308';
-import { mergeProfiles } from './goals.js?v=1797479308';
-import { buildChains, analyzeLoop } from './loop.js?v=1797479308';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797479308';
+import { exoticModeWeight } from './exoticmode.js?v=1797480827';
+import { fullText } from './manifest.js?v=1797480827';
+import { mergeProfiles } from './goals.js?v=1797480827';
+import { buildChains, analyzeLoop } from './loop.js?v=1797480827';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797480827';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -623,6 +623,17 @@ export function makeExoticFit(inv, manifest, charId) {
   return exoticFits;
 }
 
+// Known vs equipped ability names (lowercase) for the loop parser.
+export function abilityNamesFor(subItem, plan, manifest, inv, charId) {
+  let g = {};
+  try { g = subclassSockets(subItem, manifest, inv, charId); } catch { g = {}; }
+  const known = new Set(['grapple']);
+  for (const k of ['grenades', 'melee', 'class_abilities', 'supers']) for (const d of g[k]?.options || []) if (d.name) known.add(d.name.toLowerCase());
+  const equipped = new Set([...(plan.abilities || []), ...(plan.aspects || [])].map((a) => (a.name || '').toLowerCase()));
+  // "Grapple" is a grenade; "your grapple melee" needs it equipped
+  return { known: [...known], equipped };
+}
+
 /**
  * Roll a build.
  * inv: { characters, items }  charId: target character
@@ -1136,8 +1147,10 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
       'sever', 'suspend', 'unravel', 'threadling', 'tangle', 'woven mail', 'transcendence', 'orb of power', 'armor charge'];
     const keywordPieces = KW_NAMES.filter((n) => kw[n] && kitLower.includes(n.split(' ')[0]))
       .map((n) => ({ name: kw[n].name, kind: 'Keyword', icon: kw[n].icon, text: `${kw[n].name}: ${kw[n].desc}` }));
-    loop = buildChains([...linkPieces, ...keywordPieces], { superElement });
-    loopCheck = analyzeLoop([...linkPieces, ...keywordPieces], { superElement });
+    // Which ability names exist, and which are equipped: text about the others doesn't apply
+    const abilities = abilityNamesFor(sub.item, subclassPlan, manifest, inv, charId);
+    loop = buildChains([...linkPieces, ...keywordPieces], { superElement, abilities });
+    loopCheck = analyzeLoop([...linkPieces, ...keywordPieces], { superElement, abilities });
   } catch (e) { console.error(e); }
 
   // Stat mods this build swaps in (e.g. Weapons Mod -> Super Mod) change the totals too
