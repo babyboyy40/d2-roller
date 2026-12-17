@@ -11,11 +11,11 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1797448661';
-import { fullText } from './manifest.js?v=1797448661';
-import { mergeProfiles } from './goals.js?v=1797448661';
-import { buildChains, analyzeLoop } from './loop.js?v=1797448661';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797448661';
+import { exoticModeWeight } from './exoticmode.js?v=1797478640';
+import { fullText } from './manifest.js?v=1797478640';
+import { mergeProfiles } from './goals.js?v=1797478640';
+import { buildChains, analyzeLoop } from './loop.js?v=1797478640';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797478640';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -603,6 +603,10 @@ export function makeExoticFit(inv, manifest, charId) {
     const reqs = [];
     for (const m of t.matchAll(/\b(arc|solar|void|stasis|strand)\s+(grenade|melee|super|class abilit|abilit|aspect|subclass)/g)) reqs.push({ el: m[1], kind: KIND_WORD[m[2]] || null });
     for (const [name, el] of abilityEl) if (name.length > 4 && t.includes(' ' + name)) reqs.push({ el, name });
+    // Hand-checked overrides (Colin): Nezarec's Sin = Void, or Prismatic built around Void
+    const OVERRIDE = { "nezarec's sin": [{ el: 'void', kind: null }] };
+    const ov = OVERRIDE[deburr(ex.name)];
+    if (ov) { exoticNeeds.set(ex.hash, ov); return ov; }
     // Mechanics only one subclass makes (Briarbinds = Void Souls from Child of the Old Gods)
     for (const [word, el] of SUBCLASS_MECHANICS) if (t.includes(word)) reqs.push({ el, word });
     exoticNeeds.set(ex.hash, reqs);
@@ -782,7 +786,9 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
       const encFit = enc ? encScore(t.label) * 0.5 : 0;
       // Needs a real source (an ability/aspect, or the exotic) and something that pays it off
       if (!makers && !ex.make && fragMakers < 2) return null;
-      const sc = Math.min(makers, 4) * 1.2 + Math.min(fragMakers, 3) * 0.5 + Math.min(users, 4) * 0.6 + ex.make * 3 + ex.use * 2.5 + encFit - 1.5 * (recentThemes[t.id] || 0);
+      const exEls = element === 'prismatic' ? new Set((exoticFits.needs(exotic) || []).map((r) => r.el)) : null;
+      const elLean = exEls?.has(t.el) ? 3 : 0; // Prismatic + Void exotic -> Void themes
+      const sc = elLean + Math.min(makers, 4) * 1.2 + Math.min(fragMakers, 3) * 0.5 + Math.min(users, 4) * 0.6 + ex.make * 3 + ex.use * 2.5 + encFit - 1.5 * (recentThemes[t.id] || 0);
       return { t, sc };
     }).filter(Boolean);
     // A full preset (solo pick) brings its own kit; a subclass-only nudge still gets a theme
