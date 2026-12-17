@@ -11,11 +11,11 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1797481772';
-import { fullText } from './manifest.js?v=1797481772';
-import { mergeProfiles } from './goals.js?v=1797481772';
-import { buildChains, analyzeLoop, buildEdges } from './loop.js?v=1797481772';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797481772';
+import { exoticModeWeight } from './exoticmode.js?v=1797481890';
+import { fullText } from './manifest.js?v=1797481890';
+import { mergeProfiles } from './goals.js?v=1797481890';
+import { buildChains, analyzeLoop, buildEdges } from './loop.js?v=1797481890';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797481890';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -941,7 +941,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   const weaponScore = (w) => {
     let s = kitScore(itemPerkText(w, manifest)) * 1.2;
     // Weapon perks that make or use the theme (Voltshot -> jolt), and the theme's element
-    if (keyTheme) { s += 1.5 * themeFit(itemPerkText(w, manifest), keyTheme, 'Weapon perk', kitAbilities); if (DAMAGE[w.damage] === keyTheme.el) s += 1.5; }
+    if (keyTheme) { s += 1.5 * themeFit(itemPerkText(w, manifest), keyTheme, 'Weapon perk'); // no ability filter: weapon perks don't name abilities, and the memo stays warm across rolls if (DAMAGE[w.damage] === keyTheme.el) s += 1.5; }
     const el = DAMAGE[w.damage];
     if (element === 'prismatic') { if (el && el !== 'kinetic') s += 1.5; }
     else if (el === element) s += 3;
