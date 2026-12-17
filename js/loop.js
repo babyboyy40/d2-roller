@@ -386,11 +386,20 @@ export function judgeBuild(pieces, { superElement = null, abilities = null, exot
   // One-sentence pitch, from the engine's own links only
   let pitch = null;
   if (eng) {
-    const steps = eng.c.steps.filter((st) => st.via.length).map((st) => `${nodeLabel(st.to)} (${st.via[0].piece})`);
+    // Group steps that come from the same piece; keyword glossaries aren't named as the source
+    const isKw = (n) => pieces.find((x) => x.name === n)?.kind === 'Keyword';
+    const groups = [];
+    for (const st of eng.c.steps.filter((x) => x.via.length)) {
+      const src = isKw(st.via[0].piece) ? '' : st.via[0].piece;
+      const last = groups[groups.length - 1];
+      if (last && last.src === src) last.labels.push(nodeLabel(st.to).toLowerCase()); else groups.push({ src, labels: [nodeLabel(st.to).toLowerCase()] });
+    }
+    const and = (a) => (a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
+    const steps = groups.map((g) => `${and(g.labels)}${g.src ? ` (${g.src})` : ''}`);
     const exPart = exotic.role === 'core' ? `${exoticName} is one of those links`
       : exotic.edge ? `${exoticName} adds ${nodeLabel(exotic.edge.to)} off ${nodeLabel(exotic.edge.from)}${exotic.role === 'weak' ? ', a side benefit the loop doesn\'t need' : ''}`
       : `${exoticName} doesn't touch it`;
-    pitch = `You ${verbPhrase(eng.c.start)}, which makes ${steps.join(', then ')}, and it comes back around; ${exPart}.`;
+    pitch = `You ${verbPhrase(eng.c.start)} for ${steps.join(', then ')}, which brings it back. ${exPart.charAt(0).toUpperCase() + exPart.slice(1)}.`;
   }
   return { score, fails, engine: eng ? { start: eng.c.start, steps: eng.c.steps, pieces: [...eng.pieces] } : null, exotic, conflicts, jobFit, survive, pitch };
 }

@@ -11,11 +11,11 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1797482574';
-import { fullText } from './manifest.js?v=1797482574';
-import { mergeProfiles } from './goals.js?v=1797482574';
-import { buildChains, analyzeLoop, buildEdges, judgeBuild } from './loop.js?v=1797482574';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797482574';
+import { exoticModeWeight } from './exoticmode.js?v=1797482697';
+import { fullText } from './manifest.js?v=1797482697';
+import { mergeProfiles } from './goals.js?v=1797482697';
+import { buildChains, analyzeLoop, buildEdges, judgeBuild } from './loop.js?v=1797482697';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797482697';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
