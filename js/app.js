@@ -4,27 +4,27 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797478640';
-import { loadManifest } from './manifest.js?v=1797478640';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797478640';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797478640';
-import { GOALS, goalProfile } from './goals.js?v=1797478640';
-import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797478640';
-import { weeklyGMActivities } from './weekly.js?v=1797478640';
-import { loadExoticModes } from './exoticmode.js?v=1797478640';
-import { loadPatterns } from './patterns.js?v=1797478640';
-import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797478640';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797478640';
-import { applyBuild } from './equip.js?v=1797478640';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797478640';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797478640';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797478640';
-import { fullText } from './manifest.js?v=1797478640';
-import { buildName, buildTagline } from './naming.js?v=1797478640';
-import { makeHighlighter } from './highlight.js?v=1797478640';
-import { nodeLabel } from './loop.js?v=1797478640';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797478640';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797478640';
+} from './bungie.js?v=1797478963';
+import { loadManifest } from './manifest.js?v=1797478963';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797478963';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797478963';
+import { GOALS, goalProfile } from './goals.js?v=1797478963';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797478963';
+import { weeklyGMActivities } from './weekly.js?v=1797478963';
+import { loadExoticModes } from './exoticmode.js?v=1797478963';
+import { loadPatterns } from './patterns.js?v=1797478963';
+import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797478963';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797478963';
+import { applyBuild } from './equip.js?v=1797478963';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797478963';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797478963';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797478963';
+import { fullText } from './manifest.js?v=1797478963';
+import { buildName, buildTagline } from './naming.js?v=1797478963';
+import { makeHighlighter } from './highlight.js?v=1797478963';
+import { nodeLabel } from './loop.js?v=1797478963';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797478963';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797478963';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -276,7 +276,7 @@ function addArtifact(b) {
 // Boss weapon-fit table from the simulator thread (data/sim/encounter-weapons.json)
 let encWeapons = null;
 loadExoticModes(); // community PvE/PvP exotic lean (data/exotic-modes.json); unknown = neutral
-fetch('./data/sim/encounter-weapons.json?v=1797478640').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
+fetch('./data/sim/encounter-weapons.json?v=1797478963').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
 const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function bossFit(actName, encName) {
   if (!encWeapons) return null;
@@ -288,7 +288,7 @@ function bossFit(actName, encName) {
 
 // Solo Master dungeon picks from the simulator thread (data/sim/solo-dungeons.json)
 let soloData = null;
-fetch('./data/sim/solo-dungeons.json?v=1797478640').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
+fetch('./data/sim/solo-dungeons.json?v=1797478963').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
 const SIM_TYPE_NAME = { pulse: ['Pulse Rifle'], sniper: ['Sniper Rifle'], linearfusion: ['Linear Fusion Rifle'], rocket: ['Rocket Launcher'], sword: ['Sword'], bow: ['Combat Bow'], glaive: ['Glaive'], machinegun: ['Machine Gun'], fusion: ['Fusion Rifle'], handcannon: ['Hand Cannon'], smg: ['Submachine Gun'], auto: ['Auto Rifle'], scout: ['Scout Rifle'], shotgun: ['Shotgun'], sidearm: ['Sidearm'], trace: ['Trace Rifle'], grenadelauncher: ['Grenade Launcher'], heavysniper: ['Sniper Rifle'], heavybow: ['Combat Bow'], heavytrace: ['Trace Rifle'], heavyfusion: ['Fusion Rifle'] };
 const SIM_TYPE_LABEL = (t) => (SIM_TYPE_NAME[t] ? (t.startsWith('heavy') ? 'Heavy ' : '') + SIM_TYPE_NAME[t][0] : t);
 function soloDungeon(actName) { return soloData?.dungeons?.find((d) => fold(d.name) === fold(actName)) || null; }
@@ -788,35 +788,67 @@ function renderBuild() {
   };
   const chains = (b.loop || []).filter((c) => c.steps.length);
   const loopSteps = chains.length ? (b.summary?.steps || []).filter((x) => !/ is a hub:| cash(es)? in on it|comes from .* so it's up|all scale off/.test(x)) : (b.summary?.steps || []);
+  // Play loop as a diagram (Colin 2026-12-17): each loop is a ring of what happens, with the
+  // pieces that cause each step sitting on the links. Hover anything for the exact sentence.
+  const checkItems = (() => {
+    const lc2 = b.loopCheck;
+    if (!lc2) return { warn: [], dead: [] };
+    return {
+      warn: lc2.unfed.slice(0, 6).map((u) => `${u.piece} needs ${u.needs.map(nodeLabel).join(' or ')}, but nothing here makes it.`),
+      dead: lc2.deadEnds.slice(0, 6).map((d) => `${nodeLabel(d.node)}: ${d.why}.`),
+    };
+  })();
+  const simB = b.sim && !b.sim.missing ? b.sim : null;
+  const fmtS = (v) => (v > 0 ? '+' : '') + Number(v).toFixed(1);
+  const themeNode = b.keyTheme ? (b.keyTheme.id === 'frost' ? 'frostArmor' : b.keyTheme.id) : null;
+  const ringChains = [...chains].sort((x, y) => (y.steps.some((st) => st.to === themeNode) ? 1 : 0) - (x.steps.some((st) => st.to === themeNode) ? 1 : 0) || (y.loops ? 1 : 0) - (x.loops ? 1 : 0)).slice(0, 4);
+  const ringHtml = (c, ci) => {
+    const nodes = [{ id: c.start, label: START_LABEL[c.start] || c.label }, ...c.steps.map((st) => ({ id: st.to, label: nodeLabel(st.to) }))];
+    // A loop that ends where it started: don't draw the start twice
+    if (c.loops && nodes.length > 2 && nodes[nodes.length - 1].label === nodes[0].label) nodes.pop();
+    const n = nodes.length;
+    const pos = (i, r = 1) => { const ang = -Math.PI / 2 + (i * 2 * Math.PI) / n; return [50 + 39 * r * Math.cos(ang), 50 + 40 * r * Math.sin(ang)]; };
+    const nodeEls = nodes.map((nd, i) => { const [x, y] = pos(i); return `<div class="rg-node c-node n-${esc(nd.id)} ${i === 0 ? 'start' : ''} ${nd.id === themeNode ? 'is-theme' : ''}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%">${esc(nd.label)}</div>`; }).join('');
+    // Links: step k goes from node k to node k+1 (the last one closes the loop)
+    const links = c.steps.slice(0, c.loops ? n : n - 1).map((st, k) => {
+      const mid = k + 0.5;
+      const [x, y] = pos(mid, 1);
+      const ang = (-90 + (mid * 360) / n) + 90; // tangent direction
+      const vias = st.via.slice(0, 3).map((v) => `<span class="rg-via" data-tip-name="${esc(v.piece)}" data-tip-kind="${esc(v.kind || '')}" data-tip-text="${esc(v.sentence)}" data-tip-el="${esc(b.element)}">${icon(v.icon, 'rg-img')}</span>`).join('');
+      return `<div class="rg-link" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%"><i class="rg-chev" style="transform:rotate(${ang.toFixed(0)}deg)">›</i>${vias || '<span class="rg-refill" title="Comes back on its own">⟳</span>'}</div>`;
+    }).join('');
+    const gap = c.loops ? '' : `<div class="rg-open">doesn't loop back yet</div>`;
+    return `<div class="rg ring-${ci} ${c.loops ? 'loops' : 'open'}">
+      <svg class="rg-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse cx="50" cy="50" rx="39" ry="40" /></svg>
+      ${nodeEls}${links}
+      <div class="rg-center">
+        ${b.keyTheme ? `<span class="theme-tag el-${esc(b.keyTheme.el)}">${esc(b.keyTheme.label)}</span>` : ''}
+        <div class="rg-goal">${esc(b.keyTheme?.goal || b.summary?.headline || '')}</div>
+        ${b.statOrder?.[0] ? `<div class="rg-stat">${esc(b.statOrder[0])} <b>${Math.round(b.statTotals?.[b.statOrder[0]] || 0)}</b></div>` : ''}
+        ${gap}
+      </div>
+    </div>`;
+  };
+  const badges = [];
+  if (b.loopCheck) badges.push(`<span class="pl-badge ok" data-tip-name="Loops" data-tip-text="${esc(b.loopCheck.loops ? `${b.loopCheck.loops} chains come back to where they started, so the build keeps feeding itself.` : 'No chain comes back to its start yet.')}">↺ ${b.loopCheck.loops || 0}</span>`);
+  if (checkItems.warn.length) badges.push(`<span class="pl-badge warn" data-tip-name="Never triggers" data-tip-text="${esc(checkItems.warn.join('\n'))}">! ${checkItems.warn.length}</span>`);
+  if (checkItems.dead.length) badges.push(`<span class="pl-badge dead" data-tip-name="Goes nowhere" data-tip-text="${esc(checkItems.dead.join('\n'))}">✕ ${checkItems.dead.length}</span>`);
+  if (simB) {
+    const JL = { dps: 'boss DPS', adclear: 'add clear', survival: 'survival', champions: 'champions', surge: 'surge' };
+    const why = Object.entries(simB.parts).filter(([k, v]) => JL[k] && typeof v === 'number').map(([k, v]) => `${JL[k]} ${fmtS(v)}`).join(', ') + '\n\n' + simB.why.map((w) => `${fmtS(w.value)} ${JL[w.job] || w.job}: ${String(w.what).replace(/\b(grenade|melee|class|super):/g, '')}`).join('\n');
+    badges.push(`<span class="pl-badge ${simB.score >= 0 ? 'ok' : 'warn'}" data-tip-name="Simulator vs an average ${esc(b.subclass?.name || '')} build" data-tip-text="${esc(why)}">Sim ${esc(fmtS(simB.score))}</span>`);
+  }
   const summaryHtml = b.summary ? `
-    <div class="card summary ${esc(b.element)}">
-      <div class="kicker">The play loop</div>
-      <div class="title sm">${b.keyTheme?.goal ? `<span class="theme-tag el-${esc(b.keyTheme.el)}">${esc(b.keyTheme.label)}</span> ${esc(b.keyTheme.goal)}` : hl(b.summary.headline)}</div>
-      ${b.loopCheck ? (() => {
-        const lc2 = b.loopCheck;
-        const items = [];
-        items.push(`<li class="ok">${lc2.loops ? `${lc2.loops} chain${lc2.loops > 1 ? 's' : ''} loop back to where they started.` : 'No chain loops back to where it started yet.'}</li>`);
-        for (const u of lc2.unfed.slice(0, 4)) items.push(`<li class="warn" data-tip-name="${esc(u.piece)}" data-tip-kind="Never triggers in this build" data-tip-text="${esc(u.sentence)}">${hl(u.piece)} needs ${esc(u.needs.map(nodeLabel).join(' or '))}, but nothing in this build makes it.</li>`);
-        for (const d of lc2.deadEnds.slice(0, 4)) items.push(`<li class="dead">${esc(nodeLabel(d.node))} goes nowhere: ${esc(d.why)}.</li>`);
-        const sim = b.sim && !b.sim.missing ? b.sim : null;
-        if (sim) {
-          const fmt = (v) => (v > 0 ? '+' : '') + Number(v).toFixed(1);
-          const JL = { dps: 'boss DPS', adclear: 'add clear', survival: 'survival', champions: 'champions', surge: 'surge' };
-          const parts = Object.entries(sim.parts).filter(([k, v]) => JL[k] && typeof v === 'number').map(([k, v]) => `${JL[k]} ${fmt(v)}`).join(' · ');
-          const why = sim.why.map((w) => `${fmt(w.value)} ${JL[w.job]}: ${String(w.what).replace(/\b(grenade|melee|class|super):/g, '')}`).join('\n');
-          const goalLabel = (GOALS.find((g) => g.id === (state.filters.goal || 'all'))?.label || 'All-around') + (sim.gm ? ' · GM' : '');
-          items.push(`<li class="${sim.score >= 0 ? 'ok' : 'warn'}" data-tip-name="Simulator: ${esc(goalLabel)}" data-tip-kind="0 = average build for this subclass" data-tip-text="${esc(why)}">Simulator (${esc(goalLabel)}): ${esc(fmt(sim.score))} vs an average ${esc(b.subclass?.name || '')} build. ${esc(parts)}${sim.gm ? ' <span class="muted">(solo model; artifact anti-champion mods not counted)</span>' : ''}</li>`);
-          if (sim.gm && sim.parts.championKillsPerMin) {
-            const k = Object.entries(sim.parts.championKillsPerMin).map(([t, v]) => `${t} ${Number(v).toFixed(1)}/min`).join(' · ');
-            if (k) items.push(`<li class="ok">Champion kills (sim): ${esc(k)}</li>`);
-          }
-          for (const w of sim.why.filter((x) => /can't stun/.test(x.what))) items.push(`<li class="warn">Kit ${esc(w.what.replace(/^kit /, ''))}. Bring a weapon or mod that handles them.</li>`);
-        }
-        return `<div class="label">Loop check</div><ul class="loopcheck">${items.join('')}</ul>`;
-      })() : ''}
-      ${b.keyTheme ? gamePlanHtml(b, chains, hl) : ''}
-      ${chains.length ? `<div class="label">What each action sets off <span class="muted">(click a row for the why)</span></div><div class="chains">${chains.map(chainHtml).join('')}</div>` : ''}
-      ${b.keyTheme ? '' : `${chains.length ? '<div class="label">Around it</div>' : ''}<ol>${loopSteps.map((x) => `<li>${hl(x)}</li>`).join('')}</ol>`}
+    <div class="card summary playloop ${esc(b.element)}">
+      <div class="pl-top"><div class="kicker">The play loop</div><div class="pl-badges">${badges.join('')}</div></div>
+      ${ringChains.length ? `
+        <div class="pl-rings">
+          ${ringChains.map((c, i) => `<input type="radio" name="pl-pick" id="pl-${i}" class="pl-radio" ${i === 0 ? 'checked' : ''}>`).join('')}
+          ${ringChains.length > 1 ? `<div class="pl-tabs">${ringChains.map((c, i) => `<label for="pl-${i}" class="pl-tab">${esc(START_LABEL[c.start] || c.label)}${c.loops ? ' ↺' : ''}</label>`).join('')}</div>` : ''}
+          ${ringChains.map(ringHtml).join('')}
+        </div>
+        <div class="muted small pl-hint">Hover an icon on a link to see what makes it happen.</div>`
+      : `<div class="rg-goal">${esc(b.keyTheme?.goal || b.summary.headline)}</div><p class="muted small">No chains found in this roll.</p>`}
     </div>` : '';
 
   const supers = sc.abilities.filter((a) => a.kind === 'supers');
