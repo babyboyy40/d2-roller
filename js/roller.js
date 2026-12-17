@@ -11,11 +11,11 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1797480827';
-import { fullText } from './manifest.js?v=1797480827';
-import { mergeProfiles } from './goals.js?v=1797480827';
-import { buildChains, analyzeLoop } from './loop.js?v=1797480827';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797480827';
+import { exoticModeWeight } from './exoticmode.js?v=1797481481';
+import { fullText } from './manifest.js?v=1797481481';
+import { mergeProfiles } from './goals.js?v=1797481481';
+import { buildChains, analyzeLoop, buildEdges } from './loop.js?v=1797481481';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797481481';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -255,41 +255,44 @@ export const THEMES = [
   ['unravel', 'Unravel', /unravel/, 'strand'], ['suspend', 'Suspend', /suspend/, 'strand'], ['sever', 'Sever', /\bsever/, 'strand'],
   ['woven', 'Woven Mail', /woven mail/, 'strand'], ['threadling', 'Threadlings', /threadling/, 'strand'], ['tangle', 'Tangles', /tangle/, 'strand'],
 ].map(([id, label, re, el]) => ({ id, label, re, el, goal: THEME_GOALS[id] }));
-const MAKE_RE = /(creat|grant|appl|caus|spawn|becom|make|inflict|leav|emit|releas|unleash|gain|trigger|summon|detonat|chain|jolt|blind|scorch|ignit|weaken|suppress|slow|freez|sever|suspend|unravel)\w*/;
-const USE_RE = /(while|when|against|on|from|to|defeat\w*|final blows?|kills?|damag\w* to|hits? on|affected by|picking up|consum\w*|destroy\w*|shatter\w*)\s+(?:\w+\s+){0,3}$/;
-// How a piece of text relates to a theme: makes it (2), uses it (1), or not at all (0).
-export function themeRole(text, theme) {
-  if (!theme) return { make: 0, use: 0 };
-  let make = 0, use = 0;
-  for (const sen of String(text || '').toLowerCase().split(/(?<=[.!?\n])\s+/)) {
-    const m = sen.match(theme.re);
-    if (!m) continue;
-    const before = sen.slice(0, m.index);
-    if (USE_RE.test(before)) use++;
-    else if (MAKE_RE.test(before) || MAKE_RE.test(m[0])) make++;
-    else use++;
+// One parser (Colin 2026-12-17): theme roles come from loop.js's links, so equipped-only text,
+// finishers vs melee and spending all work the same here as in the play loop.
+const themeNode = (theme) => (theme.id === 'frost' ? 'frostArmor' : theme.id);
+const edgeMemo = new Map();
+export function pieceEdges(text, kind = '', abilities = null) {
+  const key = `${kind}|${abilities ? [...abilities.equipped].sort().join(',') : '-'}|${text}`;
+  let e = edgeMemo.get(key);
+  if (!e) {
+    e = buildEdges([{ name: 'x', kind, text: String(text || '') }], null, abilities);
+    if (edgeMemo.size > 4000) edgeMemo.clear();
+    edgeMemo.set(key, e);
   }
-  return { make: Math.min(make, 2), use: Math.min(use, 2) };
+  return e;
 }
-const themeFit = (text, theme) => { const r = themeRole(text, theme); return r.make * 3 + r.use * 1.5; };
-// Which ability stat drives the theme: the ability itself makes it, or kit lines tie the
-// ability to the theme ("Arc grenades jolt targets"). Kit lines that refund an ability's
-// energy mean it's already fast, so the stat matters a bit less.
-const STAT_ABILITY_RE = { Grenade: /grenade/, Melee: /melee|finisher/, Class: /class abilit|\brift\b|barricade|\bdodge\b/, Super: /\bsuper\b/ };
-export function themeEngine(pieces, theme) {
+// make: links that end at the theme; use: links that start from it.
+export function themeRole(text, theme, kind = '', abilities = null) {
+  if (!theme) return { make: 0, use: 0 };
+  const n = themeNode(theme);
+  const es = pieceEdges(text, kind, abilities);
+  return { make: Math.min(es.filter((e) => e.to === n).length, 2), use: Math.min(es.filter((e) => e.from === n).length, 2) };
+}
+const themeFit = (text, theme, kind = '', abilities = null) => { const r = themeRole(text, theme, kind, abilities); return r.make * 3 + r.use * 1.5; };
+// Which ability stat drives the theme: links from an ability (its own text, or kit lines like
+// "Arc grenades jolt targets") into the theme. Finishers and air dodge are not stats.
+// Links that refund an ability's energy mean it's already fast, so its stat matters a bit less.
+const ACTION_STAT = { grenade: 'Grenade', melee: 'Melee', classAb: 'Class', super: 'Super' };
+const ENERGY_STAT = { grenadeEn: 'Grenade', meleeEn: 'Melee', classEn: 'Class' };
+export function themeEngine(pieces, theme, abilities = null) {
   const eng = { Grenade: 0, Melee: 0, Class: 0, Super: 0 };
   if (!theme) return eng;
+  const n = themeNode(theme);
   const KIND_STAT = { Grenade: 'Grenade', Melee: 'Melee', 'Class ability': 'Class', Super: 'Super' };
   for (const p of pieces) {
     const own = KIND_STAT[p.kind];
-    // A Super is cast every few minutes, so it rarely drives a theme on its own
-    if (own) { const r = themeRole(p.text, theme); eng[own] += (r.make * 3 + r.use) * (own === 'Super' ? 0.3 : 1); }
-    for (const sen of String(p.text || '').toLowerCase().split(/(?<=[.!?\n])\s+/)) {
-      for (const [st, re] of Object.entries(STAT_ABILITY_RE)) {
-        if (!re.test(sen)) continue;
-        if (theme.re.test(sen)) eng[st] += st === 'Super' ? 0.5 : 1.5;
-        if (/(energy|recharge|regenerat|refund|cooldown)/.test(sen) && /(grant|gain|refund|recharg|restor|faster|increas)/.test(sen)) eng[st] -= 0.5;
-      }
+    for (const e of pieceEdges(p.text, p.kind, abilities)) {
+      const st = ACTION_STAT[e.from];
+      if (st && e.to === n) eng[st] += (own === st ? 3 : 1.5) * (st === 'Super' ? 0.3 : 1); // a Super is cast rarely
+      if (ENERGY_STAT[e.to] && e.from !== ENERGY_STAT[e.to]) eng[ENERGY_STAT[e.to]] -= 0.5;
     }
   }
   return eng;
@@ -785,14 +788,15 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   if (!keyTheme) {
     let groupsT = {};
     try { groupsT = subclassSockets(sub.item, manifest, inv, charId); } catch { groupsT = {}; }
-    const optText = (kind) => (groupsT[kind]?.options || []).map((d) => ({ name: d.name, text: fullText(manifest, d.hash) }));
+    const KINDL = { grenades: 'Grenade', melee: 'Melee', class_abilities: 'Class ability', supers: 'Super', aspects: 'Aspect', fragments: 'Fragment' };
+    const optText = (kind) => (groupsT[kind]?.options || []).map((d) => ({ name: d.name, kind: KINDL[kind], text: fullText(manifest, d.hash) }));
     const core = ['grenades', 'melee', 'class_abilities', 'aspects', 'supers'].flatMap(optText);
     const frags = optText('fragments');
-    const exRole = (t) => themeRole(exoticText, t);
+    const exRole = (t) => themeRole(exoticText, t, 'Exotic armor');
     const cands = THEMES.filter((t) => element === 'prismatic' || t.el === element || exRole(t).make + exRole(t).use > 0).map((t) => {
-      const makers = core.filter((o) => themeRole(o.text, t).make).length;
-      const fragMakers = frags.filter((o) => themeRole(o.text, t).make).length;
-      const users = [...core, ...frags].filter((o) => themeRole(o.text, t).use).length;
+      const makers = core.filter((o) => themeRole(o.text, t, o.kind).make).length;
+      const fragMakers = frags.filter((o) => themeRole(o.text, t, o.kind).make).length;
+      const users = [...core, ...frags].filter((o) => themeRole(o.text, t, o.kind).use).length;
       const ex = exRole(t);
       const encFit = enc ? encScore(t.label) * 0.5 : 0;
       // Needs a real source (an ability/aspect, or the exotic) and something that pays it off
@@ -819,18 +823,21 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     subclassPlan = previous.subclass;
   } else {
     const groups = subclassSockets(sub.item, manifest, inv, charId);
+    const knownAb = ['grapple', ...['grenades', 'melee', 'class_abilities', 'supers'].flatMap((k) => (groups[k]?.options || []).map((d) => (d.name || '').toLowerCase()))];
+    const soFar = () => ({ known: knownAb, equipped: new Set([...plan.abilities, ...plan.aspects].map((a) => (a.name || '').toLowerCase())) });
+    const KINDL = { grenades: 'Grenade', melee: 'Melee', class_abilities: 'Class ability', supers: 'Super' };
     const plan = { id: sub.item.id, name: sub.item.name, element, abilities: [], aspects: [], fragments: [], groups: {} };
     for (const [kind, g] of Object.entries(groups)) {
       plan.groups[kind] = g.indexes;
       const named = kind === 'fragments' ? [] : namedOptions(kind, g.options);
       if (kind === 'aspects') {
-        const picks = pickTopDistinct(g.options, (d) => { const t = fullText(manifest, d.hash); return exoticScore(t) + encScore(t) + 1.5 * themeFit(t, keyTheme) + (named.includes(d) ? 50 : 0) + forcedBonus('aspects', d); }, g.indexes.length, 5);
+        const picks = pickTopDistinct(g.options, (d) => { const t = fullText(manifest, d.hash); return exoticScore(t) + encScore(t) + 1.5 * themeFit(t, keyTheme, 'Aspect', plan.abilities.length ? soFar() : null) + (named.includes(d) ? 50 : 0) + forcedBonus('aspects', d); }, g.indexes.length, 5);
         plan.aspects = picks.map((d) => ({ hash: d.hash, name: d.name, cap: d.cap || 0 }));
       } else if (kind !== 'fragments') {
         const idx = g.indexes[0];
         const current = sub.item.sockets[idx]?.plug;
         const forcedOne = g.options.find((d) => forcedBonus(kind, d));
-        const best = forcedOne || pickWeighted(named.length ? named : g.options, (d) => { const t = fullText(manifest, d.hash); return exoticScore(t) + encScore(t) + 1.5 * themeFit(t, keyTheme) + (d.hash === current ? 0.5 : 0); }, 3);
+        const best = forcedOne || pickWeighted(named.length ? named : g.options, (d) => { const t = fullText(manifest, d.hash); return exoticScore(t) + encScore(t) + 1.5 * themeFit(t, keyTheme, KINDL[kind]) + (d.hash === current ? 0.5 : 0); }, 3);
         if (best) plan.abilities.push({ kind, index: idx, hash: best.hash, name: best.name });
       }
     }
@@ -841,7 +848,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
       const aspectWords = wordsIn(plan.aspects.map((a) => fullText(manifest, a.hash)).join(' '), ALL_WORDS);
       const picks = pickTopDistinct(frag.options, (d) => {
         const t = fullText(manifest, d.hash);
-        return exoticScore(t) + wordsIn(t, aspectWords).length + encScore(t) + 1.2 * themeFit(t, keyTheme) + forcedBonus('fragments', d);
+        return exoticScore(t) + wordsIn(t, aspectWords).length + encScore(t) + 1.2 * themeFit(t, keyTheme, 'Fragment', soFar()) + forcedBonus('fragments', d);
       }, capacity, 7);
       plan.fragments = picks.map((d) => ({ hash: d.hash, name: d.name }));
       plan.fragmentCapacity = capacity;
@@ -872,7 +879,8 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   const topJob = enc ? Object.entries(J).sort((a, b) => b[1] - a[1])[0][0] : null;
   const fragOffset = {};
   for (const f of subclassPlan.fragments || []) for (const [st, v] of Object.entries(manifest.items[f.hash]?.stats || {})) fragOffset[st] = (fragOffset[st] || 0) + v;
-  const engine = themeEngine(kitPieces, keyTheme);
+  const kitAbilities = abilityNamesFor(sub.item, subclassPlan, manifest, inv, charId);
+  const engine = themeEngine(kitPieces, keyTheme, kitAbilities);
   let pvePlan = mode === 'pve' ? pveStatPlan({ kitText, enc, statPriority: statPriority && statPriority.length === ARMOR_STATS.length ? statPriority : null, focus: statFocus, engine }) : null;
   const autoOrder = pvePlan ? pvePlan.order : autoStatPriority(kitText, mode, enc ? {
     Weapons: 6 * J.dps + 1.5 * J.adclear + (topJob === 'dps' ? 100 : 0),
@@ -922,7 +930,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   const weaponScore = (w) => {
     let s = kitScore(itemPerkText(w, manifest)) * 1.2;
     // Weapon perks that make or use the theme (Voltshot -> jolt), and the theme's element
-    if (keyTheme) { s += 1.5 * themeFit(itemPerkText(w, manifest), keyTheme); if (DAMAGE[w.damage] === keyTheme.el) s += 1.5; }
+    if (keyTheme) { s += 1.5 * themeFit(itemPerkText(w, manifest), keyTheme, 'Weapon perk', kitAbilities); if (DAMAGE[w.damage] === keyTheme.el) s += 1.5; }
     const el = DAMAGE[w.damage];
     if (element === 'prismatic') { if (el && el !== 'kinetic') s += 1.5; }
     else if (el === element) s += 3;
@@ -1175,8 +1183,8 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     elementLabel: ELEMENT_LABEL[element],
     theme: [...new Set(exoticWords)].map((w) => w.trim()),
     keyTheme: keyTheme ? (() => {
-      const role = (p) => themeRole(p.text, keyTheme);
-      const ps = [...kitPieces, ...Object.values(weapons).map((w) => ({ name: w.name, text: itemPerkText(w, manifest) }))];
+      const role = (p) => themeRole(p.text, keyTheme, p.kind, kitAbilities);
+      const ps = [...kitPieces, ...Object.values(weapons).map((w) => ({ name: w.name, kind: 'Weapon perk', text: itemPerkText(w, manifest) }))];
       return { id: keyTheme.id, label: keyTheme.label, el: keyTheme.el, goal: keyTheme.goal, makers: ps.filter((p) => role(p).make).map((p) => p.name), users: ps.filter((p) => !role(p).make && role(p).use).map((p) => p.name), engine: pvePlan?.engine || engine };
     })() : null,
     exoticId: exotic.id,

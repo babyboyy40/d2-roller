@@ -56,6 +56,8 @@ const NODES = [
   ['grenade', 'Grenade', /\bgrenades?\b/],
   ['finisher', 'Finisher', /finisher/],
   ['melee', 'Melee', /\bmelee\b/],
+  // Air dodge (Weavewalk) is its own action, not the class ability
+  ['airDodge', 'Air dodge', /air dodge|dodge while airborne|airborne dodge/],
   ['classAb', 'Class ability', /class abilit(?:y|ies)|\brift\b|barricade|\bdodge\b/],
   ['super', 'Super', /\bsuper\b/],
   ['weapon', 'Weapon kills', /weapon (?:final blows?|kills?|damage)|precision (?:final blows?|hits?|kills?)/],
@@ -111,7 +113,7 @@ function sentencesOf(text) {
   return String(text || '').replace(/\s+/g, ' ').split(/(?<=[.!?])\s+(?=[A-Z[])/).map((s) => s.trim()).filter((s) => s.length > 8);
 }
 
-const ACTIONS = new Set(['grenade', 'melee', 'classAb', 'super', 'weapon']);
+const ACTIONS = new Set(['grenade', 'melee', 'classAb', 'super', 'weapon', 'finisher', 'airDodge']);
 // "grants either Bolt Charge, Restoration, ... based on your Super": keep only the one for this Super's element
 const EL_GROUP = {
   arc: ['jolt', 'blind', 'amplified', 'ionic', 'bolt'],
@@ -196,6 +198,8 @@ export function buildEdges(pieces, superElement = null, abilities = null) {
         eff = eff.filter((x) => !all.includes(x) || EL_GROUP[superElement].includes(x));
       }
       for (const a of trig) for (const b of eff) add(a, b, p, sen);
+      // Spending buys something: "consume your melee energy and enter the weave" = melee energy -> the weave
+      for (const r of cut.res) if (!trig.includes(RES_ACTION[r])) for (const b of eff) add(r, b, p, sen);
     }
   }
   edges.spends = spends;
@@ -203,7 +207,7 @@ export function buildEdges(pieces, superElement = null, abilities = null) {
 }
 
 // Walk outward from each action, keep the best chains.
-export function buildChains(pieces, { maxDepth = 5, superElement = null, abilities = null } = {}) {
+export function buildChains(pieces, { maxDepth = 7, superElement = null, abilities = null } = {}) {
   const edges = buildEdges(pieces, superElement, abilities);
   // Energy refills its ability: that's how one action leads into the next.
   const REFILL = { grenadeEn: 'grenade', meleeEn: 'melee', classEn: 'classAb', superEn: 'super' };
@@ -246,19 +250,21 @@ export function buildChains(pieces, { maxDepth = 5, superElement = null, abiliti
       m.score = Math.max(m.score, c.score);
     }
     const merged = [...bySig.values()].map((c) => ({ ...c, score: c.score + c.steps.reduce((a, x) => a + Math.max(0, x.via.length - 1), 0) }))
-      .sort((a, b) => b.score - a.score);
-    // keep up to 2 per start, and skip one that is just a prefix of a kept one
+      .sort((a, b) => (b.loops ? 1 : 0) - (a.loops ? 1 : 0) || b.score - a.score);
+    // Loops first (up to 3 per start), then at most 1 open chain; skip prefixes of kept ones
     const kept = [];
     for (const c of merged) {
       const sig = c.steps.map((x) => x.to).join('>');
       if (kept.some((k) => k.steps.map((x) => x.to).join('>').startsWith(sig))) continue;
+      if (!c.loops && kept.some((k) => !k.loops)) continue;
+      if (c.loops && kept.filter((k) => k.loops).length >= 3) continue;
       kept.push(c);
-      if (kept.length >= 2) break;
+      if (kept.length >= 4) break;
     }
     chains.push(...kept);
   }
-  chains.sort((a, b) => b.score - a.score);
-  return chains.slice(0, 6).map((c) => ({ ...c, verb: STARTS[c.start].verb, label: LABEL[c.start] }));
+  chains.sort((a, b) => (b.loops ? 1 : 0) - (a.loops ? 1 : 0) || b.score - a.score);
+  return chains.slice(0, 8).map((c) => ({ ...c, verb: STARTS[c.start].verb, label: LABEL[c.start] }));
 }
 
 export const nodeLabel = (id) => LABEL[id] || id;
