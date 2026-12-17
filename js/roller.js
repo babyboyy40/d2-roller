@@ -11,11 +11,11 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1797482241';
-import { fullText } from './manifest.js?v=1797482241';
-import { mergeProfiles } from './goals.js?v=1797482241';
-import { buildChains, analyzeLoop, buildEdges } from './loop.js?v=1797482241';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797482241';
+import { exoticModeWeight } from './exoticmode.js?v=1797482372';
+import { fullText } from './manifest.js?v=1797482372';
+import { mergeProfiles } from './goals.js?v=1797482372';
+import { buildChains, analyzeLoop, buildEdges } from './loop.js?v=1797482372';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797482372';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -78,6 +78,13 @@ const COSMETIC = /shader|ornament|skins|tracker|memento|masterwork|transmog|enha
 
 // Text of the perks actually on an item right now
 const perkTextMemo = new WeakMap();
+// God-roll score per weapon doesn't change between rolls
+const wlMemo = new WeakMap();
+function wlScore(score, w, mode) {
+  let m = wlMemo.get(w);
+  if (!m || m.fn !== score) { m = { fn: score }; wlMemo.set(w, m); }
+  return (m[mode] ||= score(w, mode));
+}
 function itemPerkText(item, manifest) {
   const hit = perkTextMemo.get(item);
   if (hit !== undefined) return hit;
@@ -953,7 +960,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     // Kit pieces that only work with this element's weapons: weigh hard, so most slots match
     if (el && demandOf(el)) s += Math.min(4 * demandOf(el), 12);
     if (kitNamesType(w.def.typeName)) s += 4;
-    const wl = score ? score(w, mode) : { score: 0 };
+    const wl = score ? wlScore(score, w, mode) : { score: 0 };
     if (mode === 'pvp' && PVP_TYPES.includes(w.def.typeName)) s += 1.5;
     s += encWeaponScore(w);
     if (w.exotic) s += 4 * (exoticModeWeight(w.name, mode) - 1); // community PvE/PvP lean

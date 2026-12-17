@@ -4,27 +4,27 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797482241';
-import { loadManifest } from './manifest.js?v=1797482241';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797482241';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797482241';
-import { GOALS, goalProfile } from './goals.js?v=1797482241';
-import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797482241';
-import { weeklyGMActivities } from './weekly.js?v=1797482241';
-import { loadExoticModes } from './exoticmode.js?v=1797482241';
-import { loadPatterns } from './patterns.js?v=1797482241';
-import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797482241';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797482241';
-import { applyBuild } from './equip.js?v=1797482241';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797482241';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797482241';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797482241';
-import { fullText } from './manifest.js?v=1797482241';
-import { buildName, buildTagline } from './naming.js?v=1797482241';
-import { makeHighlighter } from './highlight.js?v=1797482241';
-import { nodeLabel } from './loop.js?v=1797482241';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797482241';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797482241';
+} from './bungie.js?v=1797482372';
+import { loadManifest } from './manifest.js?v=1797482372';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797482372';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797482372';
+import { GOALS, goalProfile } from './goals.js?v=1797482372';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797482372';
+import { weeklyGMActivities } from './weekly.js?v=1797482372';
+import { loadExoticModes } from './exoticmode.js?v=1797482372';
+import { loadPatterns } from './patterns.js?v=1797482372';
+import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797482372';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797482372';
+import { applyBuild } from './equip.js?v=1797482372';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797482372';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797482372';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797482372';
+import { fullText } from './manifest.js?v=1797482372';
+import { buildName, buildTagline } from './naming.js?v=1797482372';
+import { makeHighlighter } from './highlight.js?v=1797482372';
+import { nodeLabel } from './loop.js?v=1797482372';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797482372';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797482372';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -276,7 +276,7 @@ function addArtifact(b) {
 // Boss weapon-fit table from the simulator thread (data/sim/encounter-weapons.json)
 let encWeapons = null;
 loadExoticModes(); // community PvE/PvP exotic lean (data/exotic-modes.json); unknown = neutral
-fetch('./data/sim/encounter-weapons.json?v=1797482241').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
+fetch('./data/sim/encounter-weapons.json?v=1797482372').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
 const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function bossFit(actName, encName) {
   if (!encWeapons) return null;
@@ -288,7 +288,7 @@ function bossFit(actName, encName) {
 
 // Solo Master dungeon picks from the simulator thread (data/sim/solo-dungeons.json)
 let soloData = null;
-fetch('./data/sim/solo-dungeons.json?v=1797482241').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
+fetch('./data/sim/solo-dungeons.json?v=1797482372').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
 const SIM_TYPE_NAME = { pulse: ['Pulse Rifle'], sniper: ['Sniper Rifle'], linearfusion: ['Linear Fusion Rifle'], rocket: ['Rocket Launcher'], sword: ['Sword'], bow: ['Combat Bow'], glaive: ['Glaive'], machinegun: ['Machine Gun'], fusion: ['Fusion Rifle'], handcannon: ['Hand Cannon'], smg: ['Submachine Gun'], auto: ['Auto Rifle'], scout: ['Scout Rifle'], shotgun: ['Shotgun'], sidearm: ['Sidearm'], trace: ['Trace Rifle'], grenadelauncher: ['Grenade Launcher'], heavysniper: ['Sniper Rifle'], heavybow: ['Combat Bow'], heavytrace: ['Trace Rifle'], heavyfusion: ['Fusion Rifle'] };
 const SIM_TYPE_LABEL = (t) => (SIM_TYPE_NAME[t] ? (t.startsWith('heavy') ? 'Heavy ' : '') + SIM_TYPE_NAME[t][0] : t);
 function soloDungeon(actName) { return soloData?.dungeons?.find((d) => fold(d.name) === fold(actName)) || null; }
@@ -356,8 +356,14 @@ function reroll() {
     for (const r of recent) if (r.th) args.recentThemes[r.th] = (args.recentThemes[r.th] || 0) + 1;
     for (let i = 0; i < 16; i++) {
       if (i === 0 && !forcedBuild()?.subclass && !state.locks.subclass) {
-        const tries = [0, 1, 2].map(() => rollBuild(args).subclass?.name).filter(Boolean);
-        subPick = tries.sort((a, b2) => seen('sub', a) - seen('sub', b2))[0] || null;
+        // Least-recent subclass, straight from the character (no throwaway rolls: they cost ~3 candidates)
+        const el = state.filters.element || 'any';
+        const SUB_EL = { dawnblade: 'solar', gunslinger: 'solar', sunbreaker: 'solar', stormcaller: 'arc', arcstrider: 'arc', striker: 'arc', voidwalker: 'void', nightstalker: 'void', sentinel: 'void', shadebinder: 'stasis', revenant: 'stasis', behemoth: 'stasis', broodweaver: 'strand', threadrunner: 'strand', berserker: 'strand', prismatic: 'prismatic' };
+        const elOf = (n) => SUB_EL[Object.keys(SUB_EL).find((k) => n.toLowerCase().includes(k))];
+        const subs = state.inv.items.filter((x) => x.def.type === 16 && x.owner === state.charId).map((x) => x.name).filter((n) => elOf(n) && (el === 'any' || elOf(n) === el));
+        const fewest = Math.min(...subs.map((n) => seen('sub', n)));
+        const fresh = subs.filter((n) => seen('sub', n) === fewest);
+        subPick = fresh[Math.floor(Math.random() * fresh.length)] || null;
       }
       const __a = performance.now();
       const cand = rollBuild(subPick ? { ...args, forced: { ...(args.forced || {}), subclass: subPick } } : args);
