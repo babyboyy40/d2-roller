@@ -11,7 +11,7 @@ let DATA = null;
 const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const INDEX = new Map();
 
-export async function loadExoticModes(url = './data/exotic-modes.json?v=1797482845') {
+export async function loadExoticModes(url = './data/exotic-modes.json?v=1797482990') {
   if (DATA) return DATA;
   try {
     const r = await fetch(url);

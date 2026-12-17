@@ -196,6 +196,8 @@ export function buildEdges(pieces, superElement = null, abilities = null) {
       if (/^Weapon perk/.test(p.kind || '') && /this weapon/.test(lower)) trig = ['weapon'];
       // Dealing melee/grenade damage is using that ability; a damage buff is a payoff, never a trigger
       trig = [...new Set(trig.map((x) => ({ meleeDmg: 'melee', grenadeDmg: 'grenade', weaponDmg: 'weapon' })[x] || x))];
+      // A Super's own "[Grenade] :" / "[Melee] :" lines are moves inside the Super, so the Super is the trigger
+      if (p.kind === 'Super') trig = [...new Set(trig.map((x) => (['grenade', 'melee', 'classAb', 'airDodge'].includes(x) ? 'super' : x)))];
       // "increases with your Frost Armor stacks", "based on X": X is a condition, not something made
       for (const mm of lower.matchAll(/(?:with your|based on(?: your)?|for each|per)\s+([a-z' ]{3,30})/g)) {
         const cond = nodesIn(mm[1]);
