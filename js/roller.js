@@ -11,11 +11,11 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1797482008';
-import { fullText } from './manifest.js?v=1797482008';
-import { mergeProfiles } from './goals.js?v=1797482008';
-import { buildChains, analyzeLoop, buildEdges } from './loop.js?v=1797482008';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797482008';
+import { exoticModeWeight } from './exoticmode.js?v=1797482116';
+import { fullText } from './manifest.js?v=1797482116';
+import { mergeProfiles } from './goals.js?v=1797482116';
+import { buildChains, analyzeLoop, buildEdges } from './loop.js?v=1797482116';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797482116';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -77,14 +77,19 @@ function pickTopDistinct(list, scoreOf, count, topN) {
 const COSMETIC = /shader|ornament|skins|tracker|memento|masterwork|transmog|enhancements|armor_stats|tuning|archetype/i;
 
 // Text of the perks actually on an item right now
+const perkTextMemo = new WeakMap();
 function itemPerkText(item, manifest) {
+  const hit = perkTextMemo.get(item);
+  if (hit !== undefined) return hit;
   const parts = [fullText(manifest, item.hash)];
   for (const s of item.sockets) {
     const d = manifest.items[s.plug];
     if (!d || !s.enabled || /^empty|no mod/i.test(d.name) || COSMETIC.test(d.typeName + ' ' + (d.pc || ''))) continue;
     parts.push(fullText(manifest, s.plug));
   }
-  return parts.join(' ').trim();
+  const out = parts.join(' ').trim();
+  perkTextMemo.set(item, out);
+  return out;
 }
 
 function perkNamesMatching(item, manifest, words) {
