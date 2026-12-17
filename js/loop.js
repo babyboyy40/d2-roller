@@ -167,7 +167,8 @@ export function buildEdges(pieces, superElement = null, abilities = null) {
     // An ability's own text is triggered by using it; a keyword's glossary text is triggered by the keyword itself.
     const own = KIND_START[p.kind] || (p.kind === 'Keyword' ? nodesIn(p.name)[0] : null);
     for (const sen of sentencesOf(applicableText(p.text, abilities))) {
-      const cut = cutSpends(sen.toLowerCase());
+      // "matching your equipped Super damage type" names an element, not the Super
+      const cut = cutSpends(sen.toLowerCase().replace(/(?:matching|matches|match)\s+(?:your\s+)?(?:equipped\s+)?super(?:'s)?(?:\s+(?:damage type|element|subclass))?|(?:element|damage type) of your (?:equipped )?super/g, (m) => ' '.repeat(m.length)));
       const lower = cut.text;
       for (const r of cut.res) if (!spends.some((x) => x.piece === p.name && x.res === r)) spends.push({ piece: p.name, kind: p.kind, res: r, sentence: sen });
       const m = lower.match(SPLIT);
@@ -191,6 +192,15 @@ export function buildEdges(pieces, superElement = null, abilities = null) {
       if (own && !trig.length) { trig = [own]; if (!eff.length) eff = nodesIn(lower).filter((x) => x !== own); }
       // Weapon perks: weapon kills are the trigger.
       if (!trig.length && /^Weapon perk/.test(p.kind || '')) trig = ['weapon'];
+      // "Melee damage from this weapon" is the gun's own melee (swords, glaives), not your melee ability
+      if (/^Weapon perk/.test(p.kind || '') && /this weapon/.test(lower)) trig = ['weapon'];
+      // Dealing melee/grenade damage is using that ability; a damage buff is a payoff, never a trigger
+      trig = [...new Set(trig.map((x) => ({ meleeDmg: 'melee', grenadeDmg: 'grenade', weaponDmg: 'weapon' })[x] || x))];
+      // "increases with your Frost Armor stacks", "based on X": X is a condition, not something made
+      for (const mm of lower.matchAll(/(?:with your|based on(?: your)?|for each|per)\s+([a-z' ]{3,30})/g)) {
+        const cond = nodesIn(mm[1]);
+        eff = eff.filter((x) => !cond.includes(x));
+      }
       eff = eff.filter((x) => !ACTIONS.has(x)); // you can't "get" a grenade; only its energy
       // "gain increased stacks of Bolt Charge", "longer duration of X": boosts something, doesn't make it
       for (const mm of lower.matchAll(/(?:increased|additional|more|extra|bonus|longer)\s+(?:stacks?|duration)\s+(?:of|for|from)\s+([a-z' ]{3,30})/g)) {
