@@ -11,11 +11,12 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1797905834';
-import { fullText } from './manifest.js?v=1797905834';
-import { mergeProfiles } from './goals.js?v=1797905834';
-import { buildChains, analyzeLoop, buildEdges, judgeBuild } from './loop.js?v=1797905834';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797905834';
+import { exoticModeWeight } from './exoticmode.js?v=1797905992';
+import { fullText } from './manifest.js?v=1797905992';
+import { mergeProfiles } from './goals.js?v=1797905992';
+import { exoticStat } from './playcard.js?v=1797905992';
+import { buildChains, analyzeLoop, buildEdges, judgeBuild } from './loop.js?v=1797905992';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797905992';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -304,9 +305,9 @@ export function themeRole(text, theme, kind = '', abilities = null) {
 const themeFit = (text, theme, kind = '', abilities = null) => { const r = themeRole(text, theme, kind, abilities); return r.make * 3 + r.use * 1.5; };
 // Which ability stat drives the theme: links from an ability (its own text, or kit lines like
 // "Arc grenades jolt targets") into the theme. Finishers and air dodge are not stats.
-// Links that refund an ability's energy mean it's already fast, so its stat matters a bit less.
+// A piece that refunds an ability no longer counts against its stat (Colin 2026-12-22): that
+// punished the very ability the build feeds, which is how a grenade exotic got 150 Melee.
 const ACTION_STAT = { grenade: 'Grenade', melee: 'Melee', classAb: 'Class', super: 'Super' };
-const ENERGY_STAT = { grenadeEn: 'Grenade', meleeEn: 'Melee', classEn: 'Class' };
 export function themeEngine(pieces, theme, abilities = null) {
   const eng = { Grenade: 0, Melee: 0, Class: 0, Super: 0 };
   if (!theme) return eng;
@@ -317,7 +318,6 @@ export function themeEngine(pieces, theme, abilities = null) {
     for (const e of pieceEdges(p.text, p.kind, abilities)) {
       const st = ACTION_STAT[e.from];
       if (st && e.to === n) eng[st] += (own === st ? 3 : 1.5) * (st === 'Super' ? 0.3 : 1); // a Super is cast rarely
-      if (ENERGY_STAT[e.to] && e.from !== ENERGY_STAT[e.to]) eng[ENERGY_STAT[e.to]] -= 0.5;
     }
   }
   return eng;
@@ -356,7 +356,7 @@ const curveValue = (x, curve) => {
   return v;
 };
 // roles: stat -> curve name. order: for display (main first, Health last).
-export function pveStatPlan({ kitText, enc, statPriority, focus = true, doubleSpecial = false, engine = null }) {
+export function pveStatPlan({ kitText, enc, statPriority, focus = true, doubleSpecial = false, engine = null, lead = null }) {
   const t = lc(kitText);
   const words = (st) => STAT_WORDS[st].reduce((a, w) => a + (t.split(w).length - 1), 0);
   // With a theme, the ability that drives it leads; word counts only break ties.
@@ -375,6 +375,7 @@ export function pveStatPlan({ kitText, enc, statPriority, focus = true, doubleSp
     const top = enc?.topStat && enc.topStat !== 'Health' ? enc.topStat : null;
     if (top === 'Weapons' || topJob === 'dps') mains = ['Weapons', 'Super'];
     else if (top) mains = [top];
+    else if (ABILITY_STATS.includes(lead)) mains = [lead]; // the ability the exotic runs on
     else {
       mains = [byKit[0]];
       // Two abilities that drive the theme about equally: run both high instead of one dump stat
@@ -939,7 +940,9 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   for (const f of subclassPlan.fragments || []) for (const [st, v] of Object.entries(manifest.items[f.hash]?.stats || {})) fragOffset[st] = (fragOffset[st] || 0) + v;
   const kitAbilities = abilityNamesFor(sub.item, subclassPlan, manifest, inv, charId);
   const engine = themeEngine(kitPieces, keyTheme, kitAbilities);
-  let pvePlan = mode === 'pve' ? pveStatPlan({ kitText, enc, statPriority: statPriority && statPriority.length === ARMOR_STATS.length ? statPriority : null, focus: statFocus, engine }) : null;
+  const exPerks = exotic.sockets.map((s) => manifest.items[s.plug]).filter((d) => d?.name && (/intrinsics$/.test(d.pc || '') || /^Spirit of/.test(d.name))).map((d) => d.name);
+  const lead = mode === 'pve' ? exoticStat({ name: exotic.name, perks: exPerks }, kitPieces.filter((p) => p.name !== exotic.name).map((p) => ({ name: p.name, kind: p.kind })), element) : null;
+  let pvePlan = mode === 'pve' ? pveStatPlan({ kitText, enc, statPriority: statPriority && statPriority.length === ARMOR_STATS.length ? statPriority : null, focus: statFocus, engine, lead }) : null;
   const autoOrder = pvePlan ? pvePlan.order : autoStatPriority(kitText, mode, enc ? {
     Weapons: 6 * J.dps + 1.5 * J.adclear + (topJob === 'dps' ? 100 : 0),
     Super: 3 * J.dps,
@@ -954,6 +957,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   const statWhy = statPriority && statPriority.length === ARMOR_STATS.length ? `you put ${top} first`
     : enc?.topStat === top ? `${encounter && mode === 'pve' ? encounter.label || 'this fight' : goal?.label || 'your goal'} puts ${top} first`
       : topJob === 'dps' && ['Weapons', 'Super'].includes(top) ? `boss damage puts ${top} first`
+        : pvePlan && lead === top ? `${exotic.name} runs on ${top}`
         : pvePlan?.engine ? `the roller chose ${keyTheme.label} as the theme and ranked ${top} first for it`
           : `the kit's text mentions ${top} most`;
   const weights = pvePlan ? pvePlan.weights : weightsFor(statOrder, statFocus);
@@ -1082,7 +1086,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   // Double special loadout: Weapons wants ~140-160 for the bigger ammo bricks. Re-pick the copies (same sets).
   const dsNow = weapons.kinetic?.def.ammo === 2 && weapons.energy?.def.ammo === 2;
   if (pvePlan && dsNow && pvePlan.roles.Weapons !== 'weaponsMain') {
-    pvePlan = pveStatPlan({ kitText, enc, statPriority: statPriority && statPriority.length === ARMOR_STATS.length ? statPriority : null, focus: statFocus, doubleSpecial: true, engine });
+    pvePlan = pveStatPlan({ kitText, enc, statPriority: statPriority && statPriority.length === ARMOR_STATS.length ? statPriority : null, focus: statFocus, doubleSpecial: true, engine, lead });
     ({ armor, setInfo, plan: setPlan } = chooseArmor({ inv, manifest, charId, char, exotic, filters, kitScore, weights: pvePlan.weights, forcedPlan: setPlan, refine: refineFor(pvePlan), exoticCopies: (!keep('exotic') || keepSets) ? exoticCopies : [exotic] }));
     exotic = armor[exotic.bucket] || exotic;
     statTotals = totalsOf(armor);

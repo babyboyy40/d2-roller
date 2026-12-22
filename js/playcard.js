@@ -1,9 +1,9 @@
 // The play loop card (Colin 2026-12-22): one core line plus up to five bullets.
 // Everything it says comes from js/notes.js (what each piece does) and b.why (why the roller
 // picked it). Nothing here reads perk sentences. Fix a wrong line by fixing its note.
-import NOTES from './notes.js?v=1797905834';
-import { fullText } from './manifest.js?v=1797905834';
-import { DAMAGE } from './profile.js?v=1797905834';
+import NOTES from './notes.js?v=1797905992';
+import { fullText } from './manifest.js?v=1797905992';
+import { DAMAGE } from './profile.js?v=1797905992';
 
 export const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 export const listOf = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
@@ -184,6 +184,7 @@ export function writeCard(roll) {
   const met = (when, set) => orParts(when).every((alts) => alts.some((a) => set.has(a)));
   for (let i = 0; i < 10; i++) for (const x of links) if (!x.live && met(x.when, have) && !needMiss(x.l)) { x.live = true; x.l.gives.forEach((g) => leadsTo(g).forEach((t) => have.add(t))); }
   const exl = links.filter((x) => x.role === 'exotic'); const exLive = exl.filter((x) => x.live); const drives = exLive.filter((x) => !x.l.minor && x.when !== 'always');
+  if (roll.statOnly) return drives.length ? ex.stat || null : null;
   const live = links.filter((x) => x.live && !x.l.minor && (x.role === 'kit' || x.role === 'exotic' || x.role === 'weapon'));
   const setsOff = (x, y) => { const s = new Set(x.l.gives.flatMap((g) => [...leadsTo(g)])); return orParts(y.when).some((alts) => alts.some((a) => s.has(a))); };
   const useOf = (when) => ['class', 'grenade', 'melee', 'super'].find((k) => orParts(when).flat().some((a) => new RegExp(`^(use|throw|hit|kill)\\.${k}$`).test(a)));
@@ -371,7 +372,7 @@ export function writeCard(roll) {
   if (wl.length) bullets.push({ h: 'Weapons', n: listOf(wn), lines: wl, why: why(wn) });
 
   // Mods
-  const mainStats = pick || (exLive.length && type === 'none') ? (ex.stat ? [ex.stat] : [...wants].map((g) => cap(g.slice(3)))) : [...wants].map((g) => cap(g.slice(3)));
+  const mainStats = pick || (exLive.length && type === 'none') ? (ex.stat && ex.stat !== 'Weapons' ? [ex.stat] : [...wants].map((g) => cap(g.slice(3)))) : [...wants].map((g) => cap(g.slice(3)));
   const modLinks = links.filter((x) => x.live && x.role === 'mod');
   const orbMade = links.some((x) => x.live && x.l.gives.includes('orb')); const orbUsed = modLinks.some((x) => /^(orb|charge)$/.test(x.when)) || live.some((x) => x.when === 'orb');
   const goodMods = modLinks.filter((x) => (x.l.gives.includes('orb') && orbUsed && !/finisher/.test(x.when)) || (/^(orb|charge)$/.test(x.when) && orbMade) || (x.l.gives.some((g) => wants.has(g) || (g === 'en.all' && wants.size)) && !/finisher/.test(x.when)));
@@ -386,7 +387,7 @@ export function writeCard(roll) {
     const what = { Class: slots.class, Melee: slots.melee, Grenade: slots.gren, Super: 'Super' }[st];
     if (mainStats.includes(st)) { ml.unshift({ t: `${cnt} for +${m.pts} ${st}${what ? `, so your ${what} comes back faster` : ''}.`, src: s, guess: what ? 'The mod only says the number. Faster cooldowns is how the stat works, not mod text.' : null }); mn.unshift(nm); }
     else if (!mainStats.length) { ml.push({ t: `${cnt} for +${m.pts} ${st}.`, src: s, guess: null }); mn.push(nm); }
-    else badStats.push({ t: type === 'other' ? `${cnt}. This loop runs on ${listOf(mainStats)}. ${st} is ${v}.` : `${cnt}. ${ex.name} runs on ${mainStats[0]}, which is ${Math.round(roll.stats?.[mainStats[0]] || 0)}. ${st} is ${v}.`, src: s, why: roll.why?.[nm] });
+    else badStats.push({ t: type === 'other' ? `${cnt}. This loop runs on ${listOf(mainStats)}. ${st} is ${v}.` : `${cnt}. ${mainStats[0] === ex.stat && drives.length ? ex.name : 'This build'} runs on ${mainStats[0]}, which is ${Math.round(roll.stats?.[mainStats[0]] || 0)}. ${st} is ${v}.`, src: s, why: roll.why?.[nm] });
   }
   if (ml.length) bullets.push({ h: 'Mods', n: mn.join(', '), lines: ml, why: why(mn) });
 
@@ -429,6 +430,12 @@ export function writeCard(roll) {
   });
   return { core, words: wordCount(core), type, coreSrc, coreGuess, icons, bullets, rest, total: all.length, placed: all.length - rest.length, missing: [...new Set(missing)], stale: [...new Set(stale)], path: L.map((x) => x.p.name) };
 }
+
+// Which stat the exotic runs on, or null if it has none or nothing in the kit sets it off.
+// Asked before guns are picked, so it assumes any gun is possible and that something makes orbs.
+const ANY_GUN = [...['arc', 'solar', 'void', 'stasis', 'strand', 'kinetic'].flatMap((el) => [1, 2, 3].map((ammo) => ({ name: '', el, ammo, type: '', perks: [] }))),
+  ...[...new Set(Object.values(NOTES).flatMap((n) => n.links.flatMap((l) => l.needs?.wep || [])))].map((type) => ({ name: '', el: 'kinetic', ammo: 1, type, perks: [] }))];
+export const exoticStat = (exotic, kit, el) => writeCard({ exotic, kit, el, weapons: ANY_GUN, mods: ['Harmonic Siphon'], statOnly: true });
 
 // ---------- Build object -> writer input ----------
 const KIND = { supers: 'Super', grenades: 'Grenade', melee: 'Melee', class_abilities: 'Class ability', movement: 'Jump' };
