@@ -4,26 +4,26 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797906418';
-import { loadManifest } from './manifest.js?v=1797906418';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797906418';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797906418';
-import { GOALS, goalProfile } from './goals.js?v=1797906418';
-import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797906418';
-import { weeklyGMActivities } from './weekly.js?v=1797906418';
-import { loadExoticModes } from './exoticmode.js?v=1797906418';
-import { loadPatterns } from './patterns.js?v=1797906418';
-import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797906418';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797906418';
-import { applyBuild } from './equip.js?v=1797906418';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797906418';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797906418';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797906418';
-import { fullText } from './manifest.js?v=1797906418';
-import { buildName, buildTagline } from './naming.js?v=1797906418';
-import { writeCard, rollFrom } from './playcard.js?v=1797906418';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797906418';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797906418';
+} from './bungie.js?v=1797906713';
+import { loadManifest } from './manifest.js?v=1797906713';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797906713';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797906713';
+import { GOALS, goalProfile } from './goals.js?v=1797906713';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797906713';
+import { weeklyGMActivities } from './weekly.js?v=1797906713';
+import { loadExoticModes } from './exoticmode.js?v=1797906713';
+import { loadPatterns } from './patterns.js?v=1797906713';
+import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797906713';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797906713';
+import { applyBuild } from './equip.js?v=1797906713';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797906713';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797906713';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797906713';
+import { fullText } from './manifest.js?v=1797906713';
+import { buildName, buildTagline } from './naming.js?v=1797906713';
+import { writeCard, rollFrom } from './playcard.js?v=1797906713';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797906713';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797906713';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -263,7 +263,7 @@ function addArtifact(b) {
 // Boss weapon-fit table from the simulator thread (data/sim/encounter-weapons.json)
 let encWeapons = null;
 loadExoticModes(); // community PvE/PvP exotic lean (data/exotic-modes.json); unknown = neutral
-fetch('./data/sim/encounter-weapons.json?v=1797906418').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
+fetch('./data/sim/encounter-weapons.json?v=1797906713').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
 const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function bossFit(actName, encName) {
   if (!encWeapons) return null;
@@ -275,7 +275,7 @@ function bossFit(actName, encName) {
 
 // Solo Master dungeon picks from the simulator thread (data/sim/solo-dungeons.json)
 let soloData = null;
-fetch('./data/sim/solo-dungeons.json?v=1797906418').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
+fetch('./data/sim/solo-dungeons.json?v=1797906713').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
 const SIM_TYPE_NAME = { pulse: ['Pulse Rifle'], sniper: ['Sniper Rifle'], linearfusion: ['Linear Fusion Rifle'], rocket: ['Rocket Launcher'], sword: ['Sword'], bow: ['Combat Bow'], glaive: ['Glaive'], machinegun: ['Machine Gun'], fusion: ['Fusion Rifle'], handcannon: ['Hand Cannon'], smg: ['Submachine Gun'], auto: ['Auto Rifle'], scout: ['Scout Rifle'], shotgun: ['Shotgun'], sidearm: ['Sidearm'], trace: ['Trace Rifle'], grenadelauncher: ['Grenade Launcher'], heavysniper: ['Sniper Rifle'], heavybow: ['Combat Bow'], heavytrace: ['Trace Rifle'], heavyfusion: ['Fusion Rifle'] };
 const SIM_TYPE_LABEL = (t) => (SIM_TYPE_NAME[t] ? (t.startsWith('heavy') ? 'Heavy ' : '') + SIM_TYPE_NAME[t][0] : t);
 function soloDungeon(actName) { return soloData?.dungeons?.find((d) => fold(d.name) === fold(actName)) || null; }
@@ -797,7 +797,6 @@ function renderBuild() {
   };
   const order = cardLayout(Object.keys(cards));
   const slot = (k) => (cards[k] ? `<div class="slot" data-card="${k}"><div class="grip" title="Drag to move this card">⠿</div>${cards[k]}</div>` : '');
-  const tileScale = getLocal('tileScale', 1);
 
   el.innerHTML = `
     <div class="build-bar ${esc(b.element)} ${exotic?.def.shot ? 'has-shot' : ''} slot-${esc(String(b.exoticSlot || '').toLowerCase())}" style="${exotic?.def.shot ? `--ex-shot:url('https://www.bungie.net${esc(exotic.def.shot)}')` : ''}">
@@ -814,7 +813,6 @@ function renderBuild() {
           <span class="bb-ex" data-tip-name="${esc(b.exoticName)}" data-tip-kind="${esc(b.exoticSlot)} exotic" data-tip-text="${esc(b.exoticBlurb)}" data-tip-el="${esc(b.element)}">◆ ${esc(b.exoticName)}</span>${lockBtn('exotic')}
           ${b.encounter ? `<span class="enc-chip" title="Tuned for this encounter">⚔ ${esc(b.encounter)} <button id="enc-clear" title="Stop tuning for this encounter">✕</button></span>` : ''}</div>
         <div class="bb-tools">
-          <label class="sizer" title="Icon size"><span>Icons</span><input type="range" id="tile-scale" min="0.8" max="1.6" step="0.05" value="${tileScale}"></label>
           <button class="ghost" id="reset-layout" title="Put the cards and panels back where they started">Reset layout</button>
         </div>
       </div>
@@ -847,7 +845,7 @@ function renderBuild() {
         </div>
       </div>
     </div>
-    <div class="build-cols" style="--ts:${tileScale}">
+    <div class="build-cols">
       <div class="build-a" data-col="a">${order.a.map(slot).join('')}</div>
       <div class="build-b" data-col="b">${order.b.map(slot).join('')}</div>
     </div>
@@ -907,16 +905,8 @@ function renderBuild() {
       reroll(); renderBuild(); renderFashion();
     };
   }
-  const fillOf = (inp) => inp.style.setProperty('--fill', ((inp.value - inp.min) / (inp.max - inp.min) * 100) + '%');
-  fillOf($('#tile-scale'));
-  $('#tile-scale').oninput = (e) => {
-    fillOf(e.target);
-    el.querySelector('.build-cols').style.setProperty('--ts', e.target.value);
-    setLocal('tileScale', Number(e.target.value));
-  };
   $('#reset-layout').onclick = () => {
     resetCardLayout();
-    setLocal('tileScale', 1);
     setLocal('panelWidths', {});
     const lay = document.querySelector('.layout');
     lay.style.removeProperty('--left-w');
