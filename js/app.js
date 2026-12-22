@@ -4,26 +4,26 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797906713';
-import { loadManifest } from './manifest.js?v=1797906713';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797906713';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797906713';
-import { GOALS, goalProfile } from './goals.js?v=1797906713';
-import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797906713';
-import { weeklyGMActivities } from './weekly.js?v=1797906713';
-import { loadExoticModes } from './exoticmode.js?v=1797906713';
-import { loadPatterns } from './patterns.js?v=1797906713';
-import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797906713';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797906713';
-import { applyBuild } from './equip.js?v=1797906713';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797906713';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797906713';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797906713';
-import { fullText } from './manifest.js?v=1797906713';
-import { buildName, buildTagline } from './naming.js?v=1797906713';
-import { writeCard, rollFrom } from './playcard.js?v=1797906713';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797906713';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797906713';
+} from './bungie.js?v=1797906917';
+import { loadManifest } from './manifest.js?v=1797906917';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797906917';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797906917';
+import { GOALS, goalProfile } from './goals.js?v=1797906917';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797906917';
+import { weeklyGMActivities } from './weekly.js?v=1797906917';
+import { loadExoticModes } from './exoticmode.js?v=1797906917';
+import { loadPatterns } from './patterns.js?v=1797906917';
+import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797906917';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797906917';
+import { applyBuild } from './equip.js?v=1797906917';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797906917';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797906917';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797906917';
+import { fullText } from './manifest.js?v=1797906917';
+import { buildName, buildTagline } from './naming.js?v=1797906917';
+import { writeCard, rollFrom } from './playcard.js?v=1797906917';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797906917';
+import { initTooltips, initSplitters, cardLayout, enableCardDrag } from './layout.js?v=1797906917';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -263,7 +263,7 @@ function addArtifact(b) {
 // Boss weapon-fit table from the simulator thread (data/sim/encounter-weapons.json)
 let encWeapons = null;
 loadExoticModes(); // community PvE/PvP exotic lean (data/exotic-modes.json); unknown = neutral
-fetch('./data/sim/encounter-weapons.json?v=1797906713').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
+fetch('./data/sim/encounter-weapons.json?v=1797906917').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
 const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function bossFit(actName, encName) {
   if (!encWeapons) return null;
@@ -275,7 +275,7 @@ function bossFit(actName, encName) {
 
 // Solo Master dungeon picks from the simulator thread (data/sim/solo-dungeons.json)
 let soloData = null;
-fetch('./data/sim/solo-dungeons.json?v=1797906713').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
+fetch('./data/sim/solo-dungeons.json?v=1797906917').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
 const SIM_TYPE_NAME = { pulse: ['Pulse Rifle'], sniper: ['Sniper Rifle'], linearfusion: ['Linear Fusion Rifle'], rocket: ['Rocket Launcher'], sword: ['Sword'], bow: ['Combat Bow'], glaive: ['Glaive'], machinegun: ['Machine Gun'], fusion: ['Fusion Rifle'], handcannon: ['Hand Cannon'], smg: ['Submachine Gun'], auto: ['Auto Rifle'], scout: ['Scout Rifle'], shotgun: ['Shotgun'], sidearm: ['Sidearm'], trace: ['Trace Rifle'], grenadelauncher: ['Grenade Launcher'], heavysniper: ['Sniper Rifle'], heavybow: ['Combat Bow'], heavytrace: ['Trace Rifle'], heavyfusion: ['Fusion Rifle'] };
 const SIM_TYPE_LABEL = (t) => (SIM_TYPE_NAME[t] ? (t.startsWith('heavy') ? 'Heavy ' : '') + SIM_TYPE_NAME[t][0] : t);
 function soloDungeon(actName) { return soloData?.dungeons?.find((d) => fold(d.name) === fold(actName)) || null; }
@@ -787,13 +787,13 @@ function renderBuild() {
       <p class="muted small">${b.artifact.mods?.length ? `${b.artifact.mods.length} perk${b.artifact.mods.length > 1 ? 's' : ''} change on Equip (gold dot). ` : 'Already matches your equipped artifact. '}Only perks you've unlocked are picked. Hover a perk for why.</p>
     </div>` : '',
     armor: `
-    <details class="card" ${setsHtml ? 'open' : ''}>
-      <summary>Armor, set bonuses & mods (${b.mods.length} mod changes)</summary>
+    <div class="card">
+      <div class="kicker">Armor, set bonuses & mods (${b.mods.length} mod changes)</div>
       ${armorRows}
       ${setsHtml ? `<div class="label">Set bonuses</div>${setsHtml}` : '<p class="muted small">No set bonuses in this roll.</p>'}
       <p class="muted small">Gold-outlined mods are changes this build makes. The rest are already on the piece.</p>
       <button class="big wide" id="apply-mods">Apply mods only (${b.mods.length})</button>
-    </details>`,
+    </div>`,
   };
   const order = cardLayout(Object.keys(cards));
   const slot = (k) => (cards[k] ? `<div class="slot" data-card="${k}"><div class="grip" title="Drag to move this card">⠿</div>${cards[k]}</div>` : '');
@@ -812,9 +812,6 @@ function renderBuild() {
         <div class="bb-meta">${esc(state.inv.characters.find((c) => c.id === b.charId)?.className || '')} · ${esc(b.elementLabel)}
           <span class="bb-ex" data-tip-name="${esc(b.exoticName)}" data-tip-kind="${esc(b.exoticSlot)} exotic" data-tip-text="${esc(b.exoticBlurb)}" data-tip-el="${esc(b.element)}">◆ ${esc(b.exoticName)}</span>${lockBtn('exotic')}
           ${b.encounter ? `<span class="enc-chip" title="Tuned for this encounter">⚔ ${esc(b.encounter)} <button id="enc-clear" title="Stop tuning for this encounter">✕</button></span>` : ''}</div>
-        <div class="bb-tools">
-          <button class="ghost" id="reset-layout" title="Put the cards and panels back where they started">Reset layout</button>
-        </div>
       </div>
       ${gmState().on && state.filters.mode !== 'pvp' ? (() => {
         const g = gmState();
@@ -905,14 +902,6 @@ function renderBuild() {
       reroll(); renderBuild(); renderFashion();
     };
   }
-  $('#reset-layout').onclick = () => {
-    resetCardLayout();
-    setLocal('panelWidths', {});
-    const lay = document.querySelector('.layout');
-    lay.style.removeProperty('--left-w');
-    lay.style.removeProperty('--right-w');
-    renderBuild();
-  };
   for (const btn of el.querySelectorAll('[data-lock]')) {
     btn.onclick = () => {
       const k = btn.dataset.lock;

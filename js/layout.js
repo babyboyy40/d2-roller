@@ -1,7 +1,7 @@
 // Layout helpers: mouse-following tooltips, resizable side panels,
 // and drag-to-rearrange build cards. Everything is remembered in localStorage.
 
-import { getLocal, setLocal } from './store.js?v=1797906713';
+import { getLocal, setLocal } from './store.js?v=1797906917';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -103,10 +103,6 @@ export function cardLayout(known) {
   const out = { a: clean(saved.a), b: clean(saved.b) };
   for (const k of known) if (!seen.has(k)) (DEFAULT_CARD_LAYOUT.a.includes(k) ? out.a : out.b).push(k);
   return out;
-}
-
-export function resetCardLayout() {
-  setLocal('cardLayout', DEFAULT_CARD_LAYOUT);
 }
 
 // Drag a card by its grip into any spot in either column.
