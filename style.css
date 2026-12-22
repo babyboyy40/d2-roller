@@ -246,7 +246,6 @@ body { background: transparent; }
 @media (max-width: 900px) { .build-cols { --ts: 1; } }
 button.ghost { background: transparent; color: var(--muted); font-size: 12px; padding: 6px 10px; }
 button.ghost:hover { color: var(--gold); border-color: var(--gold); }
-@media (max-width: 900px) { #reset-layout { display: none; } }
 .build-cols .plug-img { width: calc(30px * var(--ts, 1)); height: calc(30px * var(--ts, 1)); }
 .build-cols .plugs.lg .plug-img { width: calc(42px * var(--ts, 1)); height: calc(42px * var(--ts, 1)); }
 .build-cols .mt-icon { width: calc(48px * var(--ts, 1)); height: calc(48px * var(--ts, 1)); }
@@ -389,7 +388,6 @@ main { padding-top: 0; }
   background: repeating-linear-gradient(120deg, transparent 0 22px, rgba(255,255,255,.025) 22px 23px); }
 .bb-top { position: relative; display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
 .bb-meta { flex: 1; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
-.bb-tools { display: flex; align-items: center; gap: 10px; }
 .bb-main { position: relative; display: flex; align-items: center; gap: 16px; }
 .bb-name { flex: 1; min-width: 0; }
 .build-name { font-size: clamp(22px, 2.1vw, 34px); font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; line-height: 1.05;
@@ -409,7 +407,6 @@ main { padding-top: 0; }
   .build-name { font-size: 22px; white-space: normal; }
   .bar-actions .act { flex: 1; justify-content: center; padding: 12px 16px; font-size: 15px; }
   #equip-top { display: flex; }
-  .bb-tools { display: none; }
 }
 
 /* refresh button in the crossbar */
