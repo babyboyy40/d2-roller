@@ -11,11 +11,11 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1797482990';
-import { fullText } from './manifest.js?v=1797482990';
-import { mergeProfiles } from './goals.js?v=1797482990';
-import { buildChains, analyzeLoop, buildEdges, judgeBuild } from './loop.js?v=1797482990';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797482990';
+import { exoticModeWeight } from './exoticmode.js?v=1797905834';
+import { fullText } from './manifest.js?v=1797905834';
+import { mergeProfiles } from './goals.js?v=1797905834';
+import { buildChains, analyzeLoop, buildEdges, judgeBuild } from './loop.js?v=1797905834';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1797905834';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -74,6 +74,17 @@ function pickTopDistinct(list, scoreOf, count, topN) {
   return chosen;
 }
 
+// ---- Why each pick was made (Colin 2026-12-22): written down when the pick happens, in the
+// roller's own terms. Random picks and filler say so.
+const quoteWord = (w) => `“${w.trim()}”`;
+// A match inside another word ("void" in "avoiding") is a bad match, so the reason admits it
+function looseMatch(text, w) {
+  if (/^\s/.test(w)) return null;
+  const m = lc(text).match(new RegExp(`[a-z]*${w.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[a-z]*`, 'g')) || [];
+  return m.length && m.every((x) => !x.startsWith(w.trim())) ? m[0] : null;
+}
+const wordList = (text, words) => words.slice(0, 2).map((w) => { const l = looseMatch(text, w); return l ? `${quoteWord(w)} (a bad match, it's inside ${quoteWord(l)})` : quoteWord(w); }).join(' and ');
+
 const COSMETIC = /shader|ornament|skins|tracker|memento|masterwork|transmog|enhancements|armor_stats|tuning|archetype/i;
 
 // Text of the perks actually on an item right now
@@ -104,7 +115,9 @@ function perkNamesMatching(item, manifest, words) {
   for (const s of item.sockets) {
     const d = manifest.items[s.plug];
     if (!d || !d.name || !s.enabled) continue;
-    if (COSMETIC.test(d.typeName + ' ' + (d.pc || '')) || /intrinsic/i.test(d.typeName + (d.pc || ''))) continue;
+    if (COSMETIC.test(d.typeName + ' ' + (d.pc || ''))) continue;
+    // An exotic weapon's main perk is its intrinsic (Ager's Call); on other guns it's just the frame
+    if (!item.exotic && /intrinsic/i.test(d.typeName + (d.pc || ''))) continue;
     if (wordsIn(fullText(manifest, s.plug), words).length) names.push(d.name);
   }
   return [...new Set(names)];
@@ -734,8 +747,14 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   }
   const exoticFits = makeExoticFit(inv, manifest, charId);
 
+  // Reasons by piece name. A kept piece keeps its old reason (armor re-pick) or says it was locked.
+  const why = {};
+  const because = (name, reason) => { if (name && reason) (why[name] ||= new Set()).add(reason); };
+  const kept = (name) => because(name, keepSets ? (previous?.why?.[name] || 'kept from your last roll') : 'you locked it');
+
   // ---- 1. Exotic armor anchor
   let exotic = keep('exotic') ? byId.get(previous.exoticId) : null;
+  if (exotic) kept(exotic.name);
   if (!exotic) {
     let list = exoticArmorFor(inv, charId);
     if (filters.exotic !== 'any') {
@@ -752,6 +771,9 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     exotic = enc
       ? pickWeighted(list, (e) => (encScore(itemPerkText(e, manifest)) + 1) * mw(e) + (enc.exotics.some((n) => deburr(e.name) === deburr(n)) ? 8 : 0), 6) || list[0]
       : (() => { const ws = list.map(mw); let r = Math.random() * ws.reduce((a, b) => a + b, 0); for (let i = 0; i < list.length; i++) { r -= ws[i]; if (r <= 0) return list[i]; } return list[0]; })();
+    const rated = mode === 'pvp' ? 'PvP' : 'PvE';
+    because(exotic.name, list.length === 1 ? (filters.exotic !== 'any' ? 'you chose it in Filters' : forced?.exotic ? 'the preset you picked uses it' : 'the only exotic you own that works here')
+      : `random out of ${list.length}${forced?.subclass && subclasses.length === 1 ? ` that work with ${subclasses[0].item.name}` : ''}, weighted toward exotics rated well for ${rated}${enc ? ` and suited to ${encounter && mode === 'pve' ? encounter.label || 'this fight' : goal?.label || 'your goal'}` : ''}`);
   }
   const exoticText = itemPerkText(exotic, manifest);
   const exoticWords = wordsIn(exoticText, ALL_WORDS);
@@ -836,23 +858,43 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   let subclassPlan;
   if (keep('subclass') && previous.subclass) {
     subclassPlan = previous.subclass;
+    for (const x of [...(subclassPlan.abilities || []), ...(subclassPlan.aspects || []), ...(subclassPlan.fragments || [])]) kept(x.name);
   } else {
     const groups = subclassSockets(sub.item, manifest, inv, charId);
     const knownAb = ['grapple', ...['grenades', 'melee', 'class_abilities', 'supers'].flatMap((k) => (groups[k]?.options || []).map((d) => (d.name || '').toLowerCase()))];
     const soFar = () => ({ known: knownAb, equipped: new Set([...plan.abilities, ...plan.aspects].map((a) => (a.name || '').toLowerCase())) });
     const KINDL = { grenades: 'Grenade', melee: 'Melee', class_abilities: 'Class ability', supers: 'Super' };
+    // The parts of the score that actually counted for this piece, biggest first
+    const kitReason = (d, kind, { named = false, options = 2, topN = 3, extra = [], abilities = null, current = false } = {}) => {
+      const t = fullText(manifest, d.hash);
+      if (forcedBonus(kind, d)) return 'the preset you picked uses it';
+      if (named) return `${exotic.name} names it`;
+      if (options <= 1) return 'the only option';
+      const parts = [];
+      const r = themeRole(t, keyTheme, KINDL[kind] || { aspects: 'Aspect', fragments: 'Fragment' }[kind] || '', abilities);
+      if (r.make || r.use) parts.push([1.5 * (r.make * 3 + r.use * 1.5), `${r.make && r.use ? 'makes and uses' : r.make ? 'makes' : 'uses'} ${keyTheme.label}, the theme the roller chose`]);
+      const ex = wordsIn(t, exoticWords); if (ex.length) parts.push([2 * ex.length, `mentions ${wordList(t, ex)}, like ${exotic.name} does`]);
+      const el = wordsIn(t, exoticThemeWords).filter((w) => !exoticWords.includes(w)); if (el.length) parts.push([el.length, `mentions ${wordList(t, el)}, ${element === 'prismatic' ? 'which counts for Prismatic' : `which counts as ${ELEMENT_LABEL[element]}`}`]);
+      const ax = wordsIn(t, extra); if (ax.length) parts.push([ax.length, `shares ${wordList(t, ax)} with your aspects`]);
+      const e = encScore(t); if (e > 0) parts.push([e, `suits ${encounter && mode === 'pve' ? encounter.label || 'this fight' : goal?.label || 'your goal'}`]);
+      parts.sort((a, b) => b[0] - a[0]);
+      if (!parts.length) return current ? 'random, and it was already equipped. Nothing matched' : `random out of ${Math.min(options, topN)}, nothing matched`;
+      return parts.slice(0, 2).map((x) => x[1]).join(', and ');
+    };
     const plan = { id: sub.item.id, name: sub.item.name, element, abilities: [], aspects: [], fragments: [], groups: {} };
     for (const [kind, g] of Object.entries(groups)) {
       plan.groups[kind] = g.indexes;
       const named = kind === 'fragments' ? [] : namedOptions(kind, g.options);
       if (kind === 'aspects') {
         const picks = pickTopDistinct(g.options, (d) => { const t = fullText(manifest, d.hash); return exoticScore(t) + encScore(t) + 1.5 * themeFit(t, keyTheme, 'Aspect', plan.abilities.length ? soFar() : null) + (named.includes(d) ? 50 : 0) + forcedBonus('aspects', d); }, g.indexes.length, 5);
+        for (const d of picks) because(d.name, kitReason(d, 'aspects', { named: named.includes(d), options: g.options.length, topN: 5, abilities: plan.abilities.length ? soFar() : null }));
         plan.aspects = picks.map((d) => ({ hash: d.hash, name: d.name, cap: d.cap || 0 }));
       } else if (kind !== 'fragments') {
         const idx = g.indexes[0];
         const current = sub.item.sockets[idx]?.plug;
         const forcedOne = g.options.find((d) => forcedBonus(kind, d));
         const best = forcedOne || pickWeighted(named.length ? named : g.options, (d) => { const t = fullText(manifest, d.hash); return exoticScore(t) + encScore(t) + 1.5 * themeFit(t, keyTheme, KINDL[kind]) + (d.hash === current ? 0.5 : 0); }, 3);
+        if (best) because(best.name, kitReason(best, kind, { named: named.includes(best), options: (named.length ? named : g.options).length, current: best.hash === current }));
         if (best) plan.abilities.push({ kind, index: idx, hash: best.hash, name: best.name });
       }
     }
@@ -865,6 +907,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
         const t = fullText(manifest, d.hash);
         return exoticScore(t) + wordsIn(t, aspectWords).length + encScore(t) + 1.2 * themeFit(t, keyTheme, 'Fragment', soFar()) + forcedBonus('fragments', d);
       }, capacity, 7);
+      for (const d of picks) because(d.name, kitReason(d, 'fragments', { options: frag.options.length, topN: 7, extra: aspectWords.filter((w) => !exoticThemeWords.includes(w)), abilities: soFar() }));
       plan.fragments = picks.map((d) => ({ hash: d.hash, name: d.name }));
       plan.fragmentCapacity = capacity;
       plan.emptyFragment = sub.item.def.sockets?.[frag.indexes[0]]?.initial || 0;
@@ -906,6 +949,13 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     ...(enc.topStat ? { [enc.topStat]: 250 } : {}),
   } : null);
   const statOrder = pvePlan ? pvePlan.order : (statPriority && statPriority.length === ARMOR_STATS.length ? statPriority : autoOrder);
+  // Why the top stat is on top (shown next to the stat mods)
+  const top = statOrder[0];
+  const statWhy = statPriority && statPriority.length === ARMOR_STATS.length ? `you put ${top} first`
+    : enc?.topStat === top ? `${encounter && mode === 'pve' ? encounter.label || 'this fight' : goal?.label || 'your goal'} puts ${top} first`
+      : topJob === 'dps' && ['Weapons', 'Super'].includes(top) ? `boss damage puts ${top} first`
+        : pvePlan?.engine ? `the roller chose ${keyTheme.label} as the theme and ranked ${top} first for it`
+          : `the kit's text mentions ${top} most`;
   const weights = pvePlan ? pvePlan.weights : weightsFor(statOrder, statFocus);
   const exoticCopies = inv.items.filter((i) => i.name === exotic.name && i.def.type === 2 && canUse(i, charId));
   if (!keep('exotic') || keepSets) {
@@ -921,6 +971,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     return t;
   };
   exotic = armor[exotic.bucket] || exotic;
+  for (const st of setInfo) because(st.name, keepSets ? (previous?.why?.[st.name] || 'kept from your last roll') : pvePlan ? 'its pieces fit the stat plan, then luck among the best few sets' : 'its bonus matched the kit, then luck among the best few sets');
   let statTotals = totalsOf(armor);
   const setText = setInfo.flatMap((s) => s.perks.filter((p) => p.active).map((p) => p.name + ' ' + p.desc)).join(' ');
   const fullKitLc = lc(kitText + ' ' + setText);
@@ -969,9 +1020,24 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   for (const key of slotKeys) {
     if (keep(key) && previous.weapons?.[key]) {
       const w = byId.get(previous.weapons[key]);
-      if (w) { weapons[key] = w; if (w.exotic) exoticWeaponTaken = true; }
+      if (w) { weapons[key] = w; kept(w.name); if (w.exotic) exoticWeaponTaken = true; }
     }
   }
+  // The parts of weaponScore that counted for this gun, biggest first
+  const weaponReason = (w) => {
+    const t = itemPerkText(w, manifest); const el = DAMAGE[w.damage]; const parts = [];
+    if (el && demandOf(el)) parts.push([Math.min(4 * demandOf(el), 12), `${ELEMENT_LABEL[el]}, to feed ${listNames(weaponDemand[el].slice(0, 2))}`]);
+    else if (el === element) parts.push([3, `${ELEMENT_LABEL[el]}, like your subclass`]);
+    const r = keyTheme ? themeRole(t, keyTheme, 'Weapon perk') : { make: 0, use: 0 };
+    if (r.make || r.use) parts.push([1.5 * (r.make * 3 + r.use * 1.5), `its perks ${r.make ? 'make' : 'use'} ${keyTheme.label}, the theme the roller chose`]);
+    if (kitNamesType(w.def.typeName)) parts.push([4, `the kit names ${w.def.typeName}s`]);
+    const enS = encWeaponScore(w); if (enS > 1) parts.push([enS, `suits ${encounter && mode === 'pve' ? encounter.label || 'this fight' : goal?.label || 'your goal'}`]);
+    if (score && wlScore(score, w, mode).score >= 0.75) parts.push([4 * wlScore(score, w, mode).score, 'a god roll']);
+    const ks = kitScore(t) * 1.2; const words = wordsIn(t, kitWords);
+    if (words.length && !parts.length) parts.push([ks, `its text shares ${wordList(t, words)} with the build`]);
+    parts.sort((a, b) => b[0] - a[0]);
+    return parts.length ? parts.slice(0, 2).map((x) => x[1]).join(', and ') : 'filled an empty slot, nothing matched';
+  };
   const pickedExotic = !['any', 'none', 'only'].includes(String(filters.exoticWeapon)) ? String(filters.exoticWeapon) : null;
   if (pickedExotic && !exoticWeaponTaken) {
     const wantName = manifest.items[pickedExotic]?.name;
@@ -980,6 +1046,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     const w = choices.sort((a, b) => weaponScore(b) - weaponScore(a))[0];
     if (w) {
       weapons[slotKeys.find((k) => BUCKETS[k] === w.bucket)] = w;
+      because(w.name, 'you chose it in Filters');
       exoticWeaponTaken = true;
     }
   }
@@ -988,6 +1055,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
       slotKeys.some((k) => !weapons[k] && BUCKETS[k] === i.bucket));
     const w = pickWeighted(exoticPool, weaponScore, 6);
     if (w) {
+      because(w.name, `${weaponReason(w)}. Your exotic weapon filter is on Must have`);
       weapons[slotKeys.find((k) => BUCKETS[k] === w.bucket)] = w;
       exoticWeaponTaken = true;
     }
@@ -1009,7 +1077,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     const pool = ruled.length ? ruled : base;
     const takenTypes = new Set(Object.values(weapons).map((x) => x.def.typeName));
     const w = pickWeighted(pool, (x) => weaponScore(x) - (takenTypes.has(x.def.typeName) ? 4 : 0), 5);
-    if (w) { weapons[key] = w; if (w.exotic) exoticWeaponTaken = true; }
+    if (w) { weapons[key] = w; because(w.name, weaponReason(w)); if (w.exotic) exoticWeaponTaken = true; }
   }
   // Double special loadout: Weapons wants ~140-160 for the bigger ammo bricks. Re-pick the copies (same sets).
   const dsNow = weapons.kinetic?.def.ammo === 2 && weapons.energy?.def.ammo === 2;
@@ -1060,6 +1128,14 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     if (i === -1) return /resistance$/.test(n) && !n.includes('damage') ? -5 : 0; // plain element resist last
     return 2 - i * 0.05;
   };
+  const modReason = (d) => {
+    const n = d.name.toLowerCase(); const t = fullText(manifest, d.hash);
+    if (enc?.mods.some((m) => n.includes(m))) return 'your activity or goal asks for it';
+    if (weaponTypes.some((ty) => n.includes(ty.toLowerCase()))) return 'names a weapon type you have';
+    if (/siphon|surge/.test(n) && !n.includes('/') && (n.includes('harmonic') || (element !== 'prismatic' && n.includes(elementName.toLowerCase())))) return `matches your subclass element${/surge/.test(n) ? '. Nothing checked your guns' : ''}`;
+    const words = wordsIn(t, kitWords);
+    return words.length ? `mentions ${wordList(t, words)}` : 'the best match left';
+  };
   const mods = [];
   // Stat mods (+10 Super etc.) go where the PvE stat plan gains the most; running totals follow each pick
   const running = { ...statTotals };
@@ -1086,12 +1162,17 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
       const curPlug = manifest.items[piece.sockets[slot.index]?.plug];
       const ranked = pool.map((d) => ({ d, s: modScore(d) + statDelta(d, curPlug) })).sort((a, b) => b.s - a.s);
       let pick = ranked[0].s >= 2.5 ? ranked[0].d : null;
+      const matched = Boolean(pick);
       if (!pick) {
         // nothing ties to the kit: keep a decent mod that is already there, else a staple
         const cur = manifest.items[piece.sockets[slot.index]?.plug];
         const curOk = cur && cur.name && !/^empty/i.test(cur.name) && pool.includes(cur) && stapleScore(cur) >= 0;
         pick = curOk && statDelta(cur, cur) >= 0 && !(cur.stats && pool.some((d) => statDelta(d, cur) > 0.5)) ? cur : pool.map((d) => ({ d, s: stapleScore(d) + modScore(d) + statDelta(d, curPlug) })).sort((a, b) => b.s - a.s)[0].d;
       }
+      if (pick.stats && Object.keys(pick.stats).length) {
+        const st = Object.keys(pick.stats)[0];
+        because(`${st} Mod`, pick === curPlug ? 'already on the armor' : statOrder[0] === st ? statWhy : `the last few points did more in ${st} than anywhere else`);
+      } else because(pick.name, matched ? modReason(pick) : pick === curPlug ? 'already on the armor' : 'filled an empty slot');
       if (pick.stats || curPlug?.stats) {
         for (const [st, v] of Object.entries(curPlug?.stats || {})) running[st] = (running[st] || 0) - v;
         for (const [st, v] of Object.entries(pick.stats || {})) running[st] = (running[st] || 0) + v;
@@ -1215,6 +1296,8 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     subclass: subclassPlan,
     weapons: Object.fromEntries(Object.entries(weapons).map(([k, w]) => [k, w.id])),
     weaponReasons: reasons,
+    why: Object.fromEntries(Object.entries(why).map(([n, r]) => [n, [...r].join('. ')])),
+    statWhy,
     armor: Object.fromEntries(Object.entries(armor).map(([b, a]) => [b, a.id])),
     sets: setInfo,
     setPlan,
