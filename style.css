@@ -241,12 +241,12 @@ body { background: transparent; }
 .slot .card .row > .lock, .slot .hero .row > :last-child { margin-right: 22px; }
 @media (hover: none) { .grip { display: none; } }
 
-/* Icon size slider (--ts scales the build's icons) */
-.sizer { display: flex; align-items: center; gap: 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
-.sizer input { width: 90px; accent-color: var(--gold); }
+/* Icon size (--ts scales the build's icons). Locked at the old slider's max, Colin 2026-12-22; phones stay at 1. */
+.build-cols { --ts: 1.6; }
+@media (max-width: 900px) { .build-cols { --ts: 1; } }
 button.ghost { background: transparent; color: var(--muted); font-size: 12px; padding: 6px 10px; }
 button.ghost:hover { color: var(--gold); border-color: var(--gold); }
-@media (max-width: 900px) { .sizer, #reset-layout { display: none; } }
+@media (max-width: 900px) { #reset-layout { display: none; } }
 .build-cols .plug-img { width: calc(30px * var(--ts, 1)); height: calc(30px * var(--ts, 1)); }
 .build-cols .plugs.lg .plug-img { width: calc(42px * var(--ts, 1)); height: calc(42px * var(--ts, 1)); }
 .build-cols .mt-icon { width: calc(48px * var(--ts, 1)); height: calc(48px * var(--ts, 1)); }
@@ -477,7 +477,7 @@ main { padding-top: 0; }
 .lk-img { width: 100%; height: 100%; display: block; border-radius: 5px; }
 .lk-sub { position: absolute; right: -5px; bottom: -5px; width: 45%; height: 45%; border-radius: 4px; border: 1px solid #000; background: #0b0f14; }
 .lk-arrow { color: var(--muted); font-size: 20px; line-height: 1; padding: 0 2px; }
-/* subclass grid: two columns minimum on normal widths, not scaled by the icon slider */
+/* subclass grid: two columns minimum on normal widths, not scaled by icon size */
 .subclass-card .plugs.sc-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 
 /* ---- Activities tab ---- */
@@ -585,13 +585,6 @@ button.toggle.on { color: var(--gold); border-color: var(--gold); background: rg
 .build-bar.has-shot::after { right: 22%; width: 42%; opacity: .5; background-position: center 35%;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%, #000 70%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 30%, #000 70%, transparent 100%); }
 
-/* Icons slider: custom track so the fill and thumb reach both ends */
-.sizer input[type=range] { -webkit-appearance: none; appearance: none; width: 110px; height: 14px; margin: 0; padding: 0; background: transparent; cursor: pointer; }
-.sizer input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--el, var(--gold)) 0 var(--fill, 50%), #2a313c var(--fill, 50%) 100%); }
-.sizer input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -4px; border-radius: 50%; background: #e9edf2; border: 0; box-shadow: 0 0 0 3px rgba(0,0,0,.35); }
-.sizer input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: #2a313c; }
-.sizer input[type=range]::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--el, var(--gold)); }
-.sizer input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #e9edf2; border: 0; }
 
 /* Equip / Reroll: dark glass that matches the bar, element-tinted, brighter on hover */
 .act { background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)) !important; color: #e9edf2 !important;
