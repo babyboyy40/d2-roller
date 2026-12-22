@@ -4,27 +4,26 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797482990';
-import { loadManifest } from './manifest.js?v=1797482990';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797482990';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797482990';
-import { GOALS, goalProfile } from './goals.js?v=1797482990';
-import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797482990';
-import { weeklyGMActivities } from './weekly.js?v=1797482990';
-import { loadExoticModes } from './exoticmode.js?v=1797482990';
-import { loadPatterns } from './patterns.js?v=1797482990';
-import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797482990';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797482990';
-import { applyBuild } from './equip.js?v=1797482990';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797482990';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797482990';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797482990';
-import { fullText } from './manifest.js?v=1797482990';
-import { buildName, buildTagline } from './naming.js?v=1797482990';
-import { makeHighlighter } from './highlight.js?v=1797482990';
-import { nodeLabel } from './loop.js?v=1797482990';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797482990';
-import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797482990';
+} from './bungie.js?v=1797905834';
+import { loadManifest } from './manifest.js?v=1797905834';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797905834';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797905834';
+import { GOALS, goalProfile } from './goals.js?v=1797905834';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797905834';
+import { weeklyGMActivities } from './weekly.js?v=1797905834';
+import { loadExoticModes } from './exoticmode.js?v=1797905834';
+import { loadPatterns } from './patterns.js?v=1797905834';
+import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797905834';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797905834';
+import { applyBuild } from './equip.js?v=1797905834';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797905834';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797905834';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797905834';
+import { fullText } from './manifest.js?v=1797905834';
+import { buildName, buildTagline } from './naming.js?v=1797905834';
+import { writeCard, rollFrom } from './playcard.js?v=1797905834';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797905834';
+import { initTooltips, initSplitters, cardLayout, resetCardLayout, enableCardDrag } from './layout.js?v=1797905834';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -210,54 +209,34 @@ async function loadGMWeekly(force = false) {
   renderBuild();
 }
 
-// Game plan (Colin 2026-12-16): how the pieces feed one overarching goal, built from the
-// roll's theme: who makes it, what drives it, the loop that keeps it going, who cashes in.
-function gamePlanHtml(b, chains, hl) {
-  const t = b.keyTheme;
-  const sc = b.subclass || {};
-  const abilityNames = new Set((sc.abilities || []).map((a) => a.name));
-  const byIdW = (id) => state.inv?.items.find((x) => x.id === id);
-  const weaponNames = new Set(Object.values(b.weapons || {}).map((id) => byIdW(id)?.name).filter(Boolean));
-  const list = (a) => (a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
-  const lines = [];
-  // Engine: the ability (and stat) that produces the theme
-  const eng = Object.entries(t.engine || {}).sort((x, y) => y[1] - x[1]);
-  const KIND_OF = { Grenade: 'grenades', Melee: 'melee', Class: 'class_abilities', Super: 'supers' };
-  const top = eng[0] && eng[0][1] > 0 ? eng[0][0] : b.statOrder?.[0];
-  const topAb = (sc.abilities || []).find((a) => a.kind === KIND_OF[top]);
-  const val = Math.round(b.statTotals?.[top] || 0);
-  const abilityMakers = t.makers.filter((n) => abilityNames.has(n));
-  const otherMakers = t.makers.filter((n) => !abilityNames.has(n) && !weaponNames.has(n));
-  if (topAb) lines.push(`<b>Engine:</b> ${hl(topAb.name)}${abilityMakers.includes(topAb.name) ? ` makes ${esc(t.label)} itself` : ` sets up ${esc(t.label)}`}, and ${esc(top)} sits at ${val} so it's back fast.`);
-  const second = eng[1] && eng[1][1] >= 3 && eng[1][1] >= 0.8 * eng[0][1] ? (sc.abilities || []).find((a) => a.kind === KIND_OF[eng[1][0]]) : null;
-  if (second) lines.push(`${hl(second.name)} is a second source, so ${esc(eng[1][0])} is high too (${Math.round(b.statTotals?.[eng[1][0]] || 0)}).`);
-  const extra = [...abilityMakers.filter((n) => n !== topAb?.name && n !== second?.name), ...otherMakers];
-  if (extra.length) lines.push(`<b>More ${esc(t.label)}:</b> ${list(extra.slice(0, 4).map(hl))}.`);
-  // The loop that refills the engine
-  const node = t.id === 'frost' ? 'frostArmor' : t.id;
-  const via = (c) => c.steps.some((st) => st.to === node);
-  const loop = chains.find((c) => c.loops && via(c)) || chains.find(via) || chains.find((c) => c.loops) || chains[0];
-  if (loop) {
-    const path = [loop.label || loop.start, ...loop.steps.map((st) => nodeLabel(st.to))];
-    lines.push(`<b>${loop.loops ? 'Loop' : 'Chain'}:</b> ${esc(path.join(' → '))}${loop.loops ? ', then it starts again.' : '.'}`);
-  }
-  // Payoffs
-  const users = t.users.filter((n) => !weaponNames.has(n));
-  if (users.length) lines.push(`<b>Payoff:</b> ${list(users.slice(0, 4).map(hl))} ${users.length > 1 ? 'key' : 'keys'} off ${esc(t.label)} (hover for how).`);
-  // Weapons that join in
-  const wIn = [...weaponNames].filter((n) => t.makers.includes(n) || t.users.includes(n));
-  if (wIn.length) lines.push(`<b>Weapons:</b> ${list(wIn.map(hl))} ${wIn.length > 1 ? 'feed' : 'feeds'} ${esc(t.label)} from ${wIn.length > 1 ? 'their' : 'its'} perks.`);
-  // Keep the survival and set-bonus notes from the old summary
-  for (const x of (b.summary?.steps || []).filter((x) => /^Staying alive:|^Set bonuses:/.test(x))) lines.push(hl(x));
-  return `<div class="label">Game plan</div><ul class="gameplan">${lines.map((l) => `<li>${l}</li>`).join('')}</ul>`;
-}
-
-// The artifact equipped on the current character (its sockets and unlocked perks)
-async function refreshArtifact() {
-  try { state.artifactDef = await loadArtifact(state.charId, state.inv, state.manifest); }
-  catch (e) { console.warn('artifact', e); state.artifactDef = null; }
-  // Re-pick against what's actually on the artifact now (it changes in game too)
-  if (state.build) { addArtifact(state.build); setLocal('build', state.build); }
+// The play loop card (Colin 2026-12-22): one core line, then up to five bullets. js/playcard.js
+// writes it from js/notes.js. Tap any line for the perk text behind it.
+function playCardHtml(b) {
+  let c, roll;
+  try { roll = rollFrom(b, state.inv, state.manifest); c = writeCard(roll); } catch (e) { console.error('play loop card', e); return '<div class="card summary playcard"><div class="kicker">The play loop</div><p class="muted">This roll could not be read. Reroll, or tell Claude which build it was.</p></div>'; }
+  if (c.stale.length) console.warn('Notes that no longer match the game text:', c.stale);
+  const ic = (k, cls = 'pc-ic') => (roll.icon(k) ? icon(roll.icon(k), cls) : '');
+  const tidy = (q) => String(q || '').replace(/\[(\w[\w ]*)\]\s*(?=\1)/g, '').replace(/\[([^\]]+)\]\s*:/g, '$1:').replace(/\s+/g, ' ').trim();
+  const dot = (t) => `${String(t).replace(/[.\s]+$/, '')}.`;
+  const proof = (l) => l.src.map((x) => `<div class="pc-proof">${ic(x.key)}<p><b>${esc(x.name)}</b> <small>${esc(x.kind)}</small><br>${x.full ? esc(tidy(roll.text(x.key))) : `“${esc(tidy(x.q))}”`}${x.stale ? `<br><span class="pc-stale">The game text changed since this note was written. It now says: ${esc(tidy(roll.text(x.key)))}</span>` : ''}</p></div>`).join('')
+    + (l.guess ? `<p class="pc-guess"><b>Guess.</b> ${esc(l.guess)}</p>` : '');
+  const tag = (l, word = 'guess') => `${l.guess ? ` <em>${word}</em>` : ''}${l.src.some((x) => x.stale) ? ' <em class="pc-stale">text changed</em>' : ''}`;
+  const whyHtml = (pairs) => {
+    const by = new Map();
+    for (const [n, r] of pairs) by.set(r, [...(by.get(r) || []), n]);
+    return `<p class="pc-why"><b>Picked because</b> ${[...by].map(([r, ns]) => dot(pairs.length === 1 ? esc(r) : `${esc(ns.join(', '))}: ${esc(r)}`)).join(' ')}</p>`;
+  };
+  const line = (l) => `<li><details><summary>${esc(l.t)}${tag(l)}</summary>${proof(l) || '<p class="muted small">No perk text to show.</p>'}</details>${l.why ? `<p class="pc-why"><b>Picked because</b> ${dot(esc(l.why))}</p>` : ''}</li>`;
+  const coreL = { src: c.coreSrc, guess: c.coreGuess };
+  return `
+    <div class="card summary playcard ${esc(b.element)}">
+      <div class="kicker">The play loop</div>
+      <details class="pc-core"><summary>${esc(c.core)}${tag(coreL, 'part guess')}</summary>${proof(coreL) || '<p class="muted small">Nothing in the perk text makes a loop here.</p>'}</details>
+      ${c.icons ? `<div class="pc-row">${c.icons.map(([k, t]) => `<div>${ic(k, 'pc-big')}<span>${esc(t)}</span></div>`).join('')}</div>` : ''}
+      ${c.bullets.map((x) => `<section class="${x.fit || x.bad ? 'pc-fit' : ''}"><h4>${esc(x.h)}${x.n ? `<span>${esc(x.n)}</span>` : ''}</h4><ul>${x.lines.map(line).join('')}</ul>${x.why.length ? whyHtml(x.why) : ''}</section>`).join('')}
+      <details class="pc-rest"><summary>Everything else (${c.rest.length} piece${c.rest.length === 1 ? '' : 's'})</summary><ul>${c.rest.map((r) => `<li><details><summary><b>${esc(r.n)}</b> ${esc(r.t)}${r.raw ? ' <em>game text, no note yet</em>' : ''}</summary>${r.key && roll.text(r.key) ? `<div class="pc-proof">${ic(r.key)}<p>“${esc(tidy(roll.text(r.key)))}”</p></div>` : ''}${roll.why?.[r.key] ? `<p class="pc-why"><b>Picked because</b> ${dot(esc(roll.why[r.key]))}</p>` : ''}</details></li>`).join('')}</ul></details>
+      <p class="pc-why">${b.why ? `Every pick is part luck: random among the best few matches.${b.rollCount > 1 ? ` This roll beat ${b.rollCount - 1} others on the roller's own loop score.` : ''}` : 'This roll is from before the roller saved its reasons. Reroll to see them.'}</p>
+    </div>`;
 }
 
 // Artifact perks that fit the build (weapon types for champion mods, elements, keywords)
@@ -276,7 +255,7 @@ function addArtifact(b) {
 // Boss weapon-fit table from the simulator thread (data/sim/encounter-weapons.json)
 let encWeapons = null;
 loadExoticModes(); // community PvE/PvP exotic lean (data/exotic-modes.json); unknown = neutral
-fetch('./data/sim/encounter-weapons.json?v=1797482990').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
+fetch('./data/sim/encounter-weapons.json?v=1797905834').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
 const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function bossFit(actName, encName) {
   if (!encWeapons) return null;
@@ -288,7 +267,7 @@ function bossFit(actName, encName) {
 
 // Solo Master dungeon picks from the simulator thread (data/sim/solo-dungeons.json)
 let soloData = null;
-fetch('./data/sim/solo-dungeons.json?v=1797482990').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
+fetch('./data/sim/solo-dungeons.json?v=1797905834').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
 const SIM_TYPE_NAME = { pulse: ['Pulse Rifle'], sniper: ['Sniper Rifle'], linearfusion: ['Linear Fusion Rifle'], rocket: ['Rocket Launcher'], sword: ['Sword'], bow: ['Combat Bow'], glaive: ['Glaive'], machinegun: ['Machine Gun'], fusion: ['Fusion Rifle'], handcannon: ['Hand Cannon'], smg: ['Submachine Gun'], auto: ['Auto Rifle'], scout: ['Scout Rifle'], shotgun: ['Shotgun'], sidearm: ['Sidearm'], trace: ['Trace Rifle'], grenadelauncher: ['Grenade Launcher'], heavysniper: ['Sniper Rifle'], heavybow: ['Combat Bow'], heavytrace: ['Trace Rifle'], heavyfusion: ['Fusion Rifle'] };
 const SIM_TYPE_LABEL = (t) => (SIM_TYPE_NAME[t] ? (t.startsWith('heavy') ? 'Heavy ' : '') + SIM_TYPE_NAME[t][0] : t);
 function soloDungeon(actName) { return soloData?.dungeons?.find((d) => fold(d.name) === fold(actName)) || null; }
@@ -342,6 +321,7 @@ function reroll() {
       forced: forcedBuild(),
     };
     let best = null;
+    let rolled = 0;
     const t0 = performance.now();
     // Variety: what the last 8 rolls used gets a small penalty, and the subclass is settled first
     // (fresh one preferred) so the best-of-16 compares builds of the same subclass.
@@ -385,11 +365,13 @@ function reroll() {
       // one failure above two. Then engine, job fit, survival, conflicts. The sim only breaks ties.
       const jd = cand.judge;
       const sc = (jd ? -100 * jd.fails.length + jd.score : (cand.loopCheck ? cand.loopCheck.score : 0)) + (cand.sim && !cand.sim.missing ? 1 * cand.sim.score : 0) - fresh;
+      rolled++;
       if (!best || sc > best.sc) best = { b: cand, sc };
       if (performance.now() - t0 > 900) break; // keep rerolls snappy
       window.__rolls = i + 1;
     }
     state.build = best.b;
+    state.build.rollCount = rolled;
     setLocal('recentRolls', [...recent, { sub: best.b.subclass?.name, ex: best.b.exoticName, sets: setNames(best.b), exw: exoticWeapons(best.b), th: best.b.keyTheme?.id }].slice(-8));
     if (!state.build.artifact) addArtifact(state.build);
     setLocal('build', state.build);
@@ -765,124 +747,7 @@ function renderBuild() {
     `
     : (b.links || []).map((l) => `<div class="link"><span class="pill kw">${esc(l.word)}</span> ${l.pieces.map(esc).join(' · ')}</div>`).join('');
 
-  const hlItems = [
-    { name: b.exoticName, kind: `${b.exoticSlot} exotic`, text: b.exoticBlurb },
-    ...sc.aspects.map((x) => ({ name: x.name, kind: 'Aspect', text: fullText(state.manifest, x.hash) })),
-    ...sc.fragments.map((x) => ({ name: x.name, kind: 'Fragment', text: fullText(state.manifest, x.hash) })),
-    ...sc.abilities.map((x) => ({ name: x.name, kind: KIND_LABEL[x.kind] || 'Ability', text: fullText(state.manifest, x.hash) })),
-    ...Object.values(b.weapons || {}).map((id) => byId.get(id)).filter(Boolean)
-      .map((w) => ({ name: w.name, kind: w.def.typeName, text: fullText(state.manifest, w.hash), el: DAMAGE[w.damage] })),
-    ...Object.values(b.armorMods || {}).flat().map((m) => ({ name: m.name, kind: 'Armor mod', text: fullText(state.manifest, m.hash) })),
-    ...(b.sets || []).map((st) => ({ name: st.name, kind: 'Armor set', text: st.perks.map((x) => `${x.count}pc ${x.name}: ${x.desc}`).join('\n') })),
-  ];
-  const hl = makeHighlighter(hlItems, b.element);
-  // Cause and effect chains: what each action sets off, step by step.
-  const START_LABEL = { grenade: 'Grenade', melee: 'Melee', classAb: 'Class ability', weapon: 'Weapon kills', super: 'Super', finisher: 'Finisher', airDodge: 'Air dodge' };
-  const chainHtml = (c) => {
-    const steps = c.steps.map((st) => {
-      const via = st.via.map((v) => `<span class="cv" data-tip-name="${esc(v.piece)}" data-tip-kind="${esc(v.kind || '')}" data-tip-text="${esc(v.sentence)}" data-tip-el="${esc(b.element)}">${icon(v.icon, 'cv-img')}</span>`).join('');
-      const isRefill = !st.via.length;
-      return `<span class="c-arrow ${isRefill ? 'refill' : ''}">${via || '<span class="c-ref">refills</span>'}<i>→</i></span><span class="c-node n-${esc(st.to)}">${esc(nodeLabel(st.to))}</span>`;
-    }).join('');
-    // "Why": each step with the exact sentence it comes from
-    const why = c.steps.map((st) => {
-      if (!st.via.length) return `<li><b>${esc(nodeLabel(st.to))}</b> comes back, so you can use it again.</li>`;
-      const v = st.via[0];
-      const more = st.via.length > 1 ? ` <span class="muted">(also ${st.via.slice(1).map((x) => esc(x.piece)).join(', ')})</span>` : '';
-      return `<li><b>${esc(nodeLabel(st.to))}</b> from ${hl(v.piece)}${more}: <span class="quote">“${esc(v.sentence)}”</span></li>`;
-    }).join('');
-    return `<details class="chain ${c.loops ? 'loops' : ''}">
-      <summary class="c-row"><span class="c-node start">${esc(START_LABEL[c.start] || c.label)}</span>${steps}${c.loops ? '<span class="c-loop" title="Loops back to the start">↺</span>' : ''}</summary>
-      <ol class="c-why">${why}</ol>
-    </details>`;
-  };
-  const chains = (b.loop || []).filter((c) => c.steps.length);
-  const loopSteps = chains.length ? (b.summary?.steps || []).filter((x) => !/ is a hub:| cash(es)? in on it|comes from .* so it's up|all scale off/.test(x)) : (b.summary?.steps || []);
-  // Play loop as a diagram (Colin 2026-12-17): each loop is a ring of what happens, with the
-  // pieces that cause each step sitting on the links. Hover anything for the exact sentence.
-  const checkItems = (() => {
-    const lc2 = b.loopCheck;
-    if (!lc2) return { warn: [], dead: [] };
-    return {
-      warn: lc2.unfed.slice(0, 6).map((u) => `${u.piece} needs ${u.needs.map(nodeLabel).join(' or ')}, but nothing here makes it.`),
-      dead: lc2.deadEnds.slice(0, 6).map((d) => `${nodeLabel(d.node)}: ${d.why}.`),
-    };
-  })();
-  const simB = b.sim && !b.sim.missing ? b.sim : null;
-  const fmtS = (v) => (v > 0 ? '+' : '') + Number(v).toFixed(1);
-  const themeNode = b.keyTheme ? (b.keyTheme.id === 'frost' ? 'frostArmor' : b.keyTheme.id) : null;
-  const hasTheme = (c) => c.steps.some((st) => st.to === themeNode);
-  const tabLabel = (c) => `${START_LABEL[c.start] || c.label} → ${nodeLabel((c.steps.find((st) => st.to === themeNode) || c.steps[c.steps.length - 1]).to)}`;
-  const engSig = b.judge?.engine ? b.judge.engine.start + '>' + b.judge.engine.steps.map((st) => st.to).join('>') : null;
-  const rank = (c) => (engSig && c.start + '>' + c.steps.map((st) => st.to).join('>') === engSig ? 10 : 0) + (c.loops ? 2 : 0) + (hasTheme(c) ? 1 : 0);
-  const seenTab = new Set();
-  const ringChains = [...chains].sort((x, y) => rank(y) - rank(x)).filter((c) => { const k = tabLabel(c); if (seenTab.has(k)) return false; seenTab.add(k); return true; }).slice(0, 4);
-  const ringHtml = (c, ci) => {
-    const nodes = [{ id: c.start, label: START_LABEL[c.start] || c.label }, ...c.steps.map((st) => ({ id: st.to, label: nodeLabel(st.to) }))];
-    // A loop that ends where it started: don't draw the start twice
-    let popped = false;
-    if (c.loops && nodes.length > 2 && nodes[nodes.length - 1].label === nodes[0].label) { nodes.pop(); popped = true; }
-    const n = nodes.length;
-    const pos = (i, r = 1) => { const ang = -Math.PI / 2 + (i * 2 * Math.PI) / n; return [50 + 39 * r * Math.cos(ang), 50 + 40 * r * Math.sin(ang)]; };
-    const nodeEls = nodes.map((nd, i) => { const [x, y] = pos(i); return `<div class="rg-node c-node n-${esc(nd.id)} ${i === 0 ? 'start' : ''} ${nd.id === themeNode ? 'is-theme' : ''}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%">${esc(nd.label)}</div>`; }).join('');
-    // Links: step k goes from node k to node k+1 (the last one closes the loop)
-    const links = c.steps.slice(0, c.loops ? n : n - 1).map((st, k) => {
-      const mid = k + 0.5;
-      const [x, y] = pos(mid, 1);
-      // Arrow on the ring just past the icon, pointing along the flow (ring is 1.35:1)
-      const chevAt = (t) => { const a = -Math.PI / 2 + (t * 2 * Math.PI) / n; const [cx, cy] = pos(t); return [cx, cy, Math.atan2(40 * Math.cos(a) / 1.35, -39 * Math.sin(a)) * 180 / Math.PI]; };
-      const [chx, chy, chA] = chevAt(k + 0.74);
-      const vias = st.via.slice(0, 3).map((v) => `<span class="rg-via" data-tip-name="${esc(v.piece)}" data-tip-kind="${esc(v.kind || '')}" data-tip-text="${esc(v.sentence)}" data-tip-el="${esc(b.element)}">${icon(v.icon, 'rg-img')}</span>`).join('');
-      return `<i class="rg-chev" style="left:${chx.toFixed(1)}%;top:${chy.toFixed(1)}%;transform:translate(-50%,-50%) rotate(${chA.toFixed(0)}deg)">➤</i><div class="rg-link" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%">${vias || '<span class="rg-refill" title="Comes back on its own">⟳</span>'}</div>`;
-    }).join('');
-    // Energy refills the ability it started from: close the ring with a refill link
-    const closer = c.loops && !popped ? (() => {
-      const t = n - 0.5; const a = -Math.PI / 2 + (t * 2 * Math.PI) / n; const [x, y] = pos(t);
-      const t2 = n - 0.26; const a2 = -Math.PI / 2 + (t2 * 2 * Math.PI) / n; const [x2, y2] = pos(t2);
-      const ang = Math.atan2(40 * Math.cos(a2) / 1.35, -39 * Math.sin(a2)) * 180 / Math.PI;
-      return `<i class="rg-chev" style="left:${x2.toFixed(1)}%;top:${y2.toFixed(1)}%;transform:translate(-50%,-50%) rotate(${ang.toFixed(0)}deg)">➤</i><div class="rg-link" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%"><span class="rg-refill" data-tip-name="Comes back" data-tip-text="${esc(nodes[n - 1].label)} refills ${esc(nodes[0].label)}, so the loop starts again.">⟳</span></div>`;
-    })() : '';
-    const gap = c.loops ? '' : `<div class="rg-open">doesn't loop back yet</div>`;
-    return `<div class="rg ring-${ci} ${c.loops ? 'loops' : 'open'}">
-      <svg class="rg-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse cx="50" cy="50" rx="39" ry="40" /></svg>
-      ${nodeEls}${links}${closer}
-      <div class="rg-center">
-        ${b.keyTheme ? `<span class="theme-tag el-${esc(b.keyTheme.el)}">${esc(b.keyTheme.label)}</span>` : ''}
-        <div class="rg-goal">${esc(b.keyTheme?.goal || b.summary?.headline || '')}</div>
-        ${b.statOrder?.[0] ? `<div class="rg-stat">${esc(b.statOrder[0])} <b>${Math.round(b.statTotals?.[b.statOrder[0]] || 0)}</b></div>` : ''}
-        ${gap}
-      </div>
-    </div>`;
-  };
-  const badges = [];
-  const jd = b.judge;
-  if (jd) {
-    for (const f of jd.fails) badges.push(`<span class="pl-badge dead" data-tip-name="Check failed" data-tip-text="${esc(f === 'no real engine' ? 'No loop runs through two or more real pieces. Every other roll failed a check too, so this is the best one.' : 'The exotic\'s perk doesn\'t trigger from anything this build does.')}">${esc(f)}</span>`);
-    const ER = { core: ['ok', 'Exotic: core', 'The exotic is one of the engine\'s links.'], support: ['ok', 'Exotic: support', 'The exotic feeds the engine without being part of the loop.'], weak: ['warn', 'Exotic: weak link', 'The exotic triggers, but only adds a side benefit the engine doesn\'t need.'] }[jd.exotic.role];
-    if (ER) badges.push(`<span class="pl-badge ${ER[0]}" data-tip-name="${esc(ER[1])}" data-tip-text="${esc(ER[2] + (jd.exotic.edge?.sentence ? '\n\n“' + jd.exotic.edge.sentence + '”' : (jd.exotic.edge?.via?.[0]?.sentence ? '\n\n“' + jd.exotic.edge.via[0].sentence + '”' : '')))}">${esc(ER[1])}</span>`);
-    for (const c of jd.conflicts) badges.push(`<span class="pl-badge warn" data-tip-name="Competing for ${esc(nodeLabel(c.res))}" data-tip-text="${esc(`${c.spenders.join(', ')} spend${c.spenders.length > 1 ? '' : 's'} it${c.wanters.length ? `; ${c.wanters.join(', ')} need${c.wanters.length > 1 ? '' : 's'} the ability it refills` : ''}.${c.refills.length ? ` ${c.refills.join(', ')} refill${c.refills.length > 1 ? '' : 's'} it, so it's a smaller cost.` : ''}`)}">⚔ ${esc(nodeLabel(c.res))}</span>`);
-  }
-  if (b.loopCheck) badges.push(`<span class="pl-badge ok" data-tip-name="Loops" data-tip-text="${esc(b.loopCheck.loops ? `${b.loopCheck.loops} chains come back to where they started, so the build keeps feeding itself.` : 'No chain comes back to its start yet.')}">↺ ${b.loopCheck.loops || 0}</span>`);
-  if (checkItems.warn.length) badges.push(`<span class="pl-badge warn" data-tip-name="Never triggers" data-tip-text="${esc(checkItems.warn.join('\n'))}">! ${checkItems.warn.length}</span>`);
-  if (checkItems.dead.length) badges.push(`<span class="pl-badge dead" data-tip-name="Goes nowhere" data-tip-text="${esc(checkItems.dead.join('\n'))}">✕ ${checkItems.dead.length}</span>`);
-  if (simB) {
-    const JL = { dps: 'boss DPS', adclear: 'add clear', survival: 'survival', champions: 'champions', surge: 'surge' };
-    const why = Object.entries(simB.parts).filter(([k, v]) => JL[k] && typeof v === 'number').map(([k, v]) => `${JL[k]} ${fmtS(v)}`).join(', ') + '\n\n' + simB.why.map((w) => `${fmtS(w.value)} ${JL[w.job] || w.job}: ${String(w.what).replace(/\b(grenade|melee|class|super):/g, '')}`).join('\n');
-    badges.push(`<span class="pl-badge ${simB.score >= 0 ? 'ok' : 'warn'}" data-tip-name="Simulator vs an average ${esc(b.subclass?.name || '')} build" data-tip-text="${esc(why)}">Sim ${esc(fmtS(simB.score))}</span>`);
-  }
-  const summaryHtml = b.summary ? `
-    <div class="card summary playloop ${esc(b.element)}">
-      <div class="pl-top"><div class="kicker">The play loop</div><div class="pl-badges">${badges.join('')}</div></div>
-      ${jd?.pitch ? `<div class="pl-pitch">${esc(jd.pitch)}</div>` : ''}
-      ${ringChains.length ? `
-        <div class="pl-rings">
-          ${ringChains.map((c, i) => `<input type="radio" name="pl-pick" id="pl-${i}" class="pl-radio" ${i === 0 ? 'checked' : ''}>`).join('')}
-          ${ringChains.length > 1 ? `<div class="pl-tabs">${ringChains.map((c, i) => `<label for="pl-${i}" class="pl-tab">${esc(tabLabel(c))}${c.loops ? ' ↺' : ''}</label>`).join('')}</div>` : ''}
-          ${ringChains.map(ringHtml).join('')}
-        </div>
-        <div class="muted small pl-hint">Hover an icon on a link to see what makes it happen.</div>`
-      : `<div class="rg-goal">${esc(b.keyTheme?.goal || b.summary.headline)}</div><p class="muted small">No chains found in this roll.</p>`}
-    </div>` : '';
+  const summaryHtml = playCardHtml(b);
 
   const supers = sc.abilities.filter((a) => a.kind === 'supers');
   const others = sc.abilities.filter((a) => a.kind !== 'supers');
