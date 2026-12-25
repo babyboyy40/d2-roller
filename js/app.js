@@ -4,26 +4,27 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1797906917';
-import { loadManifest } from './manifest.js?v=1797906917';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1797906917';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1797906917';
-import { GOALS, goalProfile } from './goals.js?v=1797906917';
-import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1797906917';
-import { weeklyGMActivities } from './weekly.js?v=1797906917';
-import { loadExoticModes } from './exoticmode.js?v=1797906917';
-import { loadPatterns } from './patterns.js?v=1797906917';
-import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1797906917';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1797906917';
-import { applyBuild } from './equip.js?v=1797906917';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1797906917';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1797906917';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1797906917';
-import { fullText } from './manifest.js?v=1797906917';
-import { buildName, buildTagline } from './naming.js?v=1797906917';
-import { writeCard, rollFrom } from './playcard.js?v=1797906917';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1797906917';
-import { initTooltips, initSplitters, cardLayout, enableCardDrag } from './layout.js?v=1797906917';
+} from './bungie.js?v=1798233567';
+import { loadManifest } from './manifest.js?v=1798233567';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1798233567';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1798233567';
+import { GOALS, goalProfile } from './goals.js?v=1798233567';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1798233567';
+import { weeklyGMActivities } from './weekly.js?v=1798233567';
+import { loadExoticModes } from './exoticmode.js?v=1798233567';
+import { loadPatterns } from './patterns.js?v=1798233567';
+import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1798233567';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1798233567';
+import { applyBuild } from './equip.js?v=1798233567';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1798233567';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1798233567';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1798233567';
+import { fullText } from './manifest.js?v=1798233567';
+import { buildName, buildTagline } from './naming.js?v=1798233567';
+import { writeCard, rollFrom } from './playcard.js?v=1798233567';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1798233567';
+import { openCommunity, draw as drawCommunity } from './community.js?v=1798233567';
+import { initTooltips, initSplitters, cardLayout, enableCardDrag } from './layout.js?v=1798233567';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -58,6 +59,7 @@ function showTab(name) {
   for (const b of document.querySelectorAll('nav button')) b.classList.toggle('on', b.dataset.tab === name);
   document.body.dataset.tab = name;
   closeDrawers();
+  if (name === 'community') renderCommunity(true);
 }
 function openDrawer(side) {
   closeDrawers();
@@ -263,7 +265,7 @@ function addArtifact(b) {
 // Boss weapon-fit table from the simulator thread (data/sim/encounter-weapons.json)
 let encWeapons = null;
 loadExoticModes(); // community PvE/PvP exotic lean (data/exotic-modes.json); unknown = neutral
-fetch('./data/sim/encounter-weapons.json?v=1797906917').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
+fetch('./data/sim/encounter-weapons.json?v=1798233567').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
 const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function bossFit(actName, encName) {
   if (!encWeapons) return null;
@@ -275,7 +277,7 @@ function bossFit(actName, encName) {
 
 // Solo Master dungeon picks from the simulator thread (data/sim/solo-dungeons.json)
 let soloData = null;
-fetch('./data/sim/solo-dungeons.json?v=1797906917').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
+fetch('./data/sim/solo-dungeons.json?v=1798233567').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
 const SIM_TYPE_NAME = { pulse: ['Pulse Rifle'], sniper: ['Sniper Rifle'], linearfusion: ['Linear Fusion Rifle'], rocket: ['Rocket Launcher'], sword: ['Sword'], bow: ['Combat Bow'], glaive: ['Glaive'], machinegun: ['Machine Gun'], fusion: ['Fusion Rifle'], handcannon: ['Hand Cannon'], smg: ['Submachine Gun'], auto: ['Auto Rifle'], scout: ['Scout Rifle'], shotgun: ['Shotgun'], sidearm: ['Sidearm'], trace: ['Trace Rifle'], grenadelauncher: ['Grenade Launcher'], heavysniper: ['Sniper Rifle'], heavybow: ['Combat Bow'], heavytrace: ['Trace Rifle'], heavyfusion: ['Fusion Rifle'] };
 const SIM_TYPE_LABEL = (t) => (SIM_TYPE_NAME[t] ? (t.startsWith('heavy') ? 'Heavy ' : '') + SIM_TYPE_NAME[t][0] : t);
 function soloDungeon(actName) { return soloData?.dungeons?.find((d) => fold(d.name) === fold(actName)) || null; }
@@ -431,6 +433,7 @@ function renderAll() {
   renderVault();
   renderActivities();
   renderSaved();
+  renderCommunity();
 }
 
 // ---------- character picker ----------
@@ -1499,6 +1502,36 @@ async function bulkLock(items, lock, label) {
   }
 }
 
+// ---------- Community tab (js/community.js) ----------
+function renderCommunity(opening = false) {
+  if (document.body.dataset.tab !== 'community') return;
+  const ctx = {
+    manifest: state.manifest, inv: state.inv, esc, icon,
+    goSetup: () => { showTab('settings'); $('#s-yt')?.focus(); $('#s-yt')?.scrollIntoView({ block: 'center' }); },
+    onRoll: rollLikeCommunity,
+  };
+  if (opening || !$('#community').childElementCount) openCommunity(ctx);
+  else { drawCommunity(ctx); }
+}
+
+// Roll from your own gear around a community build: same subclass, exotic armor and exotic weapon.
+function rollLikeCommunity(b) {
+  if (!state.inv) { status('Your inventory is still loading.', 'warn'); return; }
+  const lock = state.inv.characters.find((c) => c.classType === 2);
+  if (!lock) { status('You need a Warlock for this one.', 'err'); return; }
+  state.charId = lock.id;
+  setLocal('charId', state.charId);
+  const armor = exoticArmorFor(state.inv, state.charId).find((e) => e.name === b.exotic?.name);
+  const wepName = b.weapons.find((w) => w.tier === 6)?.name;
+  const wep = exoticWeaponsOwned(state.inv, state.charId).find((w) => w.name === wepName);
+  const missing = [b.exotic && !armor && b.exotic.name, wepName && !wep && wepName].filter(Boolean);
+  state.filters = { ...DEFAULT_FILTERS, excludeTypes: [], gm: state.filters.gm, element: b.element, exotic: armor ? String(armor.hash) : 'any', exoticWeapon: wep ? String(wep.hash) : 'any' };
+  setFilter('mode', 'pve');
+  showTab('build');
+  renderAll();
+  status(missing.length ? `Rolled close to ${b.name}. You don't have ${missing.join(' or ')}.` : `Rolled around ${b.name}.`, missing.length ? 'warn' : 'ok');
+}
+
 // ---------- Settings tab ----------
 function renderSettings() {
   const s = getSettings();
@@ -1514,6 +1547,19 @@ function renderSettings() {
       <p class="muted small">Your Redirect URL (paste this into the Bungie app):<br><code>${esc(redirect)}</code></p>
     </div>
     <div class="card">
+      <div class="kicker">YouTube key (Community tab)</div>
+      <p class="muted small">Free, about 5 minutes. Saved on this device only.</p>
+      <ol class="small">
+        <li>Open <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">Google Cloud</a>, sign in, and create a project. Any name works.</li>
+        <li>Open <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3</a> and click <b>Enable</b>.</li>
+        <li>Open <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Credentials</a>, click <b>Create credentials</b>, then <b>API key</b>.</li>
+        <li>Limit the key to the website <code>${esc(window.location.origin)}/*</code> and to <b>YouTube Data API v3</b>.</li>
+        <li>Copy the key and paste it here.</li>
+      </ol>
+      <label>YouTube API key<input id="s-yt" type="password" autocomplete="off" value="${esc(getLocal('ytKey', ''))}"></label>
+      <button class="primary" id="s-yt-save">Save key</button>
+    </div>
+    <div class="card">
       <div class="kicker">Data</div>
       <label>God roll list URL<input id="s-wl" value="${esc(getLocal('wishlistUrl') || DEFAULT_WISHLIST)}"></label>
       <div class="actions">
@@ -1526,6 +1572,11 @@ function renderSettings() {
     saveSettings({ apiKey: $('#s-key').value, clientId: $('#s-id').value, clientSecret: $('#s-secret').value });
     if (!isConfigured()) { status('Fill in all three fields.', 'err'); return; }
     startLogin();
+  };
+  $('#s-yt-save').onclick = () => {
+    setLocal('ytKey', $('#s-yt').value.trim());
+    status('YouTube key saved.', 'ok');
+    if (state.manifest) showTab('community');
   };
   $('#s-wl-save').onclick = () => { setLocal('wishlistUrl', $('#s-wl').value.trim()); status('Saved. Refresh to apply.', 'ok'); };
   $('#s-refresh').onclick = async () => { await clearBig(); location.reload(); };

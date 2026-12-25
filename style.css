@@ -884,3 +884,19 @@ body[data-el="stasis"] { --page-el: var(--stasis); } body[data-el="strand"] { --
 .playcard .pc-rest > summary { color: #9aa4af; }
 .pc-rest li { padding: 5px 0; font-size: 14.5px; }
 .pc-rest li b { font-weight: 600; }
+
+/* ---- Community tab ---- */
+#tab-community { max-width: 1900px; margin: 0 auto; }
+#tab-community .card { margin: 0 0 var(--gap); }
+#tab-community .saved-grid { align-items: start; grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); }
+#tab-community a { color: var(--gold); }
+#tab-community a.act { text-decoration: none; }
+.cm-name { flex: 1; min-width: 200px; font-size: 18px; overflow-wrap: anywhere; }
+.cm-src { font-size: 13px; text-decoration: none; overflow-wrap: anywhere; } .cm-src:hover { text-decoration: underline; }
+.cm-why p { margin: 4px 0; font-size: 13.5px; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+.cm-why summary { cursor: pointer; font-size: 13.5px; line-height: 1.5; } .cm-why details[open] summary { color: transparent; height: 1.4em; overflow: hidden; position: relative; }
+.cm-why details[open] summary::after { content: 'Show less'; color: var(--gold); position: absolute; left: 0; top: 0; }
+.cm-more summary { cursor: pointer; font-size: 13px; color: var(--muted); } .cm-more .sv-row { margin-top: 8px; }
+.cm-mod { position: relative; } .cm-mod em { position: absolute; right: 1px; bottom: 1px; font-style: normal; font-size: 10px; font-weight: 700; background: rgba(0,0,0,.8); border-radius: 4px; padding: 0 3px; }
+.cm-check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; } .cm-check { white-space: nowrap; } .cm-check input { min-width: 0 !important; width: 16px; margin: 0; flex: none; }
+@media (max-width: 760px) { nav button { padding: 16px 0; font-size: 12px; } }
