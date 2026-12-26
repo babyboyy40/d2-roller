@@ -13,7 +13,7 @@
 //   simScore(build, goalId, { weaponElements, artifact: ['Dielectric', 'Overload Submachine Gun'], weaponTypes: { primary: 'smg', special: 'sniper', heavy: 'rocket' } })
 //   champions = this week's champion types (empty = all three); surges = this week's surge elements.
 //   s.parts.champions -> how well the kit stuns AND kills those champion types solo (no artifact mods counted)
-import { goalProfile } from './goals.js?v=1797906917';
+import { goalProfile } from './goals.js?v=1798251148';
 
 const FILES = { Broodweaver: 'broodweaver', Voidwalker: 'voidwalker', Dawnblade: 'dawnblade', Stormcaller: 'stormcaller', Shadebinder: 'shadebinder', 'Prismatic Warlock': 'prismatic-warlock' };
 // Which simulated fight answers which objective
@@ -31,7 +31,7 @@ const TABLES = {};
 
 export async function loadSimTables(base = './data/sim/') {
   await Promise.all(Object.entries(FILES).map(async ([name, file]) => {
-    try { const r = await fetch(`${base}warlock-${file}.json?v=1797906917`); if (r.ok) TABLES[name] = await r.json(); } catch (e) { /* table missing: that subclass scores 0 */ }
+    try { const r = await fetch(`${base}warlock-${file}.json?v=1798251148`); if (r.ok) TABLES[name] = await r.json(); } catch (e) { /* table missing: that subclass scores 0 */ }
   }));
   return Object.keys(TABLES);
 }

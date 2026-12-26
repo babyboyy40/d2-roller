@@ -884,3 +884,22 @@ body[data-el="stasis"] { --page-el: var(--stasis); } body[data-el="strand"] { --
 .playcard .pc-rest > summary { color: #9aa4af; }
 .pc-rest li { padding: 5px 0; font-size: 14.5px; }
 .pc-rest li b { font-weight: 600; }
+
+/* ---- Solid Builds: real builds from the sheet ---- */
+.filebtn { display: inline-block; text-align: center; cursor: pointer; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: #21262d; color: var(--text); font-size: 14px; }
+.filebtn.primary { background: var(--gold); color: #15120a; font-weight: 700; border-color: var(--gold); } .filebtn.big { padding: 14px 24px; font-size: 16px; } .filebtn.wide { box-sizing: border-box; display: block; }
+.filebtn input { position: absolute; width: 1px !important; height: 1px; opacity: 0; } .filebtn:focus-within { outline: 2px solid var(--gold); outline-offset: 2px; }
+.so-steps { display: inline-block; text-align: left; margin: 6px auto 18px; line-height: 1.9; } .so-steps a { color: var(--gold); }
+.so-list { max-height: max(300px, calc(100vh - 720px)); overflow-y: auto; margin-top: 6px; border: 1px solid var(--line); border-radius: 8px; }
+.so-row { display: block; width: 100%; padding: 7px 10px; text-align: left; border: 0; border-left: 3px solid var(--el, var(--line)); border-radius: 0; background: transparent; }
+.so-row + .so-row { border-top: 1px solid var(--line); }
+.so-row b, .so-row span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .so-row b { font-size: 13px; } .so-row span { font-size: 11.5px; color: var(--muted); }
+.so-row:hover { background: rgba(255,255,255,.05); } .so-row.on { background: rgba(232,193,90,.14); } .so-row.on b { color: var(--gold); }
+.so-row.solar { --el: var(--solar); } .so-row.arc { --el: var(--arc); } .so-row.void { --el: var(--void); } .so-row.stasis { --el: var(--stasis); } .so-row.strand { --el: var(--strand); } .so-row.prismatic { --el: var(--prismatic); }
+.so-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 13px; color: var(--muted); } .so-meta b { color: #e9edf2; } .so-meta a { color: var(--gold); }
+.so-tag { border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; font-size: 11.5px; }
+.so-go { display: flex; gap: 6px; } .so-go .act { min-width: 0; padding: 12px 16px; letter-spacing: 1.5px; }
+@media (max-width: 760px) { .so-go { width: 100%; } .bar-actions:has(.so-go) { flex-wrap: wrap; } }
+#build > .solid-card { margin: 0 0 var(--gap, 14px); } .solid-card ul { margin: 6px 0; padding-left: 18px; font-size: 13.5px; line-height: 1.6; } .solid-card p { margin: 4px 0; } .solid-card summary { cursor: pointer; font-size: 13.5px; } .solid-card details p { white-space: pre-line; font-size: 13.5px; }
+.so-to { color: var(--gold); }
+@media (max-width: 600px) { nav button { font-size: 12px; padding: 16px 2px; white-space: nowrap; } }
