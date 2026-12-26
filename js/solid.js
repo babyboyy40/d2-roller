@@ -2,8 +2,8 @@
 // You download the sheet's "Warlock builds" tab as a CSV and load it once. It stays on this device
 // (IndexedDB) and is never part of the public site.
 
-import { getBig, setBig } from './store.js?v=1798251148';
-import { ARMOR_BUCKETS } from './profile.js?v=1798251148';
+import { getBig, setBig } from './store.js?v=1798309951';
+import { ARMOR_BUCKETS } from './profile.js?v=1798309951';
 
 const KEY = 'solidBuilds';
 export const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -89,7 +89,7 @@ export async function saveList(builds, importedAt = Date.now()) {
 }
 
 // ---------- matching to your gear ----------
-export const DEFAULT_SOLID_FILTERS = { element: 'any', own: 'exotics', activity: 'any', artifact: 'any', q: '' };
+export const DEFAULT_SOLID_FILTERS = { exotic: 'any', exoticWeapon: 'any', element: 'any', own: 'exotics', activity: 'any', artifact: 'any', q: '' };
 
 // Names of the armor and weapons this character can use right now
 export function ownedNames(inv, charId) {
@@ -107,11 +107,25 @@ export function filterBuilds(builds, f, owned) {
     if (!owned.exoticArmor.has(fold(b.exotic))) return false; // nothing can stand in for the exotic armor
     if (f.own === 'exotics' && !owned.weapons.has(fold(b.weapons[0]))) return false;
     if (f.own === 'weapons' && !b.weapons.every((w) => owned.weapons.has(fold(w)))) return false;
+    if (f.exotic !== 'any' && fold(b.exotic) !== f.exotic) return false;
+    if (f.exoticWeapon !== 'any' && fold(b.weapons[0]) !== f.exoticWeapon) return false;
     if (f.element !== 'any' && fold(b.subclass) !== f.element) return false;
     if (f.activity !== 'any' && !b.tags.includes(f.activity)) return false;
     if (f.artifact === 'listed' && !b.artifact.length) return false;
     return !q || fold([b.name, b.author, b.exotic, ...b.weapons, b.super, ...b.aspects, ...b.sets.map((s) => s.name), ...b.artifact].join(' ')).includes(q);
   });
+}
+
+// The exotics to offer for one filter: those in builds that pass every other filter, most used first
+export function exoticChoices(builds, f, owned, key) {
+  const count = new Map();
+  for (const b of filterBuilds(builds, { ...f, [key]: 'any' }, owned)) {
+    const name = key === 'exotic' ? b.exotic : b.weapons[0];
+    const c = count.get(fold(name)) || { id: fold(name), name, n: 0 };
+    c.n++;
+    count.set(c.id, c);
+  }
+  return [...count.values()].sort((a, b) => Number(b.id === f[key]) - Number(a.id === f[key]) || b.n - a.n || a.name.localeCompare(b.name));
 }
 
 // ---------- handing a build to the roller ----------
