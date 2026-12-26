@@ -43,18 +43,8 @@ You stay signed in as long as you open it at least once every 90 days.
 
 ## What it does
 
-**Build tab:** a build rolled around one of your exotic armor pieces: subclass, aspects, fragments, abilities, 3 of your weapons and armor mods that share keywords with the exotic (Scorch, Jolt, Volatile, grenade, melee…). 🔒 keeps a slot on Reroll. **Equip** moves and equips everything; it only works in orbit or a social space.
+**Randomizer tab:** a build rolled around one of your exotic armor pieces: subclass, aspects, fragments, abilities, 3 of your weapons and armor mods that share keywords with the exotic (Scorch, Jolt, Volatile, grenade, melee…). 🔒 keeps a slot on Reroll. **Equip** moves and equips everything; it only works in orbit or a social space.
+
+**Solid Builds tab:** real Warlock builds that people posted, put together with your gear. Back, Next and Random go through the list, and **What changed** names every piece you don't have and what replaced it. To load the list on a device: open the Google Sheet on the **Warlock builds** tab, pick File, Download, Comma Separated Values (.csv), then choose that file in the app. It's stored on your device only, not on the public site.
 
 **Vault tab:** finds duplicate weapons, keeps the copy closest to the community god roll list (same list DIM uses), and lists the rest as junk. Never junked: crafted/enhanced, adept, holofoil, 1,000+ kills. Bungie doesn't allow dismantling through the API, so you delete in game. **Lock keepers** locks everything you're keeping so you can't dismantle it by accident; **Copy DIM search** gives a search you can paste into DIM to see the junk.
-
-## Community tab: YouTube key (optional, about 5 minutes)
-
-The Community tab shows 5 starter builds with no setup. To load the rest:
-
-1. Create a project at https://console.cloud.google.com/projectcreate
-2. Enable **YouTube Data API v3** at https://console.cloud.google.com/apis/library/youtube.googleapis.com
-3. Go to https://console.cloud.google.com/apis/credentials, then **Create credentials → API key**
-4. Limit the key to the website `https://babyboyy40.github.io/*` and to **YouTube Data API v3**
-5. **YOU FILL IN**: paste the key in the app under **Setup → YouTube key**
-
-The key is stored only on your device.
