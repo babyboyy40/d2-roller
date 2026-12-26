@@ -4,27 +4,27 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1798251148';
-import { loadManifest } from './manifest.js?v=1798251148';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1798251148';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1798251148';
-import { GOALS, goalProfile } from './goals.js?v=1798251148';
-import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1798251148';
-import { weeklyGMActivities } from './weekly.js?v=1798251148';
-import { loadExoticModes } from './exoticmode.js?v=1798251148';
-import { loadPatterns } from './patterns.js?v=1798251148';
-import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1798251148';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1798251148';
-import { applyBuild } from './equip.js?v=1798251148';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1798251148';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1798251148';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1798251148';
-import { fullText } from './manifest.js?v=1798251148';
-import { buildName, buildTagline } from './naming.js?v=1798251148';
-import { writeCard, rollFrom } from './playcard.js?v=1798251148';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1798251148';
-import { readBuilds, loadList, saveList, ownedNames, filterBuilds, toForced, sourceOf, DEFAULT_SOLID_FILTERS } from './solid.js?v=1798251148';
-import { initTooltips, initSplitters, cardLayout, enableCardDrag } from './layout.js?v=1798251148';
+} from './bungie.js?v=1798309951';
+import { loadManifest } from './manifest.js?v=1798309951';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1798309951';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1798309951';
+import { GOALS, goalProfile } from './goals.js?v=1798309951';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1798309951';
+import { weeklyGMActivities } from './weekly.js?v=1798309951';
+import { loadExoticModes } from './exoticmode.js?v=1798309951';
+import { loadPatterns } from './patterns.js?v=1798309951';
+import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1798309951';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1798309951';
+import { applyBuild } from './equip.js?v=1798309951';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1798309951';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1798309951';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1798309951';
+import { fullText } from './manifest.js?v=1798309951';
+import { buildName, buildTagline } from './naming.js?v=1798309951';
+import { writeCard, rollFrom } from './playcard.js?v=1798309951';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1798309951';
+import { readBuilds, loadList, saveList, ownedNames, filterBuilds, exoticChoices, toForced, sourceOf, DEFAULT_SOLID_FILTERS } from './solid.js?v=1798309951';
+import { initTooltips, initSplitters, cardLayout, enableCardDrag } from './layout.js?v=1798309951';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -289,7 +289,7 @@ function addArtifact(b) {
 // Boss weapon-fit table from the simulator thread (data/sim/encounter-weapons.json)
 let encWeapons = null;
 loadExoticModes(); // community PvE/PvP exotic lean (data/exotic-modes.json); unknown = neutral
-fetch('./data/sim/encounter-weapons.json?v=1798251148').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
+fetch('./data/sim/encounter-weapons.json?v=1798309951').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
 const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function bossFit(actName, encName) {
   if (!encWeapons) return null;
@@ -301,7 +301,7 @@ function bossFit(actName, encName) {
 
 // Solo Master dungeon picks from the simulator thread (data/sim/solo-dungeons.json)
 let soloData = null;
-fetch('./data/sim/solo-dungeons.json?v=1798251148').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
+fetch('./data/sim/solo-dungeons.json?v=1798309951').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
 const SIM_TYPE_NAME = { pulse: ['Pulse Rifle'], sniper: ['Sniper Rifle'], linearfusion: ['Linear Fusion Rifle'], rocket: ['Rocket Launcher'], sword: ['Sword'], bow: ['Combat Bow'], glaive: ['Glaive'], machinegun: ['Machine Gun'], fusion: ['Fusion Rifle'], handcannon: ['Hand Cannon'], smg: ['Submachine Gun'], auto: ['Auto Rifle'], scout: ['Scout Rifle'], shotgun: ['Shotgun'], sidearm: ['Sidearm'], trace: ['Trace Rifle'], grenadelauncher: ['Grenade Launcher'], heavysniper: ['Sniper Rifle'], heavybow: ['Combat Bow'], heavytrace: ['Trace Rifle'], heavyfusion: ['Fusion Rifle'] };
 const SIM_TYPE_LABEL = (t) => (SIM_TYPE_NAME[t] ? (t.startsWith('heavy') ? 'Heavy ' : '') + SIM_TYPE_NAME[t][0] : t);
 function soloDungeon(actName) { return soloData?.dungeons?.find((d) => fold(d.name) === fold(actName)) || null; }
@@ -347,7 +347,7 @@ function currentEncounter() {
 // The seven artifacts and their perks, from Bungie's database (data/artifacts.json). A posted perk
 // list only fits one of them, which tells us which artifact that build was made with.
 let artifacts = [];
-fetch('./data/artifacts.json?v=1798251148').then((r) => (r.ok ? r.json() : [])).then((d) => { artifacts = d; if (isSolid()) renderBuild(); }).catch(() => {});
+fetch('./data/artifacts.json?v=1798309951').then((r) => (r.ok ? r.json() : [])).then((d) => { artifacts = d; if (isSolid()) renderBuild(); }).catch(() => {});
 const artifactOf = (names) => (names?.length ? artifacts.find((a) => names.every((n) => a.perks.some((p) => fold(p) === fold(n)))) : null);
 const warlock = () => state.inv?.characters.find((c) => c.classType === 2);
 const onWarlock = () => state.inv?.characters.find((c) => c.id === state.charId)?.classType === 2;
@@ -433,10 +433,25 @@ function renderSolidFilters(el) {
   }
   const rows = onWarlock() ? solidMatches() : [];
   const pick = (key, options) => `<div class="seg">${options.map(([v, label]) => `<button class="${f[key] === v ? 'on' : ''}" data-sf="${key}" data-v="${esc(v)}">${esc(label)}</button>`).join('')}</div>`;
+  // Exotic pictures, like the Randomizer's. Icons come from your copy, or the game database if you don't own it.
+  const exoticIcons = new Map();
+  for (const d of Object.values(state.manifest.items)) if (d.tier === 6 && (d.type === 2 || d.type === 3) && d.icon) exoticIcons.set(fold(d.name), d.icon);
+  for (const i of state.inv.items) if (i.exotic) exoticIcons.set(fold(i.name), i.def.icon);
+  const tiles = (key, label) => {
+    const list = onWarlock() ? exoticChoices(all, f, solidOwned.names, key) : [];
+    const on = list.find((x) => x.id === f[key]);
+    return `<div class="label">${label} <span class="muted small">${f[key] === 'any' ? 'any' : esc(on?.name || f[key])}</span></div>
+      <div class="grid so-grid">
+        <button class="tile any ${f[key] === 'any' ? 'on' : ''}" data-sf="${key}" data-v="any" title="Any">Any</button>
+        ${list.map((x) => `<button class="tile ${x === on ? 'on' : ''}" data-sf="${key}" data-v="${esc(x.id)}" title="${esc(x.name)} (${x.n} build${x.n > 1 ? 's' : ''})" aria-label="${esc(x.name)}">${icon(exoticIcons.get(x.id), 'tile-img')}</button>`).join('')}
+      </div>`;
+  };
   el.innerHTML = `
     <div class="pad">
       <div class="drawer-head"><b>Solid Builds</b><button class="x" data-close>✕</button></div>
       <input id="so-q" placeholder="Search name, creator or piece" value="${esc(f.q)}">
+      ${tiles('exotic', 'Exotic armor')}
+      ${tiles('exoticWeapon', 'Exotic weapon')}
       <div class="label">Element</div>
       ${pick('element', [['any', 'Any'], ...ELEMENTS.map((e) => [e, ELEMENT_LABEL[e]])])}
       <div class="label">You own at least</div>
@@ -451,7 +466,10 @@ function renderSolidFilters(el) {
       <p class="muted small">List loaded ${new Date(state.solid.list.importedAt).toLocaleDateString()}. After you edit the sheet, download the CSV again and update it here.</p>
       ${importBtn('Update list from CSV', 'wide')}
     </div>`;
-  for (const b of el.querySelectorAll('[data-sf]')) b.onclick = () => setSolidFilter({ [b.dataset.sf]: b.dataset.v });
+  for (const b of el.querySelectorAll('[data-sf]')) b.onclick = () => {
+    const { sf, v } = b.dataset;
+    setSolidFilter({ [sf]: /^exotic/.test(sf) && f[sf] === v ? 'any' : v }); // tap a picked exotic again to clear it
+  };
   for (const b of el.querySelectorAll('[data-so]')) b.onclick = () => { solidGo(b.dataset.so); closeDrawers(); };
   const q = $('#so-q');
   q.oninput = () => {
@@ -514,7 +532,6 @@ function solidCard(b) {
       <div class="kicker">${lines.length ? `What changed (${lines.length})` : 'What changed'}</div>
       ${lines.length ? `<ul>${lines.join('')}</ul>` : '<p>Nothing. You own every piece.</p>'}
       ${notes.map((n) => `<p class="muted small">${n}</p>`).join('')}
-      ${s.why ? `<details><summary>Why it works (summary)</summary><p>${esc(s.why)}</p></details>` : ''}
     </div>`;
 }
 function solidMeta(b) {
@@ -988,7 +1005,8 @@ function renderBuild() {
       <div class="kicker">Weapons</div>
       ${weaponRow('kinetic')}${weaponRow('energy')}${weaponRow('power')}
     </div>`,
-    links: `<div class="card"><div class="lk-top"><div class="kicker">How it links</div>${b.links?.some((l) => l.items) ? `<button id="lk-makers" class="mini-switch ${getLocal('showMakers', false) ? 'on' : ''}" title="Highlight the core pieces: the ones in chains that loop back" aria-pressed="${getLocal('showMakers', false)}"><i></i>Core</button>` : ''}</div>${linksHtml || '<p class="muted small">No shared keywords this roll.</p>'}</div>`,
+    // A posted build shows its creator's notes here, when there are any
+    links: b.solid ? (b.solid.why ? `<div class="card solid-why"><div class="kicker">From the creator (summary)</div><p>${esc(b.solid.why)}</p></div>` : '') : `<div class="card"><div class="lk-top"><div class="kicker">How it links</div>${b.links?.some((l) => l.items) ? `<button id="lk-makers" class="mini-switch ${getLocal('showMakers', false) ? 'on' : ''}" title="Highlight the core pieces: the ones in chains that loop back" aria-pressed="${getLocal('showMakers', false)}"><i></i>Core</button>` : ''}</div>${linksHtml || '<p class="muted small">No shared keywords this roll.</p>'}</div>`,
     artifact: b.artifact ? `
     <div class="card artifact-card">
       <div class="kicker">Artifact · ${esc(b.artifact.name)}</div>
@@ -1010,7 +1028,7 @@ function renderBuild() {
     </div>`,
   };
   const order = cardLayout(Object.keys(cards));
-  const slot = (k) => (cards[k] ? `<div class="slot" data-card="${k}"><div class="grip" title="Drag to move this card">⠿</div>${cards[k]}</div>` : '');
+  const slot = (k) => (cards[k] ? `<div class="slot" data-card="${k}"><div class="grip" title="Drag to move this card">⠿</div>${cards[k]}</div>` : `<div class="slot" data-card="${k}"></div>`); // an empty card keeps its place
 
   el.innerHTML = `
     <div class="build-bar ${esc(b.element)} ${exotic?.def.shot ? 'has-shot' : ''} slot-${esc(String(b.exoticSlot || '').toLowerCase())}" style="${exotic?.def.shot ? `--ex-shot:url('https://www.bungie.net${esc(exotic.def.shot)}')` : ''}">
