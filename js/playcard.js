@@ -1,9 +1,10 @@
 // The play loop card (Colin 2026-12-22): one core line plus up to five bullets.
 // Everything it says comes from js/notes.js (what each piece does) and b.why (why the roller
 // picked it). Nothing here reads perk sentences. Fix a wrong line by fixing its note.
-import NOTES from './notes.js?v=1798309951';
-import { fullText } from './manifest.js?v=1798309951';
-import { DAMAGE } from './profile.js?v=1798309951';
+import NOTES from './notes.js?v=1798398095';
+import { noteFor, ruleNotes, follows, groupName } from './rules.js?v=1798398095';
+import { fullText } from './manifest.js?v=1798398095';
+import { DAMAGE } from './profile.js?v=1798398095';
 
 export const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 export const listOf = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
@@ -101,7 +102,7 @@ export const quoteHolds = (q, text) => norm(text).includes(norm(q));
 export function writeCard(roll) {
   const missing = [];
   const noteOf = (name, kind) => {
-    if (NOTES[name]) return NOTES[name];
+    const known = noteFor(name, roll.text?.(name)); if (known) return known;
     if (kind === 'Jump') return { name, kind, links: [], short: 'Your jump. Nothing here cares which one.' };
     missing.push(name);
     const t = (roll.text?.(name) || '').replace(/\s+/g, ' ').trim();
@@ -109,7 +110,7 @@ export function writeCard(roll) {
   };
   const exNote = noteOf(roll.exotic.name, 'Exotic armor');
   // Exotic class items borrow their effects from two spirits, so those notes count as the exotic's own
-  const exLinks = [exNote, ...(roll.exotic.perks || []).map((n) => NOTES[n]).filter((n) => n && n !== exNote)];
+  const exLinks = [exNote, ...(roll.exotic.perks || []).map((n) => noteFor(n, roll.text?.(n))).filter((n) => n && n !== exNote)];
   const ex = { ...exNote, stat: exNote.stat };
   const kit = roll.kit.map((k) => ({ ...noteOf(k.name, k.kind), kind: k.kind }));
   const ofKind = (k) => kit.find((p) => p.kind === k);
@@ -142,9 +143,13 @@ export function writeCard(roll) {
   // ---- every link in the build
   const pieces = [
     ...exLinks.map((p) => ({ p, role: 'exotic' })), ...kit.map((p) => ({ p, role: 'kit' })),
-    ...roll.weapons.flatMap((w) => w.perks.map((n) => ({ p: NOTES[n], w, role: 'weapon' }))).filter((x) => x.p),
+    ...roll.weapons.flatMap((w) => w.perks.map((n) => ({ p: noteFor(n, roll.text?.(n)), w, role: 'weapon' }))).filter((x) => x.p),
     ...[...new Set(roll.mods)].map((n) => ({ p: noteOf(n, 'Armor mod'), role: 'mod' })),
+    ...(roll.setPerks || []).map((n) => ({ p: noteFor(n), role: 'set' })).filter((x) => x.p),
   ];
+  // What the keywords do on their own: shards give melee energy, frozen enemies make shards...
+  const covered = (l) => pieces.some(({ p, role }) => role === 'kit' && p.links.some((x) => l.when.split('|').some((a) => x.when === a) && l.gives.every((g) => x.gives.includes(g))));
+  for (const p of ruleNotes()) if ((!p.links[0].sub || p.links[0].sub.includes(roll.el)) && !covered(p.links[0])) pieces.push({ p, role: 'rule' });
   const links = pieces.flatMap(({ p, w, role }) => p.links.map((l) => ({ l, p, w, role, when: resolve(l.when) })))
     .filter((x) => !(x.p === cls && exLinks.some((e) => e.replaces === 'Class ability' && e.links.some((l) => !needMiss(l)))));
 
@@ -162,18 +167,14 @@ export function writeCard(roll) {
     if (g === 'en.melee' || g === 'en.all') abilityTags(mel, 'melee').forEach((t) => out.add(t));
     if (g === 'en.class' || g === 'en.all') out.add('use.class');
     if (g === 'en.super') out.add('use.super');
-    if (g === 'slow') out.add('freeze').add('on.freeze');
-    if (g === 'scorch') out.add('ignite').add('kill.ignite').add('on.ignite');
-    if (g === 'ignite') out.add('kill.ignite');
+    follows(g).forEach((t) => out.add(t));
     if (g === 'volrounds' && roll.weapons.some((w) => w.el === 'void')) out.add('volatile').add('on.volatile');
     if (g === 'unrounds' && roll.weapons.some((w) => w.el === 'strand')) out.add('unravel').add('on.unravel');
-    if (g === 'orb') out.add('charge');
-    if (g === 'cure' || g === 'restoration') out.add('heal');
-    out.add('on.' + g);
     return out;
   };
   // ---- 1. what actually happens in this build
-  const have = new Set(['always', 'finisher', 'sprint', 'slide', 'hit', 'crit', 'surrounded', 'precision', 'hit.any', 'kill', 'kill.wep', 'kill.super', 'use.super', 'use.class', 'on.finisher']);
+  const have = new Set(['always', 'finisher', 'sprint', 'slide', 'hit', 'crit', 'surrounded', 'precision', 'hit.any', 'kill', 'kill.wep', 'kill.super', 'use.super', 'use.class', 'on.finisher', 'shieldbreak']);
+  if (roll.el === 'prismatic') have.add('transcend');
   abilityTags(gren, 'grenade').forEach((t) => gren && have.add(t)); abilityTags(mel, 'melee').forEach((t) => mel && have.add(t));
   if (sup?.el) have.add(`kill.${sup.el}`).add(`kill.${sup.el}ability`);
   for (const w of roll.weapons) { have.add(`kill.wep.${w.el}`).add(`kill.${w.el}`); if (w.ammo === 1) have.add('kill.wep.primary'); }
@@ -184,22 +185,31 @@ export function writeCard(roll) {
   const met = (when, set) => orParts(when).every((alts) => alts.some((a) => set.has(a)));
   for (let i = 0; i < 10; i++) for (const x of links) if (!x.live && met(x.when, have) && !needMiss(x.l)) { x.live = true; x.l.gives.forEach((g) => leadsTo(g).forEach((t) => have.add(t))); }
   const exl = links.filter((x) => x.role === 'exotic'); const exLive = exl.filter((x) => x.live); const drives = exLive.filter((x) => !x.l.minor && x.when !== 'always');
+  const told = drives.filter((x) => sentence(x.l)); // the ones that make a sentence
   if (roll.statOnly) return drives.length ? ex.stat || null : null;
-  const live = links.filter((x) => x.live && !x.l.minor && (x.role === 'kit' || x.role === 'exotic' || x.role === 'weapon'));
+  const live = links.filter((x) => x.live && !x.l.minor && ['kit', 'exotic', 'weapon', 'rule'].includes(x.role));
   const setsOff = (x, y) => { const s = new Set(x.l.gives.flatMap((g) => [...leadsTo(g)])); return orParts(y.when).some((alts) => alts.some((a) => s.has(a))); };
   const useOf = (when) => ['class', 'grenade', 'melee', 'super'].find((k) => orParts(when).flat().some((a) => new RegExp(`^(use|throw|hit|kill)\\.${k}$`).test(a)));
 
   // ---- 2. the core line
   const say1 = (x) => fill(sentence(x.l), { weapon: x.w?.name });
+  const PICKUP = /^(trace|breach|firesprite|shard|tangle|bolt)$/;
   const joinLoop = (path) => {
     const first = path[0]; const back = useOf(first.when);
     const parts = path.map((x, i) => {
       const adj = ADJ[orParts(x.when).flat().find((a) => ADJ[a] && have.has(a) && path[i - 1]?.l.gives.some((g) => leadsTo(g).has(a)))] || null;
       if (i && i === path.length - 1 && back && /^use\./.test(first.when) && x.l.gives.includes('en.' + back) && adj && !path.slice(1, i).some((y) => useOf(y.when))) return `Kill what's ${adj} and it comes back`;
-      if (i && adj && !x.l.s) return `Killing ${adj} enemies ${effectOf(x.l.gives, false, x.l.can)}`;
+      if (i && adj && !x.l.s) return fill(`Killing ${adj} enemies ${effectOf(x.l.gives, false, x.l.can)}`);
       return say1(x);
     });
-    return parts.map((s) => s.replace(/\.$/, '') + '.').join(' ');
+    // "Killing frozen enemies makes Stasis Shards, which bring back your melee."
+    const out = [];
+    parts.forEach((t, i) => {
+      const x = path[i]; const cut = t.replace(/\.$/, '');
+      if (i && x.role === 'rule' && PICKUP.test(x.when) && out.length) out[out.length - 1] += `, which ${fill(effectOf(x.l.gives, true, x.l.can))}`;
+      else out.push(cut);
+    });
+    return out.map((t) => t + '.').join(' ');
   };
   const paths = [];
   const walk = (path) => {
@@ -210,17 +220,17 @@ export function writeCard(roll) {
   };
   const cost = (path, text) => wordCount(text) + 6 * path.length + path.reduce((a, x) => a + (x.role === 'weapon' ? 8 : 0) + (x.l.can ? 6 : 0) + (x.l.guess ? 6 : 0) + (/hit$|crit|surrounded/.test(x.when) ? 5 : 0), 0);
   const best = (cands) => cands.filter((c) => c.text && wordCount(c.text) <= MAX).sort((a, b) => cost(a.path, a.text) - cost(b.path, b.text))[0] || null;
-  for (const m of drives) if (sentence(m.l)) walk([m]);
+  for (const m of told) walk([m]);
   let pick = best(paths.map((path) => ({ path, text: joinLoop(path), type: 'loop' })));
   const selfLoop = drives.find((x) => setsOff(x, x));
   const play = ex.play ? fill(ex.play) : '';
   if (!pick && selfLoop) pick = best([{ path: [selfLoop], text: play || `${say1(selfLoop)}.`, type: 'self' }]);
   // Something else in the build hands the exotic's trigger back
-  if (!pick) pick = best(drives.flatMap((m) => live.filter((y) => y.role !== 'exotic' && y.p !== m.p && !/^(crit|surrounded|use\.super)/.test(y.when) && setsOff(y, m) && sentence(y.l) && y.l.gives.some((g) => /^en\.|^[a-z]+$/.test(g)))
+  if (!pick) pick = best(told.flatMap((m) => live.filter((y) => y.role !== 'exotic' && y.p !== m.p && !/^(crit|surrounded|use\.super)/.test(y.when) && setsOff(y, m) && sentence(y.l) && y.l.gives.some((g) => /^en\.|^[a-z]+$/.test(g)))
     .map((y) => ({ path: [m, y], text: `${say1(m)}. ${say1(y)}.`, type: 'fed' }))));
   // The exotic runs on weapon kills: what makes the next kill easier?
   if (!pick || (pick.type !== 'loop' && pick.type !== 'self')) {
-    const soft = best(drives.filter((m) => /kill\.wep|^kill$|precision/.test(m.when)).flatMap((m) => live.filter((y) => y.role === 'kit' && setsOff(m, y) && y.l.gives.some((g) => ADJ[g]))
+    const soft = best(told.filter((m) => /kill\.wep|^kill$|precision/.test(m.when)).flatMap((m) => live.filter((y) => y.role === 'kit' && setsOff(m, y) && y.l.gives.some((g) => ADJ[g]))
       .map((y) => ({ path: [m, y], text: `${say1(m)}. ${say1(y)}, so the next kills are easy.`, type: 'soft' }))));
     if (soft) pick = soft;
   }
@@ -235,6 +245,18 @@ export function writeCard(roll) {
       for (const y of kl) if (x !== y && x.p !== y.p && setsOff(x, y) && setsOff(y, x)) pairs.push({ path: [x, y], text: `${say1(x)}, and ${lowerFirst(say1(y))}. ${verdict}`, type: 'other' });
     }
     other = best(pairs);
+    // Longer ones that go through a keyword: freeze, then shards, then melee energy
+    if (!other) {
+      const found = [];
+      const go = (path) => {
+        const last = path[path.length - 1];
+        if (path.length > 1 && setsOff(last, path[0]) && last.l.gives.some((g) => /^en\./.test(g))) { found.push(path); return; }
+        if (path.length >= 4) return;
+        for (const y of live) if ((y.role === 'kit' || y.role === 'rule') && !path.some((z) => z.p === y.p) && setsOff(last, y) && sentence(y.l)) go([...path, y]);
+      };
+      for (const x of kl) if (/^(use|throw|hit|kill)\.(grenade|melee|class)/.test(x.when)) go([x]);
+      other = best(found.flatMap((path) => { const t = joinLoop(path); return [{ path, text: `${t} ${verdict}`, type: 'other' }]; })) || best(found.map((path) => ({ path, text: joinLoop(path), type: 'other' })));
+    }
   }
   const NOLOOP = 'No loop here.';
   let core; let L = [];
@@ -297,11 +319,19 @@ export function writeCard(roll) {
   const needText = (x) => {
     const miss = needMiss(x.l); if (miss) return miss;
     for (const alts of orParts(x.when)) if (!alts.some((a) => have.has(a))) {
-      const a = alts[0]; const m = a.match(/^kill\.wep\.(\w+)$/) || a.match(/^kill\.(arc|solar|void|stasis|strand)$/);
-      if (m) return m[1] === 'primary' ? 'a Primary weapon' : `${/^a/.test(m[1]) ? 'an' : 'a'} ${cap(m[1])} weapon`;
-      if (ADJ[a] || ADJ[a.replace('on.', '')]) return `${alts.map((z) => ADJ[z.replace('on.', '')]).filter(Boolean).slice(0, 2).join(' or ')} enemies`;
-      const ab = a.match(/^(kill|hit)\.(\w+)ability$/); if (ab) return `${cap(ab[2])} abilities`;
-      return NEED[a] || a;
+      const group = groupName(alts); if (group) return group;
+      const one = (a) => {
+        const m = a.match(/^kill\.wep\.(\w+)$/) || a.match(/^kill\.(arc|solar|void|stasis|strand)$/);
+        if (m) return m[1] === 'primary' ? 'a Primary weapon' : `${/^a/.test(m[1]) ? 'an' : 'a'} ${cap(m[1])} weapon`;
+        const k = a.replace('on.', ''); if (ADJ[k]) return `${ADJ[k]} enemies`;
+        const ab = a.match(/^(kill|hit)\.(\w+)ability$/); if (ab) return `${cap(ab[2])} abilities`;
+        return NEED[a] || NEED[k] || a;
+      };
+      // Any one of these would do, so name them all
+      const ws = [...new Set(alts.map(one))];
+      const tail = ws.length > 1 && ws.map((w) => w.split(' ').pop()).every((w, _, all) => w === all[0]) ? ' ' + ws[0].split(' ').pop() : '';
+      const short = tail ? ws.map((w, i) => (i ? w.replace(/^an? /, '') : w).slice(0, -tail.length || undefined).trim()) : ws;
+      return (short.length > 1 ? `${short.slice(0, -1).join(', ')} or ${short[short.length - 1]}` : short[0]) + tail;
     }
     return 'something this build lacks';
   };
@@ -375,11 +405,26 @@ export function writeCard(roll) {
   const mainStats = pick || (exLive.length && type === 'none') ? (ex.stat && ex.stat !== 'Weapons' ? [ex.stat] : [...wants].map((g) => cap(g.slice(3)))) : [...wants].map((g) => cap(g.slice(3)));
   const modLinks = links.filter((x) => x.live && x.role === 'mod');
   const orbMade = links.some((x) => x.live && x.l.gives.includes('orb')); const orbUsed = modLinks.some((x) => /^(orb|charge)$/.test(x.when)) || live.some((x) => x.when === 'orb');
-  const goodMods = modLinks.filter((x) => (x.l.gives.includes('orb') && orbUsed && !/finisher/.test(x.when)) || (/^(orb|charge)$/.test(x.when) && orbMade) || (x.l.gives.some((g) => wants.has(g) || (g === 'en.all' && wants.size)) && !/finisher/.test(x.when)));
+  const chargeUsed = modLinks.some((x) => /(^|\+)charge$/.test(x.when));
+  const goodMods = modLinks.filter((x) => (x.l.gives.includes('orb') && orbUsed && !/finisher/.test(x.when)) || (/^(orb|charge)$/.test(x.when) && orbMade) || (x.l.gives.includes('charge') && chargeUsed) || (x.l.gives.some((g) => wants.has(g) || (g === 'en.all' && wants.size)) && !/finisher/.test(x.when)));
   // What feeds the loop, then what makes orbs, then what orbs do
   const rank = (x) => (x.l.gives.some((g) => wants.has(g) || (g === 'en.all' && wants.size)) ? 0 : x.l.gives.includes('orb') ? 1 : 2);
   goodMods.sort((a, b) => rank(a) - rank(b));
-  const ml = goodMods.slice(0, 4).map(line); const mn = goodMods.slice(0, 4).map((x) => x.p.name);
+  // Elemental Charge takes any elemental pickup, so say which one this build makes, and what makes it
+  const PICK = { shard: 'Stasis Shards', trace: 'Ionic Traces', breach: 'Void Breaches', firesprite: 'Firesprites', tangle: 'Tangles' };
+  const pickLine = (x) => {
+    const got = orParts(x.when).flat().filter((t) => PICK[t] && have.has(t)); const l = line(x);
+    if (!got.length || !/^Elemental pickups/.test(l.t)) return l;
+    const makers = got.map((t) => links.filter((y) => y.live && y.role !== 'mod' && y.l.gives.includes(t)).sort((a, b) => Number(a.role === 'weapon') - Number(b.role === 'weapon'))[0]).filter(Boolean);
+    const m = makers[0]; const kb = bullets.find((b) => b.h === 'Keywords' || b.h === 'Abilities');
+    if (m && !bullets.some((b) => b.lines.some((y) => y.src[0]?.key === m.p.name && PICK[got[0]] && y.t.includes(PICK[got[0]].replace(/s$/, ''))))) {
+      const row = line(m); const nm = PICK[got[0]];
+      if (kb && kb.lines.length < 7) { kb.lines.push(row); if (!kb.n.includes(nm)) kb.n = kb.n ? `${kb.n}, ${nm}` : nm; }
+      else if (!kb) bullets.splice(1, 0, { h: 'Keywords', n: nm, lines: [row], why: why([m.p.name]) });
+    }
+    return { ...l, t: l.t.replace(/^Elemental pickups/, listOf(got.slice(0, 2).map((t) => PICK[t]))) };
+  };
+  const ml = goodMods.slice(0, 4).map(pickLine); const mn = goodMods.slice(0, 4).map((x) => x.p.name);
   const NUM = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six']; const badStats = [];
   for (const [st, m] of Object.entries(roll.statMods || {})) {
     const nm = `${st} Mod`; used.add(nm); const cnt = `${NUM[m.n] || m.n} ${st} Mod${m.n > 1 ? 's' : ''}`;
@@ -388,6 +433,27 @@ export function writeCard(roll) {
     if (mainStats.includes(st)) { ml.unshift({ t: `${cnt} for +${m.pts} ${st}${what ? `, so your ${what} comes back faster` : ''}.`, src: s, guess: what ? 'The mod only says the number. Faster cooldowns is how the stat works, not mod text.' : null }); mn.unshift(nm); }
     else if (!mainStats.length) { ml.push({ t: `${cnt} for +${m.pts} ${st}.`, src: s, guess: null }); mn.push(nm); }
     else badStats.push({ t: type === 'other' ? `${cnt}. This loop runs on ${listOf(mainStats)}. ${st} is ${v}.` : `${cnt}. ${mainStats[0] === ex.stat && drives.length ? ex.name : 'This build'} runs on ${mainStats[0]}, which is ${Math.round(roll.stats?.[mainStats[0]] || 0)}. ${st} is ${v}.`, src: s, why: roll.why?.[nm] });
+  }
+  // Guns the loop doesn't use directly can still feed the mods: orbs for a Siphon, pickups for Elemental Charge, a Surge
+  const modUses = new Set([...modLinks, ...live].filter((x) => x.role !== 'weapon').flatMap((x) => orParts(x.when).flat()).filter((t) => !/^(use|kill|hit|throw)\b|^(always|crit|precision)$/.test(t)));
+  const helps = new Map(); const extra = [];
+  const help = (x, w) => { if (!helps.has(x)) helps.set(x, []); helps.get(x).push(w); };
+  for (const w of roll.weapons.filter((g) => !used.has(g.name))) {
+    const hasEl = (x) => orParts(x.when).flat().includes(`kill.wep.${w.el}`) || x.l.needs?.wepel?.includes(w.el);
+    const siphon = orbUsed && modLinks.find((x) => x.l.gives.includes('orb') && hasEl(x));
+    const own = links.find((x) => x.live && x.w === w && x.l.gives.some((g) => [...leadsTo(g)].some((t) => modUses.has(t))));
+    const surge = modLinks.find((x) => x.l.gives.includes('wepdmg') && hasEl(x));
+    if (siphon) help(siphon, w); else if (own) extra.push([w, line(own)]); else if (surge) help(surge, w);
+  }
+  for (const [x, ws] of helps) {
+    const many = ws.length > 1; const orb = x.l.gives.includes('orb');
+    extra.push([ws, { t: `${listOf(ws.map((w) => w.name))} ${orb ? `${many ? 'make' : 'makes'} orbs with fast kills` : `${many ? 'hit' : 'hits'} harder while you hold Armor Charge`} (${x.p.name}).`, src: [src(x)], guess: null }]);
+  }
+  if (extra.length) {
+    const names2 = extra.flatMap(([w]) => [w].flat().map((g) => g.name)); names2.forEach((n) => used.add(n));
+    const at = bullets.find((b) => b.h === 'Weapons'); const all2 = [...new Set([...wn, ...names2])];
+    if (at) { at.n = listOf(all2); at.lines.push(...extra.map((e) => e[1])); at.why = why(all2); }
+    else bullets.push({ h: 'Weapons', n: listOf(all2), lines: extra.map((e) => e[1]), why: why(all2) });
   }
   if (ml.length) bullets.push({ h: 'Mods', n: mn.join(', '), lines: ml, why: why(mn) });
 
@@ -398,12 +464,15 @@ export function writeCard(roll) {
     if (exTrig) fit.push({ t: exTrig.type ? `${w.name} isn't a ${listOf(exTrig.type).replace(' and ', ' or ')}, so ${ex.name} ignores it.` : `${w.name} is ${cap(w.el)}, so it never triggers ${ex.name}.`, src: [src(exTrig.x)], why: roll.why?.[w.name] });
     else off.push(w);
   }
-  if (off.length) fit.push({ t: `${listOf(off.map((w) => w.name))} ${off.length > 1 ? "don't" : "doesn't"} feed ${pick || other ? 'the loop' : ex.name}.`, src: [], guess: 'No quote to show. The notes for these perks have nothing that ties in.', why: off.map((w) => roll.why?.[w.name] && (off.length > 1 ? `${w.name}: ${roll.why[w.name]}` : roll.why[w.name])).filter(Boolean).join('. ') });
+  // An always-on exotic has nothing to feed, so that is not a complaint about the guns
+  const canFeed = pick || other || exl.some((x) => x.when !== 'always');
+  if (off.length && !canFeed) off.forEach((w) => used.delete(w.name));
+  else if (off.length) fit.push({ t: `${listOf(off.map((w) => w.name))} ${off.length > 1 ? "don't" : "doesn't"} feed ${pick || other ? 'the loop' : ex.name}.`, src: [], guess: 'No quote to show. The notes for these perks have nothing that ties in.', why: off.map((w) => roll.why?.[w.name] && (off.length > 1 ? `${w.name}: ${roll.why[w.name]}` : roll.why[w.name])).filter(Boolean).join('. ') });
   const repl = exLinks.find((e) => e.replaces === 'Class ability' && e.links.some((l) => !needMiss(l)));
   if (repl && cls) { fit.push({ t: `${cls.name} never comes out. ${repl.name} replaces it.`, src: [src(links.find((x) => x.p === repl))], why: roll.why?.[cls.name] }); used.add(cls.name); }
   const unsure = []; const needy = new Map();
   for (const { p, role } of pieces) {
-    if (role === 'weapon' || role === 'exotic' || used.has(p.name) || !p.links.length) continue;
+    if (role === 'weapon' || role === 'exotic' || role === 'rule' || used.has(p.name) || !p.links.length) continue;
     if (convNote && p === gren) continue; // it never gets thrown
     const ls = links.filter((x) => x.p === p); if (!ls.length || ls.some((x) => x.live)) continue;
     used.add(p.name);
@@ -424,8 +493,12 @@ export function writeCard(roll) {
   const count = {}; roll.mods.forEach((n) => { count[n] = (count[n] || 0) + 1; });
   const all = [{ name: roll.exotic.name }, ...roll.kit, ...roll.weapons, ...(roll.sets || []), ...Object.keys(roll.statMods || {}).map((s) => ({ name: `${s} Mod` })), ...Object.keys(count).map((n) => ({ name: n }))];
   const rest = all.filter((p) => !used.has(p.name)).map((p) => {
-    if (p.desc != null) return { n: p.name, t: p.desc, kind: 'Set bonus' };
-    const n = NOTES[p.name] || noteOf(p.name, p.kind);
+    if (p.desc != null) return { n: p.name, key: p.name, t: noteFor(p.name)?.short || p.desc, kind: 'Set bonus' };
+    if (p.type && p.el) { // a gun nothing leans on: say what it does by itself
+      const own = links.find((x) => x.live && x.w === p); const kind = `${cap(p.el)} ${p.type}`;
+      return { n: p.name, key: own?.p.name, t: own ? fill(own.l.line, { weapon: p.name }) : `${kind}. Nothing here leans on its perks.`, kind, raw: false };
+    }
+    const n = noteOf(p.name, p.kind);
     return { n: p.name + (count[p.name] > 1 ? ` x${count[p.name]}` : ''), key: p.name, t: fill(n.short, { weapon: p.name }), kind: n.kind, raw: Boolean(n.raw) };
   });
   return { core, words: wordCount(core), type, coreSrc, coreGuess, icons, bullets, rest, total: all.length, placed: all.length - rest.length, missing: [...new Set(missing)], stale: [...new Set(stale)], path: L.map((x) => x.p.name) };
@@ -463,6 +536,8 @@ export function rollFrom(b, inv, manifest) {
   }
   const sets = (b.sets || []).map((s) => ({ name: `${s.name} ${s.pieces}pc`, desc: s.perks.filter((p) => p.active).map((p) => p.desc).join(' ') || 'No bonus active.', why: b.why?.[s.name] }));
   sets.forEach((s, i) => icons.set(s.name, b.sets[i].icon));
+  const setPerks = (b.sets || []).flatMap((s) => s.perks.filter((p) => p.active).map((p) => { const n = `${s.name} ${p.count}pc`; texts.set(n, p.desc); icons.set(n, s.icon); return n; }));
+  for (const r of ruleNotes()) { const k = manifest.keywords?.[r.kw]; if (k) { texts.set(r.name, k.desc); icons.set(r.name, k.icon); } }
   if (manifest.keywords?.slow?.icon) icons.set('kw:slow', manifest.keywords.slow.icon);
-  return { exotic: { name: b.exoticName, perks: exPerks.map((d) => d.name) }, kit, weapons, sets, mods, statMods, stats: b.statTotals, el: sc.element || b.element, why: b.why, text: (n) => texts.get(n) || '', icon: (k) => icons.get(k) || icons.get(k.replace(/^w:/, '')) || '' };
+  return { exotic: { name: b.exoticName, perks: exPerks.map((d) => d.name) }, kit, weapons, sets, setPerks, mods, statMods, stats: b.statTotals, el: sc.element || b.element, why: b.why, text: (n) => texts.get(n) || '', icon: (k) => icons.get(k) || icons.get(k.replace(/^w:/, '')) || '' };
 }

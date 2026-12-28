@@ -1,66 +1,24 @@
 // Cause-and-effect play loop.
-// Reads the real description text of every piece in the build, splits each sentence into
-// "trigger -> effect" (e.g. "Grenade final blows create Ionic Traces"), then chains them:
+// Takes what every piece does from the notes, as "trigger -> effect" (e.g. grenade kills make
+// Ionic Traces), then chains them:
 // Throw grenade -> Ionic Trace -> melee energy -> Melee -> Jolt -> ...
 // Every step keeps the sentence it came from, so the app can show the proof on hover.
 
-// Node vocabulary. Order matters: energy/resource terms are matched first and cut out of
-// the text so "grenade energy" doesn't also count as "grenade".
+import { linksOf, noteFor, ruleNotes, IMPLIES } from './rules.js?v=1798398095';
+
+// Plain names for the nodes the play loop can show
 const NODES = [
-  ['superEn', 'Super energy', /super (?:energy|regeneration|recharge)/],
-  ['grenadeEn', 'Grenade energy', /grenade (?:ability )?(?:energy|regeneration|recharge)/],
-  ['meleeEn', 'Melee energy', /melee (?:ability )?(?:energy|regeneration|recharge)|(?:recharges?|refunds?) (?:your )?melee/],
-  ['classEn', 'Class ability energy', /class ability (?:energy|regeneration|recharge)/],
-  ['meleeDmg', 'Melee damage', /melee damage/],
-  ['grenadeDmg', 'Grenade damage', /grenade damage/],
-  ['weaponDmg', 'Weapon damage', /weapon damage|damage (?:bonus )?(?:to|for) (?:your )?weapons/],
-  ['abilityEn', 'Ability energy', /ability energy|abilities? (?:recharge|regenerat)/],
-  ['heavy', 'Heavy ammo', /heavy ammo/],
-  ['orb', 'Orb of Power', /orbs? of (?:power|light)/],
-  ['armorCharge', 'Armor Charge', /armor charge/],
-  ['restoration', 'Restoration', /restoration/],
-  ['cure', 'Cure', /\bcure[ds]?\b/],
-  ['heal', 'Healing', /\bheal(?:s|ing|ed)?\b|health/],
-  ['overshield', 'Overshield', /overshield/],
-  ['woven', 'Woven Mail', /woven mail/],
-  ['frostArmor', 'Frost Armor', /frost armor/],
-  ['scorch', 'Scorch', /scorch/],
-  ['ignition', 'Ignition', /ignit/],
-  ['radiant', 'Radiant', /radiant/],
-  ['sunspot', 'Sunspot', /sunspot/],
-  ['firesprite', 'Firesprite', /firesprite/],
-  ['jolt', 'Jolt', /jolt/],
-  ['blind', 'Blind', /blind/],
-  ['amplified', 'Amplified', /amplified/],
-  ['ionic', 'Ionic Trace', /ionic trace/],
-  ['bolt', 'Bolt Charge', /bolt charge/],
-  ['volatile', 'Volatile', /volatile/],
-  ['weaken', 'Weaken', /weaken/],
-  ['suppress', 'Suppress', /suppress/],
-  ['devour', 'Devour', /devour/],
-  ['invis', 'Invisibility', /invisib/],
-  ['breach', 'Void Breach', /void breach/],
-  ['slow', 'Slow', /\bslow(?:s|ed)?\b/],
-  ['freeze', 'Freeze', /freez|frozen/],
-  ['shatter', 'Shatter', /shatter/],
-  ['crystal', 'Stasis Crystal', /stasis crystal|crystals?\b/],
-  ['shard', 'Stasis Shard', /stasis shard/],
-  ['sever', 'Sever', /sever/],
-  ['suspend', 'Suspend', /suspend/],
-  ['unravel', 'Unravel', /unravel/],
-  ['threadling', 'Threadling', /threadling/],
-  ['tangle', 'Tangle', /tangle/],
-  ['transcend', 'Transcendence', /transcend/],
-  ['trance', "Weaver's Trance", /weaver's trance/],
-  ['weave', 'The weave', /\bthe weave\b/],
-  ['grenade', 'Grenade', /\bgrenades?\b/],
-  ['finisher', 'Finisher', /finisher/],
-  ['melee', 'Melee', /\bmelee\b/],
-  // Air dodge (Weavewalk) is its own action, not the class ability
-  ['airDodge', 'Air dodge', /air dodge|dodge while airborne|airborne dodge/],
-  ['classAb', 'Class ability', /class abilit(?:y|ies)|\brift\b|barricade|\bdodge\b/],
-  ['super', 'Super', /\bsuper\b/],
-  ['weapon', 'Weapon kills', /weapon (?:final blows?|kills?|damage)|precision (?:final blows?|hits?|kills?)/],
+  ['superEn', 'Super energy'], ['grenadeEn', 'Grenade energy'], ['meleeEn', 'Melee energy'], ['classEn', 'Class ability energy'], ['abilityEn', 'Ability energy'],
+  ['meleeDmg', 'Melee damage'], ['grenadeDmg', 'Grenade damage'], ['weaponDmg', 'Weapon damage'], ['dmg.super', 'Super damage'], ['dmg.ability', 'Ability damage'], ['dmg.scorch', 'Scorch damage'],
+  ['orb', 'Orb of Power'], ['armorCharge', 'Armor Charge'], ['restoration', 'Restoration'], ['cure', 'Cure'], ['heal', 'Healing'], ['overshield', 'Overshield'], ['woven', 'Woven Mail'], ['frostArmor', 'Frost Armor'],
+  ['resist', 'Damage resistance'], ['reload', 'Reload'], ['handling', 'Handling'], ['explode', 'Explosion'], ['ammo', 'Ammo'], ['boost', 'A longer or stronger effect'],
+  ['scorch', 'Scorch'], ['ignition', 'Ignition'], ['radiant', 'Radiant'], ['sunspot', 'Sunspot'], ['firesprite', 'Firesprite'],
+  ['jolt', 'Jolt'], ['blind', 'Blind'], ['amplified', 'Amplified'], ['ionic', 'Ionic Trace'], ['bolt', 'Bolt Charge'],
+  ['volatile', 'Volatile'], ['weaken', 'Weaken'], ['suppress', 'Suppress'], ['devour', 'Devour'], ['invis', 'Invisibility'], ['breach', 'Void Breach'],
+  ['slow', 'Slow'], ['freeze', 'Freeze'], ['shatter', 'Shatter'], ['crystal', 'Stasis Crystal'], ['shard', 'Stasis Shard'],
+  ['sever', 'Sever'], ['suspend', 'Suspend'], ['unravel', 'Unravel'], ['threadling', 'Threadling'], ['tangle', 'Tangle'], ['transcend', 'Transcendence'],
+  ['stat.melee', 'Melee stat'], ['stat.grenade', 'Grenade stat'], ['stat.class', 'Class stat'], ['stat.super', 'Super stat'], ['stat.weapons', 'Weapons stat'], ['stat.health', 'Health stat'],
+  ['grenade', 'Grenade'], ['finisher', 'Finisher'], ['melee', 'Melee'], ['airDodge', 'Air dodge'], ['classAb', 'Class ability'], ['super', 'Super'], ['weapon', 'Weapon kills'],
 ];
 const LABEL = Object.fromEntries(NODES.map(([id, label]) => [id, label]));
 
@@ -74,69 +32,14 @@ export const STARTS = {
   // Finishers cost no energy: their own action (Colin 2026-12-17), never folded into melee
   finisher: { verb: 'Finish a target', refill: [] },
 };
-const KIND_START = { Grenade: 'grenade', Melee: 'melee', 'Class ability': 'classAb', Super: 'super' };
-
-const SPLIT = /\b(enters?|entering|creating|granting|generating|gaining|causing|applying|creates?|grants?|gives?|applies|apply|causes?|becomes?|become|spawns?|releases?|emits?|leaves?|returns?|regain|regains|recharges?|refunds?|restores?|makes?|inflicts?|triggers?|fires?|unleash(?:es)?|generates?|reduces?|increases?|extends?|refreshes?|increase|boosts?|improves?)\b/;
-
-function nodesIn(text) {
-  let t = ` ${text.toLowerCase()} `;
-  const found = [];
-  for (const [id, , re] of NODES) {
-    const g = new RegExp(re.source, 'g');
-    if (g.test(t)) {
-      found.push(id);
-      t = t.replace(new RegExp(re.source, 'g'), ' ');
-    }
-  }
-  return found;
-}
-
-// Same as nodesIn but in the order they appear in the sentence.
-function nodesOrdered(text) {
-  const t = ` ${text.toLowerCase()} `;
-  const hits = [];
-  let masked = t;
-  for (const [id, , re] of NODES) {
-    const g = new RegExp(re.source, 'g');
-    let m;
-    let first = -1;
-    while ((m = g.exec(masked))) { if (first === -1) first = m.index; }
-    if (first !== -1) {
-      hits.push([first, id]);
-      masked = masked.replace(new RegExp(re.source, 'g'), (x) => ' '.repeat(x.length));
-    }
-  }
-  return hits.sort((a, b) => a[0] - b[0]).map((h) => h[1]);
-}
-
-function sentencesOf(text) {
-  return String(text || '').replace(/\s+/g, ' ').split(/(?<=[.!?])\s+(?=[A-Z[])/).map((s) => s.trim()).filter((s) => s.length > 8);
-}
-
-const ACTIONS = new Set(['grenade', 'melee', 'classAb', 'super', 'weapon', 'finisher', 'airDodge']);
-// "grants either Bolt Charge, Restoration, ... based on your Super": keep only the one for this Super's element
-const EL_GROUP = {
-  arc: ['jolt', 'blind', 'amplified', 'ionic', 'bolt'],
-  solar: ['scorch', 'ignition', 'radiant', 'restoration', 'cure', 'sunspot', 'firesprite'],
-  void: ['volatile', 'weaken', 'suppress', 'devour', 'invis', 'overshield', 'breach'],
-  stasis: ['slow', 'freeze', 'shatter', 'crystal', 'shard', 'frostArmor'],
-  strand: ['sever', 'suspend', 'unravel', 'threadling', 'tangle', 'woven'],
-};
-
 // Spending: "consume your melee energy", "your melee energy is drained", "consume your Shackle Grenade".
-// These are costs, not gains, so they're cut out of the sentence before reading what it makes.
 const RES = { grenade: 'grenadeEn', melee: 'meleeEn', 'class ability': 'classEn', super: 'superEn' };
-const RES_ACTION = { grenadeEn: 'grenade', meleeEn: 'melee', classEn: 'classAb', superEn: 'super' };
 const SPEND_RES = [
   /\b(?:consum\w*|drain\w*|spend\w*|deplet\w*|expend\w*)\s+(?:all\s+(?:of\s+)?)?(?:your\s+)?(?:[a-z']+\s+){0,2}?(grenade|melee|class ability|super)(?:\s+ability)?(?:\s+energy)?/g,
   /\b(?:your\s+)?(grenade|melee|class ability|super)(?:\s+ability)?\s+energy\s+(?:is|are|gets?)\s+(?:drained|consumed|spent|depleted)/g,
 ];
-function cutSpends(lower) {
-  const res = [];
-  let t = lower;
-  for (const re of SPEND_RES) t = t.replace(re, (m, r) => { res.push(RES[r]); return ' '.repeat(m.length); });
-  return { text: t, res: [...new Set(res)] };
-}
+const spendsIn = (sentence) => [...new Set(SPEND_RES.flatMap((re) => [...sentence.toLowerCase().matchAll(re)].map((m) => RES[m[1]])))];
+const sentencesOf = (text) => String(text || '').replace(/\s+/g, ' ').split(/(?<=[.!?])\s+(?=[A-Z[])/).map((x) => x.trim()).filter((x) => x.length > 8);
 // Ability text is split into blocks ("[Grenade] : Hold to charge your Slicewire Grenade..."). A block
 // about an ability you don't have equipped doesn't apply (Colin 2026-12-17): drop it.
 const nameRe = (n) => new RegExp(`\\b${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}s?\\b`, 'i');
@@ -150,84 +53,77 @@ export function applicableText(text, abilities) {
   return keep.join('\n\n');
 }
 
-// pieces: [{name, kind, icon, text}], superElement: 'arc' | 'solar' | ... (optional)
-// abilities: { known: [lowercase names of every grenade/melee/class/super/grapple], equipped: Set }
-export function buildEdges(pieces, superElement = null, abilities = null) {
+const REFILL = { grenadeEn: 'grenade', meleeEn: 'melee', classEn: 'classAb', superEn: 'super' };
+const ABILITIES = ['grenade', 'melee', 'classAb'];
+
+// What the build can do once you press the things you can press. An edge counts when every part of
+// its trigger has happened ("melee kills while amplified" needs both).
+function reachOf(edges, el) {
+  // Transcendence charges from Light and Dark damage, so Prismatic always gets there
+  const reach = new Set([...Object.keys(STARTS), 'always', ...(el === 'prismatic' ? ['transcend'] : [])]);
+  for (let grew = true; grew;) {
+    grew = false;
+    const go = (n) => { if (!reach.has(n)) { reach.add(n); grew = true; } };
+    for (const e of edges) if (e.req.every((part) => part.some((n) => reach.has(n)))) go(e.to);
+    for (const [en, act] of Object.entries(REFILL)) if (reach.has(en)) go(act);
+    if (reach.has('abilityEn')) ABILITIES.forEach(go);
+  }
+  return reach;
+}
+
+// Links come from the notes (js/rules.js), the same ones the play loop card uses. Nothing here
+// guesses from the game text any more (Colin 2026-12-27); a piece without a note links to nothing.
+// pieces: [{ name, names?, kind, icon, text }]. names = extra notes that belong to the piece (class item spirits).
+// ctx: the finished build { el, gren, mel, sup, superEl, weapons, names }. Without it (a piece scored
+// on its own) anything not known yet counts as possible, and the keyword rules stay out.
+export function buildEdges(pieces, superElement = null, abilities = null, ctx = null) {
+  const c = ctx || { superEl: superElement, names: abilities?.equipped || null, known: abilities ? new Set(abilities.known) : null };
   const edges = [];
   const spends = [];
   const seen = new Set();
-  const add = (from, to, p, sentence) => {
-    if (from === to) return;
-    const k = `${from}>${to}>${p.name}`;
+  const add = (l, p, kind) => {
+    if (l.from === l.to) return;
+    const k = `${l.from}>${l.to}>${p.name}`;
     if (seen.has(k)) return;
     seen.add(k);
-    edges.push({ from, to, piece: p.name, kind: p.kind, icon: p.icon, sentence });
+    edges.push({ from: l.from, to: l.to, req: l.req, piece: p.name, kind, icon: p.icon, sentence: l.line });
   };
   for (const p of pieces) {
-    // An ability's own text is triggered by using it; a keyword's glossary text is triggered by the keyword itself.
-    const own = KIND_START[p.kind] || (p.kind === 'Keyword' ? nodesIn(p.name)[0] : null);
+    if (p.kind === 'Keyword') continue; // the rules below cover these
+    for (const n of p.names || [p.name]) for (const l of linksOf(noteFor(n, p.text), c)) add(l, p, p.kind);
     for (const sen of sentencesOf(applicableText(p.text, abilities))) {
-      // "matching your equipped Super damage type" names an element, not the Super
-      const cut = cutSpends(sen.toLowerCase().replace(/(?:matching|matches|match)\s+(?:your\s+)?(?:equipped\s+)?super(?:'s)?(?:\s+(?:damage type|element|subclass))?|(?:element|damage type) of your (?:equipped )?super/g, (m) => ' '.repeat(m.length)));
-      const lower = cut.text;
-      for (const r of cut.res) if (!spends.some((x) => x.piece === p.name && x.res === r)) spends.push({ piece: p.name, kind: p.kind, res: r, sentence: sen });
-      const m = lower.match(SPLIT);
-      let trig = [];
-      let eff = [];
-      if (m) {
-        trig = nodesIn(lower.slice(0, m.index));
-        eff = nodesIn(lower.slice(m.index));
-      } else if (/^(while|when|after|on|defeating|final blows)/.test(lower) && lower.indexOf(',') > 0) {
-        const comma = lower.indexOf(',');
-        trig = nodesIn(lower.slice(0, comma)); eff = nodesIn(lower.slice(comma));
-      } else if (/\b(activate|use|cast|throw|hit|while|when|after|defeat\w*)\b/.test(lower)) {
-        // "Activate your charged melee ... strikes that jolt targets": first thing named is the trigger
-        const ord = nodesOrdered(lower);
-        if (ord.length >= 2) { trig = [ord[0]]; eff = ord.slice(1); }
-      }
-      // "Hold to consume your Shackle Grenade and activate Weaver's Trance": spending the
-      // grenade is using it, so the grenade is the trigger.
-      if (!trig.length && cut.res.length) { trig = cut.res.map((r) => RES_ACTION[r]).filter(Boolean); if (!eff.length) eff = nodesIn(lower); }
-      // An ability's own description: using it is the trigger, everything it names is an effect.
-      if (own && !trig.length) { trig = [own]; if (!eff.length) eff = nodesIn(lower).filter((x) => x !== own); }
-      // Weapon perks: weapon kills are the trigger.
-      if (!trig.length && /^Weapon perk/.test(p.kind || '')) trig = ['weapon'];
-      // "Melee damage from this weapon" is the gun's own melee (swords, glaives), not your melee ability
-      if (/^Weapon perk/.test(p.kind || '') && /this weapon/.test(lower)) trig = ['weapon'];
-      // Dealing melee/grenade damage is using that ability; a damage buff is a payoff, never a trigger
-      trig = [...new Set(trig.map((x) => ({ meleeDmg: 'melee', grenadeDmg: 'grenade', weaponDmg: 'weapon' })[x] || x))];
-      // A Super's own "[Grenade] :" / "[Melee] :" lines are moves inside the Super, so the Super is the trigger
-      if (p.kind === 'Super') trig = [...new Set(trig.map((x) => (['grenade', 'melee', 'classAb', 'airDodge'].includes(x) ? 'super' : x)))];
-      // "increases with your Frost Armor stacks", "based on X": X is a condition, not something made
-      for (const mm of lower.matchAll(/(?:with your|based on(?: your)?|for each|per)\s+([a-z' ]{3,30})/g)) {
-        const cond = nodesIn(mm[1]);
-        eff = eff.filter((x) => !cond.includes(x));
-      }
-      eff = eff.filter((x) => !ACTIONS.has(x)); // you can't "get" a grenade; only its energy
-      // "gain increased stacks of Bolt Charge", "longer duration of X": boosts something, doesn't make it
-      for (const mm of lower.matchAll(/(?:increased|additional|more|extra|bonus|longer)\s+(?:stacks?|duration)\s+(?:of|for|from)\s+([a-z' ]{3,30})/g)) {
-        const boosted = nodesIn(mm[1]);
-        eff = eff.filter((x) => !boosted.includes(x));
-      }
-      if (/\beither\b|based on/.test(lower) && superElement && EL_GROUP[superElement]) {
-        // "jolts, scorches, slows... based on your Super": keep only the Super's element
-        const all = Object.values(EL_GROUP).flat();
-        eff = eff.filter((x) => !all.includes(x) || EL_GROUP[superElement].includes(x));
-      }
-      for (const a of trig) for (const b of eff) add(a, b, p, sen);
-      // Spending buys something: "consume your melee energy and enter the weave" = melee energy -> the weave
-      for (const r of cut.res) if (!trig.includes(RES_ACTION[r])) for (const b of eff) add(r, b, p, sen);
+      for (const r of spendsIn(sen)) if (!spends.some((x) => x.piece === p.name && x.res === r)) spends.push({ piece: p.name, kind: p.kind, res: r, sentence: sen });
     }
+  }
+  edges.unfed = [];
+  if (ctx) {
+    const kw = (name) => pieces.find((p) => p.kind === 'Keyword' && p.name.toLowerCase() === name);
+    for (const r of ruleNotes()) {
+      const g = kw(r.kw);
+      for (const l of linksOf(r, c)) add({ ...l, line: r.links[0].guess ? `${r.short} ${r.links[0].guess}` : g?.text || r.short }, { name: g?.name || r.name, icon: g?.icon || '' }, 'Keyword');
+    }
+    const NODE_OF = { ignite: 'ignition', orb: 'orb', charge: 'armorCharge' };
+    for (const [from, tos] of Object.entries(IMPLIES)) for (const to of tos) {
+      if (/[.]/.test(to) || (to === 'charge' && !edges.some((e) => e.from === 'armorCharge'))) continue;
+      const f = NODE_OF[from] || from; const g = kw(from) || kw(to);
+      add({ from: f, to: NODE_OF[to] || to, req: [[f]], line: g?.text || '' }, { name: g?.name || LABEL[f] || f, icon: g?.icon || '' }, 'Keyword');
+    }
+    // Drop what never happens in this build, and remember it
+    const reach = reachOf(edges, c.el);
+    const dead = edges.filter((e) => !e.req.every((part) => part.some((n) => reach.has(n))) || !reach.has(e.from));
+    const live = edges.filter((e) => !dead.includes(e));
+    edges.length = 0; edges.push(...live);
+    edges.unfed = dead.filter((e) => e.kind !== 'Keyword' && !live.some((x) => x.piece === e.piece));
+    edges.reach = reach;
   }
   edges.spends = spends;
   return edges;
 }
 
 // Walk outward from each action, keep the best chains.
-export function buildChains(pieces, { maxDepth = 7, superElement = null, abilities = null } = {}) {
-  const edges = buildEdges(pieces, superElement, abilities);
+export function buildChains(pieces, { maxDepth = 7, superElement = null, abilities = null, ctx = null } = {}) {
+  const edges = buildEdges(pieces, superElement, abilities, ctx);
   // Energy refills its ability: that's how one action leads into the next.
-  const REFILL = { grenadeEn: 'grenade', meleeEn: 'melee', classEn: 'classAb', superEn: 'super' };
   for (const [en, act] of Object.entries(REFILL)) {
     if (edges.some((e) => e.to === en)) edges.push({ from: en, to: act, piece: '', kind: 'refill', icon: '', sentence: '' });
   }
@@ -293,43 +189,30 @@ export const nodeLabel = (id) => LABEL[id] || id;
 // "unfed": a piece whose trigger never happens in this build (e.g. needs Suppress, nothing suppresses).
 // "deadEnds": something the build makes that nothing uses (e.g. melee energy, but the melee sets nothing off).
 const PAYOFF = new Set(['heal', 'restoration', 'cure', 'overshield', 'frostArmor', 'woven', 'weaponDmg', 'meleeDmg', 'grenadeDmg',
-  'radiant', 'invis', 'superEn', 'heavy', 'armorCharge', 'amplified', 'transcend']);
-export function analyzeLoop(pieces, { superElement = null, abilities = null } = {}) {
-  const edges = buildEdges(pieces, superElement, abilities);
-  const REFILL = { grenadeEn: 'grenade', meleeEn: 'melee', classEn: 'classAb', superEn: 'super' };
+  'radiant', 'invis', 'superEn', 'ammo', 'armorCharge', 'amplified', 'transcend', 'resist', 'reload', 'handling', 'explode', 'boost']);
+export function analyzeLoop(pieces, { superElement = null, abilities = null, ctx = {} } = {}) {
+  const edges = buildEdges(pieces, superElement, abilities, ctx);
   const all = [...edges];
   for (const [en, act] of Object.entries(REFILL)) all.push({ from: en, to: act, piece: '', refill: true });
-  all.push({ from: 'abilityEn', to: 'grenade', piece: '', refill: true }, { from: 'abilityEn', to: 'melee', piece: '', refill: true }, { from: 'abilityEn', to: 'classAb', piece: '', refill: true });
+  for (const act of ABILITIES) all.push({ from: 'abilityEn', to: act, piece: '', refill: true });
   const out = new Map();
   for (const e of all) { if (!out.has(e.from)) out.set(e.from, []); out.get(e.from).push(e); }
-  // what actually happens when you play: start from the things you press
-  const reach = new Set(Object.keys(STARTS));
-  const queue = [...reach];
-  while (queue.length) {
-    const n = queue.shift();
-    for (const e of out.get(n) || []) if (!reach.has(e.to)) { reach.add(e.to); queue.push(e.to); }
-  }
+  const reach = edges.reach;
   // pieces with effects whose triggers never come up
-  const byPiece = new Map();
-  for (const e of edges) { if (!byPiece.has(e.piece)) byPiece.set(e.piece, []); byPiece.get(e.piece).push(e); }
-  const unfed = [];
-  for (const [piece, es] of byPiece) {
-    if (es.some((e) => reach.has(e.from))) continue;
-    const p = pieces.find((x) => x.name === piece);
-    if (!p || p.kind === 'Keyword') continue;
-    const needs = [...new Set(es.map((e) => e.from))];
-    unfed.push({ piece, kind: p.kind, icon: p.icon, needs, sentence: es[0].sentence });
-  }
+  const unfed = [...new Set(edges.unfed.map((e) => e.piece))].map((piece) => {
+    const es = edges.unfed.filter((e) => e.piece === piece); const p = pieces.find((x) => x.name === piece);
+    return { piece, kind: p?.kind, icon: p?.icon, needs: [...new Set(es.map((e) => e.from))], sentence: es[0].sentence };
+  });
   // things you make that lead nowhere
   const actionLeads = (act) => (out.get(act) || []).some((e) => !e.refill);
   const deadEnds = [];
   for (const n of reach) {
-    if (STARTS[n] || PAYOFF.has(n)) continue;
+    if (STARTS[n] || n === 'always' || PAYOFF.has(n) || /[.]/.test(n)) continue;
     if (REFILL[n]) { if (!actionLeads(REFILL[n])) deadEnds.push({ node: n, why: `your ${LABEL[REFILL[n]]} doesn't set anything else off` }); continue; }
     if (n === 'abilityEn') continue;
     if (!(out.get(n) || []).length) deadEnds.push({ node: n, why: 'nothing in the build uses it' });
   }
-  const chains = buildChains(pieces, { superElement, abilities });
+  const chains = buildChains(pieces, { superElement, abilities, ctx });
   const loops = chains.filter((c) => c.loops).length;
   const usefulReach = [...reach].filter((n) => !STARTS[n]).length;
   const score = loops * 5 + usefulReach * 0.6 - unfed.length * 3 - deadEnds.length * 1.5;
@@ -342,36 +225,28 @@ const SURVIVE = new Set(['heal', 'restoration', 'cure', 'overshield', 'woven', '
 const JOB_NODES = {
   adclear: ['jolt', 'volatile', 'ignition', 'scorch', 'unravel', 'threadling', 'shatter', 'sunspot', 'tangle', 'suspend', 'firesprite', 'freeze', 'blind'],
   survival: [...SURVIVE],
-  dps: ['weaponDmg', 'radiant', 'weaken', 'superEn', 'amplified', 'meleeDmg', 'grenadeDmg', 'heavy'],
+  dps: ['weaponDmg', 'radiant', 'weaken', 'superEn', 'amplified', 'meleeDmg', 'grenadeDmg', 'ammo'],
 };
 const EN_RES = { grenadeEn: 'grenade', meleeEn: 'melee', classEn: 'classAb' };
 const verbPhrase = (n) => ({ grenade: 'throw your grenade', melee: 'hit your melee', classAb: 'use your class ability', super: 'cast your Super', weapon: 'get weapon kills', finisher: 'finish a target', airDodge: 'air dodge' })[n] || `use ${nodeLabel(n)}`;
 // pieces as for buildChains; exoticName: the exotic armor piece's name; jobs: { dps, adclear, survival }
-export function judgeBuild(pieces, { superElement = null, abilities = null, exoticName = '', jobs = null, chains = null } = {}) {
-  const edges = buildEdges(pieces, superElement, abilities);
-  chains = chains || buildChains(pieces, { superElement, abilities });
+export function judgeBuild(pieces, { superElement = null, abilities = null, exoticName = '', jobs = null, chains = null, ctx = {} } = {}) {
+  const edges = buildEdges(pieces, superElement, abilities, ctx);
+  chains = chains || buildChains(pieces, { superElement, abilities, ctx });
   const real = (c) => new Set(c.steps.flatMap((st) => st.via.map((v) => v.piece)).filter((n) => { const p = pieces.find((x) => x.name === n); return p && p.kind !== 'Keyword'; }));
   // Engine: the loop with the most distinct real pieces (keyword glossaries don't count as pieces)
   const loops = chains.filter((c) => c.loops).map((c) => ({ c, pieces: real(c) })).sort((a, b) => b.pieces.size - a.pieces.size || b.c.steps.length - a.c.steps.length);
   const eng = loops[0] && loops[0].pieces.size >= 2 ? loops[0] : null;
   const engineNodes = eng ? new Set([eng.c.start, ...eng.c.steps.map((st) => st.to)]) : new Set();
   // What the build actually reaches when you play
-  const out = new Map();
-  for (const e of edges) { if (!out.has(e.from)) out.set(e.from, []); out.get(e.from).push(e); }
-  const reach = new Set(Object.keys(STARTS));
-  const q = [...reach];
-  for (const [en, act] of Object.entries(EN_RES)) if (!out.has(en)) out.set(en, []);
-  while (q.length) {
-    const n = q.shift();
-    const nexts = [...(out.get(n) || []).map((e) => e.to), ...(EN_RES[n] ? [EN_RES[n]] : []), ...(n === 'abilityEn' ? ['grenade', 'melee', 'classAb'] : [])];
-    for (const t of nexts) if (!reach.has(t)) { reach.add(t); q.push(t); }
-  }
+  const reach = edges.reach;
   // Exotic role
   const exEdges = edges.filter((e) => e.piece === exoticName && reach.has(e.from));
   let exotic = { role: 'unused', edge: null };
   if (eng && [...eng.pieces].includes(exoticName)) exotic = { role: 'core', edge: eng.c.steps.find((st) => st.via.some((v) => v.piece === exoticName)) };
   else {
-    const feeds = exEdges.find((e) => engineNodes.has(e.from) || engineNodes.has(e.to));
+    const refills = [...engineNodes].some((n) => EN_RES[n]);
+    const feeds = exEdges.find((e) => engineNodes.has(e.from) || engineNodes.has(e.to) || (e.to === 'abilityEn' && refills));
     const survives = exEdges.find((e) => SURVIVE.has(e.to) || JOB_NODES.dps.includes(e.to));
     if (feeds) exotic = { role: 'support', edge: feeds };
     else if (survives || exEdges.length) exotic = { role: 'weak', edge: survives || exEdges[0] };
