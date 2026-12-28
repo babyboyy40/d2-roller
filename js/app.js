@@ -4,27 +4,27 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1798434995';
-import { loadManifest } from './manifest.js?v=1798434995';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1798434995';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1798434995';
-import { GOALS, goalProfile } from './goals.js?v=1798434995';
-import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1798434995';
-import { weeklyGMActivities } from './weekly.js?v=1798434995';
-import { loadExoticModes } from './exoticmode.js?v=1798434995';
-import { loadPatterns } from './patterns.js?v=1798434995';
-import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1798434995';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1798434995';
-import { applyBuild } from './equip.js?v=1798434995';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1798434995';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1798434995';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1798434995';
-import { fullText } from './manifest.js?v=1798434995';
-import { buildName, buildTagline } from './naming.js?v=1798434995';
-import { writeCard, rollFrom } from './playcard.js?v=1798434995';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1798434995';
-import { readBuilds, loadList, saveList, ownedNames, filterBuilds, exoticChoices, toForced, sourceOf, DEFAULT_SOLID_FILTERS } from './solid.js?v=1798434995';
-import { initTooltips, initSplitters, cardLayout, enableCardDrag } from './layout.js?v=1798434995';
+} from './bungie.js?v=1798435601';
+import { loadManifest } from './manifest.js?v=1798435601';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1798435601';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1798435601';
+import { GOALS, goalProfile } from './goals.js?v=1798435601';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1798435601';
+import { weeklyGMActivities } from './weekly.js?v=1798435601';
+import { loadExoticModes } from './exoticmode.js?v=1798435601';
+import { loadPatterns } from './patterns.js?v=1798435601';
+import { loadArtifact, pickArtifactPerks, placeArtifactPerks } from './artifact.js?v=1798435601';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1798435601';
+import { applyBuild } from './equip.js?v=1798435601';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1798435601';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1798435601';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1798435601';
+import { fullText } from './manifest.js?v=1798435601';
+import { buildName, buildTagline } from './naming.js?v=1798435601';
+import { writeCard, rollFrom } from './playcard.js?v=1798435601';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1798435601';
+import { readBuilds, loadList, saveList, ownedNames, filterBuilds, exoticChoices, assembleBuild, exoticInTheWay, DEFAULT_SOLID_FILTERS } from './solid.js?v=1798435601';
+import { initTooltips, initSplitters, cardLayout, enableCardDrag } from './layout.js?v=1798435601';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -74,6 +74,7 @@ function setView(view) {
   if (view === state.view) return;
   state.parked[state.view] = { build: state.build, fashion: state.fashion };
   state.view = view;
+  document.body.dataset.view = view;
   ({ build: state.build, fashion: state.fashion } = state.parked[view] || { build: null, fashion: null });
   if (!state.inv) return;
   if (isSolid() && state.build && !state.build.solid) state.build = null;
@@ -210,6 +211,8 @@ function rollIfNeeded(isOpen) {
   const b = state.build;
   const ids = new Set(state.inv.items.map((i) => i.id));
   if (isSolid() && (!state.solid.loaded || !state.solid.list)) return; // no list yet: the screen says so
+  // A posted build depends only on the post and your gear, so it's always put together fresh
+  if (isSolid()) { if (!b?.posted || solidRow()) rerollSolid(); return; }
   const stillValid = b && b.charId === state.charId && ids.has(b.exoticId) &&
     Object.values(b.weapons || {}).every((id) => ids.has(id));
   if (isOpen || !stillValid) reroll();
@@ -260,7 +263,7 @@ function playCardHtml(b) {
       ${c.icons ? `<div class="pc-row">${c.icons.map(([k, t]) => `<div>${ic(k, 'pc-big')}<span>${esc(t)}</span></div>`).join('')}</div>` : ''}
       ${c.bullets.map((x) => `<section class="${x.fit || x.bad ? 'pc-fit' : ''}"><h4>${esc(x.h)}${x.n ? `<span>${esc(x.n)}</span>` : ''}</h4><ul>${x.lines.map(line).join('')}</ul>${x.why.length ? whyHtml(x.why) : ''}</section>`).join('')}
       <details class="pc-rest"><summary>Everything else (${c.rest.length} piece${c.rest.length === 1 ? '' : 's'})</summary><ul>${c.rest.map((r) => `<li><details><summary><b>${esc(r.n)}</b> ${esc(r.t)}${r.raw ? ' <em>game text, no note yet</em>' : ''}</summary>${r.key && roll.text(r.key) ? `<div class="pc-proof">${ic(r.key)}<p>“${esc(tidy(roll.text(r.key)))}”</p></div>` : ''}${roll.why?.[r.key] ? `<p class="pc-why"><b>Picked because</b> ${dot(esc(roll.why[r.key]))}</p>` : ''}</details></li>`).join('')}</ul></details>
-      <p class="pc-why">${b.solid ? `The pieces come from ${esc(b.solid.author || 'the posted')}${b.solid.author ? '\'s' : ''} build. The roller only picked your copies, the stat mods and a stand-in for anything you don't have.` : b.why ? `Every pick is part luck: random among the best few matches.${b.rollCount > 1 ? ` This roll beat ${b.rollCount - 1} others on the roller's own loop score.` : ''}` : 'This roll is from before the roller saved its reasons. Reroll to see them.'}</p>
+      <p class="pc-why">${b.why ? `Every pick is part luck: random among the best few matches.${b.rollCount > 1 ? ` This roll beat ${b.rollCount - 1} others on the roller's own loop score.` : ''}` : 'This roll is from before the roller saved its reasons. Reroll to see them.'}</p>
     </div>`;
 }
 
@@ -274,6 +277,7 @@ async function refreshArtifact() {
 
 // Artifact perks that fit the build (weapon types for champion mods, elements, keywords)
 function addArtifact(b) {
+  if (b?.solid) { b.artifact = placeArtifactPerks(state.artifactDef, state.manifest, b.solid.artifact); return; }
   if (!state.artifactDef || !b) return;
   const byIdW = (id) => state.inv.items.find((x) => x.id === id);
   const weapons = ['kinetic', 'energy', 'power'].map((k) => byIdW(b.weapons?.[k])).filter(Boolean)
@@ -281,15 +285,14 @@ function addArtifact(b) {
   // Champions your weapons already stun on their own (intrinsic, e.g. Bastion = Unstoppable)
   const covered = {};
   for (const w of weapons) { const c = ['', 'barrier', 'overload', 'unstoppable'][w.breaker]; if (c && !covered[c]) covered[c] = w.name; }
-  const listed = b.solid ? { forcePerks: b.solid.artifact || [], forceWhy: `it's in ${b.solid.author || 'the posted'}${b.solid.author ? '\'s' : ''} build` } : { forcePerks: forcedBuild()?.artifact || forcedBuild()?.championPerks || [] };
-  try { b.artifact = pickArtifactPerks(state.artifactDef, state.manifest, { weapons, covered, kitText: b.kitText || '', element: b.element, live: b.live, gm: gmArgs(), ...listed }); }
+  try { b.artifact = pickArtifactPerks(state.artifactDef, state.manifest, { weapons, covered, kitText: b.kitText || '', element: b.element, live: b.live, gm: gmArgs(), forcePerks: forcedBuild()?.artifact || forcedBuild()?.championPerks || [] }); }
   catch (e) { console.warn('artifact pick', e); }
 }
 
 // Boss weapon-fit table from the simulator thread (data/sim/encounter-weapons.json)
 let encWeapons = null;
 loadExoticModes(); // community PvE/PvP exotic lean (data/exotic-modes.json); unknown = neutral
-fetch('./data/sim/encounter-weapons.json?v=1798434995').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
+fetch('./data/sim/encounter-weapons.json?v=1798435601').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
 const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function bossFit(actName, encName) {
   if (!encWeapons) return null;
@@ -301,7 +304,7 @@ function bossFit(actName, encName) {
 
 // Solo Master dungeon picks from the simulator thread (data/sim/solo-dungeons.json)
 let soloData = null;
-fetch('./data/sim/solo-dungeons.json?v=1798434995').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
+fetch('./data/sim/solo-dungeons.json?v=1798435601').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
 const SIM_TYPE_NAME = { pulse: ['Pulse Rifle'], sniper: ['Sniper Rifle'], linearfusion: ['Linear Fusion Rifle'], rocket: ['Rocket Launcher'], sword: ['Sword'], bow: ['Combat Bow'], glaive: ['Glaive'], machinegun: ['Machine Gun'], fusion: ['Fusion Rifle'], handcannon: ['Hand Cannon'], smg: ['Submachine Gun'], auto: ['Auto Rifle'], scout: ['Scout Rifle'], shotgun: ['Shotgun'], sidearm: ['Sidearm'], trace: ['Trace Rifle'], grenadelauncher: ['Grenade Launcher'], heavysniper: ['Sniper Rifle'], heavybow: ['Combat Bow'], heavytrace: ['Trace Rifle'], heavyfusion: ['Fusion Rifle'] };
 const SIM_TYPE_LABEL = (t) => (SIM_TYPE_NAME[t] ? (t.startsWith('heavy') ? 'Heavy ' : '') + SIM_TYPE_NAME[t][0] : t);
 function soloDungeon(actName) { return soloData?.dungeons?.find((d) => fold(d.name) === fold(actName)) || null; }
@@ -355,15 +358,12 @@ function solidMatches() {
 function rollSolid(row) {
   state.solid.error = '';
   try {
-    if (!row) { state.build = null; state.fashion = null; storeBuild(); return; }
+    state.fashion = null; // the post has no shader or ornaments, so nothing is picked
+    storeFashion();
+    if (!row) { state.build = null; storeBuild(); return; }
     state.solid.id = row.id;
     setLocal('solidId', row.id);
-    state.build = rollBuild({
-      inv: state.inv, manifest: state.manifest, charId: state.charId, score: state.score,
-      filters: { ...DEFAULT_FILTERS, excludeTypes: [] },
-      statPriority: state.statPriority, statFocus: state.statFocus, forced: toForced(row),
-    });
-    state.build.solid = sourceOf(row);
+    state.build = assembleBuild({ row, inv: state.inv, manifest: state.manifest, charId: state.charId, score: state.score });
     addArtifact(state.build);
     storeBuild();
   } catch (e) {
@@ -371,12 +371,11 @@ function rollSolid(row) {
     state.build = null;
     state.solid.error = e.message;
   }
-  rerollFashion();
 }
-// Same build again (your gear, character or stat order changed), or the top match if there is none
+const solidRow = () => state.solid.list?.builds.find((r) => r.id === state.solid.id);
+// Same build again (your gear or character changed), or the top match if there is none
 function rerollSolid() {
-  const rows = onWarlock() ? state.solid.list?.builds || [] : [];
-  rollSolid(rows.find((r) => r.id === state.solid.id) || (onWarlock() ? solidMatches()[0] : null));
+  rollSolid(onWarlock() ? solidRow() || solidMatches()[0] : null);
 }
 function solidGo(where) {
   const rows = onWarlock() ? solidMatches() : [];
@@ -517,6 +516,97 @@ function solidMeta(b) {
   const i = rows.findIndex((r) => r.id === s.id);
   const a = (href, label) => (href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${label}</a>` : '');
   return `<div class="so-meta">${i >= 0 ? `<b>${i + 1} of ${rows.length}</b>` : ''}<span>by ${esc(s.author || 'unknown')}</span><span>${esc(s.date || '')}</span>${(s.tags || []).map((t) => `<span class="so-tag">${esc(t)}</span>`).join('')}${a(s.video, 'Video')}${a(s.dim, 'DIM')}${a(s.page, 'builders.gg')}</div>`;
+}
+// The Solid Builds screen: the post and nothing else. No play loop, stat order, weapon mods or fashion,
+// because those are the app's ideas, not the creator's.
+function renderSolidBuild(el, b) {
+  const M = state.manifest.items;
+  const byId = new Map(state.inv.items.map((i) => [i.id, i]));
+  const exotic = byId.get(b.exoticId);
+  const p = b.posted;
+  const tip = (hash, name, kind, note) => `data-tip-name="${esc(name)}" data-tip-kind="${esc(kind)}${note ? ` · ${esc(note)}` : ''}" data-tip-text="${esc(hash ? fullText(state.manifest, hash) : '')}" data-tip-el="${esc(b.element)}"`;
+  const no = (note) => (note ? `<em class="so-no">${esc(note)}</em>` : '');
+  const KIND = { supers: 'Super', grenades: 'Grenade', melee: 'Melee', class_abilities: 'Class ability', movement: 'Movement', aspects: 'Aspect', fragments: 'Fragment' };
+  const plugs = (list, size) => `<div class="plugs ${size}">${list.map((x) => `<div class="plug ${x.kind === 'supers' ? 'super' : ''} ${x.missing ? 'so-miss' : ''}" ${tip(x.hash, x.name, KIND[x.kind], x.missing)}>${icon(M[x.hash]?.icon, 'plug-img')}<span>${esc(x.name)}${no(x.missing)}</span></div>`).join('')}</div>`;
+  const gun = (g) => {
+    const w = byId.get(g.id);
+    const d = w?.def || M[g.hash];
+    const el2 = DAMAGE[w?.damage || d?.dmg] || '';
+    const ammo = AMMO[d?.ammo];
+    const parts = w ? weaponParts(w) : null;
+    const traits = parts ? [...(w.exotic && parts.frame ? [parts.frame] : []), ...parts.traits].slice(0, 2) : [];
+    return `<div class="wtile2 ${w ? '' : 'so-miss'}" style="--el: var(--${esc(el2 || 'gold')})">
+      <div class="wt2-ic" ${w ? `data-tip-name="${esc(w.name)}" data-tip-kind="${esc(weaponTip(w, state.manifest).kind)}" data-tip-text="${esc(weaponTip(w, state.manifest).text)}" data-tip-el="${esc(el2)}"` : tip(g.hash, g.name, d?.typeName || 'Weapon', "you don't have one to use")}>${icon(d?.icon)}</div>
+      <div class="wt2-info">
+        <div class="wt2-name">${esc(g.name)}${d?.tier === 6 ? '<span class="wt2-ex">Exotic</span>' : ''}</div>
+        <div class="wt2-type">${ammo ? `<img class="wt2-ammo" src="https://www.bungie.net/img/destiny_content/ammo_types/${ammo.toLowerCase()}.png" alt="${ammo}" title="${ammo} ammo">` : ''}<span class="dmg ${esc(el2)}">${esc(el2 ? el2[0].toUpperCase() + el2.slice(1) : '')}</span> ${esc(d?.typeName || '')}</div>
+      </div>
+      <div class="wt2-perks">${w ? traits.map((t) => `<span class="wperk" ${tip(t.hash, t.name, 'On your copy')}>${icon(t.icon, 'wp-img')}<span>${esc(t.name)}</span></span>`).join('') : no('not owned')}</div>
+    </div>`;
+  };
+  const armorRow = (bk) => {
+    const a = byId.get(b.armor[bk]);
+    const list = p.mods[bk] || [];
+    if (!a && !list.length) return '';
+    return `<div class="armor-row">
+      <div class="row">${a ? icon(a.def.icon) : ''}<div class="grow"><div class="name">${esc(SLOT_NAMES[bk])}${a ? `: ${esc(a.name)}${a.exotic ? ' ★' : ''}` : ' <span class="muted">keeps what you\'re wearing</span>'}</div></div></div>
+      <div class="modtiles">${list.map((m) => `<div class="modtile ${m.changed ? 'new' : ''} ${m.missing ? 'so-miss' : ''}" ${tip(m.hash, m.name, `Armor mod${m.cost ? ` · ${m.cost} energy` : ''}`, m.missing)}><div class="mt-icon">${icon(m.icon, 'mt-img')}${m.cost ? `<b class="cost">${m.cost}</b>` : ''}</div><div class="mt-name">${esc(m.name)}${no(m.missing)}</div></div>`).join('')}</div></div>`;
+  };
+  const art = b.artifact;
+  const cards = {
+    summary: '',
+    subclass: `<div class="card subclass-card ${esc(b.element)}" style="${b.art ? `--sc-art:url('https://www.bungie.net${esc(b.art)}')` : ''}">
+      <div class="sc-head"><span class="kicker">Subclass</span> <span class="title sm">${esc(b.subclass.name)}</span></div>
+      <div class="sc-super">${plugs(p.abilities.filter((x) => x.kind === 'supers'), 'sc-grid')}</div>
+      <div class="label">Aspects</div>${plugs(p.aspects, 'lg sc-grid')}
+      <div class="label">Abilities</div>${plugs(p.abilities.filter((x) => x.kind !== 'supers'), 'sc-grid')}
+      <div class="label">Fragments</div>${plugs(p.fragments, 'sc-grid')}
+    </div>`,
+    weapons: `<div class="card"><div class="kicker">Weapons</div>${p.guns.map(gun).join('')}</div>`,
+    links: b.solid.why ? `<div class="card solid-why"><div class="kicker">From the creator (summary)</div><p>${esc(b.solid.why)}</p></div>` : '',
+    artifact: art ? `<div class="card artifact-card">
+      <div class="kicker">Artifact perks</div>
+      <div class="so-art">${art.perks.map((x) => `<div class="art-perk ${x.missing ? 'so-miss' : ''}" ${tip(x.hash, x.name, 'Artifact perk', x.missing ? 'not on your artifact' : '')}>${icon(x.icon, 'art-img')}<span>${esc(x.name)}${no(x.missing ? 'not on yours' : '')}</span></div>`).join('')}</div>
+    </div>` : '',
+    armor: `<div class="card">
+      <div class="kicker">Armor, set bonuses & mods</div>
+      ${ARMOR_BUCKETS.map(armorRow).join('')}
+      <div class="label">Set bonuses</div>
+      ${p.sets.map((s) => `<div class="set"><b>${esc(s.name)}</b> <span class="muted">${s.want} pc</span> ${s.pieces < s.want ? no(`you have ${s.pieces} of ${s.want}`) : ''}
+        ${s.perks.map((x) => `<div class="setperk ${x.active ? 'on' : ''}"><span>${x.count}pc</span> <b>${esc(x.name)}</b> ${esc(x.desc)}</div>`).join('')}</div>`).join('')}
+      <button class="big wide" id="apply-mods">Apply mods only (${b.mods.length})</button>
+    </div>`,
+  };
+  const order = cardLayout(Object.keys(cards));
+  const slot = (k) => `<div class="slot" data-card="${k}">${cards[k] ? `<div class="grip" title="Drag to move this card">⠿</div>${cards[k]}` : ''}</div>`;
+  el.innerHTML = `
+    <div class="build-bar ${esc(b.element)} ${exotic?.def.shot ? 'has-shot' : ''} slot-${esc(String(b.exoticSlot).toLowerCase())}" style="${exotic?.def.shot ? `--ex-shot:url('https://www.bungie.net${esc(exotic.def.shot)}')` : ''}">
+      <div class="bb-top">${solidMeta(b)}
+        <div class="bb-meta">Warlock · ${esc(b.elementLabel)} <span class="bb-ex" ${tip(exotic?.hash, b.exoticName, `${b.exoticSlot} exotic`)}>◆ ${esc(b.exoticName)}</span></div>
+      </div>
+      <div class="bb-main">
+        <div class="bb-name"><div class="build-name">${esc(titleOf(b))}</div></div>
+        <div class="bar-actions">
+          <button class="act act-save" id="save-top" title="Save this build to the Saved tab">Save</button>
+          <button class="act act-equip" id="equip-top">Equip</button>
+          <div class="so-go">${[['back', 'Back', 'Previous build'], ['random', 'Random', 'Jump to any build in the list'], ['next', 'Next', 'Next build in the list']].map(([k, label, t]) => `<button class="act act-reroll" data-so-go="${k}" title="${t}">${label}</button>`).join('')}</div>
+        </div>
+      </div>
+    </div>
+    <div class="build-cols">
+      <div class="build-a" data-col="a">${order.a.map(slot).join('')}</div>
+      <div class="build-b" data-col="b">${order.b.map(slot).join('')}</div>
+    </div>
+    <div class="actions">
+      <button class="primary big" id="equip">Equip</button>
+      <button class="big" data-so-go="next">Next build</button>
+    </div>
+    <p class="muted small center">Equip works in orbit or a social space only.</p>
+    <div id="equip-log" class="log" hidden></div>`;
+  enableCardDrag(el);
+  blendShot(el.querySelector('.build-bar.has-shot'), exotic?.def.shot);
+  for (const t of el.querySelectorAll('[data-so-go]')) t.onclick = () => solidGo(t.dataset.soGo);
+  wireBuildActions(b);
 }
 const titleOf = (b) => b?.solid?.name || buildName(b);
 
@@ -802,7 +892,7 @@ function renderBuild() {
   $('#open-filters').textContent = isSolid() ? '☰ Builds' : n ? `☰ Filters (${n})` : '☰ Filters';
   const b = state.build;
   if (!state.inv) return;
-  if (isSolid() && (!b || !state.solid.list)) { renderSolidEmpty(el); return; }
+  if (isSolid()) { if (b?.posted && state.solid.list) renderSolidBuild(el, b); else renderSolidEmpty(el); return; }
   if (!b) {
     el.innerHTML = `<div class="card center"><p>No build fits these filters.</p><button id="reroll" class="big">Try again</button></div>`;
     $('#reroll').onclick = () => { reroll(); renderBuild(); renderFashion(); };
@@ -840,7 +930,7 @@ function renderBuild() {
     const heavy = w.bucket === BUCKETS.power;
     const special = /Sniper|Shotgun|Fusion|Glaive|Grenade Launcher|Trace/.test(t) && !heavy;
     let prefs;
-    const pvp = state.filters.mode === 'pvp' && !isSolid();
+    const pvp = state.filters.mode === 'pvp';
     if (pvp && !heavy) prefs = ['anti-flinch', 'ballistics', 'targeting', 'counterbalance', 'quick access'];
     else if (heavy || (encJob === 'dps' && special)) prefs = ['backup mag', 'adept mag', 'abundant ammo', 'enhanced reload', 'synergy'];
     else if (special) prefs = ['backup mag', 'adept mag', 'abundant ammo', 'quick access', 'enhanced reload'];
@@ -982,8 +1072,7 @@ function renderBuild() {
       <div class="kicker">Weapons</div>
       ${weaponRow('kinetic')}${weaponRow('energy')}${weaponRow('power')}
     </div>`,
-    // A posted build shows its creator's notes here, when there are any
-    links: b.solid ? (b.solid.why ? `<div class="card solid-why"><div class="kicker">From the creator (summary)</div><p>${esc(b.solid.why)}</p></div>` : '') : `<div class="card"><div class="lk-top"><div class="kicker">How it links</div>${b.links?.some((l) => l.items) ? `<button id="lk-makers" class="mini-switch ${getLocal('showMakers', false) ? 'on' : ''}" title="Highlight the core pieces: the ones in chains that loop back" aria-pressed="${getLocal('showMakers', false)}"><i></i>Core</button>` : ''}</div>${linksHtml || '<p class="muted small">No shared keywords this roll.</p>'}</div>`,
+    links: `<div class="card"><div class="lk-top"><div class="kicker">How it links</div>${b.links?.some((l) => l.items) ? `<button id="lk-makers" class="mini-switch ${getLocal('showMakers', false) ? 'on' : ''}" title="Highlight the core pieces: the ones in chains that loop back" aria-pressed="${getLocal('showMakers', false)}"><i></i>Core</button>` : ''}</div>${linksHtml || '<p class="muted small">No shared keywords this roll.</p>'}</div>`,
     artifact: b.artifact ? `
     <div class="card artifact-card">
       <div class="kicker">Artifact · ${esc(b.artifact.name)}</div>
@@ -1010,14 +1099,14 @@ function renderBuild() {
   el.innerHTML = `
     <div class="build-bar ${esc(b.element)} ${exotic?.def.shot ? 'has-shot' : ''} slot-${esc(String(b.exoticSlot || '').toLowerCase())}" style="${exotic?.def.shot ? `--ex-shot:url('https://www.bungie.net${esc(exotic.def.shot)}')` : ''}">
       <div class="bb-top">
-        ${b.solid ? solidMeta(b) : `<div class="modetabs" role="tablist">
+        <div class="modetabs" role="tablist">
           <button class="${state.filters.mode !== 'pvp' && !gmState().on ? 'on' : ''}" data-mode="pve">PvE</button>
           <button class="gm ${state.filters.mode !== 'pvp' && gmState().on ? 'on' : ''}" data-mode="gm" data-tip-name="Grandmaster" data-tip-kind="PvE, GM difficulty" data-tip-text="Scores rolls against GM fights: tanky adds, champions and this week's surges. Pick the activity or set the toggles.">GM</button>
           <button class="${state.filters.mode === 'pvp' ? 'on' : ''}" data-mode="pvp">PvP</button>
         </div>
         <div class="goaltabs" role="tablist" aria-label="Build goal">
           ${GOALS.map((g) => `<button class="${(state.filters.goal || 'all') === g.id ? 'on' : ''}" data-goal="${g.id}" data-tip-name="${esc(g.label)}" data-tip-kind="Build goal" data-tip-text="${esc(g.tip)}">${esc(g.label)}</button>`).join('')}
-        </div>`}
+        </div>
         <div class="bb-meta">${esc(state.inv.characters.find((c) => c.id === b.charId)?.className || '')} · ${esc(b.elementLabel)}
           <span class="bb-ex" data-tip-name="${esc(b.exoticName)}" data-tip-kind="${esc(b.exoticSlot)} exotic" data-tip-text="${esc(b.exoticBlurb)}" data-tip-el="${esc(b.element)}">◆ ${esc(b.exoticName)}</span>${lockBtn('exotic')}
           ${b.encounter ? `<span class="enc-chip" title="Tuned for this encounter">⚔ ${esc(b.encounter)} <button id="enc-clear" title="Stop tuning for this encounter">✕</button></span>` : ''}</div>
@@ -1047,8 +1136,7 @@ function renderBuild() {
         <div class="bar-actions">
           <button class="act act-save" id="save-top" title="Save this build to the Saved tab">Save</button>
           <button class="act act-equip" id="equip-top">Equip</button>
-          ${b.solid ? `<div class="so-go"><button class="act act-reroll" data-so-go="back" title="Previous build">Back</button><button class="act act-reroll" data-so-go="random" title="Jump to any build in the list">Random</button><button class="act act-reroll" data-so-go="next" title="Next build in the list">Next</button></div>`
-    : '<button class="act act-reroll" id="reroll-top">Reroll</button>'}
+          <button class="act act-reroll" id="reroll-top">Reroll</button>
         </div>
       </div>
     </div>
@@ -1058,7 +1146,7 @@ function renderBuild() {
     </div>
     <div class="actions">
       <button class="primary big" id="equip">Equip</button>
-      <button class="big" id="reroll">${b.solid ? 'Next build' : 'Reroll'}</button>
+      <button class="big" id="reroll">Reroll</button>
     </div>
     <p class="muted small center">Equip works in orbit or a social space only.</p>
     <div id="equip-log" class="log" hidden></div>
@@ -1120,13 +1208,13 @@ function renderBuild() {
       renderBuild();
     };
   }
-  if (b.solid) {
-    $('#reroll').onclick = () => solidGo('next');
-    for (const t of el.querySelectorAll('[data-so-go]')) t.onclick = () => solidGo(t.dataset.soGo);
-  } else {
-    $('#reroll').onclick = () => { reroll(); renderBuild(); renderFashion(); };
-    $('#reroll-top').onclick = () => { reroll(); renderBuild(); renderFashion(); };
-  }
+  $('#reroll').onclick = () => { reroll(); renderBuild(); renderFashion(); };
+  $('#reroll-top').onclick = () => { reroll(); renderBuild(); renderFashion(); };
+  wireBuildActions(b);
+}
+
+// The buttons and backdrop both build screens share
+function wireBuildActions(b) {
   $('#equip').onclick = doEquip;
   $('#equip-top').onclick = doEquip;
   const saveBtn = $('#save-top');
@@ -1181,6 +1269,12 @@ async function doEquip() {
     const profile = await getProfile();
     await setBig('profile', profile);
     setInventory(profile);
+    if (isSolid()) {
+      await refreshArtifact();
+      if (solidRow()) { rerollSolid(); if (!state.build) throw new Error(state.solid.error); }
+      const off = exoticInTheWay(state.build, state.inv);
+      if (off.length) throw new Error(`Take off ${off.join(' and ')} first. The game allows one exotic weapon and one exotic armor piece, and this build doesn't say what goes in that slot.`);
+    }
     console.log('weapon mods to apply', (state.build.weaponMods || []).map((m) => m.name));
     const problems = await applyBuild(state.build, state.inv, logLine);
     if (state.fashionOnEquip && state.fashion) await applyFashion(state.fashion, state.inv, logLine, problems);
@@ -1365,6 +1459,7 @@ function loadSaved(id) {
   storeBuild();
   if (e.build.solid) { state.solid.id = e.build.solid.id; setLocal('solidId', state.solid.id); }
   if (e.fashion) { state.fashion = clone(e.fashion); storeFashion(); }
+  if (e.build.solid && (solidRow() || !e.build.posted)) rerollSolid(); // your gear may have changed since
   renderAll();
   renderSaved();
   return true;
@@ -1389,7 +1484,7 @@ function renderSaved(flashId = null) {
     return `<div class="card saved-card ${esc(b.element)} ${flashId === e.id ? 'flash' : ''}" data-sid="${esc(e.id)}">
       <div class="sv-top">
         <input class="sv-name" value="${esc(e.name)}" data-rename="${esc(e.id)}" title="Click to rename">
-        <span class="muted small">${esc(e.className)} · ${esc(b.elementLabel || '')} · ${esc((GOALS.find((g) => g.id === e.goal)?.label) || 'All-around')}${e.mode === 'pvp' ? ' · PvP' : ''} · ${new Date(e.savedAt).toLocaleDateString()}</span>
+        <span class="muted small">${esc(e.className)} · ${esc(b.elementLabel || '')} · ${b.solid ? `by ${esc(b.solid.author)}` : esc((GOALS.find((g) => g.id === e.goal)?.label) || 'All-around')}${e.mode === 'pvp' ? ' · PvP' : ''} · ${new Date(e.savedAt).toLocaleDateString()}</span>
       </div>
       <div class="sv-body">
         ${exo ? `<span class="sv-ic big" ${'data-tip-name="' + esc(exo.name) + '" data-tip-kind="Exotic armor" data-tip-text="' + esc(b.exoticBlurb || '') + '"'}>${icon(exo.def.icon, 'sv-img')}</span>` : ''}
@@ -1397,7 +1492,7 @@ function renderSaved(flashId = null) {
           <div class="sv-row">${sup ? ic(sup.hash, 'Super') : ''}${(sc.aspects || []).map((a) => ic(a.hash, 'Aspect')).join('')}<span class="sv-sep"></span>${(sc.abilities || []).filter((a) => a.kind !== 'supers').map((a) => ic(a.hash, 'Ability')).join('')}</div>
           <div class="sv-row">${(sc.fragments || []).map((f) => ic(f.hash, 'Fragment')).join('')}<span class="sv-sep"></span>${wIcons}</div>
         </div>
-        <div class="sv-stats">${['Health', 'Melee', 'Grenade', 'Super', 'Class', 'Weapons'].map((k) => `<span><b>${st[k] ?? '-'}</b>${k}</span>`).join('')}</div>
+        <div class="sv-stats" ${b.statTotals ? '' : 'hidden'}>${['Health', 'Melee', 'Grenade', 'Super', 'Class', 'Weapons'].map((k) => `<span><b>${st[k] ?? '-'}</b>${k}</span>`).join('')}</div>
       </div>
       ${gone ? `<p class="warn small">${gone} item${gone > 1 ? 's are' : ' is'} no longer in your inventory (deleted or dismantled). Equip will skip ${gone > 1 ? 'them' : 'it'}.</p>` : ''}
       <textarea class="sv-note" data-note="${esc(e.id)}" placeholder="Notes (where you run it, what to watch)">${esc(e.note || '')}</textarea>

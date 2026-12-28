@@ -903,3 +903,10 @@ body[data-el="stasis"] { --page-el: var(--stasis); } body[data-el="strand"] { --
 @media (max-width: 600px) { nav button { font-size: 12px; padding: 16px 2px; white-space: nowrap; } }
 .so-grid { max-height: 172px; overflow-y: auto; }
 .solid-why p { margin: 6px 0 0; font-size: 15px; line-height: 1.55; white-space: pre-line; }
+/* The post only: no fashion panel, and pieces you can't use are dimmed */
+body[data-view="solid"] .drawer.right, body[data-view="solid"] #open-fashion { display: none; }
+@media (min-width: 1100px) { body[data-view="solid"][data-tab="build"] .layout { grid-template-columns: var(--left-w) minmax(0, 1fr); } body[data-view="solid"] .splitter[data-side="right"] { display: none; } }
+.so-miss > .plug-img, .so-miss .mt-icon, .so-miss .wt2-ic, .so-miss > .art-img { filter: grayscale(1); opacity: .45; }
+.so-no { display: block; font-style: normal; font-size: 11px; color: var(--bad); } .set .so-no { display: inline; }
+.so-art { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; margin-top: 8px; }
+.sv-stats[hidden] { display: none; }

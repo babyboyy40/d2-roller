@@ -2,12 +2,12 @@
 // mod sockets grouped in tiers (e.g. 2 + 3 + 2 + 1); each socket's plug set is the perks it can take.
 // This picks perks that fit a rolled build, and Equip inserts them like weapon mods (DIM does the same).
 // Perk names, text and icons come from the manifest.
-import { api } from './bungie.js?v=1798434995';
-import { getBig, getLocal, setLocal } from './store.js?v=1798434995';
-import { fullText } from './manifest.js?v=1798434995';
-import NEEDS from './artifactneeds.js?v=1798434995';
-import { linksOf } from './rules.js?v=1798434995';
-import { availablePlugs } from './profile.js?v=1798434995';
+import { api } from './bungie.js?v=1798435601';
+import { getBig, getLocal, setLocal } from './store.js?v=1798435601';
+import { fullText } from './manifest.js?v=1798435601';
+import NEEDS from './artifactneeds.js?v=1798435601';
+import { linksOf } from './rules.js?v=1798435601';
+import { availablePlugs } from './profile.js?v=1798435601';
 
 export const ARTIFACT_BUCKET = 1506418338;
 
@@ -67,7 +67,7 @@ export function pickArtifactPerks(art, manifest, ctx) {
     const name = lc(d.name), text = lc(name + ' ' + fullText(manifest, h));
     let s = 0; const why = [];
     const works = perkWorks(d.name, ctx.live, Boolean(ctx.gm));
-    if ((ctx.forcePerks || []).some((n) => lc(n) === name)) return { s: 20, why: [ctx.forceWhy || 'the simulator\'s artifact pick for this solo dungeon build'] };
+    if ((ctx.forcePerks || []).some((n) => lc(n) === name)) return { s: 20, why: ['the simulator\'s artifact pick for this solo dungeon build'] };
     const champ = champOf(text);
     const typeHit = wTypes.some((t) => text.includes(t.replace(/s$/, '')));
     if (champ) {
@@ -121,6 +121,40 @@ export function pickArtifactPerks(art, manifest, ctx) {
     name: art.name, icon: art.icon, itemId: art.itemId, points: perks.length,
     perks,
     tiers: art.groups.map((g, i) => `Tier ${i + 1}`),
+    mods: perks.filter((p) => p.changed).map((p) => ({ itemId: art.itemId, piece: art.name, index: p.socket, hash: p.hash, name: p.name })),
+  };
+}
+
+// Solid Builds: put only the perks a creator listed on the equipped artifact. Every other socket is
+// left alone. A listed perk this artifact can't take is returned with missing = true.
+export function placeArtifactPerks(art, manifest, names) {
+  if (!names?.length) return null;
+  const same = (h, name) => lc(manifest.items[h]?.name) === lc(name);
+  const sockets = (art?.groups || []).flat();
+  const takes = (sk, name) => sk.options.find((h) => same(h, name));
+  const place = (keepCurrent) => {
+    const at = new Map();
+    const free = new Set(sockets);
+    const put = (name, sk) => { at.set(name, { sk, hash: takes(sk, name) }); free.delete(sk); };
+    if (keepCurrent) for (const n of names) { const sk = [...free].find((x) => same(x.current, n) && takes(x, n)); if (sk) put(n, sk); }
+    // Pickiest perks first, each in the pickiest socket that takes it
+    const room = (n) => sockets.filter((sk) => takes(sk, n)).length;
+    for (const n of [...names].sort((a, b) => room(a) - room(b))) {
+      if (at.has(n)) continue;
+      const sk = [...free].filter((x) => takes(x, n)).sort((a, b) => a.options.length - b.options.length)[0];
+      if (sk) put(n, sk);
+    }
+    return at;
+  };
+  const kept = place(true), fresh = place(false);
+  const at = fresh.size > kept.size ? fresh : kept;
+  const perks = names.map((name) => {
+    const x = at.get(name);
+    const hash = x?.hash || Object.values(manifest.items).find((d) => d.plug !== false && d.type === 19 && lc(d.name) === lc(name))?.hash || 0;
+    return { name, hash, icon: manifest.items[hash]?.icon || '', text: fullText(manifest, hash), socket: x?.sk.index ?? null, missing: !x, changed: Boolean(x && x.sk.current !== x.hash) };
+  });
+  return {
+    name: art?.name || '', perks,
     mods: perks.filter((p) => p.changed).map((p) => ({ itemId: art.itemId, piece: art.name, index: p.socket, hash: p.hash, name: p.name })),
   };
 }
