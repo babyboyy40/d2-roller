@@ -1,7 +1,7 @@
 // The one rulebook. What every piece does lives in js/notes.js; what the keywords do on their
 // own (no aspect or fragment needed) lives here. The play loop card and the build picker both
 // read from this file, so they can't disagree about what a perk does.
-import NOTES from './notes.js?v=1798398095';
+import NOTES from './notes.js?v=1798421418';
 
 const norm = (s) => String(s || '').replace(/\[[^\]]*\]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 const flat = (n) => n.replace(/ (?:mod|\([^)]*\))$/, '');
@@ -31,6 +31,8 @@ export const BASE_RULES = [
 ];
 // Things that are the same event: a frozen enemy shatters when you keep hitting it.
 export const IMPLIES = {
+  // Blind enemies are disoriented (the game's own Blind text). Sprinting while amplified is Speed Booster.
+  blind: ['blur'], amplified: ['speedboost'],
   slow: ['freeze'], freeze: ['shatter'], crystal: ['freeze', 'shatter'], scorch: ['ignite', 'kill.ignite'], ignite: ['kill.ignite'],
   orb: ['charge'], cure: ['heal'], restoration: ['heal'],
 };
@@ -52,6 +54,13 @@ export function groupName(alts) {
   if (alts.length > 4 && alts.every((x) => DEBUFFS.includes(x))) return 'enemies with an elemental debuff';
   return null;
 }
+
+// Heat weapons and micro-missile weapons are not weapon types, their frame says so
+export function gunTypes(item, manifest) {
+  const frames = item.sockets.map((s) => manifest.items[s.plug]).filter((d) => /^(intrinsics|frames)$/.test(d?.pc || '')).map((d) => d.name);
+  return [item.def.typeName, ...(frames.some((n) => /heat weapon/i.test(n)) ? ['Heat weapon'] : []), ...(frames.some((n) => /micro-missile/i.test(n)) ? ['micro-missile weapon'] : [])];
+}
+export const gunIs = (w, alts) => (w.types || [w.type]).some((t) => alts.includes(t));
 
 // ---------- Notes -> the picker's graph ----------
 // loop.js walks from node to node. This turns a note's tags into those nodes.
@@ -88,7 +97,7 @@ const needsOk = (needs, ctx) => Object.entries(needs || {}).every(([k, alts]) =>
   if (k === 'super') return !ctx.superEl || alts.includes(ctx.superEl);
   if (k === 'grenade') return !ctx.gren || alts.includes(ctx.gren);
   if (k === 'melee') return !ctx.mel || alts.includes(ctx.mel);
-  if (k === 'wep') return !ctx.weapons || ctx.weapons.some((w) => alts.includes(w.type));
+  if (k === 'wep') return !ctx.weapons || ctx.weapons.some((w) => gunIs(w, alts));
   if (k === 'wepel') return !ctx.weapons || ctx.weapons.some((w) => alts.includes(w.el));
   if (k === 'ammoel') return !ctx.weapons || ctx.weapons.some((w) => alts.includes(w.el) && w.ammo > 1);
   return true;

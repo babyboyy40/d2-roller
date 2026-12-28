@@ -11,13 +11,13 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1798398095';
-import { fullText } from './manifest.js?v=1798398095';
-import { mergeProfiles } from './goals.js?v=1798398095';
-import { linksOf, noteFor } from './rules.js?v=1798398095';
-import { exoticStat } from './playcard.js?v=1798398095';
-import { buildChains, analyzeLoop, buildEdges, judgeBuild, nodeLabel } from './loop.js?v=1798398095';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1798398095';
+import { exoticModeWeight } from './exoticmode.js?v=1798421418';
+import { fullText } from './manifest.js?v=1798421418';
+import { mergeProfiles } from './goals.js?v=1798421418';
+import { linksOf, noteFor, gunTypes, gunIs } from './rules.js?v=1798421418';
+import { exoticStat } from './playcard.js?v=1798421418';
+import { buildChains, analyzeLoop, buildEdges, judgeBuild, nodeLabel } from './loop.js?v=1798421418';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1798421418';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -498,7 +498,7 @@ function kitCtx(element, abilities, pieces) {
 }
 const happens = (l, reach) => l.req.every((part) => part.some((n) => reach.has(n)));
 
-function chooseArmorBase({ inv, manifest, charId, char, exotic, filters, kitScore, setFit = () => 0, weights, forcedPlan, refine, recentSets = {} }) {
+function chooseArmorBase({ inv, manifest, charId, char, exotic, filters, kitScore, setFit = () => null, weights, forcedPlan, refine, recentSets = {} }) {
   const slots = ARMOR_BUCKETS.filter((b) => b !== exotic.bucket);
   const equipped = (b) => inv.items.find((i) => i.owner === charId && i.equipped && i.bucket === b);
   const pool = inv.items.filter((i) => i.def.type === 2 && !i.exotic && i.classType === char.classType && canUse(i, charId));
@@ -527,7 +527,7 @@ function chooseArmorBase({ inv, manifest, charId, char, exotic, filters, kitScor
 
   const setValue = (setHash, pieces) => {
     let v = 0;
-    for (const perk of manifest.sets[setHash].perks) if (pieces >= perk.count) v += 1 + kitScore(perk.name + ' ' + perk.desc) + setFit(setHash, perk);
+    for (const perk of manifest.sets[setHash].perks) if (pieces >= perk.count) v += 1 + (setFit(setHash, perk) ?? kitScore(perk.name + ' ' + perk.desc));
     return v;
   };
 
@@ -1035,13 +1035,22 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   const ctx = kitCtx(element, subclassPlan.abilities, kitPieces);
   const kitReach = buildEdges(kitPieces, null, null, ctx).reach;
   // A set bonus the kit sets off is worth more; one that never triggers is worth less.
+  const COMFORT = new Set(['handling', 'reload', 'swap', 'radar', 'flinch', 'move']);
   const setFit = (setHash, perk) => {
     const n = noteFor(`${manifest.sets[setHash].name} ${perk.count}pc`);
-    if (!n?.links.length) return 0;
+    if (!n?.links.length) return null; // no definition: fall back to matching words
     const ls = linksOf(n, ctx).filter((l) => happens(l, kitReach) || (l.req.flat().some((x) => x === 'orb' || x === 'armorCharge')));
     if (!ls.length) return -2;
+    // Faster handling, radar and the like are nice to have, never a reason to pick a set
+    if (ls.every((l) => COMFORT.has(l.to))) return 0;
+    // Only works with a gun of an element this build has no other reason to carry
+    const anyType = { ...n, links: n.links.map((l) => ({ ...l, needs: Object.fromEntries(Object.entries(l.needs || {}).filter(([k]) => k !== 'wep')) })) };
+    if (!linksOf(anyType, { ...ctx, weapons: [{ el: ctx.superEl || element, ammo: 1 }] }).length) return -1;
     const node = keyTheme && themeNode(keyTheme);
-    return 1 + (ls.some((l) => l.to === node || l.from === node) ? 3 : 0);
+    const plain = /^(always|weapon|grenade|melee|super|classAb|finisher|orb|armorCharge)$/;
+    const own = ls.some((l) => l.req.flat().some((x) => !plain.test(x) && kitReach.has(x))); // set off by this kit's own keywords
+    const refills = ls.some((l) => /En$/.test(l.to));
+    return 1 + (own ? 2 : 0) + (refills ? 2 : 0) + (ls.some((l) => l.to === node || l.from === node) ? 3 : 0);
   };
 
   // ---- 5. Armor with set bonuses, best copies for the stat priorities
@@ -1112,6 +1121,9 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     const els = [...(l.needs?.wepel || []), ...l.when.split(/[|+]/).map((t) => t.replace('$grenade', ctx.gren || '').replace('$super', ctx.superEl || '').replace('$sub', ctx.superEl || element).match(/^kill\.(?:wep\.)?(\w+)$/)?.[1])];
     for (const el of els) if (weaponDemand[el] && !weaponDemand[el].includes(p.name)) weaponDemand[el].push(p.name);
   }
+  // Active set bonuses that only work with certain guns
+  const setGuns = setInfo.flatMap((x) => x.perks.filter((p) => p.active).flatMap((p) => (noteFor(`${x.name} ${p.count}pc`)?.links || []).filter((l) => l.needs?.wep || l.needs?.wepel).map((l) => ({ name: x.name, needs: l.needs }))));
+  const setWanting = (w) => setGuns.find((g) => (!g.needs.wep || gunIs({ types: gunTypes(w, manifest) }, g.needs.wep)) && (!g.needs.wepel || g.needs.wepel.includes(DAMAGE[w.damage] || 'kinetic')));
   const demandOf = (el) => weaponDemand[el]?.length || 0;
   const gunRole = (w) => notedPerks(w, manifest).map((n) => themeRole({ name: n }, keyTheme)).reduce((a, r) => ({ make: Math.min(a.make + r.make, 2), use: Math.min(a.use + r.use, 2) }), { make: 0, use: 0 });
   const gunFit = (w) => { const r = gunRole(w); return r.make * 3 + r.use * 1.5; };
@@ -1125,6 +1137,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     // Kit pieces that only work with this element's weapons: weigh hard, so most slots match
     if (el && demandOf(el)) s += Math.min(4 * demandOf(el), 12);
     if (kitNamesType(w.def.typeName)) s += 4;
+    if (setWanting(w)) s += 2;
     const wl = score ? wlScore(score, w, mode) : { score: 0 };
     if (mode === 'pvp' && PVP_TYPES.includes(w.def.typeName)) s += 1.5;
     s += encWeaponScore(w);
@@ -1152,6 +1165,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     else if (el === element) parts.push([3, `${ELEMENT_LABEL[el]}, like your subclass`]);
     const r = gunRole(w);
     if (r.make || r.use) parts.push([1.5 * (r.make * 3 + r.use * 1.5), `its perks ${r.make ? 'make' : 'use'} ${keyTheme.label}, the theme the roller chose`]);
+    if (setWanting(w)) parts.push([2, `${setWanting(w).name} works with it`]);
     if (kitNamesType(w.def.typeName)) parts.push([4, `the kit names ${w.def.typeName}s`]);
     const enS = encWeaponScore(w); if (enS > 1) parts.push([enS, `suits ${encounter && mode === 'pve' ? encounter.label || 'this fight' : goal?.label || 'your goal'}`]);
     if (score && wlScore(score, w, mode).score >= 0.75) parts.push([4 * wlScore(score, w, mode).score, 'a god roll']);
@@ -1253,7 +1267,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   const MOD_KINDS = ['siphon', 'surge', 'loader', 'dexterity', 'scavenger', 'targeting', 'reserves', 'holster', 'finder', 'resistance', 'ammo generation', 'aim'];
   const modKind = (d) => MOD_KINDS.find((k) => d.name.toLowerCase().includes(k)) || d.name;
   // Everything the build does with its guns in, and what each picked mod adds to it
-  ctx.weapons = Object.values(weapons).map((w) => ({ el: DAMAGE[w.damage] || 'kinetic', type: w.def.typeName, ammo: w.def.ammo }));
+  ctx.weapons = Object.values(weapons).map((w) => ({ el: DAMAGE[w.damage] || 'kinetic', type: w.def.typeName, types: gunTypes(w, manifest), ammo: w.def.ammo }));
   const gunPieces = Object.values(weapons).flatMap((w) => notedPerks(w, manifest).map((n) => ({ name: `${n} (${w.name})`, names: [n], kind: 'Weapon perk', text: '' })));
   const setPieces = setInfo.flatMap((x) => x.perks.filter((p) => p.active).map((p) => ({ name: `${x.name} ${p.count}pc`, kind: 'Set bonus', text: p.desc })));
   const modPieces = [];
