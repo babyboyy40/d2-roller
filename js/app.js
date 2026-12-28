@@ -4,27 +4,27 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1798431830';
-import { loadManifest } from './manifest.js?v=1798431830';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1798431830';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1798431830';
-import { GOALS, goalProfile } from './goals.js?v=1798431830';
-import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1798431830';
-import { weeklyGMActivities } from './weekly.js?v=1798431830';
-import { loadExoticModes } from './exoticmode.js?v=1798431830';
-import { loadPatterns } from './patterns.js?v=1798431830';
-import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1798431830';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1798431830';
-import { applyBuild } from './equip.js?v=1798431830';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1798431830';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1798431830';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1798431830';
-import { fullText } from './manifest.js?v=1798431830';
-import { buildName, buildTagline } from './naming.js?v=1798431830';
-import { writeCard, rollFrom } from './playcard.js?v=1798431830';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1798431830';
-import { readBuilds, loadList, saveList, ownedNames, filterBuilds, exoticChoices, toForced, sourceOf, DEFAULT_SOLID_FILTERS } from './solid.js?v=1798431830';
-import { initTooltips, initSplitters, cardLayout, enableCardDrag } from './layout.js?v=1798431830';
+} from './bungie.js?v=1798434995';
+import { loadManifest } from './manifest.js?v=1798434995';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1798434995';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1798434995';
+import { GOALS, goalProfile } from './goals.js?v=1798434995';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1798434995';
+import { weeklyGMActivities } from './weekly.js?v=1798434995';
+import { loadExoticModes } from './exoticmode.js?v=1798434995';
+import { loadPatterns } from './patterns.js?v=1798434995';
+import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1798434995';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1798434995';
+import { applyBuild } from './equip.js?v=1798434995';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1798434995';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1798434995';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1798434995';
+import { fullText } from './manifest.js?v=1798434995';
+import { buildName, buildTagline } from './naming.js?v=1798434995';
+import { writeCard, rollFrom } from './playcard.js?v=1798434995';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1798434995';
+import { readBuilds, loadList, saveList, ownedNames, filterBuilds, exoticChoices, toForced, sourceOf, DEFAULT_SOLID_FILTERS } from './solid.js?v=1798434995';
+import { initTooltips, initSplitters, cardLayout, enableCardDrag } from './layout.js?v=1798434995';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -260,7 +260,7 @@ function playCardHtml(b) {
       ${c.icons ? `<div class="pc-row">${c.icons.map(([k, t]) => `<div>${ic(k, 'pc-big')}<span>${esc(t)}</span></div>`).join('')}</div>` : ''}
       ${c.bullets.map((x) => `<section class="${x.fit || x.bad ? 'pc-fit' : ''}"><h4>${esc(x.h)}${x.n ? `<span>${esc(x.n)}</span>` : ''}</h4><ul>${x.lines.map(line).join('')}</ul>${x.why.length ? whyHtml(x.why) : ''}</section>`).join('')}
       <details class="pc-rest"><summary>Everything else (${c.rest.length} piece${c.rest.length === 1 ? '' : 's'})</summary><ul>${c.rest.map((r) => `<li><details><summary><b>${esc(r.n)}</b> ${esc(r.t)}${r.raw ? ' <em>game text, no note yet</em>' : ''}</summary>${r.key && roll.text(r.key) ? `<div class="pc-proof">${ic(r.key)}<p>“${esc(tidy(roll.text(r.key)))}”</p></div>` : ''}${roll.why?.[r.key] ? `<p class="pc-why"><b>Picked because</b> ${dot(esc(roll.why[r.key]))}</p>` : ''}</details></li>`).join('')}</ul></details>
-      <p class="pc-why">${b.solid ? `The pieces come from ${esc(b.solid.author || 'the posted')}${b.solid.author ? '\'s' : ''} build. The roller only picked your copies, the stat mods and anything listed under What changed.` : b.why ? `Every pick is part luck: random among the best few matches.${b.rollCount > 1 ? ` This roll beat ${b.rollCount - 1} others on the roller's own loop score.` : ''}` : 'This roll is from before the roller saved its reasons. Reroll to see them.'}</p>
+      <p class="pc-why">${b.solid ? `The pieces come from ${esc(b.solid.author || 'the posted')}${b.solid.author ? '\'s' : ''} build. The roller only picked your copies, the stat mods and a stand-in for anything you don't have.` : b.why ? `Every pick is part luck: random among the best few matches.${b.rollCount > 1 ? ` This roll beat ${b.rollCount - 1} others on the roller's own loop score.` : ''}` : 'This roll is from before the roller saved its reasons. Reroll to see them.'}</p>
     </div>`;
 }
 
@@ -289,7 +289,7 @@ function addArtifact(b) {
 // Boss weapon-fit table from the simulator thread (data/sim/encounter-weapons.json)
 let encWeapons = null;
 loadExoticModes(); // community PvE/PvP exotic lean (data/exotic-modes.json); unknown = neutral
-fetch('./data/sim/encounter-weapons.json?v=1798431830').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
+fetch('./data/sim/encounter-weapons.json?v=1798434995').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
 const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function bossFit(actName, encName) {
   if (!encWeapons) return null;
@@ -301,7 +301,7 @@ function bossFit(actName, encName) {
 
 // Solo Master dungeon picks from the simulator thread (data/sim/solo-dungeons.json)
 let soloData = null;
-fetch('./data/sim/solo-dungeons.json?v=1798431830').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
+fetch('./data/sim/solo-dungeons.json?v=1798434995').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
 const SIM_TYPE_NAME = { pulse: ['Pulse Rifle'], sniper: ['Sniper Rifle'], linearfusion: ['Linear Fusion Rifle'], rocket: ['Rocket Launcher'], sword: ['Sword'], bow: ['Combat Bow'], glaive: ['Glaive'], machinegun: ['Machine Gun'], fusion: ['Fusion Rifle'], handcannon: ['Hand Cannon'], smg: ['Submachine Gun'], auto: ['Auto Rifle'], scout: ['Scout Rifle'], shotgun: ['Shotgun'], sidearm: ['Sidearm'], trace: ['Trace Rifle'], grenadelauncher: ['Grenade Launcher'], heavysniper: ['Sniper Rifle'], heavybow: ['Combat Bow'], heavytrace: ['Trace Rifle'], heavyfusion: ['Fusion Rifle'] };
 const SIM_TYPE_LABEL = (t) => (SIM_TYPE_NAME[t] ? (t.startsWith('heavy') ? 'Heavy ' : '') + SIM_TYPE_NAME[t][0] : t);
 function soloDungeon(actName) { return soloData?.dungeons?.find((d) => fold(d.name) === fold(actName)) || null; }
@@ -344,11 +344,6 @@ function currentEncounter() {
 }
 
 // ---------- Solid Builds: real builds from the sheet, put together with your gear ----------
-// The seven artifacts and their perks, from Bungie's database (data/artifacts.json). A posted perk
-// list only fits one of them, which tells us which artifact that build was made with.
-let artifacts = [];
-fetch('./data/artifacts.json?v=1798431830').then((r) => (r.ok ? r.json() : [])).then((d) => { artifacts = d; if (isSolid()) renderBuild(); }).catch(() => {});
-const artifactOf = (names) => (names?.length ? artifacts.find((a) => names.every((n) => a.perks.some((p) => fold(p) === fold(n)))) : null);
 const warlock = () => state.inv?.characters.find((c) => c.classType === 2);
 const onWarlock = () => state.inv?.characters.find((c) => c.id === state.charId)?.classType === 2;
 let solidOwned = { inv: null, charId: null, names: null };
@@ -515,25 +510,7 @@ function renderSolidEmpty(el) {
   for (const b of el.querySelectorAll('[data-so-go]')) b.onclick = () => solidGo(b.dataset.soGo);
   wireImport(el);
 }
-// Who posted it, and what had to change to make it with your gear
-function solidCard(b) {
-  const s = b.solid;
-  const missed = (s.artifact || []).filter((n) => !b.artifact?.perks.some((p) => fold(p.name) === fold(n)));
-  const lines = (b.swaps || []).map((x) => `<li><b>${esc(x.slot)}:</b> ${esc(x.want)}${x.got ? ` <span class="so-to">became</span> ${esc(x.got)}` : ' <span class="so-to">left out</span>'} <span class="muted">(${esc(x.note)})</span></li>`);
-  const home = artifactOf(s.artifact);
-  if (home && home.hash !== state.artifactDef?.hash) {
-    lines.push(`<li><b>Artifact:</b> their perks are on ${esc(home.name)}${state.artifactDef ? `, and you have ${esc(state.artifactDef.name)} equipped` : ''}. <span class="muted">If you have ${esc(home.name)}, equip it in game and hit Refresh. Until then the roller picks from yours. Theirs: ${esc(s.artifact.join(', '))}.</span></li>`);
-  } else if (b.artifact && missed.length) lines.push(`<li><b>Artifact:</b> ${esc(missed.join(', '))} <span class="so-to">left out</span> <span class="muted">(not unlocked, or no room on your artifact)</span></li>`);
-  const notes = [
-    s.artifact?.length ? '' : 'The post lists no artifact perks, so the roller picked them.',
-    b.exoticSlot === 'Class item' ? `The list doesn't say which two perks their ${esc(b.exoticName)} had. Check yours.` : '',
-  ].filter(Boolean);
-  return `<div class="card solid-card">
-      <div class="kicker">${lines.length ? `What changed (${lines.length})` : 'What changed'}</div>
-      ${lines.length ? `<ul>${lines.join('')}</ul>` : '<p>Nothing. You own every piece.</p>'}
-      ${notes.map((n) => `<p class="muted small">${n}</p>`).join('')}
-    </div>`;
-}
+// Who posted it, and links to the original
 function solidMeta(b) {
   const s = b.solid;
   const rows = solidMatches();
@@ -1075,7 +1052,6 @@ function renderBuild() {
         </div>
       </div>
     </div>
-    ${b.solid ? solidCard(b) : ''}
     <div class="build-cols">
       <div class="build-a" data-col="a">${order.a.map(slot).join('')}</div>
       <div class="build-b" data-col="b">${order.b.map(slot).join('')}</div>
