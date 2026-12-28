@@ -11,13 +11,13 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1798435601';
-import { fullText } from './manifest.js?v=1798435601';
-import { mergeProfiles } from './goals.js?v=1798435601';
-import { linksOf, noteFor, gunTypes, gunIs } from './rules.js?v=1798435601';
-import { exoticStat } from './playcard.js?v=1798435601';
-import { buildChains, analyzeLoop, buildEdges, judgeBuild, nodeLabel } from './loop.js?v=1798435601';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1798435601';
+import { exoticModeWeight } from './exoticmode.js?v=1798435725';
+import { fullText } from './manifest.js?v=1798435725';
+import { mergeProfiles } from './goals.js?v=1798435725';
+import { linksOf, noteFor, gunTypes, gunIs } from './rules.js?v=1798435725';
+import { exoticStat } from './playcard.js?v=1798435725';
+import { buildChains, analyzeLoop, buildEdges, judgeBuild, nodeLabel } from './loop.js?v=1798435725';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1798435725';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {

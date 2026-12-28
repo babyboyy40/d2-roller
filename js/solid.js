@@ -2,10 +2,10 @@
 // You download the sheet's "Warlock builds" tab as a CSV and load it once. It stays on this device
 // (IndexedDB) and is never part of the public site.
 
-import { getBig, setBig } from './store.js?v=1798435601';
-import { subclassSockets, armorModSockets, subclassElement, canUse, ELEMENT_LABEL } from './roller.js?v=1798435601';
-import { fullText } from './manifest.js?v=1798435601';
-import { ARMOR_BUCKETS, SLOT_NAMES, BUCKETS } from './profile.js?v=1798435601';
+import { getBig, setBig } from './store.js?v=1798435725';
+import { subclassSockets, armorModSockets, subclassElement, canUse, ELEMENT_LABEL } from './roller.js?v=1798435725';
+import { fullText } from './manifest.js?v=1798435725';
+import { ARMOR_BUCKETS, SLOT_NAMES, BUCKETS } from './profile.js?v=1798435725';
 
 const KEY = 'solidBuilds';
 export const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
