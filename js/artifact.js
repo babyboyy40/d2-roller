@@ -2,10 +2,12 @@
 // mod sockets grouped in tiers (e.g. 2 + 3 + 2 + 1); each socket's plug set is the perks it can take.
 // This picks perks that fit a rolled build, and Equip inserts them like weapon mods (DIM does the same).
 // Perk names, text and icons come from the manifest.
-import { api } from './bungie.js?v=1798421418';
-import { getBig, getLocal, setLocal } from './store.js?v=1798421418';
-import { fullText } from './manifest.js?v=1798421418';
-import { availablePlugs } from './profile.js?v=1798421418';
+import { api } from './bungie.js?v=1798431830';
+import { getBig, getLocal, setLocal } from './store.js?v=1798431830';
+import { fullText } from './manifest.js?v=1798431830';
+import NEEDS from './artifactneeds.js?v=1798431830';
+import { linksOf } from './rules.js?v=1798431830';
+import { availablePlugs } from './profile.js?v=1798431830';
 
 export const ARTIFACT_BUCKET = 1506418338;
 
@@ -43,6 +45,15 @@ const ELEMS = ['arc', 'solar', 'void', 'stasis', 'strand', 'kinetic'];
 const CHAMP = { barrier: /\[shield-piercing\]|barrier champion/, overload: /\[disruption\]|overload champion/, unstoppable: /\[stagger\]|unstoppable champion/ };
 const champOf = (text) => Object.keys(CHAMP).find((c) => CHAMP[c].test(text)) || null;
 
+// Does anything in the build set this perk off? live = what the build can do (rollBuild's b.live)
+export function perkWorks(name, live, gm = false) {
+  const l = NEEDS[name]; if (!l) return true;
+  if (l.when === 'champion') return gm;
+  if (!live) return true; // a build saved before the roller kept this
+  const reach = new Set(live.reach);
+  return linksOf({ links: [{ gives: ['x'], ...l }] }, { ...live.ctx, names: new Set(live.ctx.names) }).some((x) => x.req.every((p) => p.some((n) => reach.has(n))));
+}
+
 export function pickArtifactPerks(art, manifest, ctx) {
   if (!art) return null;
   const kit = lc(ctx.kitText);
@@ -55,6 +66,7 @@ export function pickArtifactPerks(art, manifest, ctx) {
     if (!d) return { s: -99, why: [] };
     const name = lc(d.name), text = lc(name + ' ' + fullText(manifest, h));
     let s = 0; const why = [];
+    const works = perkWorks(d.name, ctx.live, Boolean(ctx.gm));
     if ((ctx.forcePerks || []).some((n) => lc(n) === name)) return { s: 20, why: [ctx.forceWhy || 'the simulator\'s artifact pick for this solo dungeon build'] };
     const champ = champOf(text);
     const typeHit = wTypes.some((t) => text.includes(t.replace(/s$/, '')));
@@ -77,6 +89,8 @@ export function pickArtifactPerks(art, manifest, ctx) {
     }
     const kw = ['jolt', 'volatile', 'scorch', 'ignition', 'ignite', 'unravel', 'sever', 'suspend', 'slow', 'freeze', 'shatter', 'weaken', 'blind', 'orb', 'grenade', 'melee', 'class ability', 'super', 'woven mail', 'devour', 'radiant', 'amplified', 'restoration', 'overshield', 'heal'];
     for (const w of kw) if (new RegExp(`\\b${w}(s|d|ed|es)?\\b`).test(text) && kit.includes(w)) { s += 1.2; if (why.length < 3) why.push(`feeds ${w}`); }
+    // Last resort: a tier can run out of perks that work
+    if (!works) return { s: s - 30, why: ['nothing here sets it off, but no other unlocked perk fits this slot'], dead: true };
     return { s, why };
   };
   // Fill each tier's sockets with the best distinct perks it allows; a perk already in a fitting
@@ -99,8 +113,8 @@ export function pickArtifactPerks(art, manifest, ctx) {
     for (const p of picks) { if (place.some(([, q]) => q === p)) continue; const i = free.findIndex((sk) => sk.options.includes(p.h)); if (i >= 0) { place.push([free[i], p]); free.splice(i, 1); } }
     for (const [sk, p] of place) {
       const d = manifest.items[p.h] || {};
-      const filler = p.s <= 0.5 && !p.why.length;
-      perks.push({ hash: p.h, name: d.name, icon: d.icon, tier: ti, socket: sk.index, changed: sk.current !== p.h, text: fullText(manifest, p.h), why: filler ? ['filler, nothing better fits this slot'] : p.why.slice(0, 3), filler, score: +p.s.toFixed(1) });
+      const filler = p.dead || (p.s <= 0.5 && !p.why.length);
+      perks.push({ hash: p.h, name: d.name, icon: d.icon, tier: ti, socket: sk.index, changed: sk.current !== p.h, text: fullText(manifest, p.h), why: p.dead ? p.why : filler ? ['filler, nothing better fits this slot'] : p.why.slice(0, 3), filler, score: +p.s.toFixed(1) });
     }
   });
   return {
