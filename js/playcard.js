@@ -1,10 +1,10 @@
 // The play loop card (Colin 2026-12-22): one core line plus up to five bullets.
 // Everything it says comes from js/notes.js (what each piece does) and b.why (why the roller
 // picked it). Nothing here reads perk sentences. Fix a wrong line by fixing its note.
-import NOTES from './notes.js?v=1798398095';
-import { noteFor, ruleNotes, follows, groupName } from './rules.js?v=1798398095';
-import { fullText } from './manifest.js?v=1798398095';
-import { DAMAGE } from './profile.js?v=1798398095';
+import NOTES from './notes.js?v=1798421418';
+import { noteFor, ruleNotes, follows, groupName, gunIs, gunTypes } from './rules.js?v=1798421418';
+import { fullText } from './manifest.js?v=1798421418';
+import { DAMAGE } from './profile.js?v=1798421418';
 
 export const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 export const listOf = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
@@ -125,7 +125,7 @@ export function writeCard(roll) {
       else if (k === 'super') { if (!alts.includes(superEl)) return `a ${cap(alts[0])} Super`; }
       else if (k === 'grenade') { if (!alts.includes(gren?.el)) return `a ${cap(alts[0])} grenade`; }
       else if (k === 'melee') { if (!alts.includes(mel?.el)) return `a ${cap(alts[0])} melee`; }
-      else if (k === 'wep') { if (!roll.weapons.some((w) => alts.includes(w.type))) return `a ${alts[0]}`; }
+      else if (k === 'wep') { if (!roll.weapons.some((w) => gunIs(w, alts))) return `a ${listOf(alts).replace(' and ', ' or ')}`; }
       else if (k === 'wepel') { if (!roll.weapons.some((w) => alts.includes(w.el))) return `a ${cap(alts[0])} weapon`; }
       else if (k === 'ammoel') { if (!roll.weapons.some((w) => alts.includes(w.el) && w.ammo > 1)) return `a ${cap(alts[0])} Special or Heavy`; }
     }
@@ -377,7 +377,7 @@ export function writeCard(roll) {
   const elTrig = trig.map((x) => ({ x, el: orParts(x.when).flat().map((a) => a.match(/^kill\.(?:wep\.)?(arc|solar|void|stasis|strand|kinetic)$/)?.[1]).find(Boolean), type: x.l.needs?.wep })).filter((t) => t.el || t.type);
   const exTrig = elTrig.find((t) => t.x.role === 'exotic');
   const wl = []; const wn = [];
-  const fits = (w, t) => (t.type ? t.type.includes(w.type) : w.el === t.el);
+  const fits = (w, t) => (t.type ? gunIs(w, t.type) : w.el === t.el);
   const seenTrig = new Set();
   for (const t of elTrig) {
     const good = roll.weapons.filter((w) => fits(w, t)); const k = t.x.p.name + t.x.when; if (!good.length || seenTrig.has(k) || wl.length > 1) continue; seenTrig.add(k);
@@ -527,7 +527,7 @@ export function rollFrom(b, inv, manifest) {
   const weapons = ['kinetic', 'energy', 'power'].map((k) => item(b.weapons?.[k])).filter(Boolean).map((w) => {
     const ps = plugs(w, w.exotic ? /^(intrinsics|frames|traits)$/ : /^(frames|traits)$/);
     ps.forEach((d) => know(d.name, d.hash)); icons.set(w.name, w.def.icon);
-    return { name: w.name, el: DAMAGE[w.damage] || 'kinetic', ammo: w.def.ammo, type: w.def.typeName, exotic: w.exotic, perks: [...new Set(ps.map((d) => d.name))] };
+    return { name: w.name, el: DAMAGE[w.damage] || 'kinetic', ammo: w.def.ammo, type: w.def.typeName, types: gunTypes(w, manifest), exotic: w.exotic, perks: [...new Set(ps.map((d) => d.name))] };
   });
   const mods = []; const statMods = {};
   for (const m of Object.values(b.armorMods || {}).flat()) {
