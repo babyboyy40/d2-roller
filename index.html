@@ -12,7 +12,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
   <title>D2 Roller</title>
-  <link rel="stylesheet" href="style.css?v=1798431830">
+  <link rel="stylesheet" href="style.css?v=1798435096">
 </head>
 <body data-tab="build">
   <header class="crossbar">
@@ -45,13 +45,17 @@
     <div class="splitter" data-side="right"></div>
   </div>
 
-  <nav>
-    <button data-tab="build" class="on">Randomizer</button>
-    <button data-tab="solid">Solid Builds</button>
-    <button data-tab="saved">Saved</button>
-    <button data-tab="activities">Activities</button>
-    <button data-tab="vault">Vault</button>
-    <button data-tab="settings">Setup</button>
+  <nav class="dock">
+    <span class="xb-rule"></span>
+    <div class="dock-tabs">
+      <button data-tab="build" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/></svg><span>Randomizer</span></button>
+      <button data-tab="solid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 5.5V12c0 4.5-3.2 7.7-8 9.5-4.8-1.8-8-5-8-9.5V5.5z"/><path d="m8.2 11.8 2.8 2.8 5-5.2"/></svg><span>Solid Builds</span></button>
+      <button data-tab="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span>Saved</span></button>
+      <button data-tab="activities"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5 19 12 12 19 5 12z"/><path d="M12 1.5V8M12 16v6.5M1.5 12H8M16 12h6.5"/></svg><span>Activities</span></button>
+      <button data-tab="vault"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v15H3zM6 19v2.5M18 19v2.5"/><path d="M12 7.8 15.7 11.5 12 15.2 8.3 11.5z"/></svg><span>Vault</span></button>
+      <button data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h10M19 7h2M3 17h2M11 17h10"/><path d="m16 4 3 3-3 3-3-3zM8 14l3 3-3 3-3-3z"/></svg><span>Setup</span></button>
+    </div>
+    <span class="xb-rule"></span>
   </nav>
 
   <script type="module" src="js/app.js?v=1798431830"></script>
