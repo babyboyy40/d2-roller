@@ -11,13 +11,13 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1798421418';
-import { fullText } from './manifest.js?v=1798421418';
-import { mergeProfiles } from './goals.js?v=1798421418';
-import { linksOf, noteFor, gunTypes, gunIs } from './rules.js?v=1798421418';
-import { exoticStat } from './playcard.js?v=1798421418';
-import { buildChains, analyzeLoop, buildEdges, judgeBuild, nodeLabel } from './loop.js?v=1798421418';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1798421418';
+import { exoticModeWeight } from './exoticmode.js?v=1798431830';
+import { fullText } from './manifest.js?v=1798431830';
+import { mergeProfiles } from './goals.js?v=1798431830';
+import { linksOf, noteFor, gunTypes, gunIs } from './rules.js?v=1798431830';
+import { exoticStat } from './playcard.js?v=1798431830';
+import { buildChains, analyzeLoop, buildEdges, judgeBuild, nodeLabel } from './loop.js?v=1798431830';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1798431830';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -320,6 +320,14 @@ export function themeRole(piece, theme, abilities = null) {
   const es = pieceEdges(piece, abilities);
   return { make: Math.min(es.filter((e) => e.to === n).length, 2), use: Math.min(es.filter((e) => e.from === n).length, 2) };
 }
+// The same, but counting only links the build sets off. A payoff behind a missing trigger is worth nothing
+// (Colin 2026-12-28: Thread of Transmutation was picked for its Tangles with no Woven Mail to start it).
+function liveRole(note, theme, ctx, reach) {
+  if (!theme) return { make: 0, use: 0 };
+  const n = themeNode(theme); const ls = linksOf(note, ctx).filter((l) => happens(l, reach));
+  const count = (k) => Math.min(new Set(ls.filter((l) => l[k] === n).map((l) => l.from + l.to)).size, 2);
+  return { make: count('to'), use: count('from') };
+}
 const themeFit = (piece, theme, abilities = null) => { const r = themeRole(piece, theme, abilities); return r.make * 3 + r.use * 1.5; };
 // Which ability stat drives the theme: links from an ability (its own text, or kit lines like
 // "Arc grenades jolt targets") into the theme. Finishers and air dodge are not stats.
@@ -493,8 +501,8 @@ function kitCtx(element, abilities, pieces) {
   const g = noteFor(abilities.find((a) => a.kind === 'grenades')?.name);
   // A grenade that becomes a turret, or only heals, never lands grenade hits or kills
   const conv = pieces.some((p) => (p.names || [p.name]).some((n) => { const x = noteFor(n); return x?.conv && x.links.some((l) => (l.needs?.has || []).every((q) => q.some((y) => names.has(y.toLowerCase())))); }));
-  return { el: element, grenHits: !(g?.nodmg || conv), grenKills: !(g?.nodmg || g?.unsure || conv), gren: elOf('grenades'), mel: elOf('melee'), sup: elOf('supers'), superEl: elOf('supers') || (element === 'prismatic' ? null : element),
-    weapons: null, names };
+  return { el: element, grenThrown: !conv, grenHits: !(g?.nodmg || conv), grenKills: !(g?.nodmg || g?.unsure || conv), gren: elOf('grenades'), mel: elOf('melee'), sup: elOf('supers'), superEl: elOf('supers') || (element === 'prismatic' ? null : element),
+    weapons: null, names, start: ['orb', 'armorCharge'] };
 }
 const happens = (l, reach) => l.req.every((part) => part.some((n) => reach.has(n)));
 
@@ -995,17 +1003,31 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
       const capacity = Math.min(plan.aspects.reduce((a, b) => a + b.cap, 0) || frag.indexes.length, frag.indexes.length);
       // Fragments are scored against the exotic AND the chosen aspects
       const aspectWords = wordsIn(plan.aspects.map((a) => fullText(manifest, a.hash)).join(' '), ALL_WORDS);
-      // A fragment this build can never set off is a wasted slot
-      const sofar = [exoticPiece, ...plan.aspects, ...plan.abilities].map((x) => ({ name: x.name, names: x.names, text: fullText(manifest, x.hash) || x.text || '', kind: x.kind }));
-      const c0 = kitCtx(element, plan.abilities, sofar); const r0 = buildEdges(sofar, null, null, c0).reach;
-      const deadCost = (d) => {
-        const n = noteFor(d.name, fullText(manifest, d.hash)); if (!n?.links.length) return 0;
-        const ls = linksOf(n, c0); return !ls.length ? -8 : ls.some((l) => happens(l, r0)) ? 0 : -6;
+      // Picked one at a time: a fragment only counts if the exotic, abilities, aspects or an earlier
+      // fragment sets it off. Orbs are assumed (every build gets a mod that makes them).
+      const have = [exoticPiece, ...plan.aspects, ...plan.abilities].map((x) => ({ name: x.name, names: x.names, text: x.hash ? fullText(manifest, x.hash) : x.text || '', kind: x.kind }));
+      const c0 = kitCtx(element, plan.abilities, have);
+      const reachWith = (extra) => buildEdges([...have, ...extra], null, null, c0).reach;
+      const noteOf = (d) => noteFor(d.name, fullText(manifest, d.hash));
+      const isDead = (n, reach) => Boolean(n?.links.length) && !linksOf(n, c0).some((l) => happens(l, reach));
+      const pickLive = () => {
+        const out = []; let left = [...frag.options];
+        while (out.length < capacity && left.length) {
+          const got = out.map((d) => ({ name: d.name, text: fullText(manifest, d.hash), kind: 'Fragment' }));
+          const reach = reachWith(got);
+          const stuck = have.filter((p) => p.name !== exoticPiece.name && isDead(noteFor(p.name, p.text), reach)); // aspects still waiting for a trigger
+          const live = left.filter((d) => !isDead(noteOf(d), reach) || forcedBonus('fragments', d));
+          const pick = pickWeighted(live.length ? live : left, (d) => {
+            const t = fullText(manifest, d.hash); const n = noteOf(d); const r = n ? liveRole(n, keyTheme, c0, reach) : { make: 0, use: 0 };
+            let s = exoticScore(t) + wordsIn(t, aspectWords).length + encScore(t) + 1.2 * (r.make * 3 + r.use * 1.5) + forcedBonus('fragments', d);
+            if (stuck.length) { const more = reachWith([...got, { name: d.name, text: t, kind: 'Fragment' }]); if (stuck.some((p) => !isDead(noteFor(p.name, p.text), more))) s += 12; }
+            return s;
+          }, 7);
+          out.push(pick); left = left.filter((x) => x !== pick);
+        }
+        return out;
       };
-      const picks = strict ? exactPicks('fragments', 'Fragment', frag.options, capacity) : pickTopDistinct(frag.options, (d) => {
-        const t = fullText(manifest, d.hash);
-        return exoticScore(t) + wordsIn(t, aspectWords).length + encScore(t) + 1.2 * themeFit({ name: d.name, text: t }, keyTheme, soFar()) + deadCost(d) + forcedBonus('fragments', d);
-      }, capacity, 7);
+      const picks = strict ? exactPicks('fragments', 'Fragment', frag.options, capacity) : pickLive();
       for (const d of picks) because(d.name, kitReason(d, 'fragments', { options: frag.options.length, topN: 7, extra: aspectWords.filter((w) => !exoticThemeWords.includes(w)), abilities: soFar() }));
       plan.fragments = picks.map((d) => ({ hash: d.hash, name: d.name }));
       plan.fragmentCapacity = capacity;
@@ -1118,15 +1140,29 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   const weaponDemand = Object.fromEntries(WEAPON_ELEMS.map((el) => [el, []]));
   for (const p of kitPieces) for (const n of p.names || [p.name]) for (const l of noteFor(n, p.text)?.links || []) {
     if (l.needs?.has && !l.needs.has.every((g) => g.some((x) => ctx.names.has(x.toLowerCase())))) continue;
-    const els = [...(l.needs?.wepel || []), ...l.when.split(/[|+]/).map((t) => t.replace('$grenade', ctx.gren || '').replace('$super', ctx.superEl || '').replace('$sub', ctx.superEl || element).match(/^kill\.(?:wep\.)?(\w+)$/)?.[1])];
+    // Volatile Rounds only load Void guns, Unraveling Rounds only Strand ones
+    const els = [...(l.gives.includes('volrounds') ? ['void'] : []), ...(l.gives.includes('unrounds') ? ['strand'] : []), ...(l.needs?.wepel || []), ...l.when.split(/[|+]/).map((t) => t.replace('$grenade', ctx.gren || '').replace('$super', ctx.superEl || '').replace('$sub', ctx.superEl || element).match(/^kill\.(?:wep\.)?(\w+)$/)?.[1])];
     for (const el of els) if (weaponDemand[el] && !weaponDemand[el].includes(p.name)) weaponDemand[el].push(p.name);
   }
   // Active set bonuses that only work with certain guns
   const setGuns = setInfo.flatMap((x) => x.perks.filter((p) => p.active).flatMap((p) => (noteFor(`${x.name} ${p.count}pc`)?.links || []).filter((l) => l.needs?.wep || l.needs?.wepel).map((l) => ({ name: x.name, needs: l.needs }))));
   const setWanting = (w) => setGuns.find((g) => (!g.needs.wep || gunIs({ types: gunTypes(w, manifest) }, g.needs.wep)) && (!g.needs.wepel || g.needs.wepel.includes(DAMAGE[w.damage] || 'kinetic')));
   const demandOf = (el) => weaponDemand[el]?.length || 0;
-  const gunRole = (w) => notedPerks(w, manifest).map((n) => themeRole({ name: n }, keyTheme)).reduce((a, r) => ({ make: Math.min(a.make + r.make, 2), use: Math.min(a.use + r.use, 2) }), { make: 0, use: 0 });
-  const gunFit = (w) => { const r = gunRole(w); return r.make * 3 + r.use * 1.5; };
+  // What each gun perk does here, with this gun in hand and the kit doing its thing
+  const gunMemo = new Map();
+  const gunLinks = (w) => {
+    if (!gunMemo.has(w)) {
+      const names = notedPerks(w, manifest); const g = { el: DAMAGE[w.damage] || 'kinetic', type: w.def.typeName, types: gunTypes(w, manifest), ammo: w.def.ammo };
+      const c = { ...ctx, weapons: [g] };
+      const ls = names.flatMap((n) => linksOf(noteFor(n), c)); const reach = new Set(kitReach);
+      for (let grew = true; grew;) { grew = false; for (const l of ls) if (!reach.has(l.to) && happens(l, reach)) { reach.add(l.to); grew = true; } }
+      gunMemo.set(w, { c, reach, names, dead: names.filter((n) => !linksOf(noteFor(n), c).some((l) => happens(l, reach))) });
+    }
+    return gunMemo.get(w);
+  };
+  const gunRole = (w) => { const g = gunLinks(w); return g.names.map((n) => liveRole(noteFor(n), keyTheme, g.c, g.reach)); };
+  const gunSum = (w) => gunRole(w).reduce((a, r) => ({ make: Math.min(a.make + r.make, 2), use: Math.min(a.use + r.use, 2) }), { make: 0, use: 0 });
+  const gunFit = (w) => { const r = gunSum(w); return r.make * 3 + r.use * 1.5; };
   const weaponScore = (w) => {
     let s = kitScore(itemPerkText(w, manifest)) * 1.2;
     // Weapon perks that make or use the theme (Voltshot -> jolt), and the theme's element
@@ -1137,7 +1173,9 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     // Kit pieces that only work with this element's weapons: weigh hard, so most slots match
     if (el && demandOf(el)) s += Math.min(4 * demandOf(el), 12);
     if (kitNamesType(w.def.typeName)) s += 4;
-    if (setWanting(w)) s += 2;
+    s -= 4 * gunLinks(w).dead.length; // a perk nothing here sets off
+    // A set bonus still waiting for its gun type comes first
+    if (setWanting(w)) s += Object.values(weapons).some((x) => setWanting(x)?.name === setWanting(w).name) ? 0 : 10;
     const wl = score ? wlScore(score, w, mode) : { score: 0 };
     if (mode === 'pvp' && PVP_TYPES.includes(w.def.typeName)) s += 1.5;
     s += encWeaponScore(w);
@@ -1163,7 +1201,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     const t = itemPerkText(w, manifest); const el = DAMAGE[w.damage]; const parts = [];
     if (el && demandOf(el)) parts.push([Math.min(4 * demandOf(el), 12), `${ELEMENT_LABEL[el]}, to feed ${listNames(weaponDemand[el].slice(0, 2))}`]);
     else if (el === element) parts.push([3, `${ELEMENT_LABEL[el]}, like your subclass`]);
-    const r = gunRole(w);
+    const r = gunSum(w);
     if (r.make || r.use) parts.push([1.5 * (r.make * 3 + r.use * 1.5), `its perks ${r.make ? 'make' : 'use'} ${keyTheme.label}, the theme the roller chose`]);
     if (setWanting(w)) parts.push([2, `${setWanting(w).name} works with it`]);
     if (kitNamesType(w.def.typeName)) parts.push([4, `the kit names ${w.def.typeName}s`]);
@@ -1479,6 +1517,9 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     loop = buildChains([...linkPieces, ...keywordPieces], { superElement, abilities, ctx });
     loopCheck = analyzeLoop([...linkPieces, ...keywordPieces], { superElement, abilities, ctx });
     judge = judgeBuild([...linkPieces, ...keywordPieces], { superElement, abilities, ctx, exoticName: exotic.name, jobs: enc ? J : null, chains: loop });
+    // Anything left that nothing sets off (a set waiting for its gun, a perk): let another roll win
+    const dead = [...kitPieces, ...setPieces, ...modPieces, ...gunPieces].filter((p) => (p.names || [p.name]).every((n) => { const x = noteFor(n, p.text); return x?.links.length && !linksOf(x, ctx).some((l) => happens(l, reach)); }));
+    if (dead.length) judge.fails.push(`never set off: ${dead.map((p) => p.name).join(', ')}`);
   } catch (e) { console.error(e); }
 
   // Stat mods this build swaps in (e.g. Weapons Mod -> Super Mod) change the totals too
@@ -1504,7 +1545,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     elementLabel: ELEMENT_LABEL[element],
     theme: [...new Set(exoticWords)].map((w) => w.trim()),
     keyTheme: keyTheme ? (() => {
-      const role = (p) => (p.gun ? gunRole(p.gun) : themeRole(p, keyTheme, kitAbilities));
+      const role = (p) => (p.gun ? gunSum(p.gun) : themeRole(p, keyTheme, kitAbilities));
       const ps = [...kitPieces, ...Object.values(weapons).map((w) => ({ name: w.name, gun: w }))];
       return { id: keyTheme.id, label: keyTheme.label, el: keyTheme.el, goal: keyTheme.goal, makers: ps.filter((p) => role(p).make).map((p) => p.name), users: ps.filter((p) => !role(p).make && role(p).use).map((p) => p.name), engine: pvePlan?.engine || engine };
     })() : null,
@@ -1521,6 +1562,8 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     why: Object.fromEntries(Object.entries(why).map(([n, r]) => [n, [...r].join('. ')])),
     statWhy,
     armor: Object.fromEntries(Object.entries(armor).map(([b, a]) => [b, a.id])),
+    // What this build can do, for the artifact pick (js/artifact.js)
+    live: { reach: [...reach], ctx: { ...ctx, names: [...ctx.names] } },
     sets: setInfo,
     setPlan,
     armorMods,

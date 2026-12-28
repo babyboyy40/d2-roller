@@ -4,7 +4,7 @@
 // Throw grenade -> Ionic Trace -> melee energy -> Melee -> Jolt -> ...
 // Every step keeps the sentence it came from, so the app can show the proof on hover.
 
-import { linksOf, noteFor, ruleNotes, IMPLIES } from './rules.js?v=1798421418';
+import { linksOf, noteFor, ruleNotes, IMPLIES } from './rules.js?v=1798431830';
 
 // Plain names for the nodes the play loop can show
 const NODES = [
@@ -58,9 +58,9 @@ const ABILITIES = ['grenade', 'melee', 'classAb'];
 
 // What the build can do once you press the things you can press. An edge counts when every part of
 // its trigger has happened ("melee kills while amplified" needs both).
-function reachOf(edges, el) {
+function reachOf(edges, el, start = []) {
   // Transcendence charges from Light and Dark damage, so Prismatic always gets there
-  const reach = new Set([...Object.keys(STARTS), 'always', ...(el === 'prismatic' ? ['transcend'] : [])]);
+  const reach = new Set([...Object.keys(STARTS), 'always', ...start, ...(el === 'prismatic' ? ['transcend'] : [])]);
   for (let grew = true; grew;) {
     grew = false;
     const go = (n) => { if (!reach.has(n)) { reach.add(n); grew = true; } };
@@ -109,7 +109,7 @@ export function buildEdges(pieces, superElement = null, abilities = null, ctx = 
       add({ from: f, to: NODE_OF[to] || to, req: [[f]], line: g?.text || '' }, { name: g?.name || LABEL[f] || f, icon: g?.icon || '' }, 'Keyword');
     }
     // Drop what never happens in this build, and remember it
-    const reach = reachOf(edges, c.el);
+    const reach = reachOf(edges, c.el, c.start);
     const dead = edges.filter((e) => !e.req.every((part) => part.some((n) => reach.has(n))) || !reach.has(e.from));
     const live = edges.filter((e) => !dead.includes(e));
     edges.length = 0; edges.push(...live);
