@@ -2,12 +2,12 @@
 // mod sockets grouped in tiers (e.g. 2 + 3 + 2 + 1); each socket's plug set is the perks it can take.
 // This picks perks that fit a rolled build, and Equip inserts them like weapon mods (DIM does the same).
 // Perk names, text and icons come from the manifest.
-import { api } from './bungie.js?v=1798431830';
-import { getBig, getLocal, setLocal } from './store.js?v=1798431830';
-import { fullText } from './manifest.js?v=1798431830';
-import { perkNote } from './artifactneeds.js?v=1798431830';
-import { linksOf, ruleNotes, IMPLIES } from './rules.js?v=1798431830';
-import { availablePlugs } from './profile.js?v=1798431830';
+import { api } from './bungie.js?v=1798521097';
+import { getBig, getLocal, setLocal } from './store.js?v=1798521097';
+import { fullText } from './manifest.js?v=1798521097';
+import { perkNote } from './artifactneeds.js?v=1798521097';
+import { linksOf, ruleNotes, IMPLIES } from './rules.js?v=1798521097';
+import { availablePlugs } from './profile.js?v=1798521097';
 
 export const ARTIFACT_BUCKET = 1506418338;
 
@@ -41,7 +41,6 @@ export async function loadArtifact(charId, inv, manifest) {
 
 const lc = (s) => String(s || '').toLowerCase();
 const STUN = ['', 'barrier', 'overload', 'unstoppable'];
-export const EMPTY_PERK = 1235188590; // Bungie's "Empty Artifact Mod"
 
 // ---------- What works in this build ----------
 // live = what the build can do (rollBuild's b.live). art = the artifact's name: the same perk name can
@@ -81,6 +80,8 @@ export function readPerk(name, artifact, live, at = {}) {
   const miss = note.only ? ONLY[note.only](live, at) : note.links.some((l) => l.finisher) ? ONLY.finisher(live) : '';
   return miss ? { ok: false, links, if: miss } : { ok: true, links, note };
 }
+// Short tag under a perk that only works some of the time
+const TAG = { champion: 'only vs Champions', solo: 'only when alone', team: 'only in a fireteam', shield: 'only vs shields', finisher: 'only with finishers' };
 export const perkWorks = (name, live, artifact, at) => readPerk(name, artifact, live, at).ok;
 
 // Everything that follows once the picked perks are on: a perk that makes you radiant sets off one that needs it.
@@ -163,24 +164,31 @@ export function pickArtifactPerks(art, manifest, ctx) {
     picked.push(next);
   }
 
+  // Every slot gets filled: the game opens a tier only once enough of the one before it is picked, and an
+  // empty slot gives nothing. Next best is a perk that works some of the time, then one that only fills the slot.
+  const reach = grow(live, picked);
+  const rest = pool.filter((p) => !picked.some((x) => x.h === p.h)).map((p) => {
+    const r = readPerk(p.name, art.name, live, { ...at, reach }), note = perkNote(p.name, art.name);
+    const s = (r.off ? -1 : note?.rate || 0) + (listed(p.name) ? 10 : 0) + (sockets.some((sk) => sk.current === p.h) ? 0.3 : 0);
+    if (!r.if) return { ...p, links: [], s, filler: true, tag: 'filler', why: ['nothing here for this build, but filling the slot keeps the later tiers open'] };
+    return { ...p, links: [], s: s + 100, tag: note.only ? TAG[note.only] : TAG.finisher, why: [`helps if ${r.if}`] };
+  }).sort((a, b) => b.s - a.s);
+  for (const p of rest) if (picked.length < sockets.length && canAdd(p)) picked.push(p);
+
   const seats = seat(picked.map((p) => p.h), sockets) || new Map();
-  const end = grow(live, picked);
   const slots = sockets.map((sk) => {
     const p = picked.find((x) => x.h === seats.get(sk));
-    if (!p) return { tier: sk.ti, socket: sk.index, empty: true, changed: Boolean(sk.current) && sk.current !== EMPTY_PERK };
-    return { hash: p.h, name: p.name, icon: manifest.items[p.h].icon, tier: sk.ti, socket: sk.index, changed: sk.current !== p.h, text: fullText(manifest, p.h), why: p.why.slice(0, 3), score: +p.s.toFixed(1) };
+    if (!p) return { tier: sk.ti, socket: sk.index, empty: true };
+    return { hash: p.h, name: p.name, icon: manifest.items[p.h].icon, tier: sk.ti, socket: sk.index, changed: sk.current !== p.h, text: fullText(manifest, p.h), why: p.why.slice(0, 3), tag: p.tag || '', filler: Boolean(p.filler), score: +p.s.toFixed(1) };
   });
   const perks = slots.filter((x) => !x.empty), empty = slots.filter((x) => x.empty);
-  // Perks that would fill an empty slot if the player knows something the roller can't
-  const maybe = empty.length ? pool.filter((p) => !picked.some((x) => x.h === p.h) && canAdd(p)).map((p) => ({ name: p.name, r: readPerk(p.name, art.name, live, { ...at, reach: end }) }))
-    .filter((x) => x.r.if).sort((a, b) => perkNote(b.name, art.name).rate - perkNote(a.name, art.name).rate).slice(0, 3).map((x) => ({ name: x.name, if: x.r.if })) : [];
   const mod = (index, hash, name) => ({ itemId: art.itemId, piece: art.name, index, hash, name });
   return {
     name: art.name, icon: art.icon, itemId: art.itemId, points: perks.length,
-    perks, empty, maybe,
+    perks, empty,
     tiers: art.groups.map((g, i) => `Tier ${i + 1}`),
-    // Empty slots are cleared first: a perk can't sit in two sockets
-    mods: [...empty.filter((p) => p.changed).map((p) => ({ ...mod(p.socket, EMPTY_PERK, 'Empty slot'), clear: true })), ...perks.filter((p) => p.changed).map((p) => mod(p.socket, p.hash, p.name))],
+    // Lowest tier first, so the tier before is always in place when the next one goes in
+    mods: perks.filter((p) => p.changed).map((p) => mod(p.socket, p.hash, p.name)),
   };
 }
 const manifestWord = (n) => ({ grenadeEn: 'grenade energy', meleeEn: 'melee energy', classEn: 'class ability energy', superEn: 'Super energy', abilityEn: 'ability energy', heal: 'healing' })[n] || n;

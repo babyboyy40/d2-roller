@@ -2,8 +2,8 @@
 // You download the sheet's "Warlock builds" tab as a CSV and load it once. It stays on this device
 // (IndexedDB) and is never part of the public site.
 
-import { getBig, setBig } from './store.js?v=1798431830';
-import { ARMOR_BUCKETS } from './profile.js?v=1798431830';
+import { getBig, setBig } from './store.js?v=1798521097';
+import { ARMOR_BUCKETS } from './profile.js?v=1798521097';
 
 const KEY = 'solidBuilds';
 export const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -167,6 +167,18 @@ export function toForced(b, builds = []) {
     aspects: b.aspects, fragments: b.fragments,
     armorMods: Object.fromEntries(ARMOR_BUCKETS.map((bucket, i) => [bucket, b.mods[i] || []])),
   };
+}
+
+// Exotics you're wearing in a slot this build leaves blank, when it brings its own exotic of that kind.
+// The game allows one exotic weapon and one exotic armor piece, so these have to come off first.
+export function exoticInTheWay(b, inv) {
+  const byId = new Map(inv.items.map((i) => [i.id, i]));
+  const wearing = inv.items.filter((i) => i.owner === b.charId && i.equipped && i.exotic);
+  const guns = Object.values(b.weapons).map((id) => byId.get(id)).filter(Boolean);
+  const armor = Object.values(b.armor).map((id) => byId.get(id)).filter(Boolean);
+  const gun = guns.some((w) => w.exotic) && wearing.find((i) => i.def.type === 3 && !guns.some((w) => w.bucket === i.bucket));
+  const piece = armor.some((a) => a.exotic) && wearing.find((i) => i.def.type === 2 && !armor.some((a) => a.bucket === i.bucket));
+  return [gun, piece].filter(Boolean).map((i) => i.name);
 }
 
 // What the build card shows about where it came from
