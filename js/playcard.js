@@ -529,11 +529,14 @@ export function rollFrom(b, inv, manifest) {
     ps.forEach((d) => know(d.name, d.hash)); icons.set(w.name, w.def.icon);
     return { name: w.name, el: DAMAGE[w.damage] || 'kinetic', ammo: w.def.ammo, type: w.def.typeName, types: gunTypes(w, manifest), exotic: w.exotic, perks: [...new Set(ps.map((d) => d.name))] };
   });
+  // Posted guns you don't own (Solid Builds): the loop is about the creator's build, so they count
+  for (const g of Object.values(b.blank?.weapons || {})) if (g.ammo) { icons.set(g.name, g.icon); weapons.push({ name: g.name, el: DAMAGE[g.damage] || 'kinetic', ammo: g.ammo, type: g.typeName, types: [g.typeName], exotic: g.exotic, perks: [] }); }
   const mods = []; const statMods = {};
   for (const m of Object.values(b.armorMods || {}).flat()) {
     const st = m.name.match(/^(?:Minor )?(Weapons|Health|Class|Grenade|Super|Melee) Mod$/)?.[1];
     if (st) { const x = (statMods[st] ||= { n: 0, pts: 0 }); x.n++; x.pts += manifest.items[m.hash]?.stats?.[st] ?? (/^Minor/.test(m.name) ? 5 : 10); icons.set(`${st} Mod`, m.icon); } else { mods.push(m.name); know(m.name, m.hash, m.icon); }
   }
+  for (const m of Object.values(b.blank?.armor || {}).flat()) { mods.push(m.name); know(m.name, m.hash, m.icon); }
   const sets = (b.sets || []).map((s) => ({ name: `${s.name} ${s.pieces}pc`, desc: s.perks.filter((p) => p.active).map((p) => p.desc).join(' ') || 'No bonus active.', why: b.why?.[s.name] }));
   sets.forEach((s, i) => icons.set(s.name, b.sets[i].icon));
   const setPerks = (b.sets || []).flatMap((s) => s.perks.filter((p) => p.active).map((p) => { const n = `${s.name} ${p.count}pc`; texts.set(n, p.desc); icons.set(n, s.icon); return n; }));

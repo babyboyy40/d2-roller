@@ -169,5 +169,17 @@ export function toForced(b, builds = []) {
   };
 }
 
+// Exotics you're wearing in a slot this build leaves blank, when it brings its own exotic of that kind.
+// The game allows one exotic weapon and one exotic armor piece, so these have to come off first.
+export function exoticInTheWay(b, inv) {
+  const byId = new Map(inv.items.map((i) => [i.id, i]));
+  const wearing = inv.items.filter((i) => i.owner === b.charId && i.equipped && i.exotic);
+  const guns = Object.values(b.weapons).map((id) => byId.get(id)).filter(Boolean);
+  const armor = Object.values(b.armor).map((id) => byId.get(id)).filter(Boolean);
+  const gun = guns.some((w) => w.exotic) && wearing.find((i) => i.def.type === 3 && !guns.some((w) => w.bucket === i.bucket));
+  const piece = armor.some((a) => a.exotic) && wearing.find((i) => i.def.type === 2 && !armor.some((a) => a.bucket === i.bucket));
+  return [gun, piece].filter(Boolean).map((i) => i.name);
+}
+
 // What the build card shows about where it came from
 export const sourceOf = ({ id, name, author, date, tags, artifact, why, video, videoTitle, dim, page, rank }) => ({ id, name, author, date, tags, artifact, why, video, videoTitle, dim, page, rank });
