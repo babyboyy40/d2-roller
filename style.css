@@ -680,7 +680,7 @@ body[data-el="stasis"] { --page-el: var(--stasis); } body[data-el="strand"] { --
 .modetabs button.gm.on { color: #ffcf6b; box-shadow: inset 0 -2px 0 #ffcf6b; background: rgba(255,207,107,.1); }
 
 /* Artifact card */
-.art-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.art-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .art-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .art-min { font-size: 10px; letter-spacing: 1.3px; text-transform: uppercase; color: var(--muted); padding-bottom: 2px; border-bottom: 1px solid var(--line); }
 .art-perk { display: flex; align-items: center; gap: 7px; padding: 5px; border-radius: 8px; border: 1px solid var(--line); background: rgba(255,255,255,.03); cursor: help; min-width: 0; }
@@ -845,6 +845,10 @@ body[data-el="stasis"] { --page-el: var(--stasis); } body[data-el="strand"] { --
 .build-tag { font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-weight: 500; text-transform: uppercase; letter-spacing: .12em; font-size: 11.5px; color: rgba(244,244,244,.62); margin-top: 7px; }
 
 .art-perk.art-new { position: relative; }
+.art-perk.art-empty { border-style: dashed; background: none; color: var(--muted); }
+.art-empty .art-img { border: 1px dashed var(--line); box-sizing: border-box; }
+.art-tx { min-width: 0; display: flex; flex-direction: column; } .art-tx small { font-size: 10px; line-height: 1.2; color: var(--muted); }
+.art-perk.art-filler { opacity: .6; }
 .art-perk.art-new::after { content: ''; position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
 
 /* Play loop card: one core line, icon row, bullets. Tap a line for the perk text. */
