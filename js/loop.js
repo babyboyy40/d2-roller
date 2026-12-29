@@ -4,7 +4,7 @@
 // Throw grenade -> Ionic Trace -> melee energy -> Melee -> Jolt -> ...
 // Every step keeps the sentence it came from, so the app can show the proof on hover.
 
-import { linksOf, noteFor, ruleNotes, IMPLIES } from './rules.js?v=1798520435';
+import { linksOf, noteFor, ruleNotes, IMPLIES } from './rules.js?v=1798431830';
 
 // Plain names for the nodes the play loop can show
 const NODES = [
