@@ -47,6 +47,7 @@ const COLUMNS = {
   artifact: 'Artifact perks', why: 'Why it works', videoTitle: 'Video title', video: 'YouTube link', dim: 'DIM link', page: 'builders.gg link', rank: 'Popular rank',
 };
 const NEEDED = ['name', 'subclass', 'exotic', 'exoticWeapon', 'aspects', 'fragments', 'sets', 'dim'];
+const MAY_BE_BLANK = ['sets']; // the site suggests a set when the post has none
 
 export function readBuilds(text) {
   const table = parseCsv(text);
@@ -64,7 +65,7 @@ export function readBuilds(text) {
     const get = (k) => (at[k] === -1 ? '' : String(r[at[k]] || '').trim());
     const dim = link(get('dim'));
     const id = dim.split('/').filter(Boolean)[2] || '';
-    if (!id || seen.has(id) || NEEDED.some((k) => !get(k))) { skipped++; continue; }
+    if (!id || seen.has(id) || NEEDED.some((k) => !get(k) && !MAY_BE_BLANK.includes(k))) { skipped++; continue; }
     seen.add(id);
     builds.push({
       id, name: get('name'), subclass: get('subclass'), tags: list(get('tags')), date: get('date'), author: get('author'),
@@ -131,8 +132,33 @@ export function exoticChoices(builds, f, owned, key) {
 // ---------- handing a build to the roller ----------
 const SUBCLASS = { solar: 'dawnblade', arc: 'stormcaller', void: 'voidwalker', stasis: 'shadebinder', strand: 'broodweaver', prismatic: 'prismatic' };
 
-export function toForced(b) {
+// Which sets creators of similar builds wear: same exotic, subclass, guns and kit count most.
+// `four` and `two` are 0 to 1 (1 = the top pick at that size). `n` of `of` = builds with the same exotic that use it.
+export function setSupport(b, builds) {
+  const both = (x, y) => { const s = new Set(y.map(fold)); return x.filter((n) => s.has(fold(n))).length; };
+  const out = {};
+  const at = (name) => (out[fold(name)] ||= { four: 0, two: 0, n: 0, of: 0 });
+  let of = 0;
+  for (const o of builds) {
+    if (o.id === b.id || !o.sets.length) continue;
+    const sameExotic = fold(o.exotic) === fold(b.exotic);
+    if (sameExotic) of++;
+    const like = (sameExotic ? 3 : 0) + (fold(o.subclass) === fold(b.subclass) ? 2 : 0) + 2 * both(b.weapons, o.weapons)
+      + 0.7 * both([b.super, b.grenade, b.melee], [o.super, o.grenade, o.melee]) + 0.6 * both(b.aspects, o.aspects) + 0.3 * both(b.fragments, o.fragments);
+    for (const s of o.sets) {
+      const x = at(s.name);
+      x[s.count >= 4 ? 'four' : 'two'] += like ** 4;
+      if (sameExotic) x.n++;
+    }
+  }
+  const top = Math.max(1, ...Object.values(out).flatMap((x) => [x.four, x.two]));
+  for (const x of Object.values(out)) { x.four /= top; x.two /= top; x.of = of; }
+  return out;
+}
+
+export function toForced(b, builds = []) {
   return {
+    setSupport: setSupport(b, builds),
     strict: true,
     reason: `it's in ${b.author ? `${b.author}'s` : 'the posted'} build`,
     subclass: SUBCLASS[fold(b.subclass)] || b.subclass,

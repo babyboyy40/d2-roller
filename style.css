@@ -943,3 +943,13 @@ body[data-el="stasis"] { --page-el: var(--stasis); } body[data-el="strand"] { --
   .dock button span { font-size: 10px; font-weight: 600; letter-spacing: .1px; text-transform: none; }
 }
 @media (max-width: 370px) { .dock-tabs { padding: 0; } .dock button span { font-size: 8.5px; letter-spacing: 0; } }
+/* Armor set card on Solid Builds: the creator's set, then the site's pick */
+.as-from { margin-top: 8px; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #cfd5dc; }
+.as-from.site { color: var(--gold); margin-top: 12px; }
+.as-from + p { margin: 4px 0 0; }
+.as-row { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; padding: 9px 0; }
+.as-row + .as-row { border-top: 1px solid var(--line); }
+.as-ic > * { width: 44px; height: 44px; border-radius: 6px; display: block; }
+.as-name { font-weight: 700; font-size: 14px; }
+.as-note { font-size: 12px; color: var(--muted); margin-top: 1px; }
+.as-row .setperk { margin-left: 0; }

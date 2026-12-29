@@ -473,8 +473,63 @@ function planSets({ sets, inv, manifest, charId, char, exotic, deburr }) {
   walk(0, []);
   return {
     plan: wants.map((w, k) => ({ h: Number(w.h), slots: slots.filter((_, i) => best.pick[i] === k) })).filter((p) => p.slots.length),
+    wants: wants.map((w, k) => ({ name: w.name, count: sets[k].count, h: w.h, have: best.n[k] })),
     short: wants.map((w, k) => ({ name: w.name, want: w.want, have: best.n[k] })).filter((x) => x.have < x.want),
   };
+}
+
+// The site's own pick for armor slots a posted build leaves open (or that you can't fill with its sets):
+// a set you own whose bonuses this build sets off. `posted` is the plan from planSets.
+// A posted 2 or 3 pieces can also grow to 4 of the same set. Returns parts like `posted`, marked `site`.
+function suggestSets({ posted, inv, manifest, charId, char, exotic, fit, support = () => 0, weights, refine }) {
+  const open = ARMOR_BUCKETS.filter((b) => b !== exotic.bucket && !posted.some((p) => p.slots.includes(b)));
+  const best = (list) => [...list].sort((a, b) => (statValue(b, weights) - statValue(a, weights)) || (b.gearTier - a.gearTier) || (b.power - a.power))[0];
+  const pool = inv.items.filter((i) => i.def.type === 2 && !i.exotic && i.classType === char.classType && canUse(i, charId));
+  const pieceOf = new Map(); // set -> slot -> your best copy
+  for (const b of ARMOR_BUCKETS) {
+    if (b === exotic.bucket) continue;
+    for (const h of new Set(pool.filter((i) => i.bucket === b && manifest.sets?.[i.def.set]).map((i) => Number(i.def.set)))) {
+      if (!pieceOf.has(h)) pieceOf.set(h, new Map());
+      pieceOf.get(h).set(b, best(pool.filter((i) => i.bucket === b && Number(i.def.set) === h)));
+    }
+  }
+  const have = (h) => posted.filter((p) => p.h === h).reduce((a, p) => a + p.slots.length, 0);
+  // What going from the posted pieces to `more` extra pieces of a set switches on
+  const gain = (h, more) => manifest.sets[h].perks.filter((p) => p.count > have(h) && p.count <= have(h) + more).map((p) => fit(h, p));
+  const subsets = (list, n) => (n === 0 ? [[]] : list.flatMap((x, i) => subsets(list.slice(i + 1), n - 1).map((r) => [x, ...r])));
+  const singles = [];
+  for (const [h, slots] of pieceOf) {
+    const free = open.filter((b) => slots.has(b));
+    for (let n = 1; n <= free.length; n++) {
+      const g = gain(h, n);
+      // Every size has to switch on something new, and the last bonus it buys has to work here
+      if (!g.length || g[g.length - 1] <= 0 || (n > 1 && gain(h, n - 1).length === g.length)) continue;
+      // Bonuses that work here, plus how often creators of similar builds wear that many pieces
+      const value = g.reduce((a, v) => a + (v > 0 ? 1 + v : 0), 0) + 12 * support(h, have(h) + n);
+      for (const at of subsets(free, n)) singles.push({ parts: [{ h, slots: at, site: true }], value });
+    }
+  }
+  const base = Object.fromEntries(ARMOR_BUCKETS.map((b) => [b, b === exotic.bucket ? exotic : posted.some((p) => p.slots.includes(b))
+    ? pieceOf.get(posted.find((p) => p.slots.includes(b)).h)?.get(b) : best(pool.filter((i) => i.bucket === b))]));
+  const total = (plan) => {
+    const t = { ...(refine?.offset || {}) };
+    for (const b of ARMOR_BUCKETS) {
+      const part = plan.parts.find((p) => p.slots.includes(b));
+      const piece = part ? pieceOf.get(part.h).get(b) : base[b];
+      for (const st of ARMOR_STATS) t[st] = (t[st] || 0) + (piece?.stats?.[st] || 0);
+    }
+    return refine ? refine.utility(t) / 30 : ARMOR_STATS.reduce((a, st) => a + (t[st] || 0) * (weights[st] || 0), 0) / 450;
+  };
+  let top = null;
+  const look = (plan) => { const v = plan.value + total(plan); if (!top || v > top.v) top = { v, plan }; };
+  for (const [i, a] of singles.entries()) {
+    look(a);
+    for (const b of singles.slice(i + 1)) {
+      if (a.parts[0].h === b.parts[0].h || a.parts[0].slots.some((s) => b.parts[0].slots.includes(s))) continue;
+      look({ parts: [a.parts[0], b.parts[0]], value: a.value + b.value });
+    }
+  }
+  return top?.plan.parts || [];
 }
 
 // Pick armor for the 4 non-exotic slots, built around set bonuses.
@@ -593,7 +648,15 @@ function chooseArmorBase({ inv, manifest, charId, char, exotic, filters, kitScor
     const slotMap = bySet.get(part.h);
     for (const b of part.slots) armor[b] = best(slotMap.get(b));
     const set = manifest.sets[part.h];
+    // The site can add pieces to a posted set: count them together
+    const same = setInfo.find((s) => s.h === part.h);
+    if (same) {
+      same.pieces += part.slots.length;
+      same.perks = set.perks.map((p) => ({ ...p, active: same.pieces >= p.count }));
+      continue;
+    }
     setInfo.push({
+      h: part.h,
       name: set.name,
       icon: set.icon || armor[part.slots[0]]?.def.icon,
       pieces: part.slots.length,
@@ -1107,14 +1170,41 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   if (!keep('exotic') || keepSets) {
     exotic = [...exoticCopies].sort((a, b) => statValue(b, weights) - statValue(a, weights))[0] || exotic;
   }
+  const refineFor = (plan) => (plan ? { utility: plan.utility, offset: fragOffset } : null);
   let presetPlan = null;
-  if (strict && forced.sets?.length) {
-    const p = planSets({ sets: forced.sets, inv, manifest, charId, char, exotic, deburr });
-    presetPlan = p.plan;
-    for (const x of p.short) swap('Armor set', `${x.want}x ${x.name}`, x.have ? `${x.have}x ${x.name}` : 'your best other pieces', x.have ? `you can fill ${x.have} of ${x.want} slots with it` : 'you have no usable pieces');
+  let setBox = null; // the Armor set card: what the creator posted, and what the site adds
+  if (strict) {
+    const p = planSets({ sets: forced.sets || [], inv, manifest, charId, char, exotic, deburr });
+    // The posted guns decide which set bonuses can go off
+    const guns = (forced.weapons || []).filter(Boolean).map((name) => {
+      const mine = inv.items.find((i) => i.def.type === 3 && deburr(i.name) === deburr(name));
+      const def = mine?.def || Object.values(manifest.items).find((d) => d.type === 3 && deburr(d.name) === deburr(name));
+      return def && { el: DAMAGE[mine?.damage ?? def.dmg] || 'kinetic', type: def.typeName, types: mine ? gunTypes(mine, manifest) : [def.typeName], ammo: def.ammo };
+    }).filter(Boolean);
+    const gunCtx = { ...ctx, weapons: guns.length ? guns : null };
+    const goes = (l) => happens(l, kitReach) || l.req.flat().some((x) => x === 'orb' || x === 'armorCharge');
+    const fit = (h, perk) => {
+      const n = noteFor(`${manifest.sets[h].name} ${perk.count}pc`);
+      if (n?.links.length && !linksOf(n, gunCtx).some(goes)) return -2;
+      return setFit(h, perk) ?? kitScore(perk.name + ' ' + perk.desc);
+    };
+    const usedBy = (h) => forced.setSupport?.[deburr(manifest.sets[h].name)];
+    const support = (h, pieces) => (pieces >= 4 ? usedBy(h)?.four : usedBy(h)?.two) || 0;
+    const extra = suggestSets({ posted: p.plan, inv, manifest, charId, char, exotic, fit, support, weights, refine: refineFor(pvePlan) });
+    presetPlan = [...p.plan, ...extra];
+    const nameOf = (h) => manifest.sets[h].name;
+    const instead = extra.map((x) => `${x.slots.length}x ${nameOf(x.h)}`).join(' and ');
+    for (const x of p.short) swap('Armor set', `${x.want}x ${x.name}`, [x.have ? `${x.have}x ${x.name}` : '', instead].filter(Boolean).join(' and ') || 'your best other pieces', x.have ? `you can fill ${x.have} of ${x.want} slots with it` : 'you have no usable pieces');
+    const iconFor = (h) => manifest.sets[h]?.icon || Object.values(manifest.items).find((d) => Number(d.set) === Number(h) && d.type === 2 && d.classType === char.classType && d.icon)?.icon || '';
+    const inPlan = (h) => presetPlan.filter((x) => Number(x.h) === Number(h)).reduce((a, x) => a + x.slots.length, 0);
+    const perksOf = (h) => (manifest.sets[h]?.perks || []).map((k) => ({ count: k.count, name: k.name, desc: k.desc }));
+    setBox = {
+      posted: p.wants.map((w) => ({ name: w.name, count: w.count, have: w.have, wearing: inPlan(w.h), icon: iconFor(w.h), perks: perksOf(w.h) })),
+      site: extra.map((x) => ({ name: nameOf(x.h), pieces: x.slots.length, slots: x.slots, total: inPlan(x.h), used: usedBy(x.h)?.n ? { n: usedBy(x.h).n, of: usedBy(x.h).of } : null, icon: iconFor(x.h), perks: perksOf(x.h) })),
+      open: ARMOR_BUCKETS.filter((b) => b !== exotic.bucket && !p.plan.some((x) => x.slots.includes(b))).length,
+    };
   }
   const forcedPlan = presetPlan || (keepSets && previous?.charId === charId && previous.exoticName === exotic.name ? previous.setPlan : null);
-  const refineFor = (plan) => (plan ? { utility: plan.utility, offset: fragOffset } : null);
   let { armor, setInfo, plan: setPlan } = chooseArmor({ inv, manifest, charId, char, exotic, filters, kitScore, setFit, weights, forcedPlan, refine: refineFor(pvePlan), recentSets, exoticCopies: (!keep('exotic') || keepSets) ? exoticCopies : [exotic] });
   const totalsOf = (arm) => {
     const t = Object.fromEntries(ARMOR_STATS.map((st) => [st, Object.values(arm).reduce((a, p) => a + (p.stats?.[st] || 0), 0)]));
@@ -1123,7 +1213,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     return t;
   };
   exotic = armor[exotic.bucket] || exotic;
-  for (const st of setInfo) because(st.name, presetPlan ? presetWhy : keepSets ? (previous?.why?.[st.name] || 'kept from your last roll') : pvePlan ? 'its pieces fit the stat plan, then luck among the best few sets' : 'its bonus matched the kit, then luck among the best few sets');
+  for (const st of setInfo) because(st.name, presetPlan ? (setBox.posted.some((x) => deburr(x.name) === deburr(st.name)) ? presetWhy : "the post left those slots open or you don't own its set, so the site picked this one") : keepSets ? (previous?.why?.[st.name] || 'kept from your last roll') : pvePlan ? 'its pieces fit the stat plan, then luck among the best few sets' : 'its bonus matched the kit, then luck among the best few sets');
   let statTotals = totalsOf(armor);
   const setText = setInfo.flatMap((s) => s.perks.filter((p) => p.active).map((p) => p.name + ' ' + p.desc)).join(' ');
   const fullKitLc = lc(kitText + ' ' + setText);
@@ -1573,7 +1663,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     statTotals,
     mods,
     links: links.slice(0, 8),
-    ...(strict ? { swaps } : {}),
+    ...(strict ? { swaps, setBox } : {}),
   };
 }
 

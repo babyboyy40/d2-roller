@@ -211,7 +211,7 @@ function rollIfNeeded(isOpen) {
   const ids = new Set(state.inv.items.map((i) => i.id));
   if (isSolid() && (!state.solid.loaded || !state.solid.list)) return; // no list yet: the screen says so
   const stillValid = b && b.charId === state.charId && ids.has(b.exoticId) &&
-    Object.values(b.weapons || {}).every((id) => ids.has(id));
+    Object.values(b.weapons || {}).every((id) => ids.has(id)) && (!b.solid || Boolean(b.setBox));
   if (isOpen || !stillValid) reroll();
 }
 
@@ -366,7 +366,7 @@ function rollSolid(row) {
     state.build = rollBuild({
       inv: state.inv, manifest: state.manifest, charId: state.charId, score: state.score,
       filters: { ...DEFAULT_FILTERS, excludeTypes: [] },
-      statPriority: state.statPriority, statFocus: state.statFocus, forced: toForced(row),
+      statPriority: state.statPriority, statFocus: state.statFocus, forced: toForced(row, state.solid.list.builds),
     });
     state.build.solid = sourceOf(row);
     addArtifact(state.build);
@@ -532,6 +532,30 @@ function solidCard(b) {
       <div class="kicker">${lines.length ? `What changed (${lines.length})` : 'What changed'}</div>
       ${lines.length ? `<ul>${lines.join('')}</ul>` : '<p>Nothing. You own every piece.</p>'}
       ${notes.map((n) => `<p class="muted small">${n}</p>`).join('')}
+    </div>`;
+}
+// The set the creator posted, and the site's own pick for slots that leaves open
+function solidSets(b) {
+  const x = b.setBox;
+  if (!x) return '';
+  const who = b.solid.author || 'the creator';
+  const row = (s, count, on, note) => `<div class="as-row"><div class="as-ic">${icon(s.icon)}</div><div>
+      <div class="as-name">${esc(s.name)} <span class="muted">${count} pc</span></div>
+      ${note ? `<div class="as-note">${note}</div>` : ''}
+      ${s.perks.filter((p) => p.count <= Math.max(count, on)).map((p) => `<div class="setperk ${on >= p.count ? 'on' : ''}"><span>${p.count}pc</span> <b>${esc(p.name)}</b> ${esc(p.desc)}</div>`).join('')}
+    </div></div>`;
+  const posted = x.posted.map((s) => row(s, s.count, s.wearing, s.have >= s.count ? '' : s.have ? `You can fill ${s.have} of ${s.count} slots.` : "You don't have pieces you can use.")).join('');
+  const spots = (s) => s.slots.map((k) => esc(SLOT_NAMES[k])).join(', ');
+  const site = x.site.map((s) => row(s, s.pieces, s.total, `${spots(s)}${s.total > s.pieces ? `. Makes ${s.total} pieces with theirs.` : ''}${s.used ? `. ${s.used.n} of ${s.used.of} other ${esc(b.exoticName)} builds in your list use it.` : ''}`)).join('');
+  const short = x.posted.some((s) => s.have < s.count);
+  const why = !x.posted.length ? `${esc(who)} didn't post an armor set. The site picked this from sets you own, by what works with the build and what similar posted builds wear.`
+    : short ? `For the slots you can't fill with ${esc(who)}'s set. The site picked from sets you own.`
+      : `${esc(who)} left ${x.open} slot${x.open === 1 ? '' : 's'} open. The site picked from sets you own.`;
+  return `<div class="card armor-sets">
+      <div class="kicker">Armor set</div>
+      ${posted ? `<div class="as-from">Posted by ${esc(who)}</div>${posted}` : ''}
+      ${site ? `<div class="as-from site">Site suggestion</div><p class="muted small">${why}</p>${site}`
+    : x.open ? `<p class="muted small">${posted ? '' : `${esc(who)} didn't post an armor set. `}No set you own adds a bonus that works with this build${posted ? ' in the open slots' : ''}, so ${x.open === 1 ? 'that slot uses' : 'those slots use'} your best stats.</p>` : ''}
     </div>`;
 }
 function solidMeta(b) {
@@ -1005,6 +1029,7 @@ function renderBuild() {
       <div class="kicker">Weapons</div>
       ${weaponRow('kinetic')}${weaponRow('energy')}${weaponRow('power')}
     </div>`,
+    sets: b.solid ? solidSets(b) : '',
     // A posted build shows its creator's notes here, when there are any
     links: b.solid ? (b.solid.why ? `<div class="card solid-why"><div class="kicker">From the creator (summary)</div><p>${esc(b.solid.why)}</p></div>` : '') : `<div class="card"><div class="lk-top"><div class="kicker">How it links</div>${b.links?.some((l) => l.items) ? `<button id="lk-makers" class="mini-switch ${getLocal('showMakers', false) ? 'on' : ''}" title="Highlight the core pieces: the ones in chains that loop back" aria-pressed="${getLocal('showMakers', false)}"><i></i>Core</button>` : ''}</div>${linksHtml || '<p class="muted small">No shared keywords this roll.</p>'}</div>`,
     artifact: b.artifact ? `
@@ -1020,9 +1045,9 @@ function renderBuild() {
     </div>` : '',
     armor: `
     <div class="card">
-      <div class="kicker">Armor, set bonuses & mods (${b.mods.length} mod changes)</div>
+      <div class="kicker">${b.setBox ? 'Armor & mods' : 'Armor, set bonuses & mods'} (${b.mods.length} mod changes)</div>
       ${armorRows}
-      ${setsHtml ? `<div class="label">Set bonuses</div>${setsHtml}` : '<p class="muted small">No set bonuses in this roll.</p>'}
+      ${b.setBox ? '' : setsHtml ? `<div class="label">Set bonuses</div>${setsHtml}` : '<p class="muted small">No set bonuses in this roll.</p>'}
       <p class="muted small">Gold-outlined mods are changes this build makes. The rest are already on the piece.</p>
       <button class="big wide" id="apply-mods">Apply mods only (${b.mods.length})</button>
     </div>`,
