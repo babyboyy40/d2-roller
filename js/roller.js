@@ -11,13 +11,13 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1798431830';
-import { fullText } from './manifest.js?v=1798431830';
-import { mergeProfiles } from './goals.js?v=1798431830';
-import { linksOf, noteFor, gunTypes, gunIs } from './rules.js?v=1798431830';
-import { exoticStat } from './playcard.js?v=1798431830';
-import { buildChains, analyzeLoop, buildEdges, judgeBuild, nodeLabel } from './loop.js?v=1798431830';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1798431830';
+import { exoticModeWeight } from './exoticmode.js?v=1798520435';
+import { fullText } from './manifest.js?v=1798520435';
+import { mergeProfiles } from './goals.js?v=1798520435';
+import { linksOf, noteFor, gunTypes, gunIs } from './rules.js?v=1798520435';
+import { exoticStat } from './playcard.js?v=1798520435';
+import { buildChains, analyzeLoop, buildEdges, judgeBuild, nodeLabel } from './loop.js?v=1798520435';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1798520435';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -558,6 +558,13 @@ function kitCtx(element, abilities, pieces) {
   const conv = pieces.some((p) => (p.names || [p.name]).some((n) => { const x = noteFor(n); return x?.conv && x.links.some((l) => (l.needs?.has || []).every((q) => q.some((y) => names.has(y.toLowerCase())))); }));
   return { el: element, grenThrown: !conv, grenHits: !(g?.nodmg || conv), grenKills: !(g?.nodmg || g?.unsure || conv), gren: elOf('grenades'), mel: elOf('melee'), sup: elOf('supers'), superEl: elOf('supers') || (element === 'prismatic' ? null : element),
     weapons: null, names, start: ['orb', 'armorCharge'] };
+}
+// What the artifact pick needs to know: everything the build does, what its pieces run on, which way it
+// uses Armor Charge, its two main stats, and whether anything in it rewards finishers.
+function artifactLive(pieces, reach, ctx, charge, statOrder) {
+  const req = pieces.flatMap((p) => (p.names || [p.name]).flatMap((n) => linksOf(noteFor(n, p.text), ctx))).filter((l) => happens(l, reach)).flatMap((l) => l.req);
+  return { reach: [...reach], wants: [...new Set(req.flat())].filter((n) => !/^(always|weapon|grenade|melee|super|classAb|finisher)$/.test(n)), charge, focus: statOrder.slice(0, 2),
+    finisher: req.some((part) => part.length === 1 && part[0] === 'finisher'), ctx: { ...ctx, names: [...ctx.names] } };
 }
 const happens = (l, reach) => l.req.every((part) => part.some((n) => reach.has(n)));
 
@@ -1395,7 +1402,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   const MOD_KINDS = ['siphon', 'surge', 'loader', 'dexterity', 'scavenger', 'targeting', 'reserves', 'holster', 'finder', 'resistance', 'ammo generation', 'aim'];
   const modKind = (d) => MOD_KINDS.find((k) => d.name.toLowerCase().includes(k)) || d.name;
   // Everything the build does with its guns in, and what each picked mod adds to it
-  ctx.weapons = Object.values(weapons).map((w) => ({ el: DAMAGE[w.damage] || 'kinetic', type: w.def.typeName, types: gunTypes(w, manifest), ammo: w.def.ammo }));
+  ctx.weapons = Object.values(weapons).map((w) => ({ el: DAMAGE[w.damage] || 'kinetic', type: w.def.typeName, types: gunTypes(w, manifest), ammo: w.def.ammo, exotic: Boolean(w.exotic) }));
   const gunPieces = Object.values(weapons).flatMap((w) => notedPerks(w, manifest).map((n) => ({ name: `${n} (${w.name})`, names: [n], kind: 'Weapon perk', text: '' })));
   const setPieces = setInfo.flatMap((x) => x.perks.filter((p) => p.active).map((p) => ({ name: `${x.name} ${p.count}pc`, kind: 'Set bonus', text: p.desc })));
   const modPieces = [];
@@ -1653,7 +1660,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     statWhy,
     armor: Object.fromEntries(Object.entries(armor).map(([b, a]) => [b, a.id])),
     // What this build can do, for the artifact pick (js/artifact.js)
-    live: { reach: [...reach], ctx: { ...ctx, names: [...ctx.names] } },
+    live: artifactLive([...kitPieces, ...gunPieces, ...setPieces, ...modPieces], reach, ctx, chargeSide, statOrder),
     sets: setInfo,
     setPlan,
     armorMods,

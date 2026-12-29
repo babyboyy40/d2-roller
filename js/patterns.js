@@ -1,8 +1,8 @@
 // Crafting patterns: which weapons you still need patterns for, and how far along you are.
 // Same method DIM uses: pattern records are the ones with the "crafting recipe unlocked" toast,
 // matched to weapons by name. Progress comes from profile + character records (component 900).
-import { api, getMembership } from './bungie.js?v=1798431830';
-import { getBig, setBig } from './store.js?v=1798431830';
+import { api, getMembership } from './bungie.js?v=1798520435';
+import { getBig, setBig } from './store.js?v=1798520435';
 
 const TOAST_CRAFTING_RECIPE = 8; // DestinyRecordToastStyle.CraftingRecipeUnlocked
 

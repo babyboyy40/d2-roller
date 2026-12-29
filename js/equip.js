@@ -2,8 +2,8 @@
 // sets subclass aspects/fragments/abilities, then armor mods.
 // Works only while you're in orbit or a social space (Bungie rule).
 
-import { transferItem, equipItems, insertPlugFree } from './bungie.js?v=1798431830';
-import { BUCKETS } from './profile.js?v=1798431830';
+import { transferItem, equipItems, insertPlugFree } from './bungie.js?v=1798520435';
+import { BUCKETS } from './profile.js?v=1798520435';
 
 const MAX_UNEQUIPPED_PER_BUCKET = 9;
 
@@ -77,7 +77,7 @@ export async function applyBuild(build, inv, log) {
   for (let pass = 0; pass < 3 && pending.length; pass++) {
     const failed = [];
     for (const m of pending) {
-      if (pass === 0) log(`Mod: ${m.name} on ${m.piece}`);
+      if (pass === 0) log(m.clear ? `Clearing a slot on ${m.piece}` : `Mod: ${m.name} on ${m.piece}`);
       try {
         await insertPlugFree(m.itemId, charId, m.index, m.hash);
       } catch (e) {
@@ -87,7 +87,7 @@ export async function applyBuild(build, inv, log) {
     if (failed.length && pass < 2) log(`Retrying ${failed.length} mod${failed.length > 1 ? 's' : ''}...`);
     pending = failed;
   }
-  for (const m of pending) problems.push(`Mod ${m.name} on ${m.piece}: ${m.err}`);
+  for (const m of pending) problems.push(m.clear ? `Couldn't clear a slot on ${m.piece}, so its old perk stays on: ${m.err}` : `Mod ${m.name} on ${m.piece}: ${m.err}`);
 
   // 5. Check. Profile reads lag behind for up to a minute, so instead of reading, ask Bungie to
   // insert every planned plug again: "socket already has plug" is Bungie confirming it's on.
@@ -96,7 +96,7 @@ export async function applyBuild(build, inv, log) {
     ...(subclass ? subclassTargets(subclass, build.subclass) : []),
     ...(build.mods || []).map((m) => ({ itemId: m.itemId, index: m.index, hash: m.hash, label: `${m.name} on ${m.piece}` })),
     ...(build.weaponMods || []).map((m) => ({ itemId: m.itemId, index: m.index, hash: m.hash, label: `${m.name} on ${m.piece}` })),
-    ...(build.artifact?.mods || []).filter((m) => !/reset/i.test(m.name)).map((m) => ({ itemId: m.itemId, index: m.index, hash: m.hash, label: `${m.name} on ${m.piece}` })),
+    ...(build.artifact?.mods || []).filter((m) => !m.clear && !/reset/i.test(m.name)).map((m) => ({ itemId: m.itemId, index: m.index, hash: m.hash, label: `${m.name} on ${m.piece}` })),
   ];
   if (expected.length) {
     log(`Checking ${expected.length} plugs with Bungie...`);
