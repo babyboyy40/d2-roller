@@ -897,8 +897,6 @@ body[data-el="stasis"] { --page-el: var(--stasis); } body[data-el="strand"] { --
 .so-tag { border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; font-size: 11.5px; }
 .so-go { display: flex; gap: 6px; } .so-go .act { min-width: 0; padding: 12px 16px; letter-spacing: 1.5px; }
 @media (max-width: 760px) { .so-go { width: 100%; } .bar-actions:has(.so-go) { flex-wrap: wrap; } }
-#build > .solid-card { margin: 0 0 var(--gap, 14px); } .solid-card ul { margin: 6px 0; padding-left: 18px; font-size: 13.5px; line-height: 1.6; } .solid-card p { margin: 4px 0; }
-.so-to { color: var(--gold); }
 .so-grid { max-height: 172px; overflow-y: auto; }
 .solid-why p { margin: 6px 0 0; font-size: 15px; line-height: 1.55; white-space: pre-line; }
 
@@ -953,3 +951,7 @@ body[data-el="stasis"] { --page-el: var(--stasis); } body[data-el="strand"] { --
 .as-name { font-weight: 700; font-size: 14px; }
 .as-note { font-size: 12px; color: var(--muted); margin-top: 1px; }
 .as-row .setperk { margin-left: 0; }
+/* Slots a posted build leaves blank */
+.wtile2.blank .wt2-ic, .armor-row.blank .ic { border: 1px dashed #4b5159; border-radius: 6px; background: none; }
+.wtile2.blank .wt2-ic img { filter: grayscale(1); opacity: .4; }
+.wtile2.blank .wt2-name, .armor-row.blank .name { color: var(--muted); }

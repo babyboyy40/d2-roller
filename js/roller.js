@@ -561,13 +561,13 @@ function kitCtx(element, abilities, pieces) {
 }
 const happens = (l, reach) => l.req.every((part) => part.some((n) => reach.has(n)));
 
-function chooseArmorBase({ inv, manifest, charId, char, exotic, filters, kitScore, setFit = () => null, weights, forcedPlan, refine, recentSets = {} }) {
+function chooseArmorBase({ inv, manifest, charId, char, exotic, filters, kitScore, setFit = () => null, weights, forcedPlan, refine, recentSets = {}, blanks = false }) {
   const slots = ARMOR_BUCKETS.filter((b) => b !== exotic.bucket);
   const equipped = (b) => inv.items.find((i) => i.owner === charId && i.equipped && i.bucket === b);
   const pool = inv.items.filter((i) => i.def.type === 2 && !i.exotic && i.classType === char.classType && canUse(i, charId));
   // Best copy for the stat priorities (ties: higher tier, then power)
   const best = (list) => [...list].sort((a, b) => (statValue(b, weights) - statValue(a, weights)) || (b.gearTier - a.gearTier) || (b.power - a.power))[0];
-  const filler = (b) => { const e = equipped(b); return e && !e.exotic ? e : best(pool.filter((i) => i.bucket === b)); };
+  const filler = (b) => { if (blanks) return null; const e = equipped(b); return e && !e.exotic ? e : best(pool.filter((i) => i.bucket === b)); };
 
   const fallback = () => {
     const armor = { [exotic.bucket]: exotic };
@@ -866,7 +866,8 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   const keep = (key) => locks[key] && previous && previous.charId === charId;
   // A preset build (e.g. the simulator's solo-dungeon pick) names the pieces it wants
   const FORCE_KEYS = { supers: 'super', grenades: 'grenade', melee: 'melee', class_abilities: 'class', movement: 'movement' };
-  // strict = a full community build (Solid Builds tab): use exactly its pieces, and list what had to change.
+  // strict = a full community build (Solid Builds tab): use exactly its pieces. A gun or armor slot it doesn't cover
+  // (not posted, or you don't own the piece) stays blank. `swaps` records what couldn't be used, for tests; it isn't shown.
   const strict = Boolean(forced?.strict);
   const presetWhy = forced?.reason || 'the preset you picked uses it';
   const swaps = [];
@@ -1121,6 +1122,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   const kitReach = buildEdges(kitPieces, null, null, ctx).reach;
   // A set bonus the kit sets off is worth more; one that never triggers is worth less.
   const COMFORT = new Set(['handling', 'reload', 'swap', 'radar', 'flinch', 'move']);
+  const modByName = (name) => Object.values(manifest.items).find((d) => d.type === 19 && /^enhancements/.test(d.pc || '') && deburr(d.name) === deburr(name));
   const setFit = (setHash, perk) => {
     const n = noteFor(`${manifest.sets[setHash].name} ${perk.count}pc`);
     if (!n?.links.length) return null; // no definition: fall back to matching words
@@ -1191,21 +1193,20 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     const usedBy = (h) => forced.setSupport?.[deburr(manifest.sets[h].name)];
     const support = (h, pieces) => (pieces >= 4 ? usedBy(h)?.four : usedBy(h)?.two) || 0;
     const extra = suggestSets({ posted: p.plan, inv, manifest, charId, char, exotic, fit, support, weights, refine: refineFor(pvePlan) });
-    presetPlan = [...p.plan, ...extra];
+    presetPlan = p.plan; // the site's suggestion stays a suggestion: it's never worn
     const nameOf = (h) => manifest.sets[h].name;
-    const instead = extra.map((x) => `${x.slots.length}x ${nameOf(x.h)}`).join(' and ');
-    for (const x of p.short) swap('Armor set', `${x.want}x ${x.name}`, [x.have ? `${x.have}x ${x.name}` : '', instead].filter(Boolean).join(' and ') || 'your best other pieces', x.have ? `you can fill ${x.have} of ${x.want} slots with it` : 'you have no usable pieces');
+    for (const x of p.short) swap('Armor set', `${x.want}x ${x.name}`, x.have ? `${x.have}x ${x.name}` : '', x.have ? `you can fill ${x.have} of ${x.want} slots with it` : 'you have no usable pieces');
     const iconFor = (h) => manifest.sets[h]?.icon || Object.values(manifest.items).find((d) => Number(d.set) === Number(h) && d.type === 2 && d.classType === char.classType && d.icon)?.icon || '';
-    const inPlan = (h) => presetPlan.filter((x) => Number(x.h) === Number(h)).reduce((a, x) => a + x.slots.length, 0);
+    const count = (plan, h) => plan.filter((x) => Number(x.h) === Number(h)).reduce((a, x) => a + x.slots.length, 0);
     const perksOf = (h) => (manifest.sets[h]?.perks || []).map((k) => ({ count: k.count, name: k.name, desc: k.desc }));
     setBox = {
-      posted: p.wants.map((w) => ({ name: w.name, count: w.count, have: w.have, wearing: inPlan(w.h), icon: iconFor(w.h), perks: perksOf(w.h) })),
-      site: extra.map((x) => ({ name: nameOf(x.h), pieces: x.slots.length, slots: x.slots, total: inPlan(x.h), used: usedBy(x.h)?.n ? { n: usedBy(x.h).n, of: usedBy(x.h).of } : null, icon: iconFor(x.h), perks: perksOf(x.h) })),
+      posted: p.wants.map((w) => ({ name: w.name, count: w.count, have: w.have, wearing: count(p.plan, w.h), icon: iconFor(w.h), perks: perksOf(w.h) })),
+      site: extra.map((x) => ({ name: nameOf(x.h), pieces: x.slots.length, slots: x.slots, total: count([...p.plan, ...extra], x.h), used: usedBy(x.h)?.n ? { n: usedBy(x.h).n, of: usedBy(x.h).of } : null, icon: iconFor(x.h), perks: perksOf(x.h) })),
       open: ARMOR_BUCKETS.filter((b) => b !== exotic.bucket && !p.plan.some((x) => x.slots.includes(b))).length,
     };
   }
   const forcedPlan = presetPlan || (keepSets && previous?.charId === charId && previous.exoticName === exotic.name ? previous.setPlan : null);
-  let { armor, setInfo, plan: setPlan } = chooseArmor({ inv, manifest, charId, char, exotic, filters, kitScore, setFit, weights, forcedPlan, refine: refineFor(pvePlan), recentSets, exoticCopies: (!keep('exotic') || keepSets) ? exoticCopies : [exotic] });
+  let { armor, setInfo, plan: setPlan } = chooseArmor({ inv, manifest, charId, char, exotic, filters, kitScore, setFit, weights, forcedPlan, refine: refineFor(pvePlan), recentSets, blanks: strict, exoticCopies: (!keep('exotic') || keepSets) ? exoticCopies : [exotic] });
   const totalsOf = (arm) => {
     const t = Object.fromEntries(ARMOR_STATS.map((st) => [st, Object.values(arm).reduce((a, p) => a + (p.stats?.[st] || 0), 0)]));
     // Fragments can cost stats (Ember of Empyrean -10 Health), so count them like the game does
@@ -1213,7 +1214,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     return t;
   };
   exotic = armor[exotic.bucket] || exotic;
-  for (const st of setInfo) because(st.name, presetPlan ? (setBox.posted.some((x) => deburr(x.name) === deburr(st.name)) ? presetWhy : "the post left those slots open or you don't own its set, so the site picked this one") : keepSets ? (previous?.why?.[st.name] || 'kept from your last roll') : pvePlan ? 'its pieces fit the stat plan, then luck among the best few sets' : 'its bonus matched the kit, then luck among the best few sets');
+  for (const st of setInfo) because(st.name, presetPlan ? presetWhy : keepSets ? (previous?.why?.[st.name] || 'kept from your last roll') : pvePlan ? 'its pieces fit the stat plan, then luck among the best few sets' : 'its bonus matched the kit, then luck among the best few sets');
   let statTotals = totalsOf(armor);
   const setText = setInfo.flatMap((s) => s.perks.filter((p) => p.active).map((p) => p.name + ' ' + p.desc)).join(' ');
   const fullKitLc = lc(kitText + ' ' + setText);
@@ -1324,14 +1325,15 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
       exoticWeaponTaken = true;
     }
   }
-  // A community build names its guns: your best copy of each, or the closest gun you own.
+  // A community build names its guns: your best copy of each. One you don't own leaves its slot blank.
+  const blankGuns = {};
   if (strict) {
     const wants = (forced.weapons || []).filter(Boolean).map((name) => {
       const n = deburr(name);
       const copies = inv.items.filter((i) => i.def.type === 3 && canUse(i, charId) && deburr(i.name) === n);
       return { name, copies, def: copies[0]?.def || Object.values(manifest.items).find((d) => d.type === 3 && deburr(d.name) === n) };
     });
-    const byScore = (list, bonus = () => 0) => [...list].sort((a, b) => weaponScore(b) + bonus(b) - weaponScore(a) - bonus(a))[0];
+    const byScore = (list) => [...list].sort((a, b) => weaponScore(b) - weaponScore(a))[0];
     const missing = [];
     for (const x of wants) {
       const key = slotKeys.find((k) => BUCKETS[k] === (x.copies[0]?.bucket ?? x.def?.bucket));
@@ -1340,12 +1342,9 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
       else missing.push({ ...x, key });
     }
     for (const x of missing) {
-      if (!x.key || !x.def || weapons[x.key]) { swap('Weapon', x.name, '', 'no free slot for it'); continue; }
-      // Same slot always; then same ammo, same type, same element
-      const pool = inv.items.filter((i) => i.def.type === 3 && i.bucket === BUCKETS[x.key] && canUse(i, charId) && !(i.exotic && (exoticWeaponTaken || !x.def.tier || x.def.tier !== 6)));
-      const w = byScore(pool, (i) => (i.def.ammo === x.def.ammo ? 400 : 0) + (i.def.typeName === x.def.typeName ? 200 : 0) + (i.damage === x.def.dmg ? 100 : 0));
-      if (w) { weapons[x.key] = w; because(w.name, `you don't own ${x.name}, and this is your closest match`); if (w.exotic) exoticWeaponTaken = true; }
-      swap('Weapon', x.name, w?.name, "you don't own a usable copy");
+      const slot = x.key && !weapons[x.key] && !blankGuns[x.key];
+      if (slot) { blankGuns[x.key] = { name: x.name, icon: x.def?.icon || '', typeName: x.def?.typeName || '', damage: x.def?.dmg, ammo: x.def?.ammo, exotic: x.def?.tier === 6 }; because(x.name, presetWhy); }
+      swap('Weapon', x.name, '', slot ? "you don't own a usable copy" : 'no free slot for it');
     }
   }
   // Ammo rule (Colin): never two primaries. Primary + special is the norm; double special is rare.
@@ -1359,7 +1358,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     return true;
   };
   for (const key of [...slotKeys].sort(() => Math.random() - 0.5)) {
-    if (weapons[key]) continue;
+    if (weapons[key] || strict) continue;
     const base = inv.items.filter((i) => i.def.type === 3 && i.bucket === BUCKETS[key] && canUse(i, charId) && allowed(i) && !(exoticWeaponTaken && i.exotic));
     const ruled = base.filter((i) => ammoOk(key, i));
     const pool = ruled.length ? ruled : base;
@@ -1371,7 +1370,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   const dsNow = weapons.kinetic?.def.ammo === 2 && weapons.energy?.def.ammo === 2;
   if (pvePlan && dsNow && pvePlan.roles.Weapons !== 'weaponsMain') {
     pvePlan = pveStatPlan({ kitText, enc, statPriority: statPriority && statPriority.length === ARMOR_STATS.length ? statPriority : null, focus: statFocus, doubleSpecial: true, engine, lead });
-    ({ armor, setInfo, plan: setPlan } = chooseArmor({ inv, manifest, charId, char, exotic, filters, kitScore, setFit, weights: pvePlan.weights, forcedPlan: setPlan, refine: refineFor(pvePlan), exoticCopies: (!keep('exotic') || keepSets) ? exoticCopies : [exotic] }));
+    ({ armor, setInfo, plan: setPlan } = chooseArmor({ inv, manifest, charId, char, exotic, filters, kitScore, setFit, weights: pvePlan.weights, forcedPlan: setPlan, refine: refineFor(pvePlan), blanks: strict, exoticCopies: (!keep('exotic') || keepSets) ? exoticCopies : [exotic] }));
     exotic = armor[exotic.bucket] || exotic;
     statTotals = totalsOf(armor);
   }
@@ -1395,7 +1394,9 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
   const MOD_KINDS = ['siphon', 'surge', 'loader', 'dexterity', 'scavenger', 'targeting', 'reserves', 'holster', 'finder', 'resistance', 'ammo generation', 'aim'];
   const modKind = (d) => MOD_KINDS.find((k) => d.name.toLowerCase().includes(k)) || d.name;
   // Everything the build does with its guns in, and what each picked mod adds to it
-  ctx.weapons = Object.values(weapons).map((w) => ({ el: DAMAGE[w.damage] || 'kinetic', type: w.def.typeName, types: gunTypes(w, manifest), ammo: w.def.ammo }));
+  ctx.weapons = Object.values(weapons).map((w) => ({ el: DAMAGE[w.damage] || 'kinetic', type: w.def.typeName, types: gunTypes(w, manifest), ammo: w.def.ammo }))
+    // A posted gun you don't own still shapes the build, so mods and the play loop count it
+    .concat(Object.values(blankGuns).filter((g) => g.ammo).map((g) => ({ el: DAMAGE[g.damage] || 'kinetic', type: g.typeName, types: [g.typeName], ammo: g.ammo })));
   const gunPieces = Object.values(weapons).flatMap((w) => notedPerks(w, manifest).map((n) => ({ name: `${n} (${w.name})`, names: [n], kind: 'Weapon perk', text: '' })));
   const setPieces = setInfo.flatMap((x) => x.perks.filter((p) => p.active).map((p) => ({ name: `${x.name} ${p.count}pc`, kind: 'Set bonus', text: p.desc })));
   const modPieces = [];
@@ -1663,7 +1664,9 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     statTotals,
     mods,
     links: links.slice(0, 8),
-    ...(strict ? { swaps, setBox } : {}),
+    ...(strict ? { swaps, setBox,
+      // Slots left alone, and what the creator had there: Equip doesn't touch them
+      blank: { weapons: blankGuns, armor: Object.fromEntries(ARMOR_BUCKETS.filter((b) => !armor[b]).map((b) => [b, (forced.armorMods?.[b] || []).map((name) => { because(name, presetWhy); const d = modByName(name); return { name, hash: d?.hash, icon: d?.icon || '' }; })])) } } : {}),
   };
 }
 
