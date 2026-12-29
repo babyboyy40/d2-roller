@@ -1,7 +1,7 @@
 // Layout helpers: mouse-following tooltips, resizable side panels,
 // and drag-to-rearrange build cards. Everything is remembered in localStorage.
 
-import { getLocal, setLocal } from './store.js?v=1798435725';
+import { getLocal, setLocal } from './store.js?v=1798431830';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -93,7 +93,7 @@ export function initSplitters() {
 }
 
 // ---------- Build card order ----------
-export const DEFAULT_CARD_LAYOUT = { a: ['summary', 'exotic', 'subclass'], b: ['weapons', 'links', 'armor'] };
+export const DEFAULT_CARD_LAYOUT = { a: ['summary', 'exotic', 'subclass'], b: ['weapons', 'sets', 'links', 'armor'] };
 
 // Returns {a:[keys], b:[keys]} with every known card present exactly once.
 export function cardLayout(known) {
@@ -101,6 +101,11 @@ export function cardLayout(known) {
   const seen = new Set();
   const clean = (list) => (list || []).filter((k) => known.includes(k) && !seen.has(k) && seen.add(k));
   const out = { a: clean(saved.a), b: clean(saved.b) };
+  // The armor set card belongs right under Weapons, also in a layout saved before it existed
+  if (known.includes('sets') && !seen.has('sets')) {
+    const col = [out.a, out.b].find((c) => c.includes('weapons'));
+    if (col) { col.splice(col.indexOf('weapons') + 1, 0, 'sets'); seen.add('sets'); }
+  }
   for (const k of known) if (!seen.has(k)) (DEFAULT_CARD_LAYOUT.a.includes(k) ? out.a : out.b).push(k);
   return out;
 }

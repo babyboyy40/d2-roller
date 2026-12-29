@@ -2,8 +2,8 @@
 // sets subclass aspects/fragments/abilities, then armor mods.
 // Works only while you're in orbit or a social space (Bungie rule).
 
-import { transferItem, equipItems, insertPlugFree } from './bungie.js?v=1798435725';
-import { BUCKETS } from './profile.js?v=1798435725';
+import { transferItem, equipItems, insertPlugFree } from './bungie.js?v=1798431830';
+import { BUCKETS } from './profile.js?v=1798431830';
 
 const MAX_UNEQUIPPED_PER_BUCKET = 9;
 
@@ -179,9 +179,8 @@ async function applySubclass(subclass, plan, charId, log, problems) {
 
   // Empty fragment sockets we won't use (beyond capacity or unneeded)
   if (plan.emptyFragment) {
-    for (const [i, idx] of fragIdx.entries()) {
+    for (const idx of fragIdx) {
       if (fragAssign.has(idx)) continue; // will be overwritten directly
-      if (plan.keepExtra && i < capacity) continue; // a posted build leaves slots it doesn't use as they are
       if (subclass.sockets[idx]?.plug && subclass.sockets[idx].plug !== plan.emptyFragment) {
         await plug(subclass, charId, idx, plan.emptyFragment, 'Clearing a fragment slot', log, problems);
       }

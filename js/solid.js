@@ -2,10 +2,8 @@
 // You download the sheet's "Warlock builds" tab as a CSV and load it once. It stays on this device
 // (IndexedDB) and is never part of the public site.
 
-import { getBig, setBig } from './store.js?v=1798435725';
-import { subclassSockets, armorModSockets, subclassElement, canUse, ELEMENT_LABEL } from './roller.js?v=1798435725';
-import { fullText } from './manifest.js?v=1798435725';
-import { ARMOR_BUCKETS, SLOT_NAMES, BUCKETS } from './profile.js?v=1798435725';
+import { getBig, setBig } from './store.js?v=1798431830';
+import { ARMOR_BUCKETS } from './profile.js?v=1798431830';
 
 const KEY = 'solidBuilds';
 export const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -49,6 +47,7 @@ const COLUMNS = {
   artifact: 'Artifact perks', why: 'Why it works', videoTitle: 'Video title', video: 'YouTube link', dim: 'DIM link', page: 'builders.gg link', rank: 'Popular rank',
 };
 const NEEDED = ['name', 'subclass', 'exotic', 'exoticWeapon', 'aspects', 'fragments', 'sets', 'dim'];
+const MAY_BE_BLANK = ['sets']; // the site suggests a set when the post has none
 
 export function readBuilds(text) {
   const table = parseCsv(text);
@@ -66,7 +65,7 @@ export function readBuilds(text) {
     const get = (k) => (at[k] === -1 ? '' : String(r[at[k]] || '').trim());
     const dim = link(get('dim'));
     const id = dim.split('/').filter(Boolean)[2] || '';
-    if (!id || seen.has(id) || NEEDED.some((k) => !get(k))) { skipped++; continue; }
+    if (!id || seen.has(id) || NEEDED.some((k) => !get(k) && !MAY_BE_BLANK.includes(k))) { skipped++; continue; }
     seen.add(id);
     builds.push({
       id, name: get('name'), subclass: get('subclass'), tags: list(get('tags')), date: get('date'), author: get('author'),
@@ -130,172 +129,44 @@ export function exoticChoices(builds, f, owned, key) {
   return [...count.values()].sort((a, b) => Number(b.id === f[key]) - Number(a.id === f[key]) || b.n - a.n || a.name.localeCompare(b.name));
 }
 
-// ---------- putting a posted build together ----------
-// Uses only what the creator posted. A piece you can't use is marked missing, never replaced, and
-// anything the post leaves blank stays blank. The only choice made here is which of your own copies
-// of a named piece to use.
+// ---------- handing a build to the roller ----------
 const SUBCLASS = { solar: 'dawnblade', arc: 'stormcaller', void: 'voidwalker', stasis: 'shadebinder', strand: 'broodweaver', prismatic: 'prismatic' };
-const total = (i) => Object.values(i.stats || {}).reduce((a, v) => a + v, 0);
-const wornFirst = (a, b) => Number(b.equipped) - Number(a.equipped) || b.gearTier - a.gearTier || total(b) - total(a) || b.power - a.power;
 
-// Name -> game definitions, so a piece you don't have still gets its picture and text
-const nameIndex = new WeakMap();
-function lookup(manifest, name, test) {
-  let ix = nameIndex.get(manifest);
-  if (!ix) {
-    ix = new Map();
-    for (const d of Object.values(manifest.items)) if (d.name) { const k = fold(d.name); if (ix.has(k)) ix.get(k).push(d); else ix.set(k, [d]); }
-    nameIndex.set(manifest, ix);
+// Which sets creators of similar builds wear: same exotic, subclass, guns and kit count most.
+// `four` and `two` are 0 to 1 (1 = the top pick at that size). `n` of `of` = builds with the same exotic that use it.
+export function setSupport(b, builds) {
+  const both = (x, y) => { const s = new Set(y.map(fold)); return x.filter((n) => s.has(fold(n))).length; };
+  const out = {};
+  const at = (name) => (out[fold(name)] ||= { four: 0, two: 0, n: 0, of: 0 });
+  let of = 0;
+  for (const o of builds) {
+    if (o.id === b.id || !o.sets.length) continue;
+    const sameExotic = fold(o.exotic) === fold(b.exotic);
+    if (sameExotic) of++;
+    const like = (sameExotic ? 3 : 0) + (fold(o.subclass) === fold(b.subclass) ? 2 : 0) + 2 * both(b.weapons, o.weapons)
+      + 0.7 * both([b.super, b.grenade, b.melee], [o.super, o.grenade, o.melee]) + 0.6 * both(b.aspects, o.aspects) + 0.3 * both(b.fragments, o.fragments);
+    for (const s of o.sets) {
+      const x = at(s.name);
+      x[s.count >= 4 ? 'four' : 'two'] += like ** 4;
+      if (sameExotic) x.n++;
+    }
   }
-  return (ix.get(fold(name)) || []).find(test);
+  const top = Math.max(1, ...Object.values(out).flatMap((x) => [x.four, x.two]));
+  for (const x of Object.values(out)) { x.four /= top; x.two /= top; x.of = of; }
+  return out;
 }
 
-// Put the build's sets ("4x Atheon's Memory", or 2x + 2x) on the slots you own pieces for.
-// Tries every split of the 4 open slots and keeps the one that covers the most. Ties go to what you're wearing.
-function planSets({ sets, inv, manifest, charId, char, exotic }) {
-  const slots = ARMOR_BUCKETS.filter((b) => b !== exotic.bucket);
-  const pool = inv.items.filter((i) => i.def.type === 2 && !i.exotic && i.classType === char.classType && i.def.set && canUse(i, charId));
-  const wants = sets.map((s) => {
-    // One name can belong to more than one set version: use the one you own the most slots of
-    const versions = Object.entries(manifest.sets || {}).filter(([, d]) => fold(d.name) === fold(s.name))
-      .map(([h]) => ({ h, owned: slots.filter((b) => pool.some((i) => String(i.def.set) === h && i.bucket === b)) }))
-      .sort((a, b) => b.owned.length - a.owned.length);
-    return { name: s.name, want: Math.min(s.count, slots.length), h: versions[0]?.h, owned: versions[0]?.owned || [] };
-  });
-  let best = null;
-  const walk = (i, pick) => {
-    if (i === slots.length) {
-      const n = wants.map((_, k) => pick.filter((p) => p === k).length);
-      // Whole bonuses first (2 and 4 pieces), then sheer coverage
-      const worn = pick.filter((k, x) => k >= 0 && pool.some((p) => p.equipped && p.bucket === slots[x] && String(p.def.set) === wants[k].h)).length;
-      const v = n.reduce((a, c) => a + 10 * Math.floor(c / 2) + c, 0) + 0.1 * worn;
-      if (!best || v > best.v) best = { v, n, pick: [...pick] };
-      return;
-    }
-    walk(i + 1, [...pick, -1]);
-    wants.forEach((w, k) => { if (w.owned.includes(slots[i]) && pick.filter((p) => p === k).length < w.want) walk(i + 1, [...pick, k]); });
-  };
-  walk(0, []);
+export function toForced(b, builds = []) {
   return {
-    plan: wants.map((w, k) => ({ h: Number(w.h), slots: slots.filter((_, i) => best.pick[i] === k) })).filter((p) => p.slots.length),
-    have: wants.map((w, k) => ({ name: w.name, want: w.want, have: best.n[k] })),
+    setSupport: setSupport(b, builds),
+    strict: true,
+    reason: `it's in ${b.author ? `${b.author}'s` : 'the posted'} build`,
+    subclass: SUBCLASS[fold(b.subclass)] || b.subclass,
+    exotic: b.exotic, weapons: b.weapons, sets: b.sets,
+    super: b.super, grenade: b.grenade, melee: b.melee, class: b.class, movement: b.movement,
+    aspects: b.aspects, fragments: b.fragments,
+    armorMods: Object.fromEntries(ARMOR_BUCKETS.map((bucket, i) => [bucket, b.mods[i] || []])),
   };
-}
-
-export function assembleBuild({ row, inv, manifest, charId, score }) {
-  const char = inv.characters.find((c) => c.id === charId);
-  if (!char) throw new Error('Character not found');
-  const mine = inv.items.filter((i) => canUse(i, charId));
-  const sub = mine.find((i) => i.def.type === 16 && i.owner === charId && fold(i.name).includes(SUBCLASS[fold(row.subclass)] || fold(row.subclass)));
-  if (!sub) throw new Error(`This build needs ${row.subclass}, and this character doesn't have it.`);
-  const element = subclassElement(sub.def);
-  const exotic = mine.filter((i) => i.def.type === 2 && i.exotic && i.classType === char.classType && fold(i.name) === fold(row.exotic)).sort(wornFirst)[0];
-  if (!exotic) throw new Error(`This build needs ${row.exotic}, and this character can't use one right now.`);
-
-  // Subclass
-  const groups = subclassSockets(sub, manifest, inv, charId);
-  const posted = (name, kind, have, note = 'not unlocked') => {
-    const d = have || lookup(manifest, name, (x) => (x.pc || '').endsWith({ aspects: 'aspects', fragments: 'fragments' }[kind] || kind)) || lookup(manifest, name, (x) => x.type === 19);
-    return { kind, name, hash: d?.hash || 0, cap: d?.cap || 0, missing: have && !note.startsWith('no slot') ? '' : note };
-  };
-  const find = (kind, name) => groups[kind]?.options.find((d) => fold(d.name) === fold(name));
-  const abilities = [['supers', row.super], ['grenades', row.grenade], ['melee', row.melee], ['class_abilities', row.class], ['movement', row.movement]]
-    .filter(([, name]) => name).map(([kind, name]) => ({ ...posted(name, kind, find(kind, name)), index: groups[kind]?.indexes[0] }));
-  const aspects = row.aspects.map((n) => posted(n, 'aspects', find('aspects', n)));
-  const fragIdx = groups.fragments?.indexes || [];
-  // With an aspect missing we can't know how many fragment slots you'll have, so allow them all
-  const capacity = aspects.some((a) => a.missing) ? fragIdx.length : Math.min(aspects.reduce((a, x) => a + x.cap, 0) || fragIdx.length, fragIdx.length);
-  let slotsUsed = 0;
-  const fragments = row.fragments.map((n) => {
-    const d = find('fragments', n);
-    return posted(n, 'fragments', d, d && ++slotsUsed > capacity ? 'no slot for it' : 'not unlocked');
-  });
-  const usable = (list) => list.filter((x) => !x.missing);
-
-  // Weapons
-  const slotKeys = ['kinetic', 'energy', 'power'];
-  const rollScore = (w) => { try { return score?.(w, 'pve')?.score || 0; } catch { return 0; } };
-  const weapons = {};
-  const guns = row.weapons.map((name) => {
-    const copy = mine.filter((i) => i.def.type === 3 && fold(i.name) === fold(name)).sort((a, b) => rollScore(b) - rollScore(a) || wornFirst(a, b))[0];
-    const def = copy?.def || lookup(manifest, name, (d) => d.type === 3);
-    const slot = slotKeys.find((k) => BUCKETS[k] === (copy?.bucket ?? def?.bucket));
-    if (copy && slot && !weapons[slot]) weapons[slot] = copy.id;
-    return { name, slot, hash: def?.hash || 0, id: copy?.id || null };
-  }).sort((a, b) => slotKeys.indexOf(a.slot) - slotKeys.indexOf(b.slot));
-
-  // Armor: the exotic plus the named sets
-  const split = planSets({ sets: row.sets, inv, manifest, charId, char, exotic });
-  const armor = { [exotic.bucket]: exotic };
-  for (const part of split.plan) for (const b of part.slots) armor[b] = mine.filter((i) => i.def.type === 2 && !i.exotic && i.classType === char.classType && i.bucket === b && String(i.def.set) === String(part.h)).sort(wornFirst)[0];
-  const sets = split.have.map((x) => {
-    const def = Object.values(manifest.sets || {}).find((d) => fold(d.name) === fold(x.name));
-    return { name: x.name, want: x.want, pieces: x.have, perks: (def?.perks || []).filter((p) => p.count <= x.want).map((p) => ({ ...p, active: x.have >= p.count })) };
-  });
-
-  // Armor mods. A slot the post names no armor for keeps what you're wearing, and the posted mods go on that.
-  const mods = [], modList = {};
-  ARMOR_BUCKETS.forEach((bucket, i) => {
-    const names = row.mods[i] || [];
-    const piece = armor[bucket] || inv.items.find((x) => x.owner === charId && x.equipped && x.bucket === bucket && !x.exotic);
-    const slots = piece ? armorModSockets(piece, manifest, inv, charId) : [];
-    const plugIn = (s) => manifest.items[piece.sockets[s.index]?.plug];
-    const cost = (d) => d?.cost || 0;
-    const inUse = slots.reduce((a, s) => a + cost(plugIn(s)), 0);
-    const budget = piece?.energy?.energyCapacity ? piece.energy.energyCapacity - Math.max(0, (piece.energy.energyUsed || 0) - inUse) : 99;
-    const planned = new Map();
-    let spent = 0;
-    modList[bucket] = names.map((name) => {
-      const fits = slots.filter((s) => !planned.has(s.index)).map((s) => ({ s, d: s.mods.find((d) => fold(d.name) === fold(name)) })).filter((x) => x.d);
-      const at = fits.find((x) => plugIn(x.s)?.hash === x.d.hash) || fits[0];
-      const d = at?.d || lookup(manifest, name, (x) => (x.pc || '').startsWith('enhancements.v2_'));
-      const missing = !piece ? 'no armor in this slot' : !at ? "can't go on this piece" : spent + cost(d) > budget ? 'not enough armor energy' : '';
-      if (!missing) { planned.set(at.s.index, d); spent += cost(d); }
-      return { name, hash: d?.hash || 0, icon: d?.icon || '', cost: cost(d), missing, changed: !missing && plugIn(at.s)?.hash !== d.hash };
-    });
-    // Your other mods stay in, unless the posted ones need their energy
-    const others = slots.filter((s) => !planned.has(s.index) && cost(plugIn(s))).sort((a, b) => cost(plugIn(b)) - cost(plugIn(a)));
-    let left = others.reduce((a, s) => a + cost(plugIn(s)), 0);
-    for (const s of others) {
-      if (spent + left <= budget) break;
-      const empty = manifest.items[piece.def.sockets?.[s.index]?.initial];
-      if (!empty || !/^empty/i.test(empty.name)) continue;
-      left -= cost(plugIn(s));
-      mods.push({ itemId: piece.id, piece: SLOT_NAMES[bucket], index: s.index, hash: empty.hash, name: `Taking out ${plugIn(s).name} to make room` });
-    }
-    for (const [index, d] of planned) if (piece.sockets[index]?.plug !== d.hash) mods.push({ itemId: piece.id, piece: SLOT_NAMES[bucket], index, hash: d.hash, name: d.name });
-  });
-
-  return {
-    mode: 'pve', charId, createdAt: Date.now(), solid: sourceOf(row),
-    element, elementLabel: ELEMENT_LABEL[element],
-    exoticId: exotic.id, exoticName: exotic.name, exoticSlot: SLOT_NAMES[exotic.bucket], exoticBlurb: fullText(manifest, exotic.hash),
-    art: sub.def.shot || exotic.def.shot || '',
-    // What Equip puts on
-    subclass: {
-      id: sub.id, name: sub.name, element,
-      abilities: usable(abilities).map(({ kind, index, hash, name }) => ({ kind, index, hash, name })),
-      aspects: usable(aspects).map(({ hash, name, cap }) => ({ hash, name, cap })),
-      fragments: usable(fragments).map(({ hash, name }) => ({ hash, name })),
-      groups: Object.fromEntries(Object.entries(groups).map(([k, g]) => [k, g.indexes])),
-      fragmentCapacity: capacity, keepExtra: true, emptyFragment: sub.def.sockets?.[fragIdx[0]]?.initial || 0,
-    },
-    weapons, mods, weaponMods: [], armor: Object.fromEntries(Object.entries(armor).map(([b, a]) => [b, a.id])),
-    // What the page shows: every posted piece, with a reason on the ones you can't use
-    posted: { abilities, aspects, fragments, guns, sets, mods: modList },
-  };
-}
-
-// The game allows one exotic weapon and one exotic armor piece. If you're wearing another one in a
-// slot this build doesn't fill, it has to come off first.
-export function exoticInTheWay(b, inv) {
-  const byId = new Map(inv.items.map((i) => [i.id, i]));
-  const wearing = inv.items.filter((i) => i.owner === b.charId && i.equipped && i.exotic);
-  const guns = Object.values(b.weapons).map((id) => byId.get(id)).filter(Boolean);
-  const gun = guns.some((w) => w.exotic) && wearing.find((i) => i.def.type === 3 && !guns.some((w) => w.bucket === i.bucket));
-  const armor = Object.values(b.armor).map((id) => byId.get(id)).filter(Boolean);
-  const piece = armor.some((a) => a.exotic) && wearing.find((i) => i.def.type === 2 && !b.armor[i.bucket]);
-  return [gun, piece].filter(Boolean).map((i) => i.name);
 }
 
 // What the build card shows about where it came from

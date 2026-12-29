@@ -897,15 +897,10 @@ body[data-el="stasis"] { --page-el: var(--stasis); } body[data-el="strand"] { --
 .so-tag { border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; font-size: 11.5px; }
 .so-go { display: flex; gap: 6px; } .so-go .act { min-width: 0; padding: 12px 16px; letter-spacing: 1.5px; }
 @media (max-width: 760px) { .so-go { width: 100%; } .bar-actions:has(.so-go) { flex-wrap: wrap; } }
+#build > .solid-card { margin: 0 0 var(--gap, 14px); } .solid-card ul { margin: 6px 0; padding-left: 18px; font-size: 13.5px; line-height: 1.6; } .solid-card p { margin: 4px 0; }
+.so-to { color: var(--gold); }
 .so-grid { max-height: 172px; overflow-y: auto; }
 .solid-why p { margin: 6px 0 0; font-size: 15px; line-height: 1.55; white-space: pre-line; }
-/* The post only: no fashion panel, and pieces you can't use are dimmed */
-body[data-view="solid"] .drawer.right, body[data-view="solid"] #open-fashion { display: none; }
-@media (min-width: 1100px) { body[data-view="solid"][data-tab="build"] .layout { grid-template-columns: var(--left-w) minmax(0, 1fr); } body[data-view="solid"] .splitter[data-side="right"] { display: none; } }
-.so-miss > .plug-img, .so-miss .mt-icon, .so-miss .wt2-ic, .so-miss > .art-img { filter: grayscale(1); opacity: .45; }
-.so-no { display: block; font-style: normal; font-size: 11px; color: var(--bad); } .set .so-no { display: inline; }
-.so-art { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; margin-top: 8px; }
-.sv-stats[hidden] { display: none; }
 
 /* ---- Bottom bar: the header crossbar, mirrored. Lines on both sides, tabs on a raised plate in the middle ---- */
 .dock { --xb-line: rgba(220,226,234,.16); --xb-hi: #e9edf2; --edge: #4b5159; --cut: 14px;
@@ -948,3 +943,13 @@ body[data-view="solid"] .drawer.right, body[data-view="solid"] #open-fashion { d
   .dock button span { font-size: 10px; font-weight: 600; letter-spacing: .1px; text-transform: none; }
 }
 @media (max-width: 370px) { .dock-tabs { padding: 0; } .dock button span { font-size: 8.5px; letter-spacing: 0; } }
+/* Armor set card on Solid Builds: the creator's set, then the site's pick */
+.as-from { margin-top: 8px; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #cfd5dc; }
+.as-from.site { color: var(--gold); margin-top: 12px; }
+.as-from + p { margin: 4px 0 0; }
+.as-row { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; padding: 9px 0; }
+.as-row + .as-row { border-top: 1px solid var(--line); }
+.as-ic > * { width: 44px; height: 44px; border-radius: 6px; display: block; }
+.as-name { font-weight: 700; font-size: 14px; }
+.as-note { font-size: 12px; color: var(--muted); margin-top: 1px; }
+.as-row .setperk { margin-left: 0; }
