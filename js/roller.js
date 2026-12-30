@@ -11,13 +11,13 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1798521097';
-import { fullText } from './manifest.js?v=1798521097';
-import { mergeProfiles } from './goals.js?v=1798521097';
-import { linksOf, noteFor, gunTypes, gunIs } from './rules.js?v=1798521097';
-import { exoticStat } from './playcard.js?v=1798521097';
-import { buildChains, analyzeLoop, buildEdges, judgeBuild, nodeLabel } from './loop.js?v=1798521097';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1798521097';
+import { exoticModeWeight } from './exoticmode.js?v=1798609528';
+import { fullText } from './manifest.js?v=1798609528';
+import { mergeProfiles } from './goals.js?v=1798609528';
+import { linksOf, noteFor, gunTypes, gunIs } from './rules.js?v=1798609528';
+import { exoticStat } from './playcard.js?v=1798609528';
+import { buildChains, analyzeLoop, buildEdges, judgeBuild, nodeLabel } from './loop.js?v=1798609528';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1798609528';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -191,22 +191,24 @@ export function subclassSockets(subclass, manifest, inv, charId) {
   return groups;
 }
 
+// Mods that needed an old seasonal artifact. The game files still have them, but nobody can use them.
+const RETIRED_MOD = /Dual Siphon$|Siphon Combo$|^Thermodynamic Siphon$|^Kinetic (Entropy|Thermal|Charge) Siphon$/;
+
 function armorModSockets(item, manifest, inv = null, charId = null) {
   const out = [];
-  const isMod = (d) => d && d.type === 19 && (d.pc || '').startsWith('enhancements.v2_') && d.name && !/^empty/i.test(d.name);
+  const isMod = (d) => d && d.type === 19 && (d.pc || '').startsWith('enhancements.v2_') && d.name && !/^(empty|locked armor mod)/i.test(d.name);
   (item.def.sockets || []).forEach((s, idx) => {
     if (!s.plugSet) return;
-    // Bungie's set lists some mods twice (e.g. Super Mod at 3 and at 1 energy) and only one copy
-    // can be inserted. The character/profile plug lists name the real, insertable copy, so use those.
-    const unlocked = inv ? (availablePlugs(inv, charId, s.plugSet) || []).map((h) => manifest.items[h]).filter(isMod) : [];
-    const listedNames = new Set(unlocked.map((d) => d.name));
-    const byName = new Map(unlocked.map((d) => [d.name, d]));
-    // Fall back to the full set only for names the lists don't mention (keep the most common cost there)
-    for (const h of manifest.plugSets[s.plugSet] || []) {
+    // Bungie's full set still lists retired mods (Solar/Strand Dual Siphon and the other two-element
+    // Siphons) and old 1-energy copies. The account's own list holds only what can go in today, so
+    // when there is one, nothing else counts.
+    const mine = inv ? availablePlugs(inv, charId, s.plugSet) : null;
+    const byName = new Map();
+    for (const h of mine?.length ? mine : manifest.plugSets[s.plugSet] || []) {
       const d = manifest.items[h];
-      if (!isMod(d) || listedNames.has(d.name)) continue;
+      if (!isMod(d) || RETIRED_MOD.test(d.name)) continue;
       const p = byName.get(d.name);
-      if (!p || (d.cost || 0) > (p.cost || 0)) byName.set(d.name, d);
+      if (!p || (d.cost || 0) > (p.cost || 0)) byName.set(d.name, d); // no account list: the full-price copy is the real one
     }
     if (byName.size) out.push({ index: idx, mods: [...byName.values()] });
   });
