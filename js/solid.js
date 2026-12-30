@@ -2,8 +2,8 @@
 // You download the sheet's "Warlock builds" tab as a CSV and load it once. It stays on this device
 // (IndexedDB) and is never part of the public site.
 
-import { getBig, setBig } from './store.js?v=1798521097';
-import { ARMOR_BUCKETS } from './profile.js?v=1798521097';
+import { getBig, setBig } from './store.js?v=1798609900';
+import { ARMOR_BUCKETS } from './profile.js?v=1798609900';
 
 const KEY = 'solidBuilds';
 export const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();

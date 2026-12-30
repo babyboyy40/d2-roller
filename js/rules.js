@@ -1,7 +1,7 @@
 // The one rulebook. What every piece does lives in js/notes.js; what the keywords do on their
 // own (no aspect or fragment needed) lives here. The play loop card and the build picker both
 // read from this file, so they can't disagree about what a perk does.
-import NOTES from './notes.js?v=1798521097';
+import NOTES from './notes.js?v=1798609900';
 
 const norm = (s) => String(s || '').replace(/\[[^\]]*\]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 const flat = (n) => n.replace(/ (?:mod|\([^)]*\))$/, '');
