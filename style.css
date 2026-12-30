@@ -356,6 +356,9 @@ header.crossbar .hbtn { background: rgba(255,255,255,.04); border-color: var(--x
 .status { position: fixed; left: 50%; bottom: calc(var(--nav-h) + 10px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 30;
   min-height: 0; padding: 0; pointer-events: none; }
 .status:not(:empty) { padding: 6px 14px; background: rgba(10,13,18,.94); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 6px 20px rgba(0,0,0,.5); }
+/* finished messages can be clicked away; progress messages can't */
+.status:is(.ok, .warn, .err):not(:empty) { pointer-events: auto; cursor: pointer; }
+.status:is(.ok, .warn, .err):not(:empty)::after { content: "\00d7"; margin-left: 10px; color: var(--muted); font-size: 14px; line-height: 1; }
 
 /* one spacing unit everywhere: the gap between panels = the gap between cards */
 .layout { padding-top: var(--gap); }
