@@ -56,11 +56,22 @@ const storeBuild = () => setLocal(isSolid() ? 'solidBuild' : 'build', state.buil
 const storeFashion = () => setLocal(isSolid() ? 'solidFashion' : 'fashion', state.fashion);
 
 // ---------- small UI helpers ----------
+// Finished messages clear themselves; progress stays until replaced; errors stay until clicked.
+const STATUS_MS = { ok: 5000, warn: 10000 };
+let statusTimer = 0;
 function status(msg, kind = '') {
   const el = $('#status');
   el.textContent = msg || '';
   el.className = 'status ' + kind;
+  startStatusTimer(kind);
 }
+function startStatusTimer(kind) {
+  clearTimeout(statusTimer);
+  // Only count time the page is on screen, so a result isn't missed while the game is in front
+  if (STATUS_MS[kind] && !document.hidden) statusTimer = setTimeout(() => status(''), STATUS_MS[kind]);
+}
+document.addEventListener('visibilitychange', () => startStatusTimer($('#status').className.replace('status', '').trim()));
+$('#status').onclick = () => { if ($('#status').className.trim() !== 'status') status(''); };
 function showTab(name) {
   const screen = name === 'solid' ? 'build' : name;
   for (const t of document.querySelectorAll('.tab')) t.hidden = t.id !== 'tab-' + screen;
