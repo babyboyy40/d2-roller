@@ -11,13 +11,13 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1798521097';
-import { fullText } from './manifest.js?v=1798521097';
-import { mergeProfiles } from './goals.js?v=1798521097';
-import { linksOf, noteFor, gunTypes, gunIs } from './rules.js?v=1798521097';
-import { exoticStat } from './playcard.js?v=1798521097';
-import { buildChains, analyzeLoop, buildEdges, judgeBuild, nodeLabel } from './loop.js?v=1798521097';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1798521097';
+import { exoticModeWeight } from './exoticmode.js?v=1798609900';
+import { fullText } from './manifest.js?v=1798609900';
+import { mergeProfiles } from './goals.js?v=1798609900';
+import { linksOf, noteFor, gunTypes, gunIs } from './rules.js?v=1798609900';
+import { exoticStat } from './playcard.js?v=1798609900';
+import { buildChains, analyzeLoop, buildEdges, judgeBuild, nodeLabel } from './loop.js?v=1798609900';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1798609900';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -532,6 +532,20 @@ function suggestSets({ posted, inv, manifest, charId, char, exotic, fit, support
   return top?.plan.parts || [];
 }
 
+// Slots filled for stats can still land on a set: count what is really worn, so no live bonus goes unlisted.
+function countWornSets(res, manifest) {
+  const worn = new Map();
+  for (const i of Object.values(res.armor)) if (i && !i.exotic && manifest.sets?.[i.def.set]) worn.set(i.def.set, [...(worn.get(i.def.set) || []), i]);
+  for (const [h, list] of worn) {
+    const set = manifest.sets[h];
+    let info = res.setInfo.find((s) => Number(s.h) === Number(h));
+    if (!info && list.length < 2) continue;
+    if (!info) res.setInfo.push((info = { h, name: set.name, icon: set.icon || list[0].def.icon }));
+    info.pieces = list.length;
+    info.perks = set.perks.map((p) => ({ ...p, active: list.length >= p.count }));
+  }
+}
+
 // Pick armor for the 4 non-exotic slots, built around set bonuses.
 function chooseArmor(args) {
   const res = chooseArmorBase(args);
@@ -547,6 +561,7 @@ function chooseArmor(args) {
     candidates[b] = list.sort((x, y) => statValue(y, args.weights) - statValue(x, args.weights)).slice(0, 40);
   }
   refineArmor(res.armor, candidates, refine.utility, refine.offset);
+  countWornSets(res, args.manifest);
   return res;
 }
 // What the notes check their needs against: elements of the abilities, names equipped, guns (null until picked)
@@ -647,7 +662,15 @@ function chooseArmorBase({ inv, manifest, charId, char, exotic, filters, kitScor
   }
   // Variety: sets used in recent rolls lose a little value
   for (const p of plans) for (const part of p.parts) p.value -= 0.9 * (recentSets[manifest.sets[part.h]?.name] || 0);
-  const plan = forcedOk ? { parts: forcedPlan } : pickWeighted(plans, (p) => p.value, refine ? 5 : 6);
+  let plan = forcedOk ? { parts: forcedPlan } : pickWeighted(plans, (p) => p.value, refine ? 5 : 6);
+  // Luck can land on a plan with slots to spare. If filling them with a set you own (a second pair, or
+  // 2 grown to 4) scores at least as well, take it, so a lone set piece never sits where a bonus could.
+  if (!forcedOk && !blanks) {
+    const holds = (q) => plan.parts.every((a) => q.parts.some((x) => x.h === a.h && a.slots.every((b) => x.slots.includes(b))));
+    const size = (q) => q.parts.reduce((a, x) => a + x.slots.length, 0);
+    const fuller = plans.filter((q) => size(q) > size(plan) && q.value >= plan.value && holds(q));
+    if (fuller.length) plan = pickWeighted(fuller, (q) => q.value, 5);
+  }
 
   const armor = { [exotic.bucket]: exotic };
   const setInfo = [];
@@ -1206,8 +1229,16 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     const iconFor = (h) => manifest.sets[h]?.icon || Object.values(manifest.items).find((d) => Number(d.set) === Number(h) && d.type === 2 && d.classType === char.classType && d.icon)?.icon || '';
     const count = (plan, h) => plan.filter((x) => Number(x.h) === Number(h)).reduce((a, x) => a + x.slots.length, 0);
     const perksOf = (h) => (manifest.sets[h]?.perks || []).map((k) => ({ count: k.count, name: k.name, desc: k.desc }));
+    // Pieces of a posted set you own but can't wear here, and what is in the way
+    const stuck = (w) => {
+      const mine = inv.items.filter((i) => i.def.type === 2 && !i.exotic && i.classType === char.classType && manifest.sets?.[i.def.set] && deburr(manifest.sets[i.def.set].name) === deburr(w.name));
+      return ARMOR_BUCKETS.filter((b) => mine.some((i) => i.bucket === b) && !p.plan.some((x) => Number(x.h) === Number(w.h) && x.slots.includes(b))).map((b) => {
+        const other = p.plan.find((x) => x.slots.includes(b));
+        return { slot: b, by: b === exotic.bucket ? exotic.name : other ? nameOf(other.h) : '' };
+      }).filter((x) => x.by);
+    };
     setBox = {
-      posted: p.wants.map((w) => ({ name: w.name, count: w.count, have: w.have, wearing: count(p.plan, w.h), icon: iconFor(w.h), perks: perksOf(w.h) })),
+      posted: p.wants.map((w) => ({ stuck: w.have < w.count ? stuck(w) : [], name: w.name, count: w.count, have: w.have, wearing: count(p.plan, w.h), icon: iconFor(w.h), perks: perksOf(w.h) })),
       site: extra.map((x) => ({ name: nameOf(x.h), pieces: x.slots.length, slots: x.slots, total: count([...p.plan, ...extra], x.h), used: usedBy(x.h)?.n ? { n: usedBy(x.h).n, of: usedBy(x.h).of } : null, icon: iconFor(x.h), perks: perksOf(x.h) })),
       open: ARMOR_BUCKETS.filter((b) => b !== exotic.bucket && !p.plan.some((x) => x.slots.includes(b))).length,
     };

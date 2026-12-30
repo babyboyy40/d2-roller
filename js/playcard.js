@@ -1,10 +1,10 @@
 // The play loop card (Colin 2026-12-22): one core line plus up to five bullets.
 // Everything it says comes from js/notes.js (what each piece does) and b.why (why the roller
 // picked it). Nothing here reads perk sentences. Fix a wrong line by fixing its note.
-import NOTES from './notes.js?v=1798521097';
-import { noteFor, ruleNotes, follows, groupName, gunIs, gunTypes } from './rules.js?v=1798521097';
-import { fullText } from './manifest.js?v=1798521097';
-import { DAMAGE } from './profile.js?v=1798521097';
+import NOTES from './notes.js?v=1798609900';
+import { noteFor, ruleNotes, follows, groupName, gunIs, gunTypes } from './rules.js?v=1798609900';
+import { fullText } from './manifest.js?v=1798609900';
+import { DAMAGE } from './profile.js?v=1798609900';
 
 export const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 export const listOf = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);

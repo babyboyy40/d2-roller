@@ -4,27 +4,27 @@
 import {
   isConfigured, hasLogin, startLogin, finishLoginIfReturning, getSettings, saveSettings,
   signOut, getProfile, NeedLogin, setLockState, insertPlugFree,
-} from './bungie.js?v=1798521097';
-import { loadManifest } from './manifest.js?v=1798521097';
-import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1798521097';
-import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1798521097';
-import { GOALS, goalProfile } from './goals.js?v=1798521097';
-import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1798521097';
-import { weeklyGMActivities } from './weekly.js?v=1798521097';
-import { loadExoticModes } from './exoticmode.js?v=1798521097';
-import { loadPatterns } from './patterns.js?v=1798521097';
-import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1798521097';
-import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1798521097';
-import { applyBuild } from './equip.js?v=1798521097';
-import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1798521097';
-import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1798521097';
-import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1798521097';
-import { fullText } from './manifest.js?v=1798521097';
-import { buildName, buildTagline } from './naming.js?v=1798521097';
-import { writeCard, rollFrom } from './playcard.js?v=1798521097';
-import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1798521097';
-import { readBuilds, loadList, saveList, ownedNames, filterBuilds, exoticChoices, toForced, exoticInTheWay, sourceOf, DEFAULT_SOLID_FILTERS } from './solid.js?v=1798521097';
-import { initTooltips, initSplitters, cardLayout, enableCardDrag } from './layout.js?v=1798521097';
+} from './bungie.js?v=1798609900';
+import { loadManifest } from './manifest.js?v=1798609900';
+import { buildInventory, SLOT_NAMES, DAMAGE, ARMOR_BUCKETS, ARMOR_STATS, BUCKETS, availablePlugs } from './profile.js?v=1798609900';
+import { loadWishlist, makeScorer, DEFAULT_WISHLIST } from './wishlist.js?v=1798609900';
+import { GOALS, goalProfile } from './goals.js?v=1798609900';
+import { loadSimTables, simScore, CHAMPION_TYPES, SURGE_ELEMENTS } from './simscore.js?v=1798609900';
+import { weeklyGMActivities } from './weekly.js?v=1798609900';
+import { loadExoticModes } from './exoticmode.js?v=1798609900';
+import { loadPatterns } from './patterns.js?v=1798609900';
+import { loadArtifact, pickArtifactPerks } from './artifact.js?v=1798609900';
+import { rollBuild, DEFAULT_FILTERS, ELEMENTS, ELEMENT_LABEL, exoticArmorFor, weaponTypesOwned, exoticWeaponsOwned, weaponTip } from './roller.js?v=1798609900';
+import { applyBuild } from './equip.js?v=1798609900';
+import { rollFashion, applyFashion, THEMES } from './fashion.js?v=1798609900';
+import { analyzeVault, pct, dimSearch } from './cleaner.js?v=1798609900';
+import { getLocal, setLocal, getBig, setBig, clearBig } from './store.js?v=1798609900';
+import { fullText } from './manifest.js?v=1798609900';
+import { buildName, buildTagline } from './naming.js?v=1798609900';
+import { writeCard, rollFrom } from './playcard.js?v=1798609900';
+import { ACTIVITIES, ROTATION_NOTE, ROTATION_SOURCE, encounterProfile, findEncounter, jobLabel } from './activities.js?v=1798609900';
+import { readBuilds, loadList, saveList, ownedNames, filterBuilds, exoticChoices, toForced, exoticInTheWay, sourceOf, DEFAULT_SOLID_FILTERS } from './solid.js?v=1798609900';
+import { initTooltips, initSplitters, cardLayout, enableCardDrag } from './layout.js?v=1798609900';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -295,7 +295,7 @@ function addArtifact(b) {
 // Boss weapon-fit table from the simulator thread (data/sim/encounter-weapons.json)
 let encWeapons = null;
 loadExoticModes(); // community PvE/PvP exotic lean (data/exotic-modes.json); unknown = neutral
-fetch('./data/sim/encounter-weapons.json?v=1798521097').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
+fetch('./data/sim/encounter-weapons.json?v=1798609900').then((r) => (r.ok ? r.json() : null)).then((d) => { encWeapons = d?.encounters || null; }).catch(() => {});
 const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function bossFit(actName, encName) {
   if (!encWeapons) return null;
@@ -307,7 +307,7 @@ function bossFit(actName, encName) {
 
 // Solo Master dungeon picks from the simulator thread (data/sim/solo-dungeons.json)
 let soloData = null;
-fetch('./data/sim/solo-dungeons.json?v=1798521097').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
+fetch('./data/sim/solo-dungeons.json?v=1798609900').then((r) => (r.ok ? r.json() : null)).then((d) => { soloData = d; if (document.querySelector('#activities .act-card')) renderActivities(); }).catch(() => {});
 const SIM_TYPE_NAME = { pulse: ['Pulse Rifle'], sniper: ['Sniper Rifle'], linearfusion: ['Linear Fusion Rifle'], rocket: ['Rocket Launcher'], sword: ['Sword'], bow: ['Combat Bow'], glaive: ['Glaive'], machinegun: ['Machine Gun'], fusion: ['Fusion Rifle'], handcannon: ['Hand Cannon'], smg: ['Submachine Gun'], auto: ['Auto Rifle'], scout: ['Scout Rifle'], shotgun: ['Shotgun'], sidearm: ['Sidearm'], trace: ['Trace Rifle'], grenadelauncher: ['Grenade Launcher'], heavysniper: ['Sniper Rifle'], heavybow: ['Combat Bow'], heavytrace: ['Trace Rifle'], heavyfusion: ['Fusion Rifle'] };
 const SIM_TYPE_LABEL = (t) => (SIM_TYPE_NAME[t] ? (t.startsWith('heavy') ? 'Heavy ' : '') + SIM_TYPE_NAME[t][0] : t);
 function soloDungeon(actName) { return soloData?.dungeons?.find((d) => fold(d.name) === fold(actName)) || null; }
@@ -526,7 +526,8 @@ function solidSets(b) {
       ${note ? `<div class="as-note">${note}</div>` : ''}
       ${s.perks.filter((p) => p.count <= Math.max(count, on)).map((p) => `<div class="setperk ${on >= p.count ? 'on' : ''}"><span>${p.count}pc</span> <b>${esc(p.name)}</b> ${esc(p.desc)}</div>`).join('')}
     </div></div>`;
-  const posted = x.posted.map((s) => row(s, s.count, s.wearing, s.have >= s.count ? '' : s.have ? `You can fill ${s.have} of ${s.count} slots.` : "You don't have pieces you can use.")).join('');
+  const stuck = (s) => (s.stuck || []).map((k) => ` Your ${esc(SLOT_NAMES[k.slot])} piece can't go on because ${esc(k.by)} uses that slot.`).join('');
+  const posted = x.posted.map((s) => row(s, s.count, s.wearing, s.have >= s.count ? '' : (s.have ? `You can fill ${s.have} of ${s.count} slots.` : "You don't have pieces you can use.") + stuck(s))).join('');
   const spots = (s) => s.slots.map((k) => esc(SLOT_NAMES[k])).join(', ');
   const site = x.site.map((s) => row(s, s.pieces, s.total, `${spots(s)}${s.total > s.pieces ? `. Makes ${s.total} pieces with theirs.` : ''}${s.used ? `. ${s.used.n} of ${s.used.of} other ${esc(b.exoticName)} builds in your list use it.` : ''}`)).join('');
   const short = x.posted.some((s) => s.have < s.count);
@@ -957,6 +958,11 @@ function renderBuild() {
       ${s.perks.map((p) => `<div class="setperk ${p.active ? 'on' : ''}"><span>${p.count}pc</span> <b>${esc(p.name)}</b> ${esc(p.desc)}</div>`).join('')}
     </div>`).join('');
 
+  // Armor that is one of a kind here: say why it isn't part of a set
+  const setNamesOn = new Set((b.sets || []).filter((s) => s.pieces > 1).map((s) => s.name));
+  const lone = b.setPlan && !b.setBox ? ARMOR_BUCKETS.filter((bk) => { const a = byId.get(b.armor[bk]); return a && !a.exotic && !setNamesOn.has(state.manifest.sets?.[a.def.set]?.name); }).map((bk) => SLOT_NAMES[bk]) : [];
+  const loneHtml = lone.length ? `<p class="muted small">${esc(lone.join(', '))}: picked for stats, not a set bonus. No set pair you own scored better there.</p>` : '';
+
   const capW = (w) => w.replace(/\b\w/g, (c) => c.toUpperCase());
   const linkTile = (it, word) => `
       <div class="lk ${isCore(it) ? 'core' : ''}" data-tip-name="${esc(it.name)}" data-tip-kind="${esc(it.kind || '')} · ${it.role === 'makes' ? 'makes' : 'uses'} ${esc(capW(word))}${isCore(it) ? ' · core' : ''}" data-tip-text="${esc(it.text || '')}" data-tip-el="${esc(b.element)}">
@@ -1036,6 +1042,7 @@ function renderBuild() {
       <div class="kicker">${b.setBox ? 'Armor & mods' : 'Armor, set bonuses & mods'} (${b.mods.length} mod changes)</div>
       ${armorRows}
       ${b.setBox ? '' : setsHtml ? `<div class="label">Set bonuses</div>${setsHtml}` : '<p class="muted small">No set bonuses in this roll.</p>'}
+      ${loneHtml}
       <p class="muted small">Gold-outlined mods are changes this build makes. The rest are already on the piece.</p>
       <button class="big wide" id="apply-mods">Apply mods only (${b.mods.length})</button>
     </div>`,
