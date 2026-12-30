@@ -2,8 +2,8 @@
 // You download the sheet's "Warlock builds" tab as a CSV and load it once. It stays on this device
 // (IndexedDB) and is never part of the public site.
 
-import { getBig, setBig } from './store.js?v=1798521097';
-import { ARMOR_BUCKETS } from './profile.js?v=1798521097';
+import { getBig, setBig } from './store.js?v=1798609278';
+import { ARMOR_BUCKETS } from './profile.js?v=1798609278';
 
 const KEY = 'solidBuilds';
 export const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -90,7 +90,7 @@ export async function saveList(builds, importedAt = Date.now()) {
 }
 
 // ---------- matching to your gear ----------
-export const DEFAULT_SOLID_FILTERS = { exotic: 'any', exoticWeapon: 'any', element: 'any', own: 'exotics', activity: 'any', artifact: 'any', q: '' };
+export const DEFAULT_SOLID_FILTERS = { exotic: 'any', exoticWeapon: 'any', element: 'any', have: 'any', activity: 'any', artifact: 'any', q: '' };
 
 // Names of the armor and weapons this character can use right now
 export function ownedNames(inv, charId) {
@@ -105,9 +105,10 @@ export function ownedNames(inv, charId) {
 export function filterBuilds(builds, f, owned) {
   const q = fold(f.q);
   return builds.filter((b) => {
-    if (!owned.exoticArmor.has(fold(b.exotic))) return false; // nothing can stand in for the exotic armor
-    if (f.own === 'exotics' && !owned.weapons.has(fold(b.weapons[0]))) return false;
-    if (f.own === 'weapons' && !b.weapons.every((w) => owned.weapons.has(fold(w)))) return false;
+    // Show everything unless asked: a piece you don't own leaves its slot blank
+    if (f.have !== 'any' && !owned.exoticArmor.has(fold(b.exotic))) return false;
+    if (f.have === 'exotics' && !owned.weapons.has(fold(b.weapons[0]))) return false;
+    if (f.have === 'weapons' && !b.weapons.every((w) => owned.weapons.has(fold(w)))) return false;
     if (f.exotic !== 'any' && fold(b.exotic) !== f.exotic) return false;
     if (f.exoticWeapon !== 'any' && fold(b.weapons[0]) !== f.exoticWeapon) return false;
     if (f.element !== 'any' && fold(b.subclass) !== f.element) return false;
@@ -122,7 +123,7 @@ export function exoticChoices(builds, f, owned, key) {
   const count = new Map();
   for (const b of filterBuilds(builds, { ...f, [key]: 'any' }, owned)) {
     const name = key === 'exotic' ? b.exotic : b.weapons[0];
-    const c = count.get(fold(name)) || { id: fold(name), name, n: 0 };
+    const c = count.get(fold(name)) || { id: fold(name), name, n: 0, owned: (key === 'exotic' ? owned.exoticArmor : owned.weapons).has(fold(name)) };
     c.n++;
     count.set(c.id, c);
   }

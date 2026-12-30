@@ -140,3 +140,15 @@ export function availablePlugs(inv, charId, plugSetHash) {
   if (!a && !b) return null;
   return [...new Set([...(a || []), ...(b || [])])];
 }
+
+// A stand-in for an exotic armor piece you don't have, built from the game database. A posted build
+// (Solid Builds) still needs to know what its exotic does; the piece itself is never worn or equipped.
+export function standInExotic(name, classType, manifest) {
+  const norm = (t) => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const def = Object.values(manifest.items).filter((d) => d.type === 2 && d.tier === 6 && norm(d.name) === norm(name) && (d.classType === classType || d.classType === 3))
+    .sort((a, b) => (b.sockets?.length || 0) - (a.sockets?.length || 0))[0];
+  if (!def) return null;
+  return { id: `standin-${def.hash}`, standIn: true, stats: {}, hash: def.hash, def, name: def.name, bucket: def.bucket, owner: 'vault', equipped: false, exotic: true,
+    classType, damage: 0, power: 0, gearTier: 0, energy: null, locked: false, masterwork: false, crafted: false, adept: false, holo: false, kills: 0,
+    sockets: (def.sockets || []).map((x) => ({ plug: x.initial || 0, enabled: true, visible: true })), reusable: {} };
+}

@@ -959,3 +959,5 @@ body[data-el="stasis"] { --page-el: var(--stasis); } body[data-el="strand"] { --
 .wtile2.blank .wt2-ic, .armor-row.blank .ic { border: 1px dashed #4b5159; border-radius: 6px; background: none; }
 .wtile2.blank .wt2-ic img { filter: grayscale(1); opacity: .4; }
 .wtile2.blank .wt2-name, .armor-row.blank .name { color: var(--muted); }
+.so-grid .tile.unowned .tile-img { filter: grayscale(1); opacity: .45; }
+.armor-row.blank img { filter: grayscale(1); opacity: .4; }

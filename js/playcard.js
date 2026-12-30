@@ -1,10 +1,10 @@
 // The play loop card (Colin 2026-12-22): one core line plus up to five bullets.
 // Everything it says comes from js/notes.js (what each piece does) and b.why (why the roller
 // picked it). Nothing here reads perk sentences. Fix a wrong line by fixing its note.
-import NOTES from './notes.js?v=1798521097';
-import { noteFor, ruleNotes, follows, groupName, gunIs, gunTypes } from './rules.js?v=1798521097';
-import { fullText } from './manifest.js?v=1798521097';
-import { DAMAGE } from './profile.js?v=1798521097';
+import NOTES from './notes.js?v=1798609278';
+import { noteFor, ruleNotes, follows, groupName, gunIs, gunTypes } from './rules.js?v=1798609278';
+import { fullText } from './manifest.js?v=1798609278';
+import { DAMAGE, standInExotic } from './profile.js?v=1798609278';
 
 export const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 export const listOf = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
@@ -517,7 +517,7 @@ export function rollFrom(b, inv, manifest) {
   const texts = new Map(); const icons = new Map();
   const know = (name, hash, icon) => { if (!name) return; const t = fullText(manifest, hash); texts.set(name, `${texts.get(name) || ''} ${t}`); if (icon || manifest.items[hash]?.icon) icons.set(name, icon || manifest.items[hash].icon); };
   const plugs = (it, re) => (it?.sockets || []).filter((s) => s.enabled !== false).map((s) => manifest.items[s.plug]).filter((d) => d?.name && (re.test(d.pc || '') || /^Spirit of/.test(d.name)) && !/^empty/i.test(d.name));
-  const ex = item(b.exoticId);
+  const ex = item(b.exoticId) || (b.blank?.exotic ? standInExotic(b.exoticName, inv.characters.find((c) => c.id === b.charId)?.classType, manifest) : undefined);
   const exPerks = plugs(ex, /intrinsics$/);
   know(b.exoticName, ex?.hash, ex?.def.icon);
   for (const d of exPerks) { know(b.exoticName, d.hash, ex?.def.icon); know(d.name, d.hash); }
