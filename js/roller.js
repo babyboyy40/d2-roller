@@ -11,13 +11,13 @@
 // Every step is weighted-random among the top choices, so rerolls vary but stay coherent.
 // The build also records "links": which keyword ties which pieces together.
 
-import { exoticModeWeight } from './exoticmode.js?v=1798521097';
-import { fullText } from './manifest.js?v=1798521097';
-import { mergeProfiles } from './goals.js?v=1798521097';
-import { linksOf, noteFor, gunTypes, gunIs } from './rules.js?v=1798521097';
-import { exoticStat } from './playcard.js?v=1798521097';
-import { buildChains, analyzeLoop, buildEdges, judgeBuild, nodeLabel } from './loop.js?v=1798521097';
-import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs } from './profile.js?v=1798521097';
+import { exoticModeWeight } from './exoticmode.js?v=1798609575';
+import { fullText } from './manifest.js?v=1798609575';
+import { mergeProfiles } from './goals.js?v=1798609575';
+import { linksOf, noteFor, gunTypes, gunIs } from './rules.js?v=1798609575';
+import { exoticStat } from './playcard.js?v=1798609575';
+import { buildChains, analyzeLoop, buildEdges, judgeBuild, nodeLabel } from './loop.js?v=1798609575';
+import { BUCKETS, ARMOR_BUCKETS, DAMAGE, SLOT_NAMES, ARMOR_STATS, availablePlugs, standInExotic } from './profile.js?v=1798609575';
 
 export const ELEMENTS = ['solar', 'arc', 'void', 'stasis', 'strand', 'prismatic'];
 export const ELEMENT_WORDS = {
@@ -831,6 +831,19 @@ export function weaponFitFor(w, weaponFit) {
 }
 
 export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, score, filters = DEFAULT_FILTERS, statPriority = null, keepSets = false, statFocus = true, encounter = null, goal = null, forced = null, recentSets = {}, recentThemes = {} }) {
+  // A posted build whose exotic armor you can't use still opens: the slot stays blank, and the
+  // stand-in only tells the roller what that exotic does.
+  let standIn = null;
+  if (forced?.strict && forced.exotic) {
+    const same = (n) => (n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase() === forced.exotic.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    if (!exoticArmorFor(inv, charId).some((x) => same(x.name))) {
+      standIn = standInExotic(forced.exotic, inv.characters.find((c) => c.id === charId)?.classType, manifest);
+      if (standIn) {
+        standIn.elsewhere = inv.items.some((i) => i.def.type === 2 && same(i.name));
+        inv = { ...inv, items: [...inv.items, standIn] };
+      }
+    }
+  }
   filters = { ...DEFAULT_FILTERS, ...filters };
   const mode = filters.mode === 'pvp' ? 'pvp' : 'pve';
   // Encounter tuning (Activities tab): what the fight needs pulls the whole roll toward it.
@@ -1350,7 +1363,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     }
     for (const x of missing) {
       const slot = x.key && !weapons[x.key] && !blankGuns[x.key];
-      if (slot) { blankGuns[x.key] = { name: x.name, icon: x.def?.icon || '', typeName: x.def?.typeName || '', damage: x.def?.dmg, ammo: x.def?.ammo, exotic: x.def?.tier === 6 }; because(x.name, presetWhy); }
+      if (slot) { blankGuns[x.key] = { name: x.name, icon: x.def?.icon || '', typeName: x.def?.typeName || '', damage: x.def?.dmg, ammo: x.def?.ammo, exotic: x.def?.tier === 6, elsewhere: inv.items.some((i) => i.def.type === 3 && deburr(i.name) === deburr(x.name)) }; because(x.name, presetWhy); }
       swap('Weapon', x.name, '', slot ? "you don't own a usable copy" : 'no free slot for it');
     }
   }
@@ -1381,6 +1394,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     exotic = armor[exotic.bucket] || exotic;
     statTotals = totalsOf(armor);
   }
+  if (standIn) { delete armor[standIn.bucket]; statTotals = totalsOf(armor); }
   for (const [key, w] of Object.entries(weapons)) {
     const matched = perkNamesMatching(w, manifest, kitWords);
     const wl = score ? score(w, mode) : null;
@@ -1673,7 +1687,7 @@ export function rollBuild({ inv, manifest, charId, locks = {}, previous = null, 
     links: links.slice(0, 8),
     ...(strict ? { swaps, setBox,
       // Slots left alone, and what the creator had there: Equip doesn't touch them
-      blank: { weapons: blankGuns, armor: Object.fromEntries(ARMOR_BUCKETS.filter((b) => !armor[b]).map((b) => [b, (forced.armorMods?.[b] || []).map((name) => { because(name, presetWhy); const d = modByName(name); return { name, hash: d?.hash, icon: d?.icon || '' }; })])) } } : {}),
+      blank: { weapons: blankGuns, exotic: standIn && { name: standIn.name, bucket: standIn.bucket, icon: standIn.def.icon, elsewhere: standIn.elsewhere }, armor: Object.fromEntries(ARMOR_BUCKETS.filter((b) => !armor[b]).map((b) => [b, (forced.armorMods?.[b] || []).map((name) => { because(name, presetWhy); const d = modByName(name); return { name, hash: d?.hash, icon: d?.icon || '' }; })])) } } : {}),
   };
 }
 
